@@ -1471,11 +1471,14 @@
      * =========================================================================
      */
     let audioCtx = null;
-    let iosUnlocked = false;
     const drumBuffers = {};
 
     async function initAudio() {
       if (!audioCtx) {
+        // iPhone: que la batería suene aunque el teléfono esté en silencio
+        try {
+          if (navigator.audioSession) navigator.audioSession.type = 'playback';
+        } catch (_) {}
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         try {
           audioCtx = new AudioContextClass({ latencyHint: 'interactive' });
@@ -1483,23 +1486,26 @@
           audioCtx = new AudioContextClass();
         }
         preRenderDrumBuffers();
+        // Si el teléfono corta el audio (llamada, bloqueo, Siri), el botón vuelve a "Reproducir"
+        audioCtx.addEventListener('statechange', () => {
+          if (audioCtx.state !== 'running' && state.isPlaying) stopPlayback();
+        });
       }
-      if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+      if (audioCtx.state !== 'running') {
         try {
-          await audioCtx.resume();
-        } catch (_) {}
-      }
-      // iOS Safari unlock: play a 1-sample silent buffer on first user gesture
-      if (!iosUnlocked && audioCtx) {
-        try {
-          const silentBuf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+          // iOS Safari unlock: 1-sample silent buffer inside the user gesture
           const src = audioCtx.createBufferSource();
-          src.buffer = silentBuf;
+          src.buffer = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
           src.connect(audioCtx.destination);
           src.start(0);
-          iosUnlocked = true;
+          // No esperar para siempre: en iPhone resume() a veces no responde
+          await Promise.race([
+            audioCtx.resume(),
+            new Promise(resolve => setTimeout(resolve, 1200))
+          ]);
         } catch (_) {}
       }
+      return audioCtx.state === 'running';
     }
 
     // Unlock audio on first touch/click anywhere (critical for iPhone Safari)
@@ -1514,7 +1520,28 @@
       if (!document.hidden && audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
         audioCtx.resume().catch(() => {});
       }
+      if (!document.hidden) syncWakeLock();
     });
+
+    // Pantalla encendida mientras suena el ritmo o está abierta la pantalla completa
+    let wakeLock = null;
+    let wakeLockPending = false;
+    async function syncWakeLock() {
+      if (!navigator.wakeLock || wakeLockPending) return;
+      const needed = () => (state.isPlaying || state.isFullscreen) && !document.hidden;
+      if (needed() && !wakeLock) {
+        wakeLockPending = true;
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => { wakeLock = null; });
+        } catch (_) {}
+        wakeLockPending = false;
+      }
+      if (!needed() && wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
+    }
 
     function preRenderDrumBuffers() {
       const sr = audioCtx.sampleRate;
@@ -1662,11 +1689,24 @@
       }
     }
 
+    const scheduledHits = new Set();
+    function cancelScheduledHits() {
+      scheduledHits.forEach(hit => {
+        if (hit.time > audioCtx.currentTime) {
+          try { hit.src.stop(); } catch (_) {}
+        }
+      });
+      scheduledHits.clear();
+    }
+
     function playBuffer(name, time, gainVal = 1.0) {
       const buf = drumBuffers[name];
       if (!buf || !audioCtx) return;
       const src = audioCtx.createBufferSource();
       src.buffer = buf;
+      const hit = { src, time };
+      scheduledHits.add(hit);
+      src.onended = () => scheduledHits.delete(hit);
       if (gainVal !== 1.0) {
         const g = audioCtx.createGain();
         g.gain.setValueAtTime(gainVal, time);
@@ -1710,6 +1750,11 @@
 
       const isSequence = state.stage !== 'etapa1' && state.rhythmMode === 'sequence';
       const seq = isSequence ? getCurrentSequence() : null;
+
+      // Si el equipo se trabó, seguir desde acá en vez de tocar juntos los golpes atrasados
+      if (state.nextNoteTime < audioCtx.currentTime - 0.05) {
+        state.nextNoteTime = audioCtx.currentTime + 0.05;
+      }
 
       while (state.nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_SEC) {
         const pattern = getActivePattern();
@@ -1764,6 +1809,7 @@
           state.isPlaying = false;
           updatePlayButtonUI();
           clearAllLitStates();
+          syncWakeLock();
           rafId = null;
           return;
         }
@@ -1779,8 +1825,20 @@
       rafId = requestAnimationFrame(visualLoop);
     }
 
+    let startRequest = 0;      // cambia en cada inicio o pausa, para anular inicios viejos
+    let isStarting = false;
+
     async function startPlayback() {
-      await initAudio();
+      if (isStarting) return;
+      isStarting = true;
+      const request = ++startRequest;
+      const audioReady = await initAudio();
+      isStarting = false;
+      if (request !== startRequest) return;
+      if (!audioReady) {
+        showToast('Tocá Reproducir otra vez');
+        return;
+      }
       visualQueue.length = 0;
       state.isPlaying = true;
       state.stepPointer = 0;
@@ -1790,6 +1848,7 @@
       }
       state.nextNoteTime = audioCtx.currentTime + 0.04;
       updatePlayButtonUI();
+      syncWakeLock();
       scheduler();
       state.schedulerTimer = setInterval(scheduler, LOOKAHEAD_MS);
       if (!rafId) {
@@ -1798,8 +1857,10 @@
     }
 
     function stopPlayback() {
+      startRequest += 1;
       state.isPlaying = false;
       visualQueue.length = 0;
+      if (audioCtx) cancelScheduledHits();
       if (state.schedulerTimer) {
         clearInterval(state.schedulerTimer);
         state.schedulerTimer = null;
@@ -1811,6 +1872,7 @@
       updatePlayButtonUI();
       clearAllLitStates();
       updateAnticipationHighlight(false);
+      syncWakeLock();
     }
 
     /**
@@ -2137,7 +2199,7 @@
 
         col.addEventListener('click', async () => {
           if (step.dimmed) return;
-          await initAudio();
+          if (!(await initAudio())) return;
           triggerStepSound(step, audioCtx.currentTime);
           flashColumn(idx, !!step.isFinal);
         });
@@ -2523,6 +2585,7 @@
       elFsTopBar.classList.remove('hidden');
       elFsTopBar.classList.add('flex');
       elBtnFullscreen.classList.add('hidden');
+      syncWakeLock();
       updateFullscreenHeader();
       try {
         if (document.documentElement.requestFullscreen) {
@@ -2539,6 +2602,7 @@
       elFsTopBar.classList.add('hidden');
       elFsTopBar.classList.remove('flex');
       elBtnFullscreen.classList.remove('hidden');
+      syncWakeLock();
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
