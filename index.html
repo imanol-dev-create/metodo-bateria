@@ -54,9 +54,28 @@
     }
     @media (min-width: 768px) {
       .measure-frame {
-        padding: 12px 20px;
+        padding: 10px 20px 6px;
       }
     }
+
+    /* Cuenta de entrada: 1, 2, 3, 4 sobre la partitura antes de arrancar */
+    #count-in {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      background: rgba(11, 14, 20, 0.62);
+      color: #fff;
+      font-weight: 900;
+      line-height: 1;
+      font-size: clamp(5rem, min(34vw, 30dvh), 15rem);
+      text-shadow: 0 4px 24px #0b0e14;
+      pointer-events: none;
+    }
+    #count-in span { animation: countPop 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes countPop { from { transform: scale(1.25); } }
 
     .count-badge {
       will-change: transform, background-color, color;
@@ -92,15 +111,22 @@
        --lane es el alto de cada fila. El ancho supera el 100% porque cada SVG
        tiene aire a los costados: así el dibujo aprovecha toda la columna.
        ========================================================================= */
-    :root { --lane: 52px; }
+    :root { --lane: clamp(42px, 7.8dvh, 56px); }
     @media (min-width: 640px) { :root { --lane: 68px; } }
-    @media (min-width: 1024px) { :root { --lane: clamp(58px, 11.5dvh, 94px); } }
+    @media (min-width: 1024px) { :root { --lane: clamp(56px, 10.4dvh, 94px); } }
+    /* iPhone chicos: todo un poco más compacto para que entre sin deslizar */
+    @media (max-width: 639px) and (max-height: 600px) {
+      :root { --lane: 38px; }
+      #score-line .count-wrap { height: 26px; }
+      .measure-frame { padding-top: 4px !important; padding-bottom: 2px !important; }
+      #btn-play { padding-top: 8px; padding-bottom: 8px; }
+    }
 
     .lane-row { height: var(--lane); }
     .inst-wrap svg {
       flex: none;
       width: 122%;
-      height: calc(var(--lane) * 1.06);
+      height: calc(var(--lane) * 0.98);
       overflow: visible;
     }
     .inst-wrap .inst-svg-kick,
@@ -269,9 +295,16 @@
       padding: 8px;
       gap: 8px;
     }
-    @media (min-width: 640px) {
-      .fullscreen-mode #controls-card { flex-direction: row; align-items: center; }
-      .fullscreen-mode #btn-play { padding-top: 10px; padding-bottom: 10px; }
+    /* Celular acostado: cada píxel de alto va para los dibujos */
+    @media (max-height: 480px) {
+      .fullscreen-mode { padding: 5px 8px; gap: 5px !important; }
+      .fullscreen-mode #score-card { padding: 3px 6px; gap: 2px; }
+      .fullscreen-mode #controls-card { padding: 4px 6px; }
+      .fullscreen-mode #btn-play { padding-top: 8px; padding-bottom: 8px; }
+      .fullscreen-mode #score-beams { margin-bottom: 0; }
+      .fullscreen-mode .measure-frame { padding-top: 4px; padding-bottom: 2px; }
+      .fullscreen-mode .count-wrap { height: 26px; margin-bottom: 0; }
+      .fullscreen-mode .step-col { padding-top: 0; padding-bottom: 0; }
     }
 
     /* =========================================================================
@@ -310,6 +343,13 @@
       background: linear-gradient(180deg, #fbbf24, #38bdf8);
       opacity: 1;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.9), 0 0 7px rgba(251, 191, 36, 0.75);
+    }
+
+    /* Secuencias: próximo compás */
+    .is-next {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.2) !important;
+      color: #bae6fd !important;
     }
 
     /* Modals & animations */
@@ -476,7 +516,7 @@
           </div>
           <div class="min-w-0">
             <p id="fs-title" class="text-sm sm:text-lg font-black text-white truncate leading-tight"></p>
-            <p id="fs-sub" class="text-[11px] sm:text-xs font-semibold text-slate-400 truncate leading-tight"></p>
+            <p id="fs-sub" class="text-[11px] sm:text-xs font-semibold text-slate-400 leading-tight"></p>
           </div>
           <div id="fs-seq-pills" class="hidden items-center gap-1.5"></div>
         </div>
@@ -500,7 +540,7 @@
         </button>
 
         <!-- Mode / Step Pills (Etapa 1 only) -->
-        <div id="e1-mode-controls" class="flex flex-col gap-1.5 pr-10 sm:pr-12"></div>
+        <div id="e1-mode-controls" class="flex flex-col sm:flex-row gap-1.5 pr-10 sm:pr-12"></div>
 
         <!-- Compact Dynamic Color Legend -->
         <div id="color-legend" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 min-h-[24px] text-xs font-semibold"></div>
@@ -515,12 +555,7 @@
         <div class="measure-frame">
           <div id="score-beams" class="w-full mb-1"></div>
           <div id="score-line" class="w-full flex items-stretch"></div>
-        </div>
-
-        <!-- Sequence Anticipation Banner -->
-        <div id="seq-anticipation" class="hidden items-center justify-between px-3 py-1.5 rounded-xl bg-[#0b0e14] border border-white/10 text-xs sm:text-sm transition-all">
-          <span id="seq-now-label" class="font-bold text-slate-200"></span>
-          <span id="seq-next-label" class="font-extrabold text-sky-400"></span>
+          <div id="count-in" class="hidden" aria-hidden="true"></div>
         </div>
 
         <!-- Tap Hint -->
@@ -531,9 +566,9 @@
 
       <!-- 5. SECTORIZED BOTTOM CONTROLS (ONLY PLAY IS YELLOW!) -->
       <section id="controls-card" class="rounded-3xl bg-[#131924] border border-white/10 p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center gap-2 shadow-xl shadow-black/60">
-        <div id="controls-main-row" class="flex items-center gap-2 lg:w-[360px] shrink-0">
+        <div id="controls-main-row" class="flex items-center gap-2 sm:w-[290px] lg:w-[360px] shrink-0">
           <!-- THE ONLY YELLOW BUTTON ON SCREEN: PLAY -->
-          <button id="btn-play" type="button" class="flex-1 flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-slate-950 font-black text-base transition-all shadow-lg shadow-yellow-400/20">
+          <button id="btn-play" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-slate-950 font-black text-base transition-all shadow-lg shadow-yellow-400/20">
             <svg id="icon-play" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"></path></svg>
             <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
             <span id="btn-play-text">Reproducir</span>
@@ -550,13 +585,17 @@
           </div>
         </div>
 
-        <!-- 4 Clear Speeds -->
-        <div id="controls-speed-wrap" class="flex-1 flex flex-col gap-1.5 pt-2 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/10 lg:pl-4">
-          <div id="speed-header-row" class="flex items-center justify-between text-[11px] font-semibold text-slate-400 px-0.5">
-            <span>Velocidad</span>
-            <span id="bpm-readout" class="text-slate-200 font-bold tabular-nums">70 BPM</span>
+        <!-- Velocidad: ajuste fino (− / +) y 4 velocidades de referencia -->
+        <div id="controls-speed-wrap" class="flex-1 min-w-0 flex items-stretch gap-1.5">
+          <div class="flex items-center rounded-xl bg-[#0b0e14] border border-white/10 shrink-0" role="group" aria-label="Velocidad">
+            <button id="btn-bpm-down" type="button" aria-label="Más lento" class="w-9 h-10 rounded-xl text-xl font-black leading-none text-slate-200 hover:text-white hover:bg-white/10 disabled:opacity-30 transition-all active:scale-90">−</button>
+            <span class="w-8 text-center leading-none" aria-live="polite">
+              <span id="bpm-readout" class="block text-sm font-black text-white tabular-nums">70</span>
+              <span class="block text-[8px] font-bold text-slate-400 mt-0.5">BPM</span>
+            </span>
+            <button id="btn-bpm-up" type="button" aria-label="Más rápido" class="w-9 h-10 rounded-xl text-xl font-black leading-none text-slate-200 hover:text-white hover:bg-white/10 disabled:opacity-30 transition-all active:scale-90">+</button>
           </div>
-          <div class="grid grid-cols-4 gap-1.5">
+          <div class="flex-1 min-w-0 grid grid-cols-4 gap-1">
             <button type="button" data-bpm="52" class="speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
               Muy lento
             </button>
@@ -1326,6 +1365,7 @@
       isPlaying: false,
       isFullscreen: false,
       stepPointer: 0,
+      countInLeft: 0,         // golpes que faltan de la cuenta de entrada
       nextNoteTime: 0,
       schedulerTimer: null
     };
@@ -1570,6 +1610,22 @@
         drumBuffers.tom = buf;
       }
 
+      // Palillos (cuenta de entrada)
+      {
+        const len = Math.floor(sr * 0.06);
+        const buf = audioCtx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const attack = t < 0.0008 ? t / 0.0008 : 1;
+          const wood = Math.sin(2 * Math.PI * 1850 * t) * 0.6 + Math.sin(2 * Math.PI * 2780 * t) * 0.35;
+          const noise = (Math.random() * 2 - 1) * Math.exp(-t * 900) * 0.4;
+          data[i] = Math.max(-1, Math.min(1, (wood * Math.exp(-t * 110) + noise) * attack * 0.85));
+        }
+        applyTailFade(data, 0.01);
+        drumBuffers.sticks = buf;
+      }
+
       // 6. Crash
       {
         const len = Math.floor(sr * 1.65);
@@ -1637,6 +1693,7 @@
      */
     const LOOKAHEAD_MS = 25;
     const SCHEDULE_AHEAD_SEC = 0.1;
+    const COUNT_IN_BEATS = 4;
     const visualQueue = [];
     let rafId = null;
 
@@ -1658,6 +1715,14 @@
       }
 
       while (state.nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_SEC) {
+        if (state.countInLeft > 0) {
+          playBuffer('sticks', state.nextNoteTime);
+          visualQueue.push({ time: state.nextNoteTime, countIn: COUNT_IN_BEATS + 1 - state.countInLeft });
+          state.countInLeft -= 1;
+          state.nextNoteTime += 60.0 / state.bpm;
+          continue;
+        }
+
         const pattern = getActivePattern();
 
         if (state.stepPointer >= pattern.steps.length) {
@@ -1695,6 +1760,12 @@
       }
     }
 
+    function showCountIn(beat) {
+      elCountIn.classList.toggle('hidden', !beat);
+      elCountIn.classList.toggle('flex', !!beat);
+      elCountIn.innerHTML = beat ? `<span>${beat}</span>` : '';
+    }
+
     function visualLoop() {
       if (!state.isPlaying && visualQueue.length === 0) {
         rafId = null;
@@ -1706,6 +1777,8 @@
 
       while (visualQueue.length > 0 && visualQueue[0].time <= visualTime) {
         const ev = visualQueue.shift();
+        showCountIn(ev.countIn);
+        if (ev.countIn) continue;
         if (ev.isStopEvent) {
           state.isPlaying = false;
           updatePlayButtonUI();
@@ -1718,7 +1791,7 @@
           renderSequenceMeasureUI(ev.barIndex);
         }
         if (ev.isSequence) {
-          updateAnticipationHighlight(ev.stepIndex >= 4);
+          highlightNextMeasure(ev.stepIndex >= 4, ev.barIndex);
         }
         flashColumn(ev.stepIndex, ev.isFinalHit);
       }
@@ -1743,6 +1816,7 @@
       visualQueue.length = 0;
       state.isPlaying = true;
       state.stepPointer = 0;
+      state.countInLeft = COUNT_IN_BEATS;
       if (state.stage !== 'etapa1' && state.rhythmMode === 'sequence') {
         state.seqActiveMeasure = 0;
         renderSequenceMeasureUI(0);
@@ -1771,8 +1845,9 @@
         rafId = null;
       }
       updatePlayButtonUI();
+      showCountIn(0);
       clearAllLitStates();
-      updateAnticipationHighlight(false);
+      highlightNextMeasure(false, 0);
       syncWakeLock();
     }
 
@@ -1806,9 +1881,6 @@
     const elScoreLine = document.getElementById('score-line');
 
     const elSeqSlotsRow = document.getElementById('seq-slots-row');
-    const elSeqAnticipation = document.getElementById('seq-anticipation');
-    const elSeqNowLabel = document.getElementById('seq-now-label');
-    const elSeqNextLabel = document.getElementById('seq-next-label');
 
     const elPhraseCard = document.getElementById('phrase-card');
     const elTapHint = document.getElementById('tap-hint');
@@ -1823,6 +1895,9 @@
     const elIconPause = document.getElementById('icon-pause');
     const elBtnPlayText = document.getElementById('btn-play-text');
     const elBpmReadout = document.getElementById('bpm-readout');
+    const elBtnBpmDown = document.getElementById('btn-bpm-down');
+    const elBtnBpmUp = document.getElementById('btn-bpm-up');
+    const elCountIn = document.getElementById('count-in');
 
     const flashTimers = {};
 
@@ -1874,8 +1949,6 @@
         elCymbalToggleWrap.style.display = cls.hasCymbalToggle ? 'flex' : 'none';
         elHalvesHeader.classList.toggle('hidden', !cls.showHalves);
         elHalvesHeader.classList.toggle('grid', !!cls.showHalves);
-        elSeqAnticipation.classList.add('hidden');
-        elSeqAnticipation.classList.remove('flex');
 
         renderE1ModeControls(cls);
       } else {
@@ -1898,9 +1971,6 @@
         elBarRSeq.classList.toggle('hidden', isSingle);
         elBarRSeq.classList.toggle('flex', !isSingle);
 
-        elSeqAnticipation.classList.toggle('hidden', isSingle);
-        elSeqAnticipation.classList.toggle('flex', !isSingle);
-
         if (isSingle) {
           const idx = state.stageRhythmIdx[state.stage] || 0;
           const tag = RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
@@ -1911,7 +1981,6 @@
           updateLearnedButtonUI();
         } else {
           renderSequenceSlots();
-          updateAnticipationLabels(state.seqActiveMeasure);
         }
       }
       updateHashSilently();
@@ -1934,7 +2003,7 @@
       const gridCols = cls.modes.length === 4 ? 'grid-cols-2 sm:grid-cols-4' :
                        cls.modes.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
       const row = document.createElement('div');
-      row.className = `grid ${gridCols} gap-1 p-1 rounded-2xl bg-[#0b0e14] border border-white/10`;
+      row.className = `sm:flex-1 grid ${gridCols} gap-1 p-1 rounded-2xl bg-[#0b0e14] border border-white/10`;
 
       cls.modes.forEach(m => {
         const active = m.id === state.modeId;
@@ -1956,7 +2025,7 @@
 
       if (cls.hasCountSwitch) {
         const sw = document.createElement('div');
-        sw.className = 'grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0b0e14] border border-white/10';
+        sw.className = 'sm:w-[230px] grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#0b0e14] border border-white/10';
         [
           { val: 2, text: '2 tiempos' },
           { val: 4, text: '4 tiempos' }
@@ -1965,8 +2034,8 @@
           const b = document.createElement('button');
           b.type = 'button';
           b.className = active
-            ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white/15 text-white border border-white/20 transition-all'
-            : 'py-1.5 px-2 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all';
+            ? 'py-1.5 px-2 rounded-xl text-[11px] font-bold bg-white/15 text-white border border-white/20 transition-all'
+            : 'py-1.5 px-2 rounded-xl text-[11px] font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all';
           b.textContent = opt.text;
           b.addEventListener('click', () => {
             if (state.class4Count === opt.val) return;
@@ -2080,7 +2149,7 @@
             : `w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-base sm:text-xl lg:text-2xl ${step.label === 'y' ? 'text-slate-400' : 'text-white'}`;
 
         col.innerHTML = `
-          <div class="count-wrap h-8 sm:h-10 lg:h-12 flex items-center justify-center w-full mb-1">
+          <div class="count-wrap h-8 sm:h-10 lg:h-11 flex items-center justify-center w-full mb-1">
             <span data-count="${idx}" class="count-badge rounded-xl flex items-center justify-center font-black ${countBadgeClass}">
               ${step.label}
             </span>
@@ -2187,28 +2256,18 @@
     function renderSequenceMeasureUI(measureIdx) {
       state.seqActiveMeasure = measureIdx;
       renderSequenceSlots();
-      updateAnticipationLabels(measureIdx);
       renderSingleLineScore(getActivePattern());
       updateFullscreenHeader();
     }
 
-    function updateAnticipationLabels(measureIdx) {
-      const seq = getCurrentSequence();
-      const nextIdx = (measureIdx + 1) % seq.length;
-      const nowLbl = getRhythmDisplayLabel(state.stage, seq[measureIdx]);
-      const nextLbl = getRhythmDisplayLabel(state.stage, seq[nextIdx]);
-      elSeqNowLabel.textContent = `Compás ${measureIdx + 1} · ${nowLbl}`;
-      elSeqNextLabel.textContent = `Sigue: ${nextLbl} →`;
-    }
-
-    function updateAnticipationHighlight(isNearChange) {
-      if (isNearChange) {
-        elSeqAnticipation.classList.add('border-sky-400/60', 'bg-sky-400/10');
-        elSeqAnticipation.classList.remove('border-white/10', 'bg-[#0b0e14]');
-      } else {
-        elSeqAnticipation.classList.remove('border-sky-400/60', 'bg-sky-400/10');
-        elSeqAnticipation.classList.add('border-white/10', 'bg-[#0b0e14]');
-      }
+    // En la segunda mitad del compás se ilumina el que viene, para anticipar el cambio
+    function highlightNextMeasure(isNearChange, measureIdx) {
+      const nextIdx = (measureIdx + 1) % getCurrentSequence().length;
+      [elSeqSlotsRow, elFsSeqPills].forEach(row => {
+        Array.from(row.children).forEach((el, i) => {
+          el.classList.toggle('is-next', isNearChange && i === nextIdx);
+        });
+      });
     }
 
     /**
@@ -2378,17 +2437,26 @@
 
     const BPM_MIN = 40;
     const BPM_MAX = 160;
+    const BPM_STEP = 5;
     function clampBpm(bpm) {
       return Math.max(BPM_MIN, Math.min(BPM_MAX, bpm));
     }
 
+    function setBpm(bpm) {
+      state.bpm = clampBpm(bpm);
+      updateSpeedUI();
+      updateHashSilently();
+    }
+
     function updateSpeedUI() {
-      elBpmReadout.textContent = `${state.bpm} BPM`;
+      elBpmReadout.textContent = state.bpm;
+      elBtnBpmDown.disabled = state.bpm <= BPM_MIN;
+      elBtnBpmUp.disabled = state.bpm >= BPM_MAX;
       document.querySelectorAll('.speed-btn').forEach(btn => {
         const isMatch = Number(btn.dataset.bpm) === state.bpm;
         btn.className = isMatch
-          ? 'speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold bg-white/15 border border-white/40 text-white transition-all active:scale-95'
-          : 'speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#0b0e14] border border-white/10 text-slate-400 hover:text-white hover:border-white/25 transition-all active:scale-95';
+          ? 'speed-btn min-h-[42px] px-0.5 rounded-xl text-[11px] sm:text-xs leading-tight font-extrabold bg-white/15 border border-white/40 text-white transition-all active:scale-95'
+          : 'speed-btn min-h-[42px] px-0.5 rounded-xl text-[11px] sm:text-xs leading-tight font-bold bg-[#0b0e14] border border-white/10 text-slate-400 hover:text-white hover:border-white/25 transition-all active:scale-95';
       });
     }
 
@@ -2541,6 +2609,7 @@
     function exitFullscreen() {
       if (!state.isFullscreen) return;
       state.isFullscreen = false;
+      openedByRotation = false;
       document.body.classList.remove('is-fullscreen');
       elStageWorkspace.classList.remove('fullscreen-mode');
       renderApp(); // las flechas vuelven a pasar de clase en clase
@@ -2554,6 +2623,19 @@
         }
       } catch (_) {}
     }
+
+    // Girar el celular abre la pantalla completa; volver a pararlo la cierra
+    let openedByRotation = false;
+    const sidewaysPhone = window.matchMedia('(orientation: landscape) and (max-height: 480px) and (pointer: coarse)');
+    function followRotation() {
+      if (sidewaysPhone.matches && !state.isFullscreen) {
+        enterFullscreen();
+        openedByRotation = true;
+      } else if (!sidewaysPhone.matches && openedByRotation) {
+        exitFullscreen();
+      }
+    }
+    sidewaysPhone.addEventListener('change', followRotation);
 
     elBtnFullscreen.addEventListener('click', enterFullscreen);
     elBtnExitFullscreen.addEventListener('click', exitFullscreen);
@@ -2809,12 +2891,12 @@
     elBtnRide.addEventListener('click', () => setCymbal('ride'));
 
     document.querySelectorAll('.speed-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.bpm = Number(btn.dataset.bpm);
-        updateSpeedUI();
-        updateHashSilently();
-      });
+      btn.addEventListener('click', () => setBpm(Number(btn.dataset.bpm)));
     });
+
+    // − / + van al múltiplo de 5 más cercano en esa dirección
+    elBtnBpmDown.addEventListener('click', () => setBpm(Math.ceil(state.bpm / BPM_STEP) * BPM_STEP - BPM_STEP));
+    elBtnBpmUp.addEventListener('click', () => setBpm(Math.floor(state.bpm / BPM_STEP) * BPM_STEP + BPM_STEP));
 
     window.addEventListener('keydown', (e) => {
       const anyModalOpen = ['modal-tips', 'modal-classes', 'modal-rhythms'].some(id => {
@@ -2862,6 +2944,7 @@
 
     // Initialize
     parseHashRoute();
+    followRotation();
   </script>
 </body>
 </html>
