@@ -34,9 +34,9 @@
 
     .studio-bg {
       background:
-        radial-gradient(circle at 50% -10%, rgba(251, 191, 36, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(244, 63, 94, 0.06) 0%, transparent 42%),
-        radial-gradient(circle at 88% 60%, rgba(56, 189, 248, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 50% -10%, rgba(251, 191, 36, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(244, 63, 94, 0.05) 0%, transparent 42%),
+        radial-gradient(circle at 88% 60%, rgba(56, 189, 248, 0.05) 0%, transparent 42%),
         var(--bg-main);
     }
 
@@ -45,11 +45,16 @@
        ========================================================================= */
     .measure-frame {
       position: relative;
-      padding: 8px 10px;
+      padding: 10px 10px;
       border-left: 3px solid rgba(255, 255, 255, 0.28);
       border-right: 3px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      background: rgba(11, 14, 20, 0.42);
+      border-radius: 14px;
+      background: rgba(11, 14, 20, 0.48);
+    }
+    @media (min-width: 768px) {
+      .measure-frame {
+        padding: 18px 20px;
+      }
     }
 
     .count-badge {
@@ -70,11 +75,11 @@
     }
 
     .step-col {
-      border-radius: 12px;
+      border-radius: 14px;
       transition: background-color 80ms ease, opacity 120ms ease;
     }
     .step-col.is-active-col {
-      background-color: rgba(255, 255, 255, 0.065);
+      background-color: rgba(255, 255, 255, 0.07);
     }
     .step-col.is-dimmed {
       opacity: 0.22;
@@ -82,7 +87,66 @@
     }
 
     /* =========================================================================
-       INSTRUMENT SVG ANIMATIONS (GPU-COMPOSITED FOR ANDROID ZERO-LAG)
+       RESPONSIVE INSTRUMENT SIZING (MOBILE -> NOTEBOOK -> FULLSCREEN)
+       ========================================================================= */
+    .inst-svg-cymbal,
+    .inst-svg-snare,
+    .inst-svg-tom {
+      width: 100%;
+      max-width: 44px;
+      height: auto;
+    }
+    .inst-svg-kick,
+    .inst-svg-crash {
+      width: 100%;
+      max-width: 48px;
+      height: auto;
+    }
+    .lane-row {
+      height: 48px;
+    }
+    .lane-row-tall {
+      height: 52px;
+    }
+
+    @media (min-width: 640px) {
+      .inst-svg-cymbal,
+      .inst-svg-snare,
+      .inst-svg-tom {
+        max-width: 62px;
+      }
+      .inst-svg-kick,
+      .inst-svg-crash {
+        max-width: 68px;
+      }
+      .lane-row {
+        height: 62px;
+      }
+      .lane-row-tall {
+        height: 68px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .inst-svg-cymbal,
+      .inst-svg-snare,
+      .inst-svg-tom {
+        max-width: 84px;
+      }
+      .inst-svg-kick,
+      .inst-svg-crash {
+        max-width: 92px;
+      }
+      .lane-row {
+        height: 78px;
+      }
+      .lane-row-tall {
+        height: 86px;
+      }
+    }
+
+    /* =========================================================================
+       INSTRUMENT SVG ANIMATIONS (GPU-COMPOSITED FOR ANDROID & iOS ZERO-LAG)
        ========================================================================= */
     .inst-wrap {
       position: relative;
@@ -92,7 +156,7 @@
       will-change: transform, opacity;
       transition: transform 75ms cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 100ms ease-out;
-      opacity: 0.72;
+      opacity: 0.78;
     }
     .inst-wrap::before {
       content: "";
@@ -111,123 +175,72 @@
     }
 
     /* Hi-Hat / Ride */
-    .inst-cymbal {
-      color: var(--cymbal);
-    }
-    .inst-cymbal::before {
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.32) 0%, transparent 70%);
-    }
-    .inst-cymbal.is-lit {
-      opacity: 1;
-      transform: scale(1.16) rotate(-3deg);
-    }
+    .inst-cymbal { color: var(--cymbal); }
+    .inst-cymbal::before { background: radial-gradient(circle, rgba(251, 191, 36, 0.34) 0%, transparent 70%); }
+    .inst-cymbal.is-lit { opacity: 1; transform: scale(1.16) rotate(-3deg); }
 
     /* Crash */
-    .inst-crash {
-      color: var(--crash);
-    }
-    .inst-crash::before {
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.42) 0%, transparent 70%);
-    }
-    .inst-crash.is-lit {
-      opacity: 1;
-      transform: scale(1.18) rotate(-5deg);
-    }
+    .inst-crash { color: var(--crash); }
+    .inst-crash::before { background: radial-gradient(circle, rgba(253, 224, 71, 0.42) 0%, transparent 70%); }
+    .inst-crash.is-lit { opacity: 1; transform: scale(1.18) rotate(-5deg); }
     .crash-rays {
       opacity: 0;
       transform-origin: 42px 24px;
       will-change: transform, opacity;
       transition: opacity 80ms ease, transform 200ms ease-out;
     }
-    .inst-crash.is-lit .crash-rays {
-      opacity: 1;
-      transform: scale(1.2);
-    }
+    .inst-crash.is-lit .crash-rays { opacity: 1; transform: scale(1.2); }
 
     /* Tambor (Snare) */
-    .inst-snare {
-      color: var(--snare);
-    }
-    .inst-snare::before {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, transparent 70%);
-    }
-    .inst-snare.is-lit {
-      opacity: 1;
-      transform: scale(1.15) translateY(1.5px);
-    }
+    .inst-snare { color: var(--snare); }
+    .inst-snare::before { background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, transparent 70%); }
+    .inst-snare.is-lit { opacity: 1; transform: scale(1.15) translateY(1.5px); }
     .snare-ripple {
       opacity: 0;
       transform-origin: 40px 21px;
       will-change: transform, opacity;
       transition: opacity 75ms ease, transform 140ms ease-out;
     }
-    .inst-snare.is-lit .snare-ripple {
-      opacity: 0.95;
-      transform: scale(1.22);
-    }
+    .inst-snare.is-lit .snare-ripple { opacity: 0.95; transform: scale(1.22); }
     .snare-stick {
       transform-origin: 68px 8px;
       will-change: transform;
       transition: transform 60ms ease-out;
     }
-    .inst-snare.is-lit .snare-stick {
-      transform: rotate(-7deg);
-    }
+    .inst-snare.is-lit .snare-stick { transform: rotate(-7deg); }
 
     /* Bombo (Kick) */
-    .inst-kick {
-      color: var(--kick);
-    }
-    .inst-kick::before {
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.38) 0%, transparent 70%);
-    }
-    .inst-kick.is-lit {
-      opacity: 1;
-      transform: scale(1.15);
-    }
+    .inst-kick { color: var(--kick); }
+    .inst-kick::before { background: radial-gradient(circle, rgba(244, 63, 94, 0.4) 0%, transparent 70%); }
+    .inst-kick.is-lit { opacity: 1; transform: scale(1.15); }
     .kick-beater {
       transform-origin: 70px 56px;
       will-change: transform;
       transition: transform 55ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .inst-kick.is-lit .kick-beater {
-      transform: rotate(-16deg);
-    }
+    .inst-kick.is-lit .kick-beater { transform: rotate(-16deg); }
     .kick-pulse {
       opacity: 0;
       transform-origin: 50px 33px;
       will-change: transform, opacity;
       transition: opacity 75ms ease, transform 135ms ease-out;
     }
-    .inst-kick.is-lit .kick-pulse {
-      opacity: 0.88;
-      transform: scale(1.14);
-    }
+    .inst-kick.is-lit .kick-pulse { opacity: 0.88; transform: scale(1.14); }
 
-    /* Chancha (Floor Tom - Emerald Green) */
-    .inst-tom {
-      color: var(--tom);
-    }
-    .inst-tom::before {
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.36) 0%, transparent 70%);
-    }
-    .inst-tom.is-lit {
-      opacity: 1;
-      transform: scale(1.15) translateY(1.5px);
-    }
+    /* Chancha (Floor Tom) */
+    .inst-tom { color: var(--tom); }
+    .inst-tom::before { background: radial-gradient(circle, rgba(52, 211, 153, 0.36) 0%, transparent 70%); }
+    .inst-tom.is-lit { opacity: 1; transform: scale(1.15) translateY(1.5px); }
     .tom-ripple {
       opacity: 0;
       transform-origin: 40px 18px;
       will-change: transform, opacity;
       transition: opacity 75ms ease, transform 140ms ease-out;
     }
-    .inst-tom.is-lit .tom-ripple {
-      opacity: 0.9;
-      transform: scale(1.2);
-    }
+    .inst-tom.is-lit .tom-ripple { opacity: 0.9; transform: scale(1.2); }
 
     /* =========================================================================
-       FULLSCREEN MODE ("MODO ATRIL" / PANTALLA COMPLETA)
+       FULLSCREEN MODE ("MODO ATRIL" — MAXIMUM VISIBILITY FOR THE SCORE)
        ========================================================================= */
     body.is-fullscreen {
       overflow: hidden;
@@ -237,11 +250,11 @@
       inset: 0;
       z-index: 45;
       background-color: var(--bg-main);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       width: 100vw;
       height: 100dvh;
       max-width: none;
@@ -249,120 +262,119 @@
     #stage-workspace.fullscreen-mode #score-card {
       flex: 1;
       justify-content: center;
-      padding: 16px 20px;
+      padding: 10px 16px;
       min-height: 0;
+      gap: 8px;
+    }
+    #stage-workspace.fullscreen-mode #e1-mode-controls,
+    #stage-workspace.fullscreen-mode #color-legend,
+    #stage-workspace.fullscreen-mode #tap-hint {
+      display: none !important;
     }
     #stage-workspace.fullscreen-mode .measure-frame {
-      padding: 14px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 14px 20px;
+    }
+    #stage-workspace.fullscreen-mode .lane-row,
+    #stage-workspace.fullscreen-mode .lane-row-tall {
+      height: clamp(68px, 19.5dvh, 175px);
     }
     #stage-workspace.fullscreen-mode .inst-wrap svg {
-      max-width: min(11vw, 118px);
-    }
-    #stage-workspace.fullscreen-mode .lane-row {
-      height: clamp(58px, 14vh, 130px);
+      max-width: min(11.2vw, 22dvh, 160px);
+      max-height: clamp(56px, 18dvh, 155px);
     }
     #stage-workspace.fullscreen-mode .count-badge {
-      width: clamp(32px, 4.2vw, 52px);
-      height: clamp(32px, 4.2vw, 52px);
-      font-size: clamp(1rem, 2.4vw, 1.85rem);
+      width: clamp(32px, 5vw, 60px);
+      height: clamp(32px, 5vw, 60px);
+      font-size: clamp(1.05rem, 3vw, 2.25rem);
     }
-    #stage-workspace.fullscreen-mode #tap-hint {
-      display: none;
+    #stage-workspace.fullscreen-mode .count-wrap {
+      height: clamp(40px, 6.5dvh, 68px);
+      margin-bottom: 6px;
     }
     #stage-workspace.fullscreen-mode #controls-card {
       flex-direction: row;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
+      padding: 8px 14px;
       gap: 10px;
+      border-radius: 1.25rem;
+    }
+    #stage-workspace.fullscreen-mode #controls-main-row {
+      flex: 0 0 auto;
+    }
+    #stage-workspace.fullscreen-mode #btn-play {
+      padding: 10px 20px;
+      font-size: 0.92rem;
     }
     #stage-workspace.fullscreen-mode #controls-speed-wrap {
       border-top: none;
       padding-top: 0;
       flex: 1;
-      min-width: 240px;
       max-width: 440px;
+      gap: 0;
+    }
+    #stage-workspace.fullscreen-mode #speed-header-row {
+      display: none;
     }
 
-    /* Compact Mobile Landscape Fullscreen ("Modo Atril" en celular apaisado) */
+    /* Compact Mobile Landscape Fullscreen */
     @media (max-height: 540px) {
       #stage-workspace.fullscreen-mode {
         padding: 6px 10px;
         gap: 6px;
-        overflow: hidden;
-      }
-      #stage-workspace.fullscreen-mode #fs-top-bar {
-        padding: 2px 6px;
-      }
-      #stage-workspace.fullscreen-mode #fs-title {
-        font-size: 0.85rem;
-      }
-      #stage-workspace.fullscreen-mode #btn-exit-fullscreen {
-        padding: 4px 10px;
-        font-size: 0.75rem;
       }
       #stage-workspace.fullscreen-mode #score-card {
         padding: 6px 10px;
-        gap: 4px;
-        border-radius: 1rem;
-      }
-      #stage-workspace.fullscreen-mode #e1-mode-controls {
-        display: none;
-      }
-      #stage-workspace.fullscreen-mode #color-legend {
-        padding-bottom: 4px;
-        font-size: 10px;
-        gap: 10px;
       }
       #stage-workspace.fullscreen-mode .measure-frame {
-        padding: 4px 8px;
+        padding: 6px 10px;
       }
-      #stage-workspace.fullscreen-mode .lane-row {
-        height: clamp(32px, 14.5dvh, 64px);
+      #stage-workspace.fullscreen-mode .lane-row,
+      #stage-workspace.fullscreen-mode .lane-row-tall {
+        height: clamp(36px, 16.5dvh, 72px);
       }
       #stage-workspace.fullscreen-mode .inst-wrap svg {
-        max-width: min(9vw, 13.5dvh, 62px);
-        max-height: clamp(28px, 13.5dvh, 58px);
+        max-width: min(10vw, 15.5dvh, 70px);
+        max-height: clamp(32px, 15.5dvh, 66px);
       }
       #stage-workspace.fullscreen-mode .count-badge {
-        width: clamp(22px, 6.5dvh, 32px);
-        height: clamp(22px, 6.5dvh, 32px);
-        font-size: clamp(0.75rem, 3.8dvh, 1rem);
-      }
-      #stage-workspace.fullscreen-mode #seq-anticipation {
-        padding: 4px 10px;
-        font-size: 11px;
-      }
-      #stage-workspace.fullscreen-mode #controls-card {
-        padding: 6px 10px;
-        gap: 8px;
-        flex-wrap: nowrap;
-        border-radius: 1rem;
+        width: clamp(24px, 7dvh, 36px);
+        height: clamp(24px, 7dvh, 36px);
+        font-size: clamp(0.8rem, 4.2dvh, 1.15rem);
       }
       #stage-workspace.fullscreen-mode #btn-play {
         padding: 8px 14px;
         font-size: 0.82rem;
-        border-radius: 0.75rem;
-        flex: 0 0 auto;
       }
       #stage-workspace.fullscreen-mode #btn-hihat,
       #stage-workspace.fullscreen-mode #btn-ride {
         padding: 6px 10px;
-        font-size: 0.7rem;
-      }
-      #stage-workspace.fullscreen-mode #controls-speed-wrap {
-        min-width: 0;
-        max-width: none;
-        flex: 1;
-        gap: 0;
-      }
-      #stage-workspace.fullscreen-mode #controls-speed-wrap > div:first-child {
-        display: none;
+        font-size: 0.72rem;
       }
       #stage-workspace.fullscreen-mode .speed-btn {
         padding: 6px 4px;
         font-size: 10px;
+      }
+    }
+
+    /* Mobile Portrait Fullscreen controls stack nicely */
+    @media (max-width: 639px) {
+      #stage-workspace.fullscreen-mode #controls-card {
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      #stage-workspace.fullscreen-mode #controls-main-row {
+        width: 100%;
+      }
+      #stage-workspace.fullscreen-mode #controls-speed-wrap {
+        width: 100%;
+        max-width: none;
       }
     }
 
@@ -380,8 +392,8 @@
       transition: opacity 80ms ease, box-shadow 80ms ease, width 80ms ease;
     }
     .sync-top-bottom {
-      top: 24px;
-      bottom: 24px;
+      top: 16%;
+      bottom: 16%;
       background: linear-gradient(180deg, rgba(251, 191, 36, 0.22), rgba(251, 113, 133, 0.28));
       opacity: 0.55;
     }
@@ -392,8 +404,8 @@
       box-shadow: 0 0 12px rgba(244, 63, 94, 0.9), 0 0 7px rgba(251, 191, 36, 0.75);
     }
     .sync-top-mid {
-      top: 24px;
-      height: 54px;
+      top: 16%;
+      bottom: 48%;
       background: linear-gradient(180deg, rgba(251, 191, 36, 0.22), rgba(56, 189, 248, 0.28));
       opacity: 0.55;
     }
@@ -417,23 +429,21 @@
       animation: fadeUp 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Hide scrollbar cleanly on horizontal pill bars */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="studio-bg flex flex-col items-center px-2.5 py-3 sm:p-5">
+<body class="studio-bg flex flex-col items-center px-2.5 py-3 sm:px-5 sm:py-4 lg:px-8">
 
-  <!-- MAIN CONTAINER (Mobile-first, expands gracefully on landscape/desktop) -->
-  <div class="w-full max-w-[540px] mx-auto flex flex-col gap-2.5 pb-4">
+  <!-- RESPONSIVE CONTAINER: 100% on mobile, wide studio layout on notebook/desktop -->
+  <div class="w-full max-w-[1140px] mx-auto flex flex-col gap-2.5 sm:gap-3 pb-4">
 
     <!-- =======================================================================
          1. COMPACT HEADER: IMANOL GARCÍA SVG LOGO + TIPS BUTTON
          ======================================================================= -->
     <header class="flex items-center justify-between gap-2 pb-0.5">
       <a href="#c1" id="logo-home" class="flex items-center focus:outline-none" aria-label="Imanol García - Profesor de Batería">
-        <svg class="h-10 sm:h-12 w-auto" viewBox="0 0 360 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Monogram Left Block -->
+        <svg class="h-10 sm:h-11 w-auto" viewBox="0 0 360 112" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" d="
             M0 4 H82 V24 H0 V4 Z
             M12 10.5 C8.8 10.5 6.5 12 6.5 14 C6.5 16 8.8 17.5 12 17.5 C13.8 17.5 15 16.6 16.2 15.8 L62 16.8 V11.2 L16.2 12.2 C15 11.4 13.8 10.5 12 10.5 Z
@@ -456,8 +466,8 @@
       </a>
 
       <!-- Tips Button -->
-      <button id="btn-tips" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#131924] border border-white/10 hover:border-yellow-400/50 text-slate-200 hover:text-yellow-300 text-xs font-bold transition-all active:scale-95 shrink-0">
-        <svg class="w-4 h-4 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button id="btn-tips" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#131924] border border-white/10 hover:border-white/30 text-slate-200 hover:text-white text-xs font-bold transition-all active:scale-95 shrink-0">
+        <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18h6"></path>
           <path d="M10 22h4"></path>
           <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
@@ -467,36 +477,31 @@
     </header>
 
     <!-- =======================================================================
-         2. STAGE SELECTOR (2 CLEAR TABS)
+         2. SECTORIZED STAGE NAVIGATION (6 STAGES, DISTINCT ACCENT DOTS)
          ======================================================================= -->
-    <nav aria-label="Etapas" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#131924] border border-white/10">
-      <button id="tab-etapa1" type="button" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-yellow-400 text-slate-950 shadow-md shadow-yellow-400/15">
-        Etapa 1 · Primeros pasos
-      </button>
-      <button id="tab-etapa2" type="button" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-white/5">
-        Etapa 2 · 67 Ritmos
-      </button>
+    <nav id="stage-tabs" aria-label="Etapas del método" class="grid grid-cols-3 md:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-[#131924] border border-white/10">
+      <!-- Populated dynamically by JS -->
     </nav>
 
     <!-- =======================================================================
-         3. NAVIGATION BAR (DYNAMIC FOR ETAPA 1 OR ETAPA 2)
+         3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–6)
          ======================================================================= -->
-    <!-- Etapa 1 Nav: 1 row -->
+    <!-- Etapa 1 Nav -->
     <div id="nav-etapa1" class="flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
-      <button id="btn-prev-class" type="button" aria-label="Clase anterior" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-yellow-400/50 hover:text-yellow-400 disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
+      <button id="btn-prev-class" type="button" aria-label="Clase anterior" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
 
-      <button id="btn-open-class-menu" type="button" class="flex-1 min-w-0 h-9 px-2 rounded-xl flex items-center justify-center gap-1 hover:bg-white/5 transition-all">
+      <button id="btn-open-class-menu" type="button" class="flex-1 min-w-0 h-9 px-2 rounded-xl flex items-center justify-center gap-1.5 hover:bg-white/5 transition-all">
         <span id="nav-class-label" class="text-xs sm:text-sm font-extrabold text-white truncate">Clase 1 · Primer ritmo</span>
-        <svg class="w-4 h-4 text-yellow-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
 
-      <button id="btn-next-class" type="button" aria-label="Clase siguiente" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-yellow-400/50 hover:text-yellow-400 disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
+      <button id="btn-next-class" type="button" aria-label="Clase siguiente" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
 
-      <button id="btn-share-e1" type="button" class="h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 hover:border-yellow-400/50 text-slate-300 hover:text-yellow-300 text-[11px] font-bold flex items-center gap-1 transition-all active:scale-95 shrink-0" title="Copiar link de esta clase">
+      <button id="btn-share-e1" type="button" class="h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 hover:border-white/35 text-slate-300 hover:text-white text-[11px] font-bold flex items-center gap-1 transition-all active:scale-95 shrink-0" title="Copiar link de esta clase">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
           <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
@@ -505,67 +510,63 @@
       </button>
     </div>
 
-    <!-- Etapa 2 Nav: Switch (1 Ritmo | Secuencia) + Sub-controls -->
-    <div id="nav-etapa2" class="hidden flex-col gap-2">
+    <!-- Etapas 2–6 Nav: Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
+    <div id="nav-rhythms" class="hidden flex-col md:flex-row gap-2">
       <!-- Switch: 1 Ritmo vs Secuencia -->
-      <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#131924] border border-white/10">
-        <button id="btn-e2-single" type="button" class="py-2 px-2 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/15 transition-all">
+      <div class="grid grid-cols-2 md:w-[270px] shrink-0 gap-1 p-1 rounded-2xl bg-[#131924] border border-white/10">
+        <button id="btn-r-single" type="button" class="py-2 px-2 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/20 transition-all">
           1 Ritmo
         </button>
-        <button id="btn-e2-seq" type="button" class="py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white border border-transparent transition-all">
-          Secuencia (2–4 compases)
+        <button id="btn-r-seq" type="button" class="py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white border border-transparent transition-all">
+          Secuencia (2–4)
         </button>
       </div>
 
-      <!-- Etapa 2: Single Rhythm Bar -->
-      <div id="bar-e2-single" class="flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
-        <button id="btn-prev-rhythm" type="button" aria-label="Ritmo anterior" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-yellow-400/50 hover:text-yellow-400 disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
+      <!-- Single Rhythm Bar -->
+      <div id="bar-r-single" class="flex-1 flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
+        <button id="btn-prev-rhythm" type="button" aria-label="Ritmo anterior" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </button>
 
         <button id="btn-open-rhythm-menu" type="button" class="flex-1 min-w-0 h-9 px-2 rounded-xl flex items-center justify-center gap-1.5 hover:bg-white/5 transition-all">
-          <span id="nav-rhythm-label" class="text-sm font-black text-white">Ritmo #1</span>
-          <svg class="w-4 h-4 text-yellow-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <span id="nav-rhythm-label" class="text-xs sm:text-sm font-black text-white truncate">Ritmo 1 de 18</span>
+          <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
 
-        <button id="btn-next-rhythm" type="button" aria-label="Ritmo siguiente" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-yellow-400/50 hover:text-yellow-400 disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
+        <button id="btn-next-rhythm" type="button" aria-label="Ritmo siguiente" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </button>
 
-        <!-- "Ya me sale ✓" toggle -->
         <button id="btn-toggle-learned" type="button" class="h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 text-slate-400 hover:text-emerald-300 text-xs font-extrabold flex items-center gap-1 transition-all active:scale-95 shrink-0" title="Marcar como aprendido">
           <span>✓</span>
         </button>
 
-        <!-- Share Rhythm -->
-        <button id="btn-share-rhythm" type="button" class="h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 hover:border-yellow-400/50 text-slate-300 hover:text-yellow-300 text-[11px] font-bold flex items-center gap-1 transition-all active:scale-95 shrink-0" title="Copiar link de este ritmo">
+        <button id="btn-share-rhythm" type="button" class="h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 hover:border-white/35 text-slate-300 hover:text-white text-[11px] font-bold flex items-center gap-1 transition-all active:scale-95 shrink-0" title="Copiar link de este ritmo">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
           </svg>
+          <span class="hidden sm:inline">Compartir</span>
         </button>
       </div>
 
-      <!-- Etapa 2: Sequence Builder Bar (2-4 measures) -->
-      <div id="bar-e2-seq" class="hidden flex-col gap-2 bg-[#131924] border border-white/10 rounded-2xl p-2">
-        <div id="seq-slots-row" class="flex items-center gap-1.5"></div>
-        <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
-          <span class="text-[11px] text-slate-400 font-medium">Tocá un compás para cambiar su ritmo</span>
-          <button id="btn-share-seq" type="button" class="px-3 py-1.5 rounded-xl bg-yellow-400/15 border border-yellow-400/40 hover:bg-yellow-400/25 text-yellow-300 text-[11px] font-extrabold flex items-center gap-1.5 transition-all active:scale-95 shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-            <span>Compartir ejercicio</span>
-          </button>
-        </div>
+      <!-- Sequence Builder Bar (2-4 measures) -->
+      <div id="bar-r-seq" class="hidden flex-1 flex-col sm:flex-row sm:items-center gap-2 bg-[#131924] border border-white/10 rounded-2xl p-2">
+        <div id="seq-slots-row" class="flex-1 flex items-center gap-1.5"></div>
+        <button id="btn-share-seq" type="button" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 text-white text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition-all active:scale-95 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>Compartir ejercicio</span>
+        </button>
       </div>
     </div>
 
     <!-- =======================================================================
          4 & 5. STAGE WORKSPACE (EXPANDS TO FULLSCREEN "MODO ATRIL")
          ======================================================================= -->
-    <div id="stage-workspace" class="flex flex-col gap-2.5">
+    <div id="stage-workspace" class="flex flex-col gap-2.5 sm:gap-3">
 
       <!-- Fullscreen Top Bar (Hidden in normal mode) -->
       <div id="fs-top-bar" class="hidden items-center justify-between gap-3 px-1">
@@ -573,17 +574,17 @@
           <span id="fs-title" class="text-sm sm:text-lg font-black text-white truncate">Clase 1 · Primer ritmo</span>
           <div id="fs-seq-pills" class="hidden items-center gap-1.5"></div>
         </div>
-        <button id="btn-exit-fullscreen" type="button" class="px-3.5 py-2 rounded-xl bg-[#131924] border border-white/15 hover:border-yellow-400/60 text-slate-200 hover:text-yellow-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all active:scale-95 shrink-0">
+        <button id="btn-exit-fullscreen" type="button" class="px-3.5 py-2 rounded-xl bg-[#131924] border border-white/20 hover:border-white/50 text-slate-200 hover:text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all active:scale-95 shrink-0">
           <span>Salir</span>
           <span>✕</span>
         </button>
       </div>
 
-      <!-- 4. THE STAR OF THE SCREEN: SINGLE-LINE VISUAL SCORE CARD -->
-      <section id="score-card" class="relative rounded-3xl bg-[#131924] border border-white/10 px-2.5 py-3.5 sm:p-4 shadow-2xl shadow-black/60 flex flex-col gap-2.5">
+      <!-- 4. THE STAR OF THE SCREEN: VISUAL SCORE CARD -->
+      <section id="score-card" class="relative rounded-3xl bg-[#131924] border border-white/10 px-2.5 py-3.5 sm:p-5 shadow-2xl shadow-black/60 flex flex-col gap-2.5">
 
         <!-- Expand / Fullscreen Icon Button (Top-Right Corner) -->
-        <button id="btn-fullscreen" type="button" title="Pantalla completa" aria-label="Pantalla completa" class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-xl bg-[#0b0e14]/90 border border-white/10 hover:border-yellow-400/60 text-slate-300 hover:text-yellow-400 flex items-center justify-center transition-all active:scale-95">
+        <button id="btn-fullscreen" type="button" title="Pantalla completa" aria-label="Pantalla completa" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-xl bg-[#0b0e14]/90 border border-white/15 hover:border-white/45 text-slate-200 hover:text-white flex items-center justify-center transition-all active:scale-95">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 3 21 3 21 9"></polyline>
             <polyline points="9 21 3 21 3 15"></polyline>
@@ -593,13 +594,18 @@
         </button>
 
         <!-- Mode / Step Pills (Etapa 1 only) -->
-        <div id="e1-mode-controls" class="flex flex-col gap-1.5 pr-9"></div>
+        <div id="e1-mode-controls" class="flex flex-col gap-1.5 pr-11"></div>
+
+        <!-- Optional Stage 5 Block Tag (Tambor en negras / Bombo en negras) -->
+        <div id="rhythm-subtag" class="hidden items-center justify-center pr-9">
+          <span id="rhythm-subtag-text" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-white/10 text-slate-200 border border-white/15"></span>
+        </div>
 
         <!-- Compact Dynamic Color Legend -->
-        <div id="color-legend" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pb-2 border-b border-white/5 text-[11px] font-semibold pr-8"></div>
+        <div id="color-legend" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pb-2 border-b border-white/5 text-xs font-semibold pr-9"></div>
 
         <!-- Optional 1ª mitad / 2ª mitad labels (Clase 5) -->
-        <div id="halves-header" class="hidden grid-cols-2 px-3 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 text-center">
+        <div id="halves-header" class="hidden grid-cols-2 px-3 text-[11px] font-extrabold uppercase tracking-widest text-slate-400 text-center">
           <span>1ª mitad</span>
           <span>2ª mitad</span>
         </div>
@@ -610,30 +616,31 @@
           <div id="score-line" class="w-full flex items-stretch"></div>
         </div>
 
-        <!-- Sequence Anticipation Banner (Etapa 2 Sequence mode only) -->
-        <div id="seq-anticipation" class="hidden items-center justify-between px-3 py-2 rounded-xl bg-[#0b0e14] border border-white/10 text-xs transition-all">
-          <span id="seq-now-label" class="font-bold text-slate-300">Compás 1 · Ritmo #1</span>
-          <span id="seq-next-label" class="font-extrabold text-yellow-400">Siguiente: Compás 2 (#3) →</span>
+        <!-- Sequence Anticipation Banner -->
+        <div id="seq-anticipation" class="hidden items-center justify-between px-3.5 py-2 rounded-xl bg-[#0b0e14] border border-white/10 text-xs sm:text-sm transition-all">
+          <span id="seq-now-label" class="font-bold text-slate-200">Compás 1 · Ritmo 1</span>
+          <span id="seq-next-label" class="font-extrabold text-sky-400">Siguiente: Compás 2 (Ritmo 2) →</span>
         </div>
 
         <!-- Tap Hint -->
-        <p id="tap-hint" class="text-[10.5px] text-slate-500 text-center">
+        <p id="tap-hint" class="text-[11px] text-slate-500 text-center">
           Tocá cualquier columna para escuchar ese golpe suelto
         </p>
       </section>
 
-      <!-- 5. MINIMAL BOTTOM CONTROLS (PLAY + 4 SPEEDS + HI-HAT/RIDE) -->
-      <section id="controls-card" class="rounded-3xl bg-[#131924] border border-white/10 p-3.5 flex flex-col gap-3 shadow-xl shadow-black/40">
-        <div class="flex items-center gap-2">
-          <button id="btn-play" type="button" class="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-slate-950 font-black text-base transition-all shadow-lg shadow-yellow-400/20">
+      <!-- 5. SECTORIZED BOTTOM CONTROLS (ONLY PLAY IS YELLOW!) -->
+      <section id="controls-card" class="rounded-3xl bg-[#131924] border border-white/10 p-3.5 sm:px-5 sm:py-3.5 flex flex-col lg:flex-row lg:items-center gap-3 shadow-xl shadow-black/40">
+        <div id="controls-main-row" class="flex items-center gap-2 lg:w-[360px] shrink-0">
+          <!-- THE ONLY YELLOW BUTTON ON SCREEN: PLAY -->
+          <button id="btn-play" type="button" class="flex-1 flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-slate-950 font-black text-base transition-all shadow-lg shadow-yellow-400/20">
             <svg id="icon-play" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"></path></svg>
             <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
             <span id="btn-play-text">Reproducir</span>
           </button>
 
-          <!-- Hi-Hat / Ride Toggle (Hidden in Clase 1) -->
+          <!-- Hi-Hat / Ride Toggle (Clean white/slate active state) -->
           <div id="cymbal-toggle-wrap" class="flex items-center p-1 rounded-2xl bg-[#0b0e14] border border-white/10 shrink-0" role="group" aria-label="Elegir platillo">
-            <button type="button" id="btn-hihat" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-yellow-400/20 text-yellow-400 border border-yellow-400/40 transition-all">
+            <button type="button" id="btn-hihat" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/25 transition-all">
               Hi-Hat
             </button>
             <button type="button" id="btn-ride" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition-all">
@@ -643,22 +650,22 @@
         </div>
 
         <!-- 4 Clear Speeds -->
-        <div id="controls-speed-wrap" class="flex flex-col gap-1.5 pt-1 border-t border-white/5">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 px-0.5">
+        <div id="controls-speed-wrap" class="flex-1 flex flex-col gap-1.5 pt-2 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/10 lg:pl-4">
+          <div id="speed-header-row" class="flex items-center justify-between text-[11px] font-semibold text-slate-400 px-0.5">
             <span>Velocidad</span>
-            <span id="bpm-readout" class="text-slate-300 font-bold tabular-nums">70 BPM</span>
+            <span id="bpm-readout" class="text-slate-200 font-bold tabular-nums">70 BPM</span>
           </div>
           <div class="grid grid-cols-4 gap-1.5">
-            <button type="button" data-bpm="52" class="speed-btn py-2 px-1 rounded-xl text-[11px] font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
+            <button type="button" data-bpm="52" class="speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
               Muy lento
             </button>
-            <button type="button" data-bpm="70" class="speed-btn py-2 px-1 rounded-xl text-[11px] font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
+            <button type="button" data-bpm="70" class="speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
               Lento
             </button>
-            <button type="button" data-bpm="92" class="speed-btn py-2 px-1 rounded-xl text-[11px] font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
+            <button type="button" data-bpm="92" class="speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
               Medio
             </button>
-            <button type="button" data-bpm="116" class="speed-btn py-2 px-1 rounded-xl text-[11px] font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
+            <button type="button" data-bpm="116" class="speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#0b0e14] border border-white/10 text-slate-300 transition-all active:scale-95">
               Rápido
             </button>
           </div>
@@ -670,28 +677,28 @@
     <!-- =======================================================================
          6. TEACHER'S KEY PHRASE (ETAPA 1 ONLY) + INVITATION ON CLASE 6
          ======================================================================= -->
-    <aside id="phrase-card" class="rounded-2xl bg-[#131924] border border-white/10 border-l-4 border-l-yellow-400 p-3.5 shadow-lg">
+    <aside id="phrase-card" class="rounded-2xl bg-[#131924] border border-white/10 border-l-4 border-l-emerald-400 p-3.5 sm:p-4 shadow-lg">
       <div class="flex items-start gap-2.5">
-        <svg class="w-4 h-4 text-yellow-400 shrink-0 mt-0.5 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M11.192 15.757c0-.88-.23-1.618-.69-2.217-.326-.412-.768-.683-1.327-.812-.55-.128-1.07-.137-1.54-.028-.16-.95.1-1.956.76-3.022.66-1.065 1.515-1.867 2.558-2.403L9.373 5c-.8.396-1.56.898-2.26 1.505-.71.607-1.34 1.305-1.9 2.094s-.98 1.68-1.25 2.69-.346 2.04-.217 3.1c.168 1.4.62 2.52 1.356 3.35.735.84 1.652 1.26 2.748 1.26.965 0 1.766-.29 2.4-.878.628-.576.94-1.365.94-2.368l.002.003zm9.124 0c0-.88-.23-1.618-.69-2.217-.326-.42-.77-.692-1.327-.817-.56-.124-1.074-.13-1.54-.022-.16-.94.09-1.95.75-3.02.66-1.06 1.514-1.86 2.557-2.4L18.49 5c-.8.396-1.555.898-2.26 1.505-.708.607-1.34 1.305-1.894 2.094-.556.79-.97 1.68-1.24 2.69-.273 1-.345 2.04-.217 3.1.168 1.4.62 2.52 1.356 3.35.735.84 1.652 1.26 2.748 1.26.965 0 1.766-.29 2.4-.878.628-.576.94-1.365.94-2.368l.002.003z"/>
         </svg>
-        <p id="class-phrase" class="text-xs sm:text-[13px] text-slate-200 leading-relaxed font-medium"></p>
+        <p id="class-phrase" class="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium"></p>
       </div>
     </aside>
 
     <!-- Clase 6 Invitation to Etapa 2 -->
-    <button id="btn-invite-etapa2" type="button" class="hidden w-full text-left rounded-2xl bg-gradient-to-r from-yellow-400/15 via-sky-400/10 to-rose-500/10 border border-yellow-400/40 hover:border-yellow-400/75 p-3.5 transition-all active:scale-[0.99]">
+    <button id="btn-invite-etapa2" type="button" class="hidden w-full text-left rounded-2xl bg-gradient-to-r from-amber-400/15 via-sky-400/10 to-rose-500/10 border border-amber-400/40 hover:border-amber-400/75 p-3.5 transition-all active:scale-[0.99]">
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs sm:text-sm font-extrabold text-white">¿Ya te salen las 6 clases? Pasar a Etapa 2: 67 Ritmos →</span>
+        <span class="text-xs sm:text-sm font-extrabold text-white">¿Ya te salen las 6 clases? Pasar a Etapa 2 · Más ritmos →</span>
       </div>
     </button>
 
     <!-- =======================================================================
-         7. CLEAN FOOTER (NO REPEATED LOGO + INSTAGRAM LINK)
+         7. CLEAN FOOTER
          ======================================================================= -->
     <footer class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 pt-2 pb-1 text-[11px] font-semibold text-slate-400">
       <span>Imanol García • Profesor de Batería</span>
-      <a href="https://instagram.com/imanolgarciamusica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#131924] border border-white/10 hover:border-yellow-400/50 text-slate-200 hover:text-yellow-300 transition-all">
+      <a href="https://instagram.com/imanolgarciamusica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#131924] border border-white/10 hover:border-white/35 text-slate-200 hover:text-white transition-all">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -704,13 +711,13 @@
   </div>
 
   <!-- =========================================================================
-       MODAL: TIPS (CORRECTED - NO BICYCLE HANDLEBAR)
+       MODAL: TIPS
        ========================================================================= -->
   <div id="modal-tips" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tips-title">
     <div class="w-full max-w-[440px] rounded-3xl bg-[#131924] border border-white/15 p-5 shadow-2xl animate-fade-up flex flex-col gap-3.5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl bg-yellow-400/15 border border-yellow-400/30 flex items-center justify-center text-yellow-400">
+          <span class="w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18h6"></path><path d="M10 22h4"></path>
               <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
@@ -742,7 +749,7 @@
         </div>
       </div>
 
-      <button type="button" data-close-modal="modal-tips" class="w-full py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-sm transition-all">
+      <button type="button" data-close-modal="modal-tips" class="w-full py-3 rounded-2xl bg-white hover:bg-slate-200 text-slate-950 font-black text-sm transition-all">
         ¡Entendido!
       </button>
     </div>
@@ -762,23 +769,23 @@
   </div>
 
   <!-- =========================================================================
-       MODAL: ETAPA 2 RHYTHM SELECTOR (1 A 67 BY BLOCKS + PROGRESS)
+       MODAL: RHYTHM SELECTOR FOR ACTIVE STAGE (ETAPAS 2 A 6)
        ========================================================================= -->
   <div id="modal-rhythms" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-3 bg-black/75 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rhythms-menu-title">
-    <div class="w-full max-w-[480px] rounded-3xl bg-[#131924] border border-white/15 p-4 shadow-2xl animate-fade-up flex flex-col gap-3 max-h-[85dvh]">
+    <div class="w-full max-w-[500px] rounded-3xl bg-[#131924] border border-white/15 p-4 shadow-2xl animate-fade-up flex flex-col gap-3 max-h-[85dvh]">
       <div class="flex items-center justify-between px-1">
         <div>
-          <h2 id="rhythms-menu-title" class="text-base font-black text-white">Elegí un ritmo (1 al 67)</h2>
-          <p id="rhythms-progress-text" class="text-[11px] font-bold text-emerald-400 mt-0.5">0 / 67 aprendidos</p>
+          <h2 id="rhythms-menu-title" class="text-base font-black text-white">Elegí un ritmo</h2>
+          <p id="rhythms-progress-text" class="text-[11px] font-bold text-emerald-400 mt-0.5">0 aprendidos en esta etapa</p>
         </div>
         <button type="button" data-close-modal="modal-rhythms" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
       </div>
 
-      <!-- 5 Block Filter Tabs -->
+      <!-- Optional section tabs (for Stage 5 blocks or Stage 6 groups) -->
       <div id="rhythm-block-tabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
       <!-- Numbered Grid -->
-      <div id="rhythm-grid-numbers" class="grid grid-cols-4 gap-2 overflow-y-auto py-1"></div>
+      <div id="rhythm-grid-numbers" class="grid grid-cols-4 sm:grid-cols-5 gap-2 overflow-y-auto py-1"></div>
     </div>
   </div>
 
@@ -786,7 +793,7 @@
        FLOATING TOAST (NO alert() EVER)
        ========================================================================= -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2">
-    <div class="px-4 py-2.5 rounded-2xl bg-yellow-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-2xl shadow-yellow-400/30 whitespace-nowrap">
+    <div class="px-4 py-2.5 rounded-2xl bg-white text-slate-950 font-extrabold text-xs sm:text-sm shadow-2xl whitespace-nowrap">
       <span id="toast-msg">¡Link copiado para WhatsApp!</span>
     </div>
   </div>
@@ -794,11 +801,11 @@
   <script>
     /**
      * =========================================================================
-     * 1. HIGH-CONTRAST VECTOR DRUM ILLUSTRATIONS (SCALABLE FOR 8-COL 1-LINE)
+     * 1. HIGH-CONTRAST VECTOR DRUM ILLUSTRATIONS
      * =========================================================================
      */
     const SVG_HIHAT = `
-      <svg class="w-full max-w-[44px] sm:max-w-[54px] h-auto" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hi-Hat">
+      <svg class="inst-svg-cymbal" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hi-Hat">
         <line x1="40" y1="6" x2="40" y2="51" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>
         <rect x="36" y="10" width="8" height="5" rx="1.2" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.8"/>
         <ellipse cx="40" cy="29" rx="28" ry="6.8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
@@ -810,7 +817,7 @@
     `;
 
     const SVG_RIDE = `
-      <svg class="w-full max-w-[46px] sm:max-w-[56px] h-auto" viewBox="0 0 84 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ride">
+      <svg class="inst-svg-cymbal" viewBox="0 0 84 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ride">
         <line x1="42" y1="30" x2="42" y2="52" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
         <line x1="35" y1="52" x2="49" y2="52" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.58"/>
         <g transform="rotate(-6 42 25)">
@@ -824,7 +831,7 @@
     `;
 
     const SVG_CRASH = `
-      <svg class="w-full max-w-[52px] sm:max-w-[60px] h-auto" viewBox="0 0 84 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Crash">
+      <svg class="inst-svg-crash" viewBox="0 0 84 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Crash">
         <g class="crash-rays" stroke="#FEF08A" stroke-width="2.4" stroke-linecap="round">
           <line x1="42" y1="2" x2="42" y2="9"/>
           <line x1="14" y1="7" x2="20" y2="13"/>
@@ -843,7 +850,7 @@
     `;
 
     const SVG_SNARE = `
-      <svg class="w-full max-w-[44px] sm:max-w-[54px] h-auto" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tambor">
+      <svg class="inst-svg-snare" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tambor">
         <path d="M14 21 V37 C14 43.5 25.6 47.5 40 47.5 C54.4 47.5 66 43.5 66 37 V21" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.3"/>
         <path d="M14 34 C14 40 25.6 44 40 44 C54.4 44 66 40 66 34" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
         <line x1="22" y1="26" x2="22" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
@@ -860,7 +867,7 @@
     `;
 
     const SVG_KICK = `
-      <svg class="w-full max-w-[48px] sm:max-w-[58px] h-auto" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bombo">
+      <svg class="inst-svg-kick" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bombo">
         <path d="M23 13 L50 10 A23 23 0 0 1 50 56 L23 53 C13 51.5 9 43 9 33 C9 23 13 14.5 23 13 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.3"/>
         <line x1="16" y1="22" x2="25" y2="21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
         <line x1="13" y1="33" x2="23" y2="33" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
@@ -879,7 +886,7 @@
     `;
 
     const SVG_TOM = `
-      <svg class="w-full max-w-[46px] sm:max-w-[54px] h-auto" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Chancha">
+      <svg class="inst-svg-tom" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Chancha">
         <line x1="20" y1="43" x2="14" y2="60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.82"/>
         <line x1="60" y1="43" x2="66" y2="60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.82"/>
         <line x1="40" y1="48" x2="40" y2="61" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
@@ -888,9 +895,9 @@
         <line x1="40" y1="26" x2="40" y2="48" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
         <line x1="55" y1="24" x2="55" y2="46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
         <ellipse cx="40" cy="18" rx="23" ry="7.8" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="2.4"/>
-        <ellipse class="tom-ripple" cx="40" cy="18" rx="13" ry="4.4" stroke="#F3E8FF" stroke-width="2"/>
-        <line x1="68" y1="5" x2="41" y2="17.5" stroke="#F3E8FF" stroke-width="2.5" stroke-linecap="round" opacity="0.92"/>
-        <circle cx="40" cy="18" r="2.4" fill="#F3E8FF"/>
+        <ellipse class="tom-ripple" cx="40" cy="18" rx="13" ry="4.4" stroke="#ECFDF5" stroke-width="2"/>
+        <line x1="68" y1="5" x2="41" y2="17.5" stroke="#ECFDF5" stroke-width="2.5" stroke-linecap="round" opacity="0.92"/>
+        <circle cx="40" cy="18" r="2.4" fill="#ECFDF5"/>
       </svg>
     `;
 
@@ -899,6 +906,47 @@
      * 2. ETAPA 1 DATA (CLASES 1 A 6)
      * =========================================================================
      */
+    function buildEighthMeasure(kicks, snares) {
+      const labels = ['1', 'y', '2', 'y', '3', 'y', '4', 'y'];
+      return labels.map((label, i) => ({
+        label,
+        cymbal: true,
+        kick: kicks.includes(i),
+        snare: snares.includes(i)
+      }));
+    }
+
+    function buildClass4Pattern(variation, beats) {
+      const k2 = variation === 'kick2' ? [0, 1] : [0];
+      const s2 = variation === 'snare2' ? [2, 3] : [2];
+      if (beats === 2) {
+        const labels = ['1', 'y', '2', 'y'];
+        return {
+          subdivision: 'eighth',
+          beamed: true,
+          isFourFour: false,
+          loop: true,
+          lanes: ['cymbal', 'snare', 'kick'],
+          steps: labels.map((label, i) => ({
+            label,
+            cymbal: true,
+            kick: k2.includes(i),
+            snare: s2.includes(i)
+          }))
+        };
+      }
+      const k4 = [...k2, ...k2.map(x => x + 4)];
+      const s4 = [...s2, ...s2.map(x => x + 4)];
+      return {
+        subdivision: 'eighth',
+        beamed: true,
+        isFourFour: true,
+        loop: true,
+        lanes: ['cymbal', 'snare', 'kick'],
+        steps: buildEighthMeasure(k4, s4)
+      };
+    }
+
     const ETAPA1_CLASSES = [
       {
         id: 1,
@@ -962,9 +1010,7 @@
             subdivision: 'quarter',
             loop: true,
             lanes: ['cymbal', 'snare', 'kick'],
-            steps: [
-              { label: '1', cymbal: true, kick: true }
-            ]
+            steps: [{ label: '1', cymbal: true, kick: true }]
           },
           {
             id: 'm2',
@@ -972,9 +1018,7 @@
             subdivision: 'quarter',
             loop: true,
             lanes: ['cymbal', 'snare', 'kick'],
-            steps: [
-              { label: '2', cymbal: true, snare: true }
-            ]
+            steps: [{ label: '2', cymbal: true, snare: true }]
           },
           {
             id: 'completo',
@@ -1143,53 +1187,13 @@
       }
     ];
 
-    function buildEighthMeasure(kicks, snares) {
-      const labels = ['1', 'y', '2', 'y', '3', 'y', '4', 'y'];
-      return labels.map((label, i) => ({
-        label,
-        cymbal: true,
-        kick: kicks.includes(i),
-        snare: snares.includes(i)
-      }));
-    }
-
-    function buildClass4Pattern(variation, beats) {
-      const k2 = variation === 'kick2' ? [0, 1] : [0];
-      const s2 = variation === 'snare2' ? [2, 3] : [2];
-      if (beats === 2) {
-        const labels = ['1', 'y', '2', 'y'];
-        return {
-          subdivision: 'eighth',
-          beamed: true,
-          isFourFour: false,
-          loop: true,
-          lanes: ['cymbal', 'snare', 'kick'],
-          steps: labels.map((label, i) => ({
-            label,
-            cymbal: true,
-            kick: k2.includes(i),
-            snare: s2.includes(i)
-          }))
-        };
-      }
-      const k4 = [...k2, ...k2.map(x => x + 4)];
-      const s4 = [...s2, ...s2.map(x => x + 4)];
-      return {
-        subdivision: 'eighth',
-        beamed: true,
-        isFourFour: true,
-        loop: true,
-        lanes: ['cymbal', 'snare', 'kick'],
-        steps: buildEighthMeasure(k4, s4)
-      };
-    }
-
     /**
      * =========================================================================
-     * 3. ETAPA 2 DATA: EXACT 67 RHYTHMS (INDEXED 1 TO 67)
+     * 3. RHYTHM CATALOG (67 ORIGINAL + 9 NEW STAGE 5 VARIATIONS) & 6 STAGES
+     *    ZERO DUPLICATES ACROSS ETAPAS 2, 3, 4, 5 AND 6.
      * =========================================================================
      */
-    const RHYTHMS_67 = {
+    const RHYTHM_CATALOG = {
       1:  { k: [0,4], s: [2,6] },
       2:  { k: [0,4,5], s: [2,6] },
       3:  { k: [0,3,4], s: [2,6] },
@@ -1253,29 +1257,121 @@
       61: { k: [0,4], s: [3,7] },
       62: { k: [0,1,4,5], s: [3,7] },
       63: { k: [0,4], s: [3,6,7] },
-      64: { k: [], s: [0,2,4,6] },
-      65: { k: [1,3,5,7], s: [0,2,4,6] },
-      66: { k: [5,7], s: [0,2,4,6] },
-      67: { k: [1,3,5,7], s: [2,6] }
+      64: { k: [], s: [0,2,4,6], tag: 'Tambor en negras · Sin bombo' },
+      65: { k: [1,3,5,7], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en todas las y' },
+      66: { k: [5,7], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 3-y y 4-y' },
+      67: { k: [1,3,5,7], s: [2,6] },
+      // New Stage 5 Variations: Tambor en negras (101-103) & Bombo en negras (104-109)
+      101: { k: [0], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 1' },
+      102: { k: [0,4], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 1 y 3' },
+      103: { k: [1,5], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 1-y y 3-y' },
+      104: { k: [0,2,4,6], s: [], tag: 'Bombo en negras · Sin tambor' },
+      105: { k: [0,2,4,6], s: [2,6], tag: 'Bombo en negras · Tambor en 2 y 4' },
+      106: { k: [0,2,4,6], s: [2,6,7], tag: 'Bombo en negras · Tambor en 2, 4 y 4-y' },
+      107: { k: [0,2,4,6], s: [2,3,6,7], tag: 'Bombo en negras · Tambor en 2, 2-y, 4 y 4-y' },
+      108: { k: [0,2,4,6], s: [1,5], tag: 'Bombo en negras · Tambor en 1-y y 3-y' },
+      109: { k: [0,2,4,6], s: [1,3,5,7], tag: 'Bombo en negras · Tambor en todas las y' },
+      110: { k: [3,7], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 2-y y 4-y' },
+      111: { k: [0,2,4], s: [6], tag: 'Bombo en negras · Bombo 1-2-3 y Tambor en 4' }
     };
 
-    const RHYTHM_BLOCKS = [
-      { id: 'b1', label: '1–16 Bombos', start: 1, end: 16 },
-      { id: 'b2', label: '17–32 Silencio y 3-y', start: 17, end: 32 },
-      { id: 'b3', label: '33–46 Doble tambor', start: 33, end: 46 },
-      { id: 'b4', label: '47–58 Contratiempos', start: 47, end: 58 },
-      { id: 'b5', label: '59–67 Especiales', start: 59, end: 67 }
+    const STAGES = [
+      {
+        id: 'etapa1',
+        num: 1,
+        label: 'Etapa 1',
+        sub: 'Inicial',
+        dotClass: 'bg-emerald-400',
+        isClasses: true
+      },
+      {
+        id: 'etapa2',
+        num: 2,
+        label: 'Etapa 2',
+        sub: 'Más ritmos',
+        dotClass: 'bg-amber-400',
+        rhythms: [1, 44, 7, 2, 46, 4, 3, 6, 9, 12, 5, 10, 8, 13, 11, 14, 15, 16]
+      },
+      {
+        id: 'etapa3',
+        num: 3,
+        label: 'Etapa 3',
+        sub: 'Más ritmos',
+        dotClass: 'bg-sky-400',
+        rhythms: [17, 20, 27, 21, 18, 23, 24, 30]
+      },
+      {
+        id: 'etapa4',
+        num: 4,
+        label: 'Etapa 4',
+        sub: 'Más ritmos',
+        dotClass: 'bg-violet-400',
+        rhythms: [19, 22, 25, 26, 28, 29, 31, 32]
+      },
+      {
+        id: 'etapa5',
+        num: 5,
+        label: 'Etapa 5',
+        sub: 'Más ritmos',
+        dotClass: 'bg-rose-400',
+        rhythms: [64, 65, 66, 110, 103, 101, 102, 104, 105, 111, 106, 107, 108, 109],
+        blocks: [
+          { id: 's5-all', label: 'Todos (1–14)', startIdx: 0, endIdx: 13 },
+          { id: 's5-snare', label: 'Tambor en negras (1–7)', startIdx: 0, endIdx: 6 },
+          { id: 's5-kick', label: 'Bombo en negras (8–14)', startIdx: 7, endIdx: 13 }
+        ]
+      },
+      {
+        id: 'etapa6',
+        num: 6,
+        label: 'Etapa 6',
+        sub: 'Más ritmos',
+        dotClass: 'bg-teal-400',
+        // Exact 30 remaining rhythms from 1..67 (zero duplicates with Etapas 2..5)
+        rhythms: [
+          33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
+          43, 45, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 67
+        ],
+        blocks: [
+          { id: 's6-1', label: 'Ritmos 1–15', startIdx: 0, endIdx: 14 },
+          { id: 's6-2', label: 'Ritmos 16–30', startIdx: 15, endIdx: 29 }
+        ]
+      }
     ];
 
-    function getRhythmPattern(num) {
-      const r = RHYTHMS_67[num] || RHYTHMS_67[1];
+    function getStageConfig(stageId) {
+      return STAGES.find(s => s.id === stageId) || STAGES[0];
+    }
+
+    function findStageForRhythmId(rId) {
+      for (const st of STAGES) {
+        if (st.rhythms && st.rhythms.includes(rId)) {
+          return { stageId: st.id, idx: st.rhythms.indexOf(rId) };
+        }
+      }
+      return { stageId: 'etapa2', idx: 0 };
+    }
+
+    function getRhythmDisplayLabel(stageId, rId) {
+      const st = getStageConfig(stageId);
+      if (st.rhythms) {
+        const idx = st.rhythms.indexOf(rId);
+        if (idx !== -1) return `Ritmo ${idx + 1}`;
+      }
+      return `Ritmo #${rId}`;
+    }
+
+    function getRhythmPattern(rId) {
+      const r = RHYTHM_CATALOG[rId] || RHYTHM_CATALOG[1];
       return {
         subdivision: 'eighth',
         beamed: true,
         isFourFour: true,
         loop: true,
         lanes: ['cymbal', 'snare', 'kick'],
-        steps: buildEighthMeasure(r.k, r.s)
+        steps: buildEighthMeasure(r.k, r.s),
+        tag: r.tag || ''
       };
     }
 
@@ -1304,17 +1400,26 @@
     }
 
     const state = {
-      stage: 'etapa1',
+      stage: 'etapa1',        // 'etapa1' .. 'etapa6'
+      // Etapa 1
       classIndex: 0,
       modeId: 'manos',
       class4Count: 2,
-      e2Mode: 'single',
-      rhythmNum: 1,
-      sequence: [1, 3],
+      // Etapas 2..6
+      rhythmMode: 'single',   // 'single' | 'sequence'
+      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0 },
+      stageSequences: {
+        etapa2: [1, 44],
+        etapa3: [17, 20],
+        etapa4: [19, 22],
+        etapa5: [64, 105],
+        etapa6: [33, 34]
+      },
       seqActiveMeasure: 0,
       seqEditingSlot: null,
-      modalBlockId: 'b1',
+      modalBlockId: null,
       learned: loadLearnedSet(),
+      // Audio & Playback
       cymbalType: 'hihat',
       bpm: 70,
       isPlaying: false,
@@ -1328,6 +1433,21 @@
       return ETAPA1_CLASSES[state.classIndex];
     }
 
+    function getCurrentStageRhythmId() {
+      const st = getStageConfig(state.stage);
+      if (!st.rhythms) return 1;
+      const idx = state.stageRhythmIdx[state.stage] || 0;
+      return st.rhythms[Math.max(0, Math.min(st.rhythms.length - 1, idx))];
+    }
+
+    function getCurrentSequence() {
+      if (!state.stageSequences[state.stage]) {
+        const st = getStageConfig(state.stage);
+        state.stageSequences[state.stage] = st.rhythms ? [st.rhythms[0], st.rhythms[1] || st.rhythms[0]] : [1, 2];
+      }
+      return state.stageSequences[state.stage];
+    }
+
     function getActivePattern() {
       if (state.stage === 'etapa1') {
         const cls = getCurrentClass();
@@ -1337,40 +1457,24 @@
         }
         return cls.modes.find(x => x.id === state.modeId) || cls.modes[0];
       }
-      if (state.e2Mode === 'single') {
-        return getRhythmPattern(state.rhythmNum);
+      if (state.rhythmMode === 'single') {
+        return getRhythmPattern(getCurrentStageRhythmId());
       }
-      const rNum = state.sequence[state.seqActiveMeasure] || state.sequence[0];
-      return getRhythmPattern(rNum);
+      const seq = getCurrentSequence();
+      const rId = seq[state.seqActiveMeasure] || seq[0];
+      return getRhythmPattern(rId);
     }
 
     /**
      * =========================================================================
-     * 5. PRE-RENDERED PCM AUDIOBUFFERS
+     * 5. PRE-RENDERED PCM AUDIOBUFFERS + iOS / SAFARI AUDIO UNLOCK
      * =========================================================================
      */
     let audioCtx = null;
+    let iosUnlocked = false;
     const drumBuffers = {};
 
-    function unlockIOSAudioContext(ctx) {
-      if (!ctx) return Promise.resolve();
-      const resumePromise = ctx.state === 'suspended' || ctx.state === 'interrupted'
-        ? ctx.resume().catch(() => {})
-        : Promise.resolve();
-
-      // Reproduce un pulso silencioso de 1 sample para destrabar el motor de audio en iOS Safari
-      try {
-        const silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
-        const src = ctx.createBufferSource();
-        src.buffer = silentBuf;
-        src.connect(ctx.destination);
-        src.start(0);
-      } catch (_) {}
-
-      return resumePromise;
-    }
-
-    function initAudio() {
+    async function initAudio() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         try {
@@ -1380,8 +1484,37 @@
         }
         preRenderDrumBuffers();
       }
-      return unlockIOSAudioContext(audioCtx);
+      if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+        try {
+          await audioCtx.resume();
+        } catch (_) {}
+      }
+      // iOS Safari unlock: play a 1-sample silent buffer on first user gesture
+      if (!iosUnlocked && audioCtx) {
+        try {
+          const silentBuf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+          const src = audioCtx.createBufferSource();
+          src.buffer = silentBuf;
+          src.connect(audioCtx.destination);
+          src.start(0);
+          iosUnlocked = true;
+        } catch (_) {}
+      }
     }
+
+    // Unlock audio on first touch/click anywhere (critical for iPhone Safari)
+    function unlockAudioOnFirstGesture() {
+      initAudio();
+      window.removeEventListener('touchstart', unlockAudioOnFirstGesture, true);
+      window.removeEventListener('pointerdown', unlockAudioOnFirstGesture, true);
+    }
+    window.addEventListener('touchstart', unlockAudioOnFirstGesture, true);
+    window.addEventListener('pointerdown', unlockAudioOnFirstGesture, true);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+        audioCtx.resume().catch(() => {});
+      }
+    });
 
     function preRenderDrumBuffers() {
       const sr = audioCtx.sampleRate;
@@ -1401,9 +1534,7 @@
         const len = Math.floor(sr * 0.36);
         const buf = audioCtx.createBuffer(1, len, sr);
         const data = buf.getChannelData(0);
-        let phase = 0;
-        let lp1 = 0;
-        let lp2 = 0;
+        let phase = 0, lp1 = 0, lp2 = 0;
         const lpAlpha = 0.085;
         for (let i = 0; i < len; i++) {
           const t = i / sr;
@@ -1412,12 +1543,10 @@
           const attack = t < 0.002 ? t / 0.002 : 1;
           const bodyEnv = Math.exp(-t * 11.5) * attack;
           const body = Math.tanh(Math.sin(phase) * 1.38) * bodyEnv * 0.94;
-
           const rawNoise = Math.random() * 2 - 1;
           lp1 += lpAlpha * (rawNoise - lp1);
           lp2 += lpAlpha * (lp1 - lp2);
           const thump = lp2 * Math.exp(-t * 165) * attack * 0.32;
-
           data[i] = Math.max(-1, Math.min(1, body + thump));
         }
         applyTailFade(data, 0.045);
@@ -1465,7 +1594,7 @@
         drumBuffers.hihat = buf;
       }
 
-      // 4. Ride
+      // 4. Ride (balanced airy shimmer, no harsh bell)
       {
         const len = Math.floor(sr * 0.78);
         const buf = audioCtx.createBuffer(1, len, sr);
@@ -1474,19 +1603,13 @@
         for (let i = 0; i < len; i++) {
           const t = i / sr;
           const raw = Math.random() * 2 - 1;
-          const hp1 = raw - 0.92 * prev1;
-          prev1 = raw;
-          const hp2 = hp1 - 0.88 * prev2;
-          prev2 = hp1;
-          const hp3 = hp2 - 0.82 * prev3;
-          prev3 = hp2;
-
+          const hp1 = raw - 0.92 * prev1; prev1 = raw;
+          const hp2 = hp1 - 0.88 * prev2; prev2 = hp1;
+          const hp3 = hp2 - 0.82 * prev3; prev3 = hp2;
           const tipEnv = Math.exp(-t * 95) * (t < 0.0015 ? t / 0.0015 : 1);
           const tip = (hp3 * 0.26 + Math.sin(2 * Math.PI * 6850 * t) * 0.035) * tipEnv;
-
           const washEnv = Math.exp(-t * 4.4) * (t < 0.008 ? t / 0.008 : 1);
           const wash = hp3 * washEnv * 0.14;
-
           data[i] = Math.max(-1, Math.min(1, tip + wash));
         }
         applyTailFade(data, 0.035);
@@ -1498,27 +1621,21 @@
         const len = Math.floor(sr * 0.46);
         const buf = audioCtx.createBuffer(1, len, sr);
         const data = buf.getChannelData(0);
-        let phase = 0;
-        let phase2 = 0;
-        let lpNoise = 0;
+        let phase = 0, phase2 = 0, lpNoise = 0;
         const lpAlpha = 0.14;
         for (let i = 0; i < len; i++) {
           const t = i / sr;
           const freq = 76 + 74 * Math.exp(-t * 18);
           phase += (2 * Math.PI * freq) / sr;
           phase2 += (2 * Math.PI * freq * 1.58) / sr;
-
           const attack = t < 0.0025 ? t / 0.0025 : 1;
           const bodyEnv = Math.exp(-t * 8.2) * attack;
           const overtoneEnv = Math.exp(-t * 22) * attack;
-
           const tonal = Math.sin(phase) * bodyEnv + Math.sin(phase2) * overtoneEnv * 0.24;
           const saturated = Math.tanh(tonal * 1.48) * 0.94;
-
           const rawNoise = Math.random() * 2 - 1;
           lpNoise += lpAlpha * (rawNoise - lpNoise);
           const stickHit = lpNoise * Math.exp(-t * 125) * attack * 0.34;
-
           data[i] = Math.max(-1, Math.min(1, saturated + stickHit));
         }
         applyTailFade(data, 0.045);
@@ -1547,7 +1664,7 @@
 
     function playBuffer(name, time, gainVal = 1.0) {
       const buf = drumBuffers[name];
-      if (!buf) return;
+      if (!buf || !audioCtx) return;
       const src = audioCtx.createBufferSource();
       src.buffer = buf;
       if (gainVal !== 1.0) {
@@ -1564,11 +1681,8 @@
     function triggerStepSound(step, time) {
       if (step.crash) playBuffer('crash', time, 0.9);
       if (step.cymbal) {
-        if (state.cymbalType === 'hihat') {
-          playBuffer('hihat', time, 0.82);
-        } else {
-          playBuffer('ride', time, 0.56);
-        }
+        if (state.cymbalType === 'hihat') playBuffer('hihat', time, 0.82);
+        else playBuffer('ride', time, 0.56);
       }
       if (step.snare) playBuffer('snare', time, 0.96);
       if (step.kick) playBuffer('kick', time, 1.0);
@@ -1592,17 +1706,18 @@
     }
 
     function scheduler() {
-      if (!state.isPlaying) return;
+      if (!state.isPlaying || !audioCtx) return;
 
-      const isSequence = state.stage === 'etapa2' && state.e2Mode === 'sequence';
+      const isSequence = state.stage !== 'etapa1' && state.rhythmMode === 'sequence';
+      const seq = isSequence ? getCurrentSequence() : null;
 
       while (state.nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_SEC) {
         const pattern = getActivePattern();
 
         if (state.stepPointer >= pattern.steps.length) {
-          if (isSequence) {
+          if (isSequence && seq) {
             state.stepPointer = 0;
-            state.seqActiveMeasure = (state.seqActiveMeasure + 1) % state.sequence.length;
+            state.seqActiveMeasure = (state.seqActiveMeasure + 1) % seq.length;
           } else if (pattern.loop) {
             state.stepPointer = 0;
           } else {
@@ -1664,30 +1779,22 @@
       rafId = requestAnimationFrame(visualLoop);
     }
 
-    function startPlayback() {
-      stopPlayback();
-      const readyPromise = initAudio();
+    async function startPlayback() {
+      await initAudio();
       visualQueue.length = 0;
       state.isPlaying = true;
       state.stepPointer = 0;
-      if (state.stage === 'etapa2' && state.e2Mode === 'sequence') {
+      if (state.stage !== 'etapa1' && state.rhythmMode === 'sequence') {
         state.seqActiveMeasure = 0;
         renderSequenceMeasureUI(0);
       }
+      state.nextNoteTime = audioCtx.currentTime + 0.04;
       updatePlayButtonUI();
-
-      readyPromise.finally(() => {
-        if (!state.isPlaying || !audioCtx) return;
-        if (!Object.keys(drumBuffers).length) {
-          preRenderDrumBuffers();
-        }
-        state.nextNoteTime = audioCtx.currentTime + 0.05;
-        scheduler();
-        state.schedulerTimer = setInterval(scheduler, LOOKAHEAD_MS);
-        if (!rafId) {
-          rafId = requestAnimationFrame(visualLoop);
-        }
-      });
+      scheduler();
+      state.schedulerTimer = setInterval(scheduler, LOOKAHEAD_MS);
+      if (!rafId) {
+        rafId = requestAnimationFrame(visualLoop);
+      }
     }
 
     function stopPlayback() {
@@ -1711,14 +1818,13 @@
      * 7. UI RENDERING
      * =========================================================================
      */
-    const elTabE1 = document.getElementById('tab-etapa1');
-    const elTabE2 = document.getElementById('tab-etapa2');
+    const elStageTabs = document.getElementById('stage-tabs');
     const elNavE1 = document.getElementById('nav-etapa1');
-    const elNavE2 = document.getElementById('nav-etapa2');
-    const elBarE2Single = document.getElementById('bar-e2-single');
-    const elBarE2Seq = document.getElementById('bar-e2-seq');
-    const elBtnE2Single = document.getElementById('btn-e2-single');
-    const elBtnE2Seq = document.getElementById('btn-e2-seq');
+    const elNavRhythms = document.getElementById('nav-rhythms');
+    const elBarRSingle = document.getElementById('bar-r-single');
+    const elBarRSeq = document.getElementById('bar-r-seq');
+    const elBtnRSingle = document.getElementById('btn-r-single');
+    const elBtnRSeq = document.getElementById('btn-r-seq');
 
     const elNavClassLabel = document.getElementById('nav-class-label');
     const elBtnPrevClass = document.getElementById('btn-prev-class');
@@ -1730,6 +1836,8 @@
     const elBtnToggleLearned = document.getElementById('btn-toggle-learned');
 
     const elE1ModeControls = document.getElementById('e1-mode-controls');
+    const elRhythmSubtag = document.getElementById('rhythm-subtag');
+    const elRhythmSubtagText = document.getElementById('rhythm-subtag-text');
     const elColorLegend = document.getElementById('color-legend');
     const elHalvesHeader = document.getElementById('halves-header');
     const elScoreBeams = document.getElementById('score-beams');
@@ -1755,19 +1863,41 @@
 
     const flashTimers = {};
 
+    function renderStageTabs() {
+      elStageTabs.innerHTML = '';
+      STAGES.forEach(st => {
+        const isActive = state.stage === st.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'py-2 px-2 rounded-xl flex flex-col items-center justify-center bg-white text-slate-950 shadow-md transition-all'
+          : 'py-2 px-2 rounded-xl flex flex-col items-center justify-center text-slate-300 hover:text-white hover:bg-white/5 transition-all';
+        btn.innerHTML = `
+          <span class="flex items-center gap-1.5 text-xs sm:text-[13px] font-black leading-tight">
+            <span class="w-2 h-2 rounded-full ${st.dotClass} shrink-0"></span>
+            <span>${st.label}</span>
+          </span>
+          <span class="text-[10px] font-semibold mt-0.5 leading-none ${isActive ? 'text-slate-600' : 'text-slate-400'}">${st.sub}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.stage === st.id) return;
+          stopPlayback();
+          state.stage = st.id;
+          state.seqActiveMeasure = 0;
+          state.stepPointer = 0;
+          renderApp();
+        });
+        elStageTabs.appendChild(btn);
+      });
+    }
+
     function renderApp() {
+      renderStageTabs();
       const isE1 = state.stage === 'etapa1';
 
-      elTabE1.className = isE1
-        ? 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-yellow-400 text-slate-950 shadow-md shadow-yellow-400/15'
-        : 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-white/5';
-      elTabE2.className = !isE1
-        ? 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-yellow-400 text-slate-950 shadow-md shadow-yellow-400/15'
-        : 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-white/5';
-
       elNavE1.classList.toggle('hidden', !isE1);
-      elNavE2.classList.toggle('hidden', isE1);
-      elNavE2.classList.toggle('flex', !isE1);
+      elNavRhythms.classList.toggle('hidden', isE1);
+      elNavRhythms.classList.toggle('flex', !isE1);
 
       elPhraseCard.classList.toggle('hidden', !isE1);
       elE1ModeControls.classList.toggle('hidden', !isE1);
@@ -1782,47 +1912,62 @@
         elCymbalToggleWrap.style.display = cls.hasCymbalToggle ? 'flex' : 'none';
         elHalvesHeader.classList.toggle('hidden', !cls.showHalves);
         elHalvesHeader.classList.toggle('grid', !!cls.showHalves);
+        elRhythmSubtag.classList.add('hidden');
+        elRhythmSubtag.classList.remove('flex');
         elSeqAnticipation.classList.add('hidden');
         elSeqAnticipation.classList.remove('flex');
 
         renderE1ModeControls(cls);
         updateHashSilently(cls.hash);
       } else {
+        const st = getStageConfig(state.stage);
         elInviteE2.classList.add('hidden');
         elCymbalToggleWrap.style.display = 'flex';
         elHalvesHeader.classList.add('hidden');
         elHalvesHeader.classList.remove('grid');
 
-        const isSingle = state.e2Mode === 'single';
-        elBtnE2Single.className = isSingle
-          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/15 transition-all'
+        const isSingle = state.rhythmMode === 'single';
+        elBtnRSingle.className = isSingle
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/25 transition-all'
           : 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white border border-transparent transition-all';
-        elBtnE2Seq.className = !isSingle
-          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/15 transition-all'
+        elBtnRSeq.className = !isSingle
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/25 transition-all'
           : 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white border border-transparent transition-all';
 
-        elBarE2Single.classList.toggle('hidden', !isSingle);
-        elBarE2Single.classList.toggle('flex', isSingle);
-        elBarE2Seq.classList.toggle('hidden', isSingle);
-        elBarE2Seq.classList.toggle('flex', !isSingle);
+        elBarRSingle.classList.toggle('hidden', !isSingle);
+        elBarRSingle.classList.toggle('flex', isSingle);
+        elBarRSeq.classList.toggle('hidden', isSingle);
+        elBarRSeq.classList.toggle('flex', !isSingle);
 
         elSeqAnticipation.classList.toggle('hidden', isSingle);
         elSeqAnticipation.classList.toggle('flex', !isSingle);
 
         if (isSingle) {
-          elNavRhythmLabel.textContent = `Ritmo #${state.rhythmNum}`;
-          elBtnPrevRhythm.disabled = state.rhythmNum <= 1;
-          elBtnNextRhythm.disabled = state.rhythmNum >= 67;
+          const idx = state.stageRhythmIdx[state.stage] || 0;
+          const rId = st.rhythms[idx];
+          elNavRhythmLabel.textContent = `${st.label} · Ritmo ${idx + 1} de ${st.rhythms.length}`;
+          elBtnPrevRhythm.disabled = idx <= 0;
+          elBtnNextRhythm.disabled = idx >= st.rhythms.length - 1;
           updateLearnedButtonUI();
-          updateHashSilently(`r${state.rhythmNum}`);
+          updateHashSilently(`r${rId}`);
         } else {
+          const seq = getCurrentSequence();
           renderSequenceSlots();
           updateAnticipationLabels(state.seqActiveMeasure);
-          updateHashSilently(`seq=${state.sequence.join('-')}`);
+          updateHashSilently(`seq=${seq.join('-')}`);
         }
       }
 
       const pattern = getActivePattern();
+      if (!isE1 && pattern.tag) {
+        elRhythmSubtagText.textContent = pattern.tag;
+        elRhythmSubtag.classList.remove('hidden');
+        elRhythmSubtag.classList.add('flex');
+      } else {
+        elRhythmSubtag.classList.add('hidden');
+        elRhythmSubtag.classList.remove('flex');
+      }
+
       renderLegend(pattern);
       renderSingleLineScore(pattern);
       updateFullscreenHeader();
@@ -1841,8 +1986,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = active
-          ? 'py-2 px-1.5 rounded-xl text-[11px] font-extrabold bg-yellow-400 text-slate-950 shadow-sm transition-all leading-tight'
-          : 'py-2 px-1.5 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all leading-tight';
+          ? 'py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-white/15 text-white border border-white/25 transition-all leading-tight'
+          : 'py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition-all leading-tight';
         btn.textContent = m.label;
         btn.addEventListener('click', () => {
           if (state.modeId === m.id) return;
@@ -1865,8 +2010,8 @@
           const b = document.createElement('button');
           b.type = 'button';
           b.className = active
-            ? 'py-1.5 px-2 rounded-lg text-[10.5px] font-bold bg-white/15 text-white border border-white/20 transition-all'
-            : 'py-1.5 px-2 rounded-lg text-[10.5px] font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all';
+            ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white/15 text-white border border-white/20 transition-all'
+            : 'py-1.5 px-2 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all';
           b.textContent = opt.text;
           b.addEventListener('click', () => {
             if (state.class4Count === opt.val) return;
@@ -1912,13 +2057,13 @@
 
       if (pattern.beamed) {
         const pairCount = Math.floor(steps.length / 2);
-        elScoreBeams.className = 'flex items-center w-full mb-0.5';
+        elScoreBeams.className = 'flex items-center w-full mb-1';
         elScoreBeams.innerHTML = '';
         for (let p = 0; p < pairCount; p++) {
           const beamWrap = document.createElement('div');
-          const extraGap = (isEight && p === 2) ? 'ml-2 sm:ml-3' : '';
+          const extraGap = (isEight && p === 2) ? 'ml-2 sm:ml-4' : '';
           beamWrap.className = `flex-1 flex justify-center px-1 ${extraGap}`;
-          beamWrap.innerHTML = `<div class="w-[72%] h-1.5 border-t-2 border-l-2 border-r-2 border-white/25 rounded-t-sm"></div>`;
+          beamWrap.innerHTML = `<div class="w-[72%] h-1.5 sm:h-2 border-t-2 border-l-2 border-r-2 border-white/25 rounded-t-sm"></div>`;
           elScoreBeams.appendChild(beamWrap);
         }
       } else {
@@ -1933,8 +2078,8 @@
         col.dataset.idx = idx;
         col.setAttribute('aria-label', `Golpe ${step.label}`);
 
-        const centerSpacer = (isEight && idx === 4) ? 'ml-2 sm:ml-3' : '';
-        col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 px-[1px] sm:px-0.5 cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''}`;
+        const centerSpacer = (isEight && idx === 4) ? 'ml-2 sm:ml-4' : '';
+        col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 px-[1px] sm:px-1 cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''}`;
 
         let connectorHTML = '';
         if ((step.cymbal || step.crash) && step.kick) {
@@ -1945,42 +2090,42 @@
 
         const lanesHTML = pattern.lanes.map(lane => {
           if (lane === 'cymbal') {
-            return `<div class="lane-row h-[44px] sm:h-[52px] w-full flex items-center justify-center relative z-10">
-              ${step.cymbal ? `<div class="inst-wrap inst-cymbal w-full" data-inst="${idx}">${cymbalSVG}</div>` : '<span class="w-1 h-1 rounded-full bg-white/10"></span>'}
+            return `<div class="lane-row w-full flex items-center justify-center relative z-10">
+              ${step.cymbal ? `<div class="inst-wrap inst-cymbal w-full" data-inst="${idx}">${cymbalSVG}</div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'crash') {
-            return `<div class="lane-row h-[48px] sm:h-[56px] w-full flex items-center justify-center relative z-10">
-              ${step.crash ? `<div class="inst-wrap inst-crash w-full" data-inst="${idx}">${SVG_CRASH}</div>` : '<span class="w-1 h-1 rounded-full bg-white/10"></span>'}
+            return `<div class="lane-row-tall w-full flex items-center justify-center relative z-10">
+              ${step.crash ? `<div class="inst-wrap inst-crash w-full" data-inst="${idx}">${SVG_CRASH}</div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'snare') {
-            return `<div class="lane-row h-[44px] sm:h-[52px] w-full flex items-center justify-center relative z-10">
-              ${step.snare ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${SVG_SNARE}</div>` : '<span class="w-1 h-1 rounded-full bg-white/10"></span>'}
+            return `<div class="lane-row w-full flex items-center justify-center relative z-10">
+              ${step.snare ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${SVG_SNARE}</div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'tom') {
-            return `<div class="lane-row h-[48px] sm:h-[56px] w-full flex items-center justify-center relative z-10">
-              ${step.tom ? `<div class="inst-wrap inst-tom w-full" data-inst="${idx}">${SVG_TOM}</div>` : '<span class="w-1 h-1 rounded-full bg-white/10"></span>'}
+            return `<div class="lane-row-tall w-full flex items-center justify-center relative z-10">
+              ${step.tom ? `<div class="inst-wrap inst-tom w-full" data-inst="${idx}">${SVG_TOM}</div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'kick') {
-            return `<div class="lane-row h-[48px] sm:h-[56px] w-full flex items-center justify-center relative z-10">
-              ${step.kick ? `<div class="inst-wrap inst-kick w-full" data-inst="${idx}">${SVG_KICK}</div>` : '<span class="w-1 h-1 rounded-full bg-white/10"></span>'}
+            return `<div class="lane-row-tall w-full flex items-center justify-center relative z-10">
+              ${step.kick ? `<div class="inst-wrap inst-kick w-full" data-inst="${idx}">${SVG_KICK}</div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           return '';
         }).join('');
 
         const countBadgeClass = step.isFinal
-          ? 'px-1.5 h-6 text-[10px] sm:text-xs bg-yellow-400/20 text-yellow-300 border border-yellow-400/40'
+          ? 'px-2 h-7 text-[10px] sm:text-xs bg-yellow-400/20 text-yellow-300 border border-yellow-400/40'
           : isEight
-            ? `w-6 h-6 sm:w-7 sm:h-7 text-xs sm:text-base ${step.label === 'y' ? 'text-slate-400' : 'text-white'}`
-            : `w-8 h-8 text-base sm:text-xl ${step.label === 'y' ? 'text-slate-400' : 'text-white'}`;
+            ? `w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-xs sm:text-base lg:text-xl ${step.label === 'y' ? 'text-slate-400' : 'text-white'}`
+            : `w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-base sm:text-xl lg:text-2xl ${step.label === 'y' ? 'text-slate-400' : 'text-white'}`;
 
         col.innerHTML = `
-          <div class="h-8 flex items-center justify-center w-full mb-0.5">
-            <span data-count="${idx}" class="count-badge rounded-lg flex items-center justify-center font-black ${countBadgeClass}">
+          <div class="count-wrap h-8 sm:h-10 lg:h-12 flex items-center justify-center w-full mb-1">
+            <span data-count="${idx}" class="count-badge rounded-xl flex items-center justify-center font-black ${countBadgeClass}">
               ${step.label}
             </span>
           </div>
@@ -1990,14 +2135,11 @@
           </div>
         `;
 
-        col.addEventListener('click', () => {
+        col.addEventListener('click', async () => {
           if (step.dimmed) return;
-          const readyPromise = initAudio();
+          await initAudio();
+          triggerStepSound(step, audioCtx.currentTime);
           flashColumn(idx, !!step.isFinal);
-          readyPromise.finally(() => {
-            if (!audioCtx) return;
-            triggerStepSound(step, audioCtx.currentTime + 0.01);
-          });
         });
 
         elScoreLine.appendChild(col);
@@ -2035,27 +2177,29 @@
 
     /**
      * =========================================================================
-     * 8. SEQUENCE BUILDER UI (ETAPA 2: 2–4 MEASURES)
+     * 8. SEQUENCE BUILDER UI (ETAPAS 2 A 6: 2–4 MEASURES)
      * =========================================================================
      */
     function renderSequenceSlots() {
+      const seq = getCurrentSequence();
       elSeqSlotsRow.innerHTML = '';
 
-      state.sequence.forEach((rNum, idx) => {
+      seq.forEach((rId, idx) => {
         const isActive = idx === state.seqActiveMeasure;
+        const label = getRhythmDisplayLabel(state.stage, rId);
         const wrap = document.createElement('div');
         wrap.className = `flex-1 min-w-0 flex items-center rounded-xl border transition-all ${
           isActive
-            ? 'bg-yellow-400/20 border-yellow-400 text-yellow-300 shadow-sm shadow-yellow-400/20'
+            ? 'bg-white/15 border-white/50 text-white shadow-sm'
             : 'bg-[#0b0e14] border-white/10 text-slate-300 hover:border-white/25'
         }`;
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'flex-1 min-w-0 py-2 px-1.5 text-center focus:outline-none';
+        btn.className = 'flex-1 min-w-0 py-1.5 px-1.5 text-center focus:outline-none';
         btn.innerHTML = `
-          <span class="block text-[9.5px] font-bold uppercase opacity-75 leading-none">C${idx + 1}</span>
-          <span class="block text-xs sm:text-sm font-black leading-tight mt-0.5">#${rNum}</span>
+          <span class="block text-[9.5px] font-bold uppercase opacity-70 leading-none">Compás ${idx + 1}</span>
+          <span class="block text-xs sm:text-sm font-black leading-tight mt-0.5 truncate">${label}</span>
         `;
         btn.addEventListener('click', () => {
           if (state.isPlaying) {
@@ -2070,19 +2214,17 @@
         });
         wrap.appendChild(btn);
 
-        if (state.sequence.length > 2) {
+        if (seq.length > 2) {
           const rm = document.createElement('button');
           rm.type = 'button';
           rm.setAttribute('aria-label', `Quitar compás ${idx + 1}`);
-          rm.className = 'pr-1.5 pl-0.5 py-2 text-[11px] font-bold text-slate-400 hover:text-rose-400 focus:outline-none';
+          rm.className = 'pr-2 pl-0.5 py-2 text-xs font-bold text-slate-400 hover:text-rose-400 focus:outline-none';
           rm.textContent = '×';
           rm.addEventListener('click', (e) => {
             e.stopPropagation();
             stopPlayback();
-            state.sequence.splice(idx, 1);
-            if (state.seqActiveMeasure >= state.sequence.length) {
-              state.seqActiveMeasure = 0;
-            }
+            seq.splice(idx, 1);
+            if (state.seqActiveMeasure >= seq.length) state.seqActiveMeasure = 0;
             renderApp();
           });
           wrap.appendChild(rm);
@@ -2091,16 +2233,17 @@
         elSeqSlotsRow.appendChild(wrap);
       });
 
-      if (state.sequence.length < 4) {
+      if (seq.length < 4) {
+        const st = getStageConfig(state.stage);
         const addBtn = document.createElement('button');
         addBtn.type = 'button';
         addBtn.setAttribute('aria-label', 'Agregar compás');
-        addBtn.className = 'w-10 h-11 rounded-xl bg-[#0b0e14] border border-dashed border-white/25 hover:border-yellow-400 text-slate-300 hover:text-yellow-400 font-black text-lg flex items-center justify-center transition-all active:scale-95 shrink-0';
+        addBtn.className = 'w-10 h-10 rounded-xl bg-[#0b0e14] border border-dashed border-white/25 hover:border-white/60 text-slate-300 hover:text-white font-black text-lg flex items-center justify-center transition-all active:scale-95 shrink-0';
         addBtn.textContent = '+';
         addBtn.addEventListener('click', () => {
           stopPlayback();
-          state.sequence.push(1);
-          state.seqActiveMeasure = state.sequence.length - 1;
+          seq.push(st.rhythms ? st.rhythms[0] : 1);
+          state.seqActiveMeasure = seq.length - 1;
           renderApp();
         });
         elSeqSlotsRow.appendChild(addBtn);
@@ -2111,22 +2254,34 @@
       state.seqActiveMeasure = measureIdx;
       renderSequenceSlots();
       updateAnticipationLabels(measureIdx);
-      renderSingleLineScore(getActivePattern());
+      const pattern = getActivePattern();
+      if (pattern.tag) {
+        elRhythmSubtagText.textContent = pattern.tag;
+        elRhythmSubtag.classList.remove('hidden');
+        elRhythmSubtag.classList.add('flex');
+      } else {
+        elRhythmSubtag.classList.add('hidden');
+        elRhythmSubtag.classList.remove('flex');
+      }
+      renderSingleLineScore(pattern);
       updateFullscreenHeader();
     }
 
     function updateAnticipationLabels(measureIdx) {
-      const nextIdx = (measureIdx + 1) % state.sequence.length;
-      elSeqNowLabel.textContent = `Compás ${measureIdx + 1} · Ritmo #${state.sequence[measureIdx]}`;
-      elSeqNextLabel.textContent = `Siguiente: Compás ${nextIdx + 1} (#${state.sequence[nextIdx]}) →`;
+      const seq = getCurrentSequence();
+      const nextIdx = (measureIdx + 1) % seq.length;
+      const nowLbl = getRhythmDisplayLabel(state.stage, seq[measureIdx]);
+      const nextLbl = getRhythmDisplayLabel(state.stage, seq[nextIdx]);
+      elSeqNowLabel.textContent = `Compás ${measureIdx + 1} · ${nowLbl}`;
+      elSeqNextLabel.textContent = `Siguiente: Compás ${nextIdx + 1} (${nextLbl}) →`;
     }
 
     function updateAnticipationHighlight(isNearChange) {
       if (isNearChange) {
-        elSeqAnticipation.classList.add('border-yellow-400/60', 'bg-yellow-400/10');
+        elSeqAnticipation.classList.add('border-sky-400/60', 'bg-sky-400/10');
         elSeqAnticipation.classList.remove('border-white/10', 'bg-[#0b0e14]');
       } else {
-        elSeqAnticipation.classList.remove('border-yellow-400/60', 'bg-yellow-400/10');
+        elSeqAnticipation.classList.remove('border-sky-400/60', 'bg-sky-400/10');
         elSeqAnticipation.classList.add('border-white/10', 'bg-[#0b0e14]');
       }
     }
@@ -2137,7 +2292,8 @@
      * =========================================================================
      */
     function updateLearnedButtonUI() {
-      const isLearned = state.learned.has(state.rhythmNum);
+      const rId = getCurrentStageRhythmId();
+      const isLearned = state.learned.has(rId);
       elBtnToggleLearned.className = isLearned
         ? 'h-9 px-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-xs font-black flex items-center gap-1 transition-all active:scale-95 shrink-0'
         : 'h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 text-slate-400 hover:text-emerald-300 text-xs font-extrabold flex items-center gap-1 transition-all active:scale-95 shrink-0';
@@ -2151,11 +2307,11 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = isCurrent
-          ? 'w-full text-left p-3 rounded-2xl bg-yellow-400/15 border border-yellow-400/60 flex items-center gap-3 transition-all'
+          ? 'w-full text-left p-3 rounded-2xl bg-white/15 border border-white/40 flex items-center gap-3 transition-all'
           : 'w-full text-left p-3 rounded-2xl bg-[#0b0e14] border border-white/10 hover:border-white/25 flex items-center gap-3 transition-all';
         btn.innerHTML = `
-          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${isCurrent ? 'bg-yellow-400 text-slate-950' : 'bg-white/10 text-slate-300'}">${cls.id}</span>
-          <span class="text-xs sm:text-sm font-extrabold ${isCurrent ? 'text-yellow-300' : 'text-white'} truncate">${cls.title}</span>
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${isCurrent ? 'bg-white text-slate-950' : 'bg-white/10 text-slate-300'}">${cls.id}</span>
+          <span class="text-xs sm:text-sm font-extrabold text-white truncate">${cls.title}</span>
         `;
         btn.addEventListener('click', () => {
           selectClass(idx);
@@ -2167,69 +2323,88 @@
     }
 
     function openRhythmModal() {
+      const st = getStageConfig(state.stage);
+      if (!st.rhythms) return;
+
       const titleEl = document.getElementById('rhythms-menu-title');
       titleEl.textContent = state.seqEditingSlot !== null
-        ? `Elegí ritmo para Compás ${state.seqEditingSlot + 1}`
-        : 'Elegí un ritmo (1 al 67)';
+        ? `${st.label} · Elegí ritmo para Compás ${state.seqEditingSlot + 1}`
+        : `${st.label} · Elegí un ritmo (1 al ${st.rhythms.length})`;
 
-      document.getElementById('rhythms-progress-text').textContent = `${state.learned.size} / 67 aprendidos`;
+      const learnedCount = st.rhythms.filter(rId => state.learned.has(rId)).length;
+      document.getElementById('rhythms-progress-text').textContent = `${learnedCount} / ${st.rhythms.length} aprendidos en esta etapa`;
 
-      const targetNum = state.seqEditingSlot !== null
-        ? state.sequence[state.seqEditingSlot]
-        : state.rhythmNum;
-      const foundBlock = RHYTHM_BLOCKS.find(b => targetNum >= b.start && targetNum <= b.end);
-      if (foundBlock) state.modalBlockId = foundBlock.id;
+      if (st.blocks && st.blocks.length > 0) {
+        state.modalBlockId = st.blocks[0].id;
+      } else {
+        state.modalBlockId = null;
+      }
 
       renderRhythmModalContent();
       openModal('modal-rhythms');
     }
 
     function renderRhythmModalContent() {
+      const st = getStageConfig(state.stage);
       const tabsEl = document.getElementById('rhythm-block-tabs');
       const gridEl = document.getElementById('rhythm-grid-numbers');
 
       tabsEl.innerHTML = '';
-      RHYTHM_BLOCKS.forEach(blk => {
-        const active = blk.id === state.modalBlockId;
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = active
-          ? 'px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-yellow-400 text-slate-950 whitespace-nowrap shrink-0 transition-all'
-          : 'px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-[#0b0e14] border border-white/10 text-slate-300 hover:text-white whitespace-nowrap shrink-0 transition-all';
-        b.textContent = blk.label;
-        b.addEventListener('click', () => {
-          state.modalBlockId = blk.id;
-          renderRhythmModalContent();
-        });
-        tabsEl.appendChild(b);
-      });
+      let startIdx = 0;
+      let endIdx = st.rhythms.length - 1;
 
-      const currentBlock = RHYTHM_BLOCKS.find(b => b.id === state.modalBlockId) || RHYTHM_BLOCKS[0];
-      const activeNum = state.seqEditingSlot !== null
-        ? state.sequence[state.seqEditingSlot]
-        : state.rhythmNum;
+      if (st.blocks && st.blocks.length > 0) {
+        tabsEl.classList.remove('hidden');
+        st.blocks.forEach(blk => {
+          const active = blk.id === state.modalBlockId;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = active
+            ? 'px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-slate-950 whitespace-nowrap shrink-0 transition-all'
+            : 'px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-[#0b0e14] border border-white/10 text-slate-300 hover:text-white whitespace-nowrap shrink-0 transition-all';
+          b.textContent = blk.label;
+          b.addEventListener('click', () => {
+            state.modalBlockId = blk.id;
+            renderRhythmModalContent();
+          });
+          tabsEl.appendChild(b);
+        });
+        const curBlk = st.blocks.find(b => b.id === state.modalBlockId) || st.blocks[0];
+        startIdx = curBlk.startIdx;
+        endIdx = curBlk.endIdx;
+      } else {
+        tabsEl.classList.add('hidden');
+      }
+
+      const seq = getCurrentSequence();
+      const activeRId = state.seqEditingSlot !== null
+        ? seq[state.seqEditingSlot]
+        : getCurrentStageRhythmId();
 
       gridEl.innerHTML = '';
-      for (let n = currentBlock.start; n <= currentBlock.end; n++) {
-        const isSelected = n === activeNum;
-        const isLearned = state.learned.has(n);
+      for (let i = startIdx; i <= endIdx; i++) {
+        const rId = st.rhythms[i];
+        const displayNum = i + 1;
+        const isSelected = rId === activeRId;
+        const isLearned = state.learned.has(rId);
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = isSelected
-          ? 'relative py-3 rounded-2xl bg-yellow-400 text-slate-950 font-black text-base shadow-md transition-all active:scale-95'
+          ? 'relative py-3 rounded-2xl bg-white text-slate-950 font-black text-base shadow-md transition-all active:scale-95'
           : isLearned
             ? 'relative py-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-extrabold text-base transition-all active:scale-95'
-            : 'relative py-3 rounded-2xl bg-[#0b0e14] border border-white/10 hover:border-white/30 text-white font-bold text-base transition-all active:scale-95';
+            : 'relative py-3 rounded-2xl bg-[#0b0e14] border border-white/10 hover:border-white/35 text-white font-bold text-base transition-all active:scale-95';
 
-        btn.innerHTML = `${n}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
+        btn.innerHTML = `${displayNum}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
         btn.addEventListener('click', () => {
           stopPlayback();
           if (state.seqEditingSlot !== null) {
-            state.sequence[state.seqEditingSlot] = n;
+            seq[state.seqEditingSlot] = rId;
             state.seqActiveMeasure = state.seqEditingSlot;
             state.seqEditingSlot = null;
           } else {
-            state.rhythmNum = n;
+            state.stageRhythmIdx[state.stage] = i;
           }
           closeModal('modal-rhythms');
           renderApp();
@@ -2252,9 +2427,7 @@
         el.classList.add('hidden');
         el.classList.remove('flex');
       }
-      if (id === 'modal-rhythms') {
-        state.seqEditingSlot = null;
-      }
+      if (id === 'modal-rhythms') state.seqEditingSlot = null;
     }
 
     function updatePlayButtonUI() {
@@ -2278,18 +2451,18 @@
       document.querySelectorAll('.speed-btn').forEach(btn => {
         const isMatch = Number(btn.dataset.bpm) === state.bpm;
         btn.className = isMatch
-          ? 'speed-btn py-2 px-1 rounded-xl text-[11px] font-extrabold bg-yellow-400/15 border border-yellow-400/70 text-yellow-400 transition-all active:scale-95'
-          : 'speed-btn py-2 px-1 rounded-xl text-[11px] font-bold bg-[#0b0e14] border border-white/10 text-slate-300 hover:border-white/25 transition-all active:scale-95';
+          ? 'speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold bg-white/15 border border-white/40 text-white transition-all active:scale-95'
+          : 'speed-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#0b0e14] border border-white/10 text-slate-400 hover:text-white hover:border-white/25 transition-all active:scale-95';
       });
     }
 
     function updateCymbalUI() {
       const isHiHat = state.cymbalType === 'hihat';
       elBtnHiHat.className = isHiHat
-        ? 'px-3 py-2.5 rounded-xl text-xs font-bold bg-yellow-400/20 text-yellow-400 border border-yellow-400/40 transition-all'
+        ? 'px-3 py-2.5 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/25 transition-all'
         : 'px-3 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition-all';
       elBtnRide.className = !isHiHat
-        ? 'px-3 py-2.5 rounded-xl text-xs font-bold bg-yellow-400/20 text-yellow-400 border border-yellow-400/40 transition-all'
+        ? 'px-3 py-2.5 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/25 transition-all'
         : 'px-3 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white border border-transparent transition-all';
       renderApp();
     }
@@ -2320,20 +2493,26 @@
         elFsTitle.textContent = getCurrentClass().shortTitle;
         elFsSeqPills.classList.add('hidden');
         elFsSeqPills.classList.remove('flex');
-      } else if (state.e2Mode === 'single') {
-        elFsTitle.textContent = `Etapa 2 · Ritmo #${state.rhythmNum}`;
-        elFsSeqPills.classList.add('hidden');
-        elFsSeqPills.classList.remove('flex');
       } else {
-        elFsTitle.textContent = 'Secuencia';
-        elFsSeqPills.classList.remove('hidden');
-        elFsSeqPills.classList.add('flex');
-        elFsSeqPills.innerHTML = state.sequence.map((rNum, idx) => {
-          const active = idx === state.seqActiveMeasure;
-          return `<span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${
-            active ? 'bg-yellow-400 text-slate-950' : 'bg-[#131924] text-slate-400 border border-white/10'
-          }">C${idx + 1}: #${rNum}</span>`;
-        }).join('');
+        const st = getStageConfig(state.stage);
+        if (state.rhythmMode === 'single') {
+          const idx = state.stageRhythmIdx[state.stage] || 0;
+          elFsTitle.textContent = `${st.label} · Ritmo ${idx + 1}`;
+          elFsSeqPills.classList.add('hidden');
+          elFsSeqPills.classList.remove('flex');
+        } else {
+          const seq = getCurrentSequence();
+          elFsTitle.textContent = `${st.label} · Secuencia`;
+          elFsSeqPills.classList.remove('hidden');
+          elFsSeqPills.classList.add('flex');
+          elFsSeqPills.innerHTML = seq.map((rId, idx) => {
+            const active = idx === state.seqActiveMeasure;
+            const lbl = getRhythmDisplayLabel(state.stage, rId);
+            return `<span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${
+              active ? 'bg-white text-slate-950' : 'bg-[#131924] text-slate-400 border border-white/10'
+            }">C${idx + 1}: ${lbl}</span>`;
+          }).join('');
+        }
       }
     }
 
@@ -2370,9 +2549,7 @@
     elBtnFullscreen.addEventListener('click', enterFullscreen);
     elBtnExitFullscreen.addEventListener('click', exitFullscreen);
     document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && state.isFullscreen) {
-        exitFullscreen();
-      }
+      if (!document.fullscreenElement && state.isFullscreen) exitFullscreen();
     });
 
     function updateHashSilently(hashStr) {
@@ -2400,7 +2577,6 @@
     function copyLink(hashStr, labelMsg) {
       const base = window.location.href.split('#')[0];
       const fullUrl = `${base}#${hashStr}`;
-
       const temp = document.createElement('textarea');
       temp.value = fullUrl;
       temp.style.position = 'fixed';
@@ -2412,7 +2588,6 @@
         document.execCommand('copy');
       } catch (_) {}
       document.body.removeChild(temp);
-
       showToast(labelMsg || '¡Link copiado para WhatsApp!');
     }
 
@@ -2422,30 +2597,35 @@
         selectClass(0);
         return;
       }
+      // #c1 .. #c6
       const classMatch = hash.match(/^c([1-6])$/);
       if (classMatch) {
         selectClass(Number(classMatch[1]) - 1);
         return;
       }
-      const rMatch = hash.match(/^r(\d{1,2})$/);
+      // #r1 .. #r109 (backward compatible with all old links + new Etapa 5 rhythms)
+      const rMatch = hash.match(/^r(\d{1,3})$/);
       if (rMatch) {
         const num = Number(rMatch[1]);
-        if (num >= 1 && num <= 67) {
+        if (RHYTHM_CATALOG[num]) {
           stopPlayback();
-          state.stage = 'etapa2';
-          state.e2Mode = 'single';
-          state.rhythmNum = num;
+          const loc = findStageForRhythmId(num);
+          state.stage = loc.stageId;
+          state.rhythmMode = 'single';
+          state.stageRhythmIdx[loc.stageId] = loc.idx;
           renderApp();
           return;
         }
       }
+      // #seq=1-44-7
       if (hash.startsWith('seq=')) {
-        const parts = hash.slice(4).split('-').map(Number).filter(n => n >= 1 && n <= 67);
+        const parts = hash.slice(4).split('-').map(Number).filter(n => !!RHYTHM_CATALOG[n]);
         if (parts.length >= 2 && parts.length <= 4) {
           stopPlayback();
-          state.stage = 'etapa2';
-          state.e2Mode = 'sequence';
-          state.sequence = parts;
+          const loc = findStageForRhythmId(parts[0]);
+          state.stage = loc.stageId;
+          state.rhythmMode = 'sequence';
+          state.stageSequences[loc.stageId] = parts;
           state.seqActiveMeasure = 0;
           renderApp();
           return;
@@ -2459,24 +2639,10 @@
      * 11. EVENT LISTENERS
      * =========================================================================
      */
-    elTabE1.addEventListener('click', () => {
-      if (state.stage === 'etapa1') return;
-      stopPlayback();
-      state.stage = 'etapa1';
-      renderApp();
-    });
-
-    elTabE2.addEventListener('click', () => {
-      if (state.stage === 'etapa2') return;
-      stopPlayback();
-      state.stage = 'etapa2';
-      renderApp();
-    });
-
     elInviteE2.addEventListener('click', () => {
       stopPlayback();
       state.stage = 'etapa2';
-      state.e2Mode = 'single';
+      state.rhythmMode = 'single';
       renderApp();
     });
 
@@ -2485,6 +2651,7 @@
       selectClass(0);
     });
 
+    // Etapa 1 navigation
     elBtnPrevClass.addEventListener('click', () => selectClass(state.classIndex - 1));
     elBtnNextClass.addEventListener('click', () => selectClass(state.classIndex + 1));
     document.getElementById('btn-open-class-menu').addEventListener('click', openClassModal);
@@ -2493,32 +2660,36 @@
       copyLink(cls.hash, `¡Link de Clase ${cls.id} copiado para WhatsApp!`);
     });
 
-    elBtnE2Single.addEventListener('click', () => {
-      if (state.e2Mode === 'single') return;
+    // Etapas 2–6 navigation
+    elBtnRSingle.addEventListener('click', () => {
+      if (state.rhythmMode === 'single') return;
       stopPlayback();
-      state.e2Mode = 'single';
+      state.rhythmMode = 'single';
       renderApp();
     });
 
-    elBtnE2Seq.addEventListener('click', () => {
-      if (state.e2Mode === 'sequence') return;
+    elBtnRSeq.addEventListener('click', () => {
+      if (state.rhythmMode === 'sequence') return;
       stopPlayback();
-      state.e2Mode = 'sequence';
+      state.rhythmMode = 'sequence';
       state.seqActiveMeasure = 0;
       renderApp();
     });
 
     elBtnPrevRhythm.addEventListener('click', () => {
-      if (state.rhythmNum <= 1) return;
+      const idx = state.stageRhythmIdx[state.stage] || 0;
+      if (idx <= 0) return;
       stopPlayback();
-      state.rhythmNum -= 1;
+      state.stageRhythmIdx[state.stage] = idx - 1;
       renderApp();
     });
 
     elBtnNextRhythm.addEventListener('click', () => {
-      if (state.rhythmNum >= 67) return;
+      const st = getStageConfig(state.stage);
+      const idx = state.stageRhythmIdx[state.stage] || 0;
+      if (!st.rhythms || idx >= st.rhythms.length - 1) return;
       stopPlayback();
-      state.rhythmNum += 1;
+      state.stageRhythmIdx[state.stage] = idx + 1;
       renderApp();
     });
 
@@ -2528,34 +2699,45 @@
     });
 
     elBtnToggleLearned.addEventListener('click', () => {
-      if (state.learned.has(state.rhythmNum)) {
-        state.learned.delete(state.rhythmNum);
+      const rId = getCurrentStageRhythmId();
+      const lbl = getRhythmDisplayLabel(state.stage, rId);
+      if (state.learned.has(rId)) {
+        state.learned.delete(rId);
       } else {
-        state.learned.add(state.rhythmNum);
-        showToast(`¡Ritmo #${state.rhythmNum} marcado como aprendido!`);
+        state.learned.add(rId);
+        showToast(`¡${lbl} marcado como aprendido!`);
       }
       saveLearnedSet(state.learned);
       updateLearnedButtonUI();
     });
 
     document.getElementById('btn-share-rhythm').addEventListener('click', () => {
-      copyLink(`r${state.rhythmNum}`, `¡Link del Ritmo #${state.rhythmNum} copiado!`);
+      const rId = getCurrentStageRhythmId();
+      const st = getStageConfig(state.stage);
+      const lbl = getRhythmDisplayLabel(state.stage, rId);
+      copyLink(`r${rId}`, `¡Link de ${st.label} (${lbl}) copiado!`);
     });
 
     document.getElementById('btn-share-seq').addEventListener('click', () => {
-      copyLink(`seq=${state.sequence.join('-')}`, '¡Link del ejercicio copiado para WhatsApp!');
+      const seq = getCurrentSequence();
+      copyLink(`seq=${seq.join('-')}`, '¡Link del ejercicio copiado para WhatsApp!');
     });
 
+    // Modals (safely guarded)
     document.getElementById('btn-tips').addEventListener('click', () => openModal('modal-tips'));
     document.querySelectorAll('[data-close-modal]').forEach(btn => {
       btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
     });
     ['modal-tips', 'modal-classes', 'modal-rhythms'].forEach(id => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) closeModal(id);
-      });
+      const modalEl = document.getElementById(id);
+      if (modalEl) {
+        modalEl.addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      }
     });
 
+    // Playback & Audio Controls
     elBtnPlay.addEventListener('click', () => {
       if (state.isPlaying) stopPlayback();
       else startPlayback();
@@ -2581,9 +2763,10 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      const anyModalOpen = ['modal-tips', 'modal-classes', 'modal-rhythms'].some(
-        id => !document.getElementById(id).classList.contains('hidden')
-      );
+      const anyModalOpen = ['modal-tips', 'modal-classes', 'modal-rhythms'].some(id => {
+        const modalEl = document.getElementById(id);
+        return modalEl && !modalEl.classList.contains('hidden');
+      });
 
       if (e.code === 'Escape') {
         if (anyModalOpen) {
@@ -2601,35 +2784,28 @@
         if (state.isPlaying) stopPlayback();
         else startPlayback();
       } else if (e.code === 'ArrowLeft') {
-        if (state.stage === 'etapa1' && state.classIndex > 0) selectClass(state.classIndex - 1);
-        else if (state.stage === 'etapa2' && state.e2Mode === 'single' && state.rhythmNum > 1) {
-          stopPlayback(); state.rhythmNum -= 1; renderApp();
+        if (state.stage === 'etapa1' && state.classIndex > 0) {
+          selectClass(state.classIndex - 1);
+        } else if (state.stage !== 'etapa1' && state.rhythmMode === 'single') {
+          const idx = state.stageRhythmIdx[state.stage] || 0;
+          if (idx > 0) { stopPlayback(); state.stageRhythmIdx[state.stage] = idx - 1; renderApp(); }
         }
       } else if (e.code === 'ArrowRight') {
-        if (state.stage === 'etapa1' && state.classIndex < ETAPA1_CLASSES.length - 1) selectClass(state.classIndex + 1);
-        else if (state.stage === 'etapa2' && state.e2Mode === 'single' && state.rhythmNum < 67) {
-          stopPlayback(); state.rhythmNum += 1; renderApp();
+        if (state.stage === 'etapa1' && state.classIndex < ETAPA1_CLASSES.length - 1) {
+          selectClass(state.classIndex + 1);
+        } else if (state.stage !== 'etapa1' && state.rhythmMode === 'single') {
+          const st = getStageConfig(state.stage);
+          const idx = state.stageRhythmIdx[state.stage] || 0;
+          if (st.rhythms && idx < st.rhythms.length - 1) {
+            stopPlayback(); state.stageRhythmIdx[state.stage] = idx + 1; renderApp();
+          }
         }
       }
     });
 
     window.addEventListener('hashchange', parseHashRoute);
 
-    // Destraba el audio en iOS Safari ante el primer gesto táctil o al volver a la pestaña
-    ['touchstart', 'pointerdown'].forEach((evtName) => {
-      document.addEventListener(evtName, () => {
-        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
-          unlockIOSAudioContext(audioCtx);
-        }
-      }, { passive: true });
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && audioCtx) {
-        unlockIOSAudioContext(audioCtx);
-      }
-    });
-
+    // Initialize
     updateSpeedUI();
     parseHashRoute();
   </script>
