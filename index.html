@@ -26,13 +26,10 @@
   <style>
     :root {
       --bg-main: #0b0e14;
-      --bg-card: #131924;
-      --border-subtle: rgba(255, 255, 255, 0.08);
       --cymbal: #fbbf24;
       --crash: #fde047;
       --snare: #38bdf8;
       --kick: #fb7185;
-      --kick-strong: #f43f5e;
       --tom: #34d399;
     }
 
@@ -613,7 +610,7 @@
     </header>
 
     <!-- =======================================================================
-         3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–6)
+         3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–9)
          ======================================================================= -->
     <!-- Etapa 1 Nav -->
     <div id="nav-etapa1" class="flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
@@ -776,7 +773,7 @@
 
       <!-- 5. SECTORIZED BOTTOM CONTROLS (ONLY PLAY IS YELLOW!) -->
       <section id="controls-card" class="rounded-3xl bg-[#131924] border border-white/10 p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center gap-2 shadow-xl shadow-black/60">
-        <div id="controls-main-row" class="flex items-center gap-2 sm:w-[290px] lg:w-[360px] shrink-0">
+        <div class="flex items-center gap-2 sm:w-[290px] lg:w-[360px] shrink-0">
           <!-- THE ONLY YELLOW BUTTON ON SCREEN: PLAY -->
           <button id="btn-play" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-slate-950 font-black text-base transition-all shadow-lg shadow-yellow-400/20">
             <svg id="icon-play" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"></path></svg>
@@ -796,7 +793,7 @@
         </div>
 
         <!-- Velocidad: ajuste fino (− / +) y 4 velocidades de referencia -->
-        <div id="controls-speed-wrap" class="flex-1 min-w-0 flex items-stretch gap-1.5">
+        <div class="flex-1 min-w-0 flex items-stretch gap-1.5">
           <div class="flex items-center rounded-xl bg-[#0b0e14] border border-white/10 shrink-0" role="group" aria-label="Velocidad">
             <button id="btn-bpm-down" type="button" aria-label="Más lento" class="w-9 h-10 rounded-xl text-xl font-black leading-none text-slate-200 hover:text-white hover:bg-white/10 disabled:opacity-30 transition-all active:scale-90">−</button>
             <span class="w-8 text-center leading-none" aria-live="polite">
@@ -960,7 +957,7 @@
         <button type="button" data-close-modal="modal-rhythms" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Optional section tabs (for Stage 5 blocks or Stage 6 groups) -->
+      <!-- Solapas de bloques (etapas 5 a 9) -->
       <div id="rhythm-block-tabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
       <!-- Numbered Grid -->
@@ -1155,7 +1152,6 @@
         return {
           subdivision: 'eighth',
           beamed: true,
-          isFourFour: false,
           loop: true,
           lanes: ['cymbal', 'snare', 'kick'],
           steps: labels.map((label, i) => ({
@@ -1171,7 +1167,6 @@
       return {
         subdivision: 'eighth',
         beamed: true,
-        isFourFour: true,
         loop: true,
         lanes: ['cymbal', 'snare', 'kick'],
         steps: buildEighthMeasure(k4, s4)
@@ -1354,7 +1349,6 @@
             label: 'Comb. 1',
             subdivision: 'eighth',
             beamed: true,
-            isFourFour: true,
             loop: true,
             lanes: ['cymbal', 'snare', 'kick'],
             steps: buildEighthMeasure([0, 4], [2, 3, 6])
@@ -1364,7 +1358,6 @@
             label: 'Comb. 2',
             subdivision: 'eighth',
             beamed: true,
-            isFourFour: true,
             loop: true,
             lanes: ['cymbal', 'snare', 'kick'],
             steps: buildEighthMeasure([0, 4, 5], [2, 6])
@@ -1374,7 +1367,6 @@
             label: 'Comb. 3',
             subdivision: 'eighth',
             beamed: true,
-            isFourFour: true,
             loop: true,
             lanes: ['cymbal', 'snare', 'kick'],
             steps: buildEighthMeasure([0, 4, 5], [2, 6, 7])
@@ -1409,7 +1401,6 @@
             label: 'En 4 tiempos (base completa)',
             subdivision: 'eighth',
             beamed: true,
-            isFourFour: true,
             loop: true,
             lanes: ['cymbal', 'snare', 'kick'],
             steps: buildEighthMeasure([0, 3, 4], [2, 6])
@@ -1420,8 +1411,8 @@
 
     /**
      * =========================================================================
-     * 3. RHYTHM CATALOG (67 ORIGINAL + 9 NEW STAGE 5 VARIATIONS) & 6 STAGES
-     *    ZERO DUPLICATES ACROSS ETAPAS 2, 3, 4, 5 AND 6.
+     * 3. RHYTHM CATALOG (78 RITMOS, ETAPAS 2 A 6, SIN REPETIDOS) & 9 STAGES
+     *    El número de cada ritmo va en los links y en las marcas: no cambiarlo.
      * =========================================================================
      */
     const RHYTHM_CATALOG = {
@@ -1492,7 +1483,7 @@
       65: { k: [1,3,5,7], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en todas las y' },
       66: { k: [5,7], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 3-y y 4-y' },
       67: { k: [1,3,5,7], s: [2,6] },
-      // New Stage 5 Variations: Tambor en negras (101-103) & Bombo en negras (104-109)
+      // Más ritmos de la Etapa 5: tambor en negras (101-103, 110) y bombo en negras (104-109, 111)
       101: { k: [0], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 1' },
       102: { k: [0,4], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 1 y 3' },
       103: { k: [1,5], s: [0,2,4,6], tag: 'Tambor en negras · Bombo en 1-y y 3-y' },
@@ -1512,8 +1503,7 @@
         num: 1,
         label: 'Etapa 1',
         sub: 'Inicial',
-        dotClass: 'bg-emerald-400',
-        isClasses: true
+        dotClass: 'bg-emerald-400'
       },
       {
         id: 'etapa2',
@@ -1828,7 +1818,6 @@
       return {
         subdivision: 'eighth',
         beamed: true,
-        isFourFour: true,
         loop: true,
         lanes: ['cymbal', 'snare', 'kick'],
         steps: buildEighthMeasure(r.k, r.s)
@@ -3591,7 +3580,7 @@
       copyLink(`¡Link de Clase ${getCurrentClass().id} copiado!`);
     });
 
-    // Etapas 2–6 navigation
+    // Etapas 2–9 navigation
     elBtnRSingle.addEventListener('click', () => {
       if (state.rhythmMode === 'single') return;
       stopPlayback();
