@@ -1352,6 +1352,24 @@
     let audioCtx = null;
     const drumBuffers = {};
 
+    function unlockIOSAudioContext(ctx) {
+      if (!ctx) return Promise.resolve();
+      const resumePromise = ctx.state === 'suspended' || ctx.state === 'interrupted'
+        ? ctx.resume().catch(() => {})
+        : Promise.resolve();
+
+      // Reproduce un pulso silencioso de 1 sample para destrabar el motor de audio en iOS Safari
+      try {
+        const silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
+        const src = ctx.createBufferSource();
+        src.buffer = silentBuf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (_) {}
+
+      return resumePromise;
+    }
+
     function initAudio() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1362,9 +1380,7 @@
         }
         preRenderDrumBuffers();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      return unlockIOSAudioContext(audioCtx);
     }
 
     function preRenderDrumBuffers() {
@@ -1649,7 +1665,8 @@
     }
 
     function startPlayback() {
-      initAudio();
+      stopPlayback();
+      const readyPromise = initAudio();
       visualQueue.length = 0;
       state.isPlaying = true;
       state.stepPointer = 0;
@@ -1657,13 +1674,20 @@
         state.seqActiveMeasure = 0;
         renderSequenceMeasureUI(0);
       }
-      state.nextNoteTime = audioCtx.currentTime + 0.04;
       updatePlayButtonUI();
-      scheduler();
-      state.schedulerTimer = setInterval(scheduler, LOOKAHEAD_MS);
-      if (!rafId) {
-        rafId = requestAnimationFrame(visualLoop);
-      }
+
+      readyPromise.finally(() => {
+        if (!state.isPlaying || !audioCtx) return;
+        if (!Object.keys(drumBuffers).length) {
+          preRenderDrumBuffers();
+        }
+        state.nextNoteTime = audioCtx.currentTime + 0.05;
+        scheduler();
+        state.schedulerTimer = setInterval(scheduler, LOOKAHEAD_MS);
+        if (!rafId) {
+          rafId = requestAnimationFrame(visualLoop);
+        }
+      });
     }
 
     function stopPlayback() {
@@ -1968,9 +1992,12 @@
 
         col.addEventListener('click', () => {
           if (step.dimmed) return;
-          initAudio();
-          triggerStepSound(step, audioCtx.currentTime);
+          const readyPromise = initAudio();
           flashColumn(idx, !!step.isFinal);
+          readyPromise.finally(() => {
+            if (!audioCtx) return;
+            triggerStepSound(step, audioCtx.currentTime + 0.01);
+          });
         });
 
         elScoreLine.appendChild(col);
@@ -2587,6 +2614,21 @@
     });
 
     window.addEventListener('hashchange', parseHashRoute);
+
+    // Destraba el audio en iOS Safari ante el primer gesto táctil o al volver a la pestaña
+    ['touchstart', 'pointerdown'].forEach((evtName) => {
+      document.addEventListener(evtName, () => {
+        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+          unlockIOSAudioContext(audioCtx);
+        }
+      }, { passive: true });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && audioCtx) {
+        unlockIOSAudioContext(audioCtx);
+      }
+    });
 
     updateSpeedUI();
     parseHashRoute();
