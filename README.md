@@ -4,7 +4,7 @@ App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo,
 
 - **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
 - **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
-- **Estado:** completa y en uso, con 9 etapas y un creador de ritmos (diciembre de 2026).
+- **Estado:** completa y en uso, con 9 etapas, un creador de ritmos y hojas para imprimir (diciembre de 2026).
 
 Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
 
@@ -166,6 +166,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las 9 etapas a propósito:
 - **Secuencia (etapas 2 a 9):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
 - **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
+- **Imprimir** (etapas 2 a 9 y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
 - **Selector de borde amarillo:** el ostinato en la Etapa 7, la frase en la 8 y el bloque en la 9.
 - **En el menú de ritmos de las etapas 8 y 9 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 8, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **Pantalla completa**, para ver en grande. Al girar el celular se abre sola y al enderezarlo se cierra. En la Etapa 1, sus flechas avanzan paso por paso.
@@ -173,6 +174,19 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las 9 etapas a propósito:
 - **En iPhone suena aunque el teléfono esté en silencio.**
 - **Teclado:** barra espaciadora para reproducir o pausar, flechas para cambiar de ritmo y Esc para cerrar.
 - **No depende de ningún servicio externo:** ni tipografías, ni librerías, ni estadísticas.
+
+### La hoja impresa
+
+El botón está arriba a la izquierda del dibujo. En el celular es solo el ícono. No aparece en la Etapa 1 ni en pantalla completa.
+
+- **A4 acostada, en blanco y negro:** el ritmo y el logo de Imanol, chiquito, abajo a la derecha. Nada más.
+- **El ritmo ocupa todo lo posible.** Los alumnos se quejaban de que lo impreso salía chico.
+- **Un compás va siempre entero en un solo renglón.** Nunca se parte en dos.
+- **Dos compases van uno debajo del otro.** Solo van en el mismo renglón si así el dibujo queda un 30 % más grande. Con 3 o 4 compases, van de a dos por renglón si no pierden tamaño.
+- **El bombo nunca es más chico que el hi-hat ni que el tambor.** Dos bombos seguidos se enciman un poco, sin tapar el parche: si no, había que achicarlos a todos.
+- **Imprime lo que está en pantalla:** el ritmo solo o la secuencia entera, con hi-hat o ride.
+- **En el creador, con el ostinato en corcheas,** se escriben los silencios de bombo, como en la Etapa 8.
+- **Si la app se abrió adentro de Instagram o Facebook,** no se puede imprimir: un cartelito pide abrir el link en Chrome o Safari.
 
 ## 7. Links: no se pueden romper
 
@@ -231,7 +245,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 1. Encabezado: título, vista previa de WhatsApp y el bloque `<style id="tailwind">`, que es generado y **no se edita a mano**.
 2. Un segundo `<style>` con los estilos propios.
 3. El HTML: encabezado con las etapas, navegación, partitura, controles y ventanas.
-4. El `<script>`, numerado por secciones: 1 dibujos, 2 Etapa 1, 3 catálogo y etapas, 4 estado, 5 sonido, 6 secuenciador, 7 pantalla, 8 secuencias, 9 ventanas y controles, 10 pantalla completa y links, 11 eventos.
+4. El `<script>`, numerado por secciones: 1 dibujos, 2 Etapa 1, 3 catálogo y etapas, 4 estado, 5 sonido, 6 secuenciador, 7 pantalla, 8 secuencias, 9 ventanas y controles, 10 pantalla completa y links, la hoja para imprimir (sin número) y 11 eventos.
 
 ### Dónde está cada cosa
 
@@ -256,6 +270,9 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Lista de frases o bloques | `openGroupModal()` |
 | Creador: datos y conversión | `getCreatorPattern()`, `getCodeFromScreen()` y `parseCreatorCode()` |
 | Creador: acciones | `openCreator()`, `toggleCreatorHit()` y `renderCreatorBars()` |
+| Hoja impresa: qué compases lleva | `getPrintBars()` |
+| Hoja impresa: tamaños y lugares | `getSheetLayout()` |
+| Hoja impresa: dibujo | `buildPrintSheet()` |
 | Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
 | Clave de cada marca | `learnedKey()` |
 | Sonidos | `preRenderDrumBuffers()` |
@@ -292,6 +309,12 @@ Según el ritmo, `renderSingleLineScore()` le pone estas clases a `#score-line`:
 El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en alguna pantalla, se ajusta ahí y no en cada ritmo.
 
 En el creador, cada lugar de tambor y de bombo es un botón (`tap-cell`) y los vacíos muestran un punto (`tap-dot`).
+
+### Cómo se arma la hoja impresa
+
+No es la pantalla achicada: es un dibujo aparte, un solo SVG medido en milímetros (281 × 192, una A4 con 8 mm de margen). `getSheetLayout()` calcula cuánto puede crecer cada dibujo antes de tocar a su vecino, y `buildPrintSheet()` dibuja con los mismos íconos de la app, pasados a líneas negras.
+
+Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`close`). El `close` del bombo es 1.3, más de 1, porque dos bombos seguidos se enciman. **Si se agranda un dibujo, los otros se achican:** la hoja ya está llena. Antes de tocar un número, mirar varias hojas, sobre todo las de bombos seguidos y las de 16 semicorcheas.
 
 ### Sonido y tiempo
 
@@ -350,10 +373,11 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Secuencias de 2, 3 y 4 compases, **armadas desde los menús** y no solo abriendo un link.
 - Que nada importante quede escondido a un costado: en computadora no se ve que una fila se desliza.
 - Velocidades extremas: 40 y 160.
+- La hoja impresa, si cambió algo del dibujo: un ritmo, secuencias de 2, 3 y 4 compases y el creador, guardadas como PDF. Siempre una sola página y nada encimado.
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 823 links, los tiempos y las pantallas principales. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 823 links, los tiempos, las pantallas principales y que cada hoja impresa salga en una sola página. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -448,6 +472,27 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [10
   }
 }
 
+// 4. Hoja impresa: una sola página A4, con todos los golpes y sin nada afuera
+for (const [link, golpes] of [['#r44', 14], ['#seq=1-44-7', 0], ['#semis-r44', 22], ['#bombo-seq=f15r8-f7r6', 0], ['#tambor-b8r8', 0],
+  ['#crear-corcheas-1002200110102002-1000201000102110', 0]]) {
+  p = await abrir(1280, 720, link);
+  const r = await p.evaluate(() => {
+    preparePrintSheet();
+    document.getElementById('print-sheet').style.cssText = 'display:block;position:fixed;inset:0;width:1124px;z-index:99';
+    const hoja = document.querySelector('#print-sheet > svg');
+    const borde = hoja.getBoundingClientRect();
+    const afuera = [...hoja.children].filter(e => {
+      const c = e.getBoundingClientRect();
+      return c.left < borde.left - 2 || c.right > borde.right + 2 || c.top < borde.top - 2 || c.bottom > borde.bottom + 2;
+    }).length;
+    document.getElementById('print-sheet').style.cssText = '';
+    return { afuera, dibujos: hoja.querySelectorAll(':scope > svg').length };
+  });
+  const paginas = (await p.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page\b/g).length;
+  revisar('hoja ' + link, !r.afuera && paginas === 1 && r.dibujos > golpes, JSON.stringify({ ...r, paginas }));
+  await p.context().close();
+}
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -482,19 +527,18 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | La frase se elige con su dibujo, nunca por número suelto | Antes las secuencias tenían una fila de «Frase 1, Frase 2…» sin dibujo y con la mitad escondida: ni Imanol la encontró |
 | Creador de ritmos en vez de más opciones de tambor | En un compás de 2 tiempos hay 6.561 combinaciones sin golpes juntos: una lista nunca alcanza |
 | El creador usa compases de 4 tiempos | Para inventar un ritmo, lo natural es pensar en 4 |
+| Un compás impreso, siempre en un renglón | Partirlo en dos no se parece a lo que trabajan en clase |
+| El bombo impreso, en este tamaño | Se agrandó un tercio a pedido de Imanol. Más grande achicaría todo lo demás |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
 
 - En iPhone muy chicos (375 × 553 útiles), algunos ritmos cargados quedan unos píxeles cortos y hay que deslizar apenas. En pantalla completa entran enteros.
 - El sonido con el iPhone en silencio se comprobó en un iPhone real antes de la Etapa 7. Lo posterior se revisó con el motor de Safari, pero sin un iPhone en la mano.
+- La hoja impresa se revisó en PDF, en A4 y en carta, y con el motor de Safari. Falta verla salir de una impresora y desde un iPhone de verdad.
 - Las marcas de aprendido no pasan de un aparato a otro.
 - Hace falta internet para abrir la app.
 
 ## 16. Lo que sigue
 
-**Imprimir.** Un botón que arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Lo que pidió Imanol:
-
-- En blanco y negro, sin botones ni fondo.
-- El ritmo ocupa **la mayor parte posible de la hoja**, tenga uno o dos compases: los alumnos se quejan de que lo impreso sale chico.
-- Siempre con su logo, chiquito.
+No hay nada pendiente. Los próximos cambios los propone Imanol, a partir de lo que ve en clase y de lo que le cuentan los alumnos.
