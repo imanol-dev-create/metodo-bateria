@@ -72,7 +72,7 @@ Además:
 - **Sin golpes fantasma.** Todos los tambores suenan igual de fuerte.
 - **Sin puntillos.** Cuando un pulso está en semicorcheas, lo que no suena se escribe con silencios de semicorchea.
 - **Los pulsos en corcheas o negras quedan limpios.** El único silencio que llevan es el de corchea, cuando el pulso arranca vacío.
-- **La cuenta en semicorcheas es 1 2 3 4** dentro de cada pulso, con el número del pulso más grande arriba. En corcheas es 1 y 2 y.
+- **La cuenta en semicorcheas es 1 2 3 4** dentro de cada pulso. Arriba, más grande, va la cuenta en corcheas: el número del pulso sobre el 1 y la «y» sobre el 3, también en la hoja impresa. En corcheas es 1 y 2 y.
 - **La línea vertical** une siempre el golpe de bombo o tambor con su lugar en la cuenta, aunque ahí el platillo no suene.
 - **En las etapas 8 y 9 el tambor del pulso 2 está siempre.** Es el ancla.
 - **En las etapas 8 y 9, bombo y tambor nunca caen juntos.** En la Etapa 5 sí pueden coincidir.

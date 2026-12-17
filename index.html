@@ -187,7 +187,7 @@
       flex: none;
       height: calc(var(--pulse-size) * 1.15);
       font-size: var(--pulse-size);
-      line-height: 1.1;
+      line-height: 0.9;   /* deja lugar para la cola de la "y" sobre la barra */
       font-weight: 900;
       color: var(--cymbal);
       transition: transform 80ms ease-out;
@@ -2835,7 +2835,7 @@
       const steps = pattern.steps;
       const isEight = steps.length === 8;
       const isNotated = !!pattern.perBeat;        // Etapas 7, 8 y 9: plicas, barras y silencios escritos
-      const hasPulse = pattern.perBeat === 4;     // 4 lugares por pulso, con el número del pulso arriba
+      const hasPulse = pattern.perBeat === 4;     // 4 lugares por pulso, con la cuenta 1 y 2 y arriba
       const isDense = hasPulse && steps.length === 16;
       const { isEditable } = pattern;             // Creador: los lugares de tambor y bombo se tocan
       const cymbalSVG = state.cymbalType === 'hihat' ? SVG_HIHAT : SVG_RIDE;
@@ -2935,7 +2935,7 @@
         }).join('');
 
         const notationHTML = !isNotated ? '' : `
-          ${hasPulse ? `<span class="pulse-num">${step.pulse || ''}</span>` : ''}
+          ${hasPulse ? `<span class="pulse-num">${step.pulse || (idx % 4 === 2 ? 'y' : '')}</span>` : ''}
           <div class="beam-cell" aria-hidden="true">
             ${step.beams.map(part => (part === 'flag' ? SVG_EIGHTH_FLAG : `<i class="${part}"></i>`)).join('')}
           </div>`;
@@ -4122,7 +4122,8 @@
           const cx = x(c.at);
           const isHit = c.isStrong === undefined ? c.label !== 'y' : c.isStrong;
           const isSilent = c.isStrong === false;   // gris: en ese lugar no suena nada
-          if (hasPulse && c.pulse) marks += text(cx, beamY - head.pulse * 0.2, head.pulse, 900, '#000', c.pulse);
+          const pulseLabel = c.pulse || (c.beatPlace === 2 ? 'y' : '');
+          if (hasPulse && pulseLabel) marks += text(cx, beamY - head.pulse * 0.28, head.pulse, 900, '#000', pulseLabel);
           marks += text(cx, countY, head.count, isHit ? 900 : 500, isSilent ? '#777' : '#000', c.label);
 
           const beams = c.isBeamed ? ['stem', c.beatPlace ? 'b1 to-left' : 'b1 to-right'] : c.beams;
