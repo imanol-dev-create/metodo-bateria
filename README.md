@@ -4,7 +4,7 @@ App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo,
 
 - **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
 - **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
-- **Estado:** completa y en uso, con 9 etapas, un creador de ritmos y hojas para imprimir (diciembre de 2026).
+- **Estado:** completa y en uso, con 10 etapas, un creador de ritmos y hojas para imprimir (diciembre de 2026).
 
 Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
 
@@ -17,7 +17,7 @@ Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. 
 2. [Cómo trabajamos](#2-cómo-trabajamos)
 3. [Principios de la app](#3-principios-de-la-app)
 4. [Reglas musicales](#4-reglas-musicales)
-5. [Contenido: las 9 etapas](#5-contenido-las-9-etapas)
+5. [Contenido: las 10 etapas](#5-contenido-las-10-etapas)
 6. [Qué hace la app](#6-qué-hace-la-app)
 7. [Links: no se pueden romper](#7-links-no-se-pueden-romper)
 8. [Marcas de aprendido: no se pueden perder](#8-marcas-de-aprendido-no-se-pueden-perder)
@@ -75,11 +75,12 @@ Además:
 - **La cuenta en semicorcheas es 1 2 3 4** dentro de cada pulso. Arriba, más grande, va la cuenta en corcheas: el número del pulso sobre el 1 y la «y» sobre el 3, también en la hoja impresa. En corcheas es 1 y 2 y.
 - **La línea vertical** une siempre el golpe de bombo o tambor con su lugar en la cuenta, aunque ahí el platillo no suene.
 - **En las etapas 8 y 9 el tambor del pulso 2 está siempre.** Es el ancla.
-- **En las etapas 8 y 9, bombo y tambor nunca caen juntos.** En la Etapa 5 sí pueden coincidir.
+- **En las etapas 8 y 9, bombo y tambor nunca caen juntos.** En las etapas 5 y 10 sí pueden coincidir.
 - **En la Etapa 9 todos los ritmos arrancan con bombo.** Por eso el máximo es 3 tambores en el pulso 1 y 4 en el pulso 2.
-- **Sin ritmos repetidos:** ni entre las etapas 2 a 6, ni en la 8, ni en la 9.
+- **Sin ritmos repetidos:** ni entre las etapas 2 a 6, ni en la 8, ni en la 9, ni en la 10. La única excepción es el ritmo 13 de la Etapa 10, que es el base, sin aperturas.
+- **Hi-hat abierto, solo en la Etapa 10:** abre en una corchea y cierra siempre en la siguiente. Se escribe con O (open) y C (close), como en la hoja de Imanol.
 
-## 5. Contenido: las 9 etapas
+## 5. Contenido: las 10 etapas
 
 | Etapa | Nombre | Ritmos | Qué trabaja |
 |---|---|---|---|
@@ -92,8 +93,9 @@ Además:
 | 7 | Ostinatos | 78 × 7 | Los mismos 78 ritmos de las etapas 2 a 6, con 7 ostinatos de platillo |
 | 8 | Bombo en semis | 120 | Compases de 2 tiempos, con el bombo en semicorcheas |
 | 9 | Tambor en semis | 64 | Compases de 2 tiempos, con el tambor en semicorcheas |
+| 10 | Open / close | 24 | Corcheas, con el hi-hat que abre y cierra |
 
-Una línea fina separa las etapas de base (1 a 6) de las avanzadas (7 a 9). Aparte de las etapas está el **creador de ritmos**, que se explica al final de esta sección.
+Una línea fina separa las etapas de base (1 a 6), las avanzadas (7 a 9) y el open / close (10), que es un bloque aparte. Aparte de las etapas está el **creador de ritmos**, que se explica al final de esta sección.
 
 ### Etapa 1: las clases
 
@@ -144,9 +146,19 @@ Trabaja la mano izquierda: el bombo queda fijo y el tambor se mueve, de más fá
 | 7 | Bases mezcladas | Más tambor, con el bombo en movimiento |
 | 8 | Todo junto | Más bombo y más tambor |
 
+### Etapa 10: open / close
+
+Compases de 4 tiempos en corcheas, con el catálogo de siempre (ritmos 201 a 224). `o` son los lugares donde el hi-hat abre.
+
+- **Bloque 1 (ritmos 1 a 12):** la hoja «Secuencia para comenzar a usar hi-hat abierto», escrita por Imanol, en su orden. No cambiarla.
+- **Bloque 2 (ritmos 13 a 24):** más variaciones. El 13 va sin aperturas, para armar secuencias que abren recién en el último compás. El 23 es el ritmo disco: bombo en negras y el hi-hat abre en todas las «y».
+- **En una secuencia, lo que abre al final de un compás cierra en el 1 del que sigue.** Si el que sigue arranca abierto, no hay C.
+- **Solo hi-hat:** en esta etapa no aparece el botón de Ride.
+- **El creador no tiene open / close.** Si se toca «Crear» desde acá, el ritmo pasa sin las aperturas.
+
 ### El creador de ritmos
 
-Botón **«Crear»**, al lado de Tips. Queda fuera de las 9 etapas a propósito: el método es el camino y esto es una herramienta aparte, para armar cualquier ritmo y mandarlo por link.
+Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: el método es el camino y esto es una herramienta aparte, para armar cualquier ritmo y mandarlo por link.
 
 - **1 o 2 compases de 4 tiempos**, con 16 lugares cada uno, siempre en un solo renglón.
 - **El ostinato se elige y queda fijo:** los 7 de la Etapa 7 más corcheas. Se tocan los puntos de tambor y de bombo para poner o sacar golpes. Pueden caer juntos.
@@ -161,12 +173,12 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las 9 etapas a propósito:
 
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada y después el ritmo en loop. El golpe que suena se ilumina.
 - **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116.
-- **Hi-Hat o Ride** en todo, salvo en la Clase 1.
+- **Hi-Hat o Ride** en todo, salvo en la Clase 1 y en la Etapa 10.
 - **Tocar una columna** del dibujo hace sonar ese golpe suelto.
-- **Secuencia (etapas 2 a 9):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
+- **Secuencia (etapas 2 a 10):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
 - **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
-- **Imprimir** (etapas 2 a 9 y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
+- **Imprimir** (etapas 2 a 10 y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
 - **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 9, y dos en la 8: el ostinato y la frase. En las secuencias de la 8 queda el del ostinato, que vale para todos los compases. En la 8 y en el creador se cambia sin cortar lo que suena.
 - **En el menú de ritmos de las etapas 8 y 9 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 8, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **Pantalla completa**, para ver en grande. Al girar el celular se abre sola y al enderezarlo se cierra. En la Etapa 1, sus flechas avanzan paso por paso.
@@ -202,6 +214,7 @@ Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una ve
 | Etapa 8 | `#bombo-f5r3` (frase 5, ritmo 3) · `#bombo-seq=f5r3-f7r1` |
 | Etapa 8 con otro ostinato | `#semis-bombo-f5r3` · `#sil4-bombo-seq=f5r3-f7r1` |
 | Etapa 9 | `#tambor-b5r3` (bloque 5, ritmo 3) · `#tambor-seq=b5r3-b7r1` |
+| Etapa 10 | `#r205` (ritmo 5) · `#seq=213-213-214` |
 | Creador | `#crear-corcheas-1000200010002000` · con 2 compases, se agrega otro grupo de 16 |
 
 En el creador, cada número es un lugar del compás: `0` nada, `1` bombo, `2` tambor, `3` los dos. Adelante va el id del ostinato.
@@ -212,7 +225,7 @@ De ahí salen estas reglas:
 
 - **No cambiar ni reutilizar ids:** ni el número de un ritmo del catálogo, ni el id de un ostinato, ni los `id` de los pasos de la Etapa 1, ni el orden de las frases, finales, bloques o ritmos de las etapas 8 y 9.
 - **Se puede reordenar cómo se muestran** los ritmos de las etapas 2 a 6, porque el número del catálogo es distinto del «Ritmo 3 de 18» que ve el alumno.
-- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 en adelante.
+- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 al 200 para las etapas 2 a 6 y del 225 en adelante para la 10.
 - **La dirección de la app tampoco cambia:** no renombrar el repositorio ni `index.html`.
 
 ## 8. Marcas de aprendido: no se pueden perder
@@ -221,7 +234,7 @@ Se guardan en el navegador de cada alumno, en `localStorage`, con la clave `iman
 
 | Etapas | Cómo se guarda | Ejemplo |
 |---|---|---|
-| 2 a 6 | El número del ritmo | `44` |
+| 2 a 6 y 10 | El número del ritmo | `44` |
 | 7 | Ostinato y número | `"semis:44"` |
 | 8 | Frase y ritmo | `"bombo:f5r3"` |
 | 9 | Bloque y ritmo | `"tambor:b5r3"` |
@@ -253,8 +266,10 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Qué | Nombre en el código |
 |---|---|
 | Clases y frases de la Etapa 1 | `ETAPA1_CLASSES` |
-| Los 78 ritmos en corcheas | `RHYTHM_CATALOG` |
-| Las 9 etapas: nombre, color, ritmos y bloques | `STAGES` |
+| Los 78 ritmos en corcheas y los 24 de la Etapa 10 | `RHYTHM_CATALOG` |
+| Dónde abre y dónde cierra el hi-hat | `getRhythmPattern()` |
+| Grabación del hi-hat abierto | `OPEN_HIHAT_MP3` y `loadOpenHiHat()` |
+| Las 10 etapas: nombre, ritmos y bloques | `STAGES` |
 | Ostinatos | `OSTINATOS` (los 7 de la Etapa 7) y `ALL_OSTINATOS` (más corcheas: Etapa 8 y creador) |
 | Un pulso del platillo, con silencios y barras | `getCymbalPulse()` |
 | Etapa 8 | `KICK_PHRASES` y `KICK_ENDINGS` |
@@ -282,7 +297,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 
 ### Cómo se escribe un ritmo
 
-- **Catálogo (etapas 2 a 6):** compás de 4 tiempos en corcheas, con 8 lugares del 0 al 7: `1 y 2 y 3 y 4 y`. `k` es bombo y `s` es tambor. El platillo va en todos los lugares.
+- **Catálogo (etapas 2 a 6 y 10):** compás de 4 tiempos en corcheas, con 8 lugares del 0 al 7: `1 y 2 y 3 y 4 y`. `k` es bombo, `s` es tambor y `o`, solo en la 10, es donde el hi-hat abre. El platillo va en todos los lugares.
 
   ```js
   44: { k: [0,4], s: [2,3,6,7] }   // bombo en 1 y 3 · tambor en 2, 2-y, 4 y 4-y
@@ -321,6 +336,8 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 ### Sonido y tiempo
 
 - Los sonidos se fabrican por código al primer toque, con Web Audio. No hay archivos de audio.
+- **La única grabación es el hi-hat abierto:** un MP3 de menos de un segundo, adentro de `index.html`. Es de [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), de uso libre (CC0). Fabricado por código sonaba a campana; Imanol eligió este entre cuatro. Se corta justo en la corchea siguiente, a cualquier velocidad.
+- **Cada golpe arranca justo en una muestra de audio** (`playBuffer()` redondea el tiempo). Si cae entre dos, Chrome lo suaviza y algunos golpes de hi-hat y de ride salen apagados.
 - El tempo lo marca el reloj del audio, no el de la pantalla: cada 25 ms se programan los golpes de los próximos 160 ms (con menos, un celular lento atrasa los ritmos más cargados). Por eso es exacto aunque el celular esté lento. **No reemplazarlo por `setTimeout` por golpe.**
 - La pantalla sigue al audio con una cola (`visualQueue`) y `requestAnimationFrame`.
 - El audio se activa dentro de un toque del usuario, porque iPhone lo exige. Si el sistema lo corta (una llamada, el bloqueo), el botón vuelve a «Reproducir».
@@ -338,8 +355,8 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 - **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar.
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
-- **Etapas en el celular:** la palabra «Etapa» y los números, sin puntitos de color. En pantallas de menos de 360 px, solo los números. Desde 768 px, «Etapa 1» con su puntito, que se oculta entre 1024 y 1119 px. Desde 1260 px, también el nombre.
-- Con 9 etapas la fila del celular está llena: cada botón mide unos 30 px en un teléfono de 360. Una décima obliga a repensarla.
+- **Etapas en el celular:** solo los números. Desde 768 px, «Etapa 1». Desde 1260 px, también el nombre.
+- **Con 10 etapas la fila está llena,** en el celular y en la computadora: para la décima hubo que sacar la palabra «Etapa» en el celular y los puntitos de color. Una más obliga a repensarla.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
 
 ## 11. Recetas para los cambios más comunes
@@ -348,7 +365,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 **Cambiar un tip.** En el HTML, dentro de `#tips-list`.
 
-**Agregar un ritmo a las etapas 2 a 6.** Sumarlo a `RHYTHM_CATALOG` con un número nuevo, desde el 112, y poner ese número en la lista `rhythms` de su etapa. Entra solo en la Etapa 7. Ajustar los `blocks` de las etapas 5, 6 y 7, que tienen las cantidades escritas.
+**Agregar un ritmo a las etapas 2 a 6.** Sumarlo a `RHYTHM_CATALOG` con un número nuevo, desde el 112, y poner ese número en la lista `rhythms` de su etapa. Ese ritmo aparece también en la Etapa 7. Ajustar los `blocks` de las etapas 5, 6 y 7, que tienen las cantidades escritas.
 
 **Agregar un ostinato.** Una línea en `OSTINATOS` con un `id` nuevo en minúsculas, sin espacios ni guiones. Con eso ya aparece en la Etapa 7, en la 8 y en el creador. El pulso se escribe con 2 lugares (corcheas) o con 4 (semicorcheas).
 
@@ -379,7 +396,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 1.665 links, los tiempos, las pantallas principales y que cada hoja impresa salga en una sola página. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 1.690 links, los tiempos, las pantallas principales y que cada hoja impresa salga en una sola página. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -415,9 +432,9 @@ let p = await abrir(390, 664, '#c1');
 const datos = await p.evaluate(() => {
   const mal = [];
   const cantidad = STAGES.map(s => (s.rhythms || []).length).join();
-  if (cantidad !== '0,18,8,8,14,30,78,120,64') mal.push('cantidades ' + cantidad);
-  const catalogo = Object.values(RHYTHM_CATALOG).map(r => r.k + '|' + r.s);
-  if (new Set(catalogo).size !== 78) mal.push('repetidos en el catálogo');
+  if (cantidad !== '0,18,8,8,14,30,78,120,64,24') mal.push('cantidades ' + cantidad);
+  const catalogo = Object.values(RHYTHM_CATALOG).map(r => JSON.stringify([r.o, r.k, r.s]));
+  if (new Set(catalogo).size !== 102) mal.push('repetidos en el catálogo');
   const cortos = ['etapa8', 'etapa9'].flatMap(id => getStageConfig(id).rhythms);
   if (new Set(cortos.map(getShortBar)).size !== 184) mal.push('repetidos en las etapas 8 y 9');
   cortos.forEach(id => {
@@ -426,9 +443,9 @@ const datos = await p.evaluate(() => {
     if (id[0] === 'b' && compas[0] !== 'x') mal.push(id + ' no arranca con bombo');
   });
   const links = ['c1', 'c1-bombo', 'c1-final', 'c2-m1', 'c3-anterior', 'c4-kick2-4t', 'c5-comb3', 'c6-malabar',
-    'r44-ride-92bpm', 'seq=1-44-7', 'sil4-seq=1-44', 'bombo-seq=f5r3-f7r1', 'tambor-seq=b5r3-b7r1-160bpm',
+    'r44-ride-92bpm', 'seq=1-44-7', 'seq=213-206-210-224-92bpm', 'sil4-seq=1-44', 'bombo-seq=f5r3-f7r1', 'tambor-seq=b5r3-b7r1-160bpm',
     'crear-sil3-1200300010022021-ride-92bpm', 'crear-corcheas-1000200010002000-0000000000000000'];
-  STAGES.slice(1, 6).forEach(s => s.rhythms.forEach(r => links.push('r' + r)));
+  [...STAGES.slice(1, 6), STAGES[9]].forEach(s => s.rhythms.forEach(r => links.push('r' + r)));
   OSTINATOS.forEach(o => getStageConfig('etapa7').rhythms.forEach(r => links.push(o.id + '-r' + r)));
   cortos.forEach(id => links.push((id[0] === 'f' ? 'bombo-' : 'tambor-') + id));
   OSTINATOS.forEach(o => getStageConfig('etapa8').rhythms.forEach(id => links.push(o.id + '-bombo-' + id)));
@@ -446,6 +463,7 @@ revisar('datos', !datos.mal.length, datos.mal.slice(0, 5).join(' / '));
 const BOMBO = 0.36, TAMBOR = 0.22, PALILLOS = 0.06;
 for (const [link, bpm, lugares, bombo, tambor] of [
   ['#r44-160bpm', 160, 8, [0, 4], [2, 3, 6, 7]], ['#semis-r1', 70, 16, [0, 8], [4, 12]],
+  ['#r209-92bpm', 92, 8, [0, 3, 4, 5], [2, 6, 7]],
   ['#crear-y-1200300010022021-116bpm', 116, 16, [0, 4, 8, 15], [1, 4, 11, 12, 14]],
   ['#bombo-f5r3-116bpm', 116, 8, [0, 1, 6], [4]], ['#semis-bombo-f5r3', 70, 8, [0, 1, 6], [4]], ['#tambor-b8r7-160bpm', 160, 8, [0, 2, 5, 7], [1, 3, 4, 6]]
 ]) {
@@ -464,7 +482,7 @@ for (const [link, bpm, lugares, bombo, tambor] of [
 
 // 3. Pantallas: sin scroll horizontal y con Reproducir siempre a la vista
 for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [1024, 700], [1366, 625], [1920, 945]]) {
-  for (const link of ['#c1', '#c4-4t', '#r107', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
+  for (const link of ['#c1', '#c4-4t', '#r107', '#r209', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
     '#tambor-b8r8', '#tambor-seq=b8r8-b7r8',
     '#crear-semis-1200300010022021-3333333333333333']) {
     p = await abrir(ancho, alto, link);
@@ -478,7 +496,7 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [10
 }
 
 // 4. Hoja impresa: una sola página A4, con todos los golpes y sin nada afuera
-for (const [link, golpes] of [['#r44', 14], ['#seq=1-44-7', 0], ['#semis-r44', 22], ['#bombo-seq=f15r8-f7r6', 0], ['#tambor-b8r8', 0],
+for (const [link, golpes] of [['#r44', 14], ['#r209', 15], ['#seq=1-44-7', 0], ['#semis-r44', 22], ['#bombo-seq=f15r8-f7r6', 0], ['#tambor-b8r8', 0],
   ['#crear-corcheas-1002200110102002-1000201000102110', 0]]) {
   p = await abrir(1280, 720, link);
   const r = await p.evaluate(() => {
@@ -532,6 +550,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Tambor en una etapa propia, la 9 | No mezclar dos dificultades nuevas a la vez |
 | Dos compases a la vista en las secuencias de la 8 y la 9 | Son tan cortos que, si no, no da tiempo a leer el que viene |
 | La frase se elige con su dibujo, nunca por número suelto | Antes las secuencias tenían una fila de «Frase 1, Frase 2…» sin dibujo y con la mitad escondida: ni Imanol la encontró |
+| Open / close en una etapa propia, la 10 | Es una técnica aparte. Imanol no lo quiere en las demás etapas |
+| La Etapa 10 tiene 24 ritmos y no más | Alcanza: lo demás sale combinándolos en secuencias |
 | Creador de ritmos en vez de más opciones de tambor | En un compás de 2 tiempos hay 6.561 combinaciones sin golpes juntos: una lista nunca alcanza |
 | El creador usa compases de 4 tiempos | Para inventar un ritmo, lo natural es pensar en 4 |
 | Un compás impreso, siempre en un renglón | Partirlo en dos no se parece a lo que trabajan en clase |
