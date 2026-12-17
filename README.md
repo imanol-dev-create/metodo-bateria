@@ -1,0 +1,460 @@
+# Método de Batería · Imanol García
+
+App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo, escucha el ritmo y practica a su velocidad.
+
+- **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
+- **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
+- **Estado:** completa y en uso, con 9 etapas (diciembre de 2026).
+
+Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
+
+> **Para arrancar un chat nuevo, pegá esto:**
+> Leé completo el README de https://github.com/imanol-dev-create/metodo-bateria y trabajemos como dice ahí. Quiero hacer este cambio: …
+
+## Índice
+
+1. [Lo primero que hay que saber](#1-lo-primero-que-hay-que-saber)
+2. [Cómo trabajamos](#2-cómo-trabajamos)
+3. [Principios de la app](#3-principios-de-la-app)
+4. [Reglas musicales](#4-reglas-musicales)
+5. [Contenido: las 9 etapas](#5-contenido-las-9-etapas)
+6. [Qué hace la app](#6-qué-hace-la-app)
+7. [Links: no se pueden romper](#7-links-no-se-pueden-romper)
+8. [Marcas de aprendido: no se pueden perder](#8-marcas-de-aprendido-no-se-pueden-perder)
+9. [Cómo está hecho el código](#9-cómo-está-hecho-el-código)
+10. [Diseño](#10-diseño)
+11. [Recetas para los cambios más comunes](#11-recetas-para-los-cambios-más-comunes)
+12. [Qué revisar antes de publicar](#12-qué-revisar-antes-de-publicar)
+13. [Publicar](#13-publicar)
+14. [Decisiones tomadas y por qué](#14-decisiones-tomadas-y-por-qué)
+15. [Límites conocidos](#15-límites-conocidos)
+
+---
+
+## 1. Lo primero que hay que saber
+
+- **El dueño es Imanol García**, profesor de batería, de Argentina. Él decide todo lo musical y lo pedagógico.
+- **Hablarle en español rioplatense, con voseo:** cálido, breve y claro. Primero el resultado, después el detalle. Sin tecnicismos que no hagan falta.
+- **La usan alumnos reales.** Todo lo que se sube a `index.html` les llega a ellos en minutos.
+- **Trabajar solo en este repositorio.** Para subir cambios hace falta permiso de escritura acá, y en ningún otro lado. No tocar los demás proyectos de su cuenta de GitHub.
+- **Tres cosas no se rompen nunca:** los links ya compartidos (sección 7), las marcas de aprendido (sección 8) y lo que ya funciona.
+
+## 2. Cómo trabajamos
+
+1. **Explicar o dibujar la propuesta** y esperar el OK de Imanol. Si es contenido musical, mostrar un dibujo de los ritmos, no una lista de números.
+2. **Armarla en una copia de prueba:** copiar `index.html` como `prueba.html`, hacer ahí el cambio y subirla. Se ve en `https://imanol-dev-create.github.io/metodo-bateria/prueba.html`. La app de los alumnos no cambia. Lo único que comparten son las marcas de aprendido, si se abren en el mismo navegador.
+3. **Revisarla** (sección 12) y pasarle el link, con dos o tres cosas concretas para que pruebe.
+4. **Con su OK, pasarla a la app:** copiar `prueba.html` sobre `index.html`, volver a revisar y subir.
+5. **Abrir la app ya publicada** y confirmar que se ve el cambio.
+6. **Borrar `prueba.html`** del repositorio.
+7. **Actualizar esta nota** si cambió algo de lo que dice.
+
+Además:
+
+- Se sube directo a la rama `main`, sin ramas ni pull requests.
+- Los mensajes de los commits van en español y dicen qué cambió para el alumno.
+- Si una idea puede empeorar la app, decírselo con franqueza y proponer una alternativa.
+- Informar con honestidad: qué se probó, qué no se pudo probar y qué quedó pendiente.
+- **No escribirles ni avisarles nada a los alumnos.** Si hay que contarles una novedad, se prepara el texto y Imanol lo manda cuando quiera. En WhatsApp, el link va al final.
+
+## 3. Principios de la app
+
+- **Esencialista.** Cada botón y cada palabra tienen que ganarse su lugar. Ante la duda, se saca.
+- **Sin ruido visual.** El dibujo del ritmo es el protagonista.
+- **Sin complejidad innecesaria.** Ni en la pantalla ni en el código. No reescribir por gusto lo que ya funciona.
+- **Pensada primero para el celular**, porque ahí la usan los alumnos. También tiene que andar en tablet y computadora.
+- **Textos como los diría Imanol en clase:** cortos, concretos, cálidos, sin solemnidad.
+
+## 4. Reglas musicales
+
+- **Palabras:** tambor (no «redoblante» ni «caja»), bombo, hi-hat, ride, crash, chancha (tom de piso), palillo, pulso, ritmo, compás, ostinato.
+- **Sin golpes fantasma.** Todos los tambores suenan igual de fuerte.
+- **Sin puntillos.** Cuando un pulso está en semicorcheas, lo que no suena se escribe con silencios de semicorchea.
+- **Los pulsos en corcheas o negras quedan limpios.** El único silencio que llevan es el de corchea, cuando el pulso arranca vacío.
+- **La cuenta en semicorcheas es 1 2 3 4** dentro de cada pulso, con el número del pulso más grande arriba. En corcheas es 1 y 2 y.
+- **La línea vertical** une siempre el golpe de bombo o tambor con su lugar en la cuenta, aunque ahí el platillo no suene.
+- **En las etapas 8 y 9 el tambor del pulso 2 está siempre.** Es el ancla.
+- **En las etapas 8 y 9, bombo y tambor nunca caen juntos.** En la Etapa 5 sí pueden coincidir.
+- **En la Etapa 9 todos los ritmos arrancan con bombo.** Por eso el máximo es 3 tambores en el pulso 1 y 4 en el pulso 2.
+- **Sin ritmos repetidos:** ni entre las etapas 2 a 6, ni en la 8, ni en la 9.
+
+## 5. Contenido: las 9 etapas
+
+| Etapa | Nombre | Ritmos | Qué trabaja |
+|---|---|---|---|
+| 1 | Inicial | 6 clases | Los primeros movimientos, paso a paso |
+| 2 | Bombo en 1 y 3 | 18 | Corcheas, con bombo en el 1 y en el 3 |
+| 3 | Sin bombo en el 3 | 8 | Corcheas, con el 3 vacío |
+| 4 | Bombo en la y del 2 | 8 | Corcheas, con el bombo adelantado |
+| 5 | En negras | 14 | 7 con el tambor en negras y 7 con el bombo en negras |
+| 6 | Tambor variado | 30 | Corcheas, con el tambor en otros lugares |
+| 7 | Ostinatos | 78 × 7 | Los mismos 78 ritmos de las etapas 2 a 6, con 7 ostinatos de platillo |
+| 8 | Bombo en semis | 120 | Compases de 2 tiempos, con el bombo en semicorcheas |
+| 9 | Tambor en semis | 64 | Compases de 2 tiempos, con el tambor en semicorcheas |
+
+Una línea fina separa las etapas de base (1 a 6) de las avanzadas (7 a 9).
+
+### Etapa 1: las clases
+
+| Clase | Tema | Pasos |
+|---|---|---|
+| 1 | Primer ritmo | Chancha y tambor · Bombo y tambor · Ritmo + final |
+| 2 | Negras (1 - 2) | Momento 1 · Momento 2 · Completo |
+| 3 | Corcheas | Anterior · Momento 1 · Momento 2 · Completo |
+| 4 | Variaciones | Base · +1 tambor · +1 bombo (en 2 o en 4 tiempos) |
+| 5 | Combinaciones | Comb. 1 · Comb. 2 · Comb. 3 |
+| 6 | Bombo corrido («el tumbadito») | En 2 tiempos · En 4 tiempos |
+
+Cada clase tiene una frase de Imanol abajo del dibujo. Esas frases y los «Tips del profe» (botón Tips) salieron de sus ideas y los aprobó él: **no cambiarlos sin su OK**.
+
+### Etapa 7: los ostinatos
+
+Cada signo es un lugar del pulso: `x` suena, `-` es silencio escrito.
+
+| Nombre en la app | Pulso | Id |
+|---|---|---|
+| Negras | una por pulso | `negras` |
+| En la "y" | `-x` (corcheas) | `y` |
+| 4 semicorcheas | `xxxx` | `semis` |
+| Silencio en la 4ª | `xxx-` | `sil4` |
+| Silencio en la 3ª | `xx-x` | `sil3` |
+| Silencio en la 2ª | `x-xx` | `sil2` |
+| Solo las dos primeras | `xx--` | `dos` |
+
+### Etapa 8: 15 frases × 8 finales
+
+Salió de las hojas escritas por Imanol. El hi-hat va en corcheas. Cada ritmo es una **frase** de bombo (pulso 1) más un **final** (pulso 2, que empieza con el tambor). `x` es bombo, `T` es tambor y `-` es nada.
+
+- **Frases 1 a 15:** `x---` `-x--` `--x-` `---x` `xx--` `x-x-` `x--x` `-xx-` `-x-x` `--xx` `xxx-` `xx-x` `x-xx` `-xxx` `xxxx`
+- **Finales 1 a 8:** `T---` `Tx--` `T-x-` `T--x` `Txx-` `Tx-x` `T-xx` `Txxx`
+
+### Etapa 9: 8 bloques × 8 ritmos
+
+Trabaja la mano izquierda: el bombo queda fijo y el tambor se mueve, de más fácil a más difícil.
+
+| Bloque | Base de bombo | Qué cambia |
+|---|---|---|
+| 1 | `x---T---` | Se agregan 1 o 2 tambores |
+| 2 | `x---T---` | Más tambor: todas las figuras de 2, 3 y 4 golpes en un pulso |
+| 3 | `x--xT---` | Se agregan 1 o 2 tambores |
+| 4 | `x-x-T---` | Se agregan 1 o 2 tambores |
+| 5 | `x---T-x-` | Se agregan 1 o 2 tambores |
+| 6 | `x--xT-x-` | Se agregan 1 o 2 tambores |
+| 7 | Bases mezcladas | Más tambor, con el bombo en movimiento |
+| 8 | Todo junto | Más bombo y más tambor |
+
+## 6. Qué hace la app
+
+- **Reproducir:** 4 golpes de palillos como cuenta de entrada y después el ritmo en loop. El golpe que suena se ilumina.
+- **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116.
+- **Hi-Hat o Ride** en todo, salvo en la Clase 1.
+- **Tocar una columna** del dibujo hace sonar ese golpe suelto.
+- **Secuencia (etapas 2 a 9):** encadena de 2 a 4 compases. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
+- **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús.
+- **Compartir:** copia un link que abre exactamente lo que se está viendo.
+- **Selector de arriba:** el ostinato en la Etapa 7, la frase en la 8 y el bloque en la 9.
+- **Pantalla completa**, para ver en grande. Al girar el celular se abre sola y al enderezarlo se cierra. En la Etapa 1, sus flechas avanzan paso por paso.
+- **La pantalla no se apaga** mientras suena o está en pantalla completa.
+- **En iPhone suena aunque el teléfono esté en silencio.**
+- **Teclado:** barra espaciadora para reproducir o pausar, flechas para cambiar de ritmo y Esc para cerrar.
+- **No depende de ningún servicio externo:** ni tipografías, ni librerías, ni estadísticas.
+
+## 7. Links: no se pueden romper
+
+Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una vez tiene que seguir abriendo lo mismo.**
+
+| Qué abre | Ejemplo |
+|---|---|
+| Clase de la Etapa 1 | `#c5` |
+| Un paso de una clase | `#c5-comb3` · `#c1-final` · `#c4-kick2-4t` (`-4t` es en 4 tiempos) |
+| Ritmo de las etapas 2 a 6 | `#r44` |
+| Secuencia de las etapas 2 a 6 | `#seq=1-44-7` |
+| Etapa 7 | `#semis-r44` · `#sil4-seq=1-44` |
+| Etapa 8 | `#bombo-f5r3` (frase 5, ritmo 3) · `#bombo-seq=f5r3-f7r1` |
+| Etapa 9 | `#tambor-b5r3` (bloque 5, ritmo 3) · `#tambor-seq=b5r3-b7r1` |
+
+Al final pueden llevar el platillo y la velocidad, en ese orden: `#r44-ride-92bpm`. Si no dicen nada, es hi-hat a 70.
+
+De ahí salen estas reglas:
+
+- **No cambiar ni reutilizar ids:** ni el número de un ritmo del catálogo, ni el id de un ostinato, ni los `id` de los pasos de la Etapa 1, ni el orden de las frases, finales, bloques o ritmos de las etapas 8 y 9.
+- **Se puede reordenar cómo se muestran** los ritmos de las etapas 2 a 6, porque el número del catálogo es distinto del «Ritmo 3 de 18» que ve el alumno.
+- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 en adelante.
+- **La dirección de la app tampoco cambia:** no renombrar el repositorio ni `index.html`.
+
+## 8. Marcas de aprendido: no se pueden perder
+
+Se guardan en el navegador de cada alumno, en `localStorage`, con la clave `imanol_garcia_learned_rhythms_v1`. Es una lista que mezcla estos formatos:
+
+| Etapas | Cómo se guarda | Ejemplo |
+|---|---|---|
+| 2 a 6 | El número del ritmo | `44` |
+| 7 | Ostinato y número | `"semis:44"` |
+| 8 | Frase y ritmo | `"bombo:f5r3"` |
+| 9 | Bloque y ritmo | `"tambor:b5r3"` |
+
+No cambiar la clave ni los formatos. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
+
+## 9. Cómo está hecho el código
+
+### Archivos
+
+| Archivo | Para qué |
+|---|---|
+| `index.html` | Toda la app: HTML, estilos y código en un solo archivo |
+| `icono.png` | Ícono de la pestaña y de la pantalla de inicio |
+| `logo-cuadrado.png` | Logo de 600 × 600 para la vista previa de WhatsApp |
+| `README.md` | Esta nota |
+
+JavaScript simple, sin framework, sin instalación y sin paso de compilación. La única herramienta es Tailwind 3.4.17, y solo cuando se agregan clases nuevas (sección 11).
+
+### Orden de `index.html`
+
+1. Encabezado: título, vista previa de WhatsApp y el bloque `<style id="tailwind">`, que es generado y **no se edita a mano**.
+2. Un segundo `<style>` con los estilos propios.
+3. El HTML: encabezado con las etapas, navegación, partitura, controles y ventanas.
+4. El `<script>`, numerado por secciones: 1 dibujos, 2 Etapa 1, 3 catálogo y etapas, 4 estado, 5 sonido, 6 secuenciador, 7 pantalla, 8 secuencias, 9 ventanas y controles, 10 pantalla completa y links, 11 eventos.
+
+### Dónde está cada cosa
+
+| Qué | Nombre en el código |
+|---|---|
+| Clases y frases de la Etapa 1 | `ETAPA1_CLASSES` |
+| Los 78 ritmos en corcheas | `RHYTHM_CATALOG` |
+| Las 9 etapas: nombre, color, ritmos y bloques | `STAGES` |
+| Ostinatos | `OSTINATOS` |
+| Etapa 8 | `KICK_PHRASES` y `KICK_ENDINGS` |
+| Etapa 9 | `SNARE_BLOCKS` |
+| Tips del profe | En el HTML, `#tips-list` |
+| Estado de la app | `state` |
+| Ritmo que suena y ritmo que se ve | `getActivePattern()` y `getVisiblePattern()` |
+| Redibujar todo | `renderApp()` |
+| Dibujar la partitura | `renderSingleLineScore()` |
+| Qué silencios se escriben (etapas 8 y 9) | `getPulseRests()` |
+| Plicas y barras | `getBeamParts()` |
+| Selector de arriba (etapas 7 a 9) | `getStageSelector()` |
+| Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
+| Clave de cada marca | `learnedKey()` |
+| Sonidos | `preRenderDrumBuffers()` |
+| Secuenciador | `scheduler()` y `visualLoop()` |
+
+### Cómo se escribe un ritmo
+
+- **Catálogo (etapas 2 a 6):** compás de 4 tiempos en corcheas, con 8 lugares del 0 al 7: `1 y 2 y 3 y 4 y`. `k` es bombo y `s` es tambor. El platillo va en todos los lugares.
+
+  ```js
+  44: { k: [0,4], s: [2,3,6,7] }   // bombo en 1 y 3 · tambor en 2, 2-y, 4 y 4-y
+  ```
+
+- **Etapas 8 y 9:** compás de 2 tiempos en semicorcheas, escrito con 8 signos: los 4 primeros son el pulso 1 y los otros 4, el pulso 2. El hi-hat en corcheas lo agrega el código.
+
+  ```js
+  'x-TxT-x-'   // bombo en 1, 4 y 7 · tambor en 3 y 5
+  ```
+
+Las dos formas se convierten en una lista de **columnas** (`steps`), que es lo que se dibuja y lo que suena. Cada columna dice qué golpea (`cymbal`, `snare`, `kick`, `tom`, `crash`), qué número lleva (`label`, `pulse`) y qué silencios y barras dibuja (`rest`, `kickRest`, `beams`).
+
+### Cómo se acomoda la partitura
+
+Según el ritmo, `renderSingleLineScore()` le pone estas clases a `#score-line`:
+
+| Clase | Cuándo |
+|---|---|
+| `is-notated` | Etapas 7, 8 y 9: con pulso, barras y silencios escritos |
+| `is-dense` | 16 columnas: Etapa 7 en semicorcheas y secuencias de la 8 y la 9 |
+| `is-two-beats` | 8 columnas con pulso: un ritmo de la 8 o la 9 |
+| `is-tight` | Dos compases a la vista, en las secuencias de la 8 y la 9 |
+| `has-snare-runs` | Etapa 9: tambores seguidos, cada uno en su columna |
+
+El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en alguna pantalla, se ajusta ahí y no en cada ritmo.
+
+### Sonido y tiempo
+
+- Los sonidos se fabrican por código al primer toque, con Web Audio. No hay archivos de audio.
+- El tempo lo marca el reloj del audio, no el de la pantalla: cada 25 ms se programan los golpes de los próximos 100 ms. Por eso es exacto aunque el celular esté lento. **No reemplazarlo por `setTimeout` por golpe.**
+- La pantalla sigue al audio con una cola (`visualQueue`) y `requestAnimationFrame`.
+- El audio se activa dentro de un toque del usuario, porque iPhone lo exige. Si el sistema lo corta (una llamada, el bloqueo), el botón vuelve a «Reproducir».
+
+## 10. Diseño
+
+| Elemento | Color |
+|---|---|
+| Fondo | `#0b0e14`, con tarjetas `#131924` |
+| Hi-Hat y Ride | `#fbbf24` |
+| Crash | `#fde047` |
+| Tambor | `#38bdf8` |
+| Bombo | `#fb7185` |
+| Chancha | `#34d399` |
+
+- **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar.
+- Cada instrumento tiene su color y su dibujo, iguales en toda la app.
+- **Etapas en el celular:** la palabra «Etapa» y los números, sin puntitos de color. En pantallas de menos de 360 px, solo los números. Desde 768 px, «Etapa 1» con su puntito. Desde 1180 px, también el nombre.
+- Con 9 etapas la fila del celular está llena: cada botón mide unos 30 px en un teléfono de 360. Una décima obliga a repensarla.
+- Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
+
+## 11. Recetas para los cambios más comunes
+
+**Cambiar una frase de una clase.** En `ETAPA1_CLASSES`, el campo `phrase`. Lleva comillas tipográficas “ ”.
+
+**Cambiar un tip.** En el HTML, dentro de `#tips-list`.
+
+**Agregar un ritmo a las etapas 2 a 6.** Sumarlo a `RHYTHM_CATALOG` con un número nuevo, desde el 112, y poner ese número en la lista `rhythms` de su etapa. Entra solo en la Etapa 7. Ajustar los `blocks` de las etapas 5, 6 y 7, que tienen las cantidades escritas.
+
+**Agregar un ostinato.** Una línea en `OSTINATOS` con un `id` nuevo en minúsculas, sin espacios ni guiones. El pulso se escribe con 2 lugares (corcheas) o con 4 (semicorcheas).
+
+**Agregar un bloque a la Etapa 9.** Un objeto más al final de `SNARE_BLOCKS`, con **8 ritmos exactos** (la app cuenta de a 8) y cumpliendo las reglas de la sección 4. `base` es el dibujo del menú y `note` es el nombre, si no es una base de bombo.
+
+**Agregar una etapa.** Hay que tocar `STAGES`, los valores iniciales en `state` (`stageRhythmIdx` y `stageSequences`), los links en `currentLinkHash` y `parseHashRoute`, la marca en `learnedKey`, la letra del id en `parseGroupId` si usa compases de 2 tiempos, y el número de columnas de `#stage-tabs` en sus clases y en los estilos propios.
+
+**Usar una clase de Tailwind que no estaba.** Si no se regenera el bloque de estilos, la clase no hace nada:
+
+```bash
+npx tailwindcss@3.4.17 --content index.html --minify
+```
+
+Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si se trabaja en la copia de prueba, usar `--content prueba.html`.
+
+**Cambiar la imagen de WhatsApp.** Tiene que ser cuadrada, porque las apaisadas se ven pixeladas. Conviene subirla con un nombre nuevo y actualizar `og:image`, porque WhatsApp guarda la vieja un buen tiempo.
+
+## 12. Qué revisar antes de publicar
+
+- Los ritmos nuevos, uno por uno contra el original aprobado: dibujo **y** sonido.
+- Links viejos y nuevos, de ida y vuelta.
+- Marcas de aprendido que ya existían.
+- Pantallas de 320, 360, 390, 768, 1024, 1366 y 1920 px de ancho, más el celular acostado y la pantalla completa. Nada desborda y Reproducir queda a la vista.
+- Secuencias de 2, 3 y 4 compases.
+- Velocidades extremas: 40 y 160.
+- Que las etapas que no se tocaron se vean igual que antes.
+- Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
+
+El control automático de abajo cubre los datos, los 821 links, los tiempos y las pantallas principales. Si se agregan ritmos, actualizar las cantidades que revisa.
+
+<details>
+<summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
+
+```js
+// Uso:  npm i playwright && npx playwright install chromium && node revisar.mjs prueba.html
+import { chromium } from 'playwright';
+import { pathToFileURL } from 'url';
+const URL_APP = pathToFileURL(process.argv[2] || 'index.html').href;
+const navegador = await chromium.launch();
+const fallas = [];
+const revisar = (nombre, ok, detalle = '') => { if (!ok) fallas.push(nombre + ' ' + detalle); };
+
+async function abrir(ancho, alto, link) {
+  const contexto = await navegador.newContext({ viewport: { width: ancho, height: alto } });
+  await contexto.addInitScript(() => {          // anota cada golpe que se programa
+    window.golpes = [];
+    const original = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (t) {
+      if (this.buffer.length > 1) window.golpes.push({ t, dura: Number(this.buffer.duration.toFixed(3)) });
+      return original.apply(this, arguments);
+    };
+  });
+  const pagina = await contexto.newPage();
+  pagina.on('pageerror', e => fallas.push('error de JS en ' + link + ': ' + e.message));
+  await pagina.goto(URL_APP + link);
+  await pagina.waitForTimeout(100);
+  return pagina;
+}
+
+// 1. Datos: cantidades, sin repetidos, reglas de las etapas 8 y 9, y todos los links de ida y vuelta
+let p = await abrir(390, 664, '#c1');
+const datos = await p.evaluate(() => {
+  const mal = [];
+  const cantidad = STAGES.map(s => (s.rhythms || []).length).join();
+  if (cantidad !== '0,18,8,8,14,30,78,120,64') mal.push('cantidades ' + cantidad);
+  const catalogo = Object.values(RHYTHM_CATALOG).map(r => r.k + '|' + r.s);
+  if (new Set(catalogo).size !== 78) mal.push('repetidos en el catálogo');
+  const cortos = ['etapa8', 'etapa9'].flatMap(id => getStageConfig(id).rhythms);
+  if (new Set(cortos.map(getShortBar)).size !== 184) mal.push('repetidos en las etapas 8 y 9');
+  cortos.forEach(id => {
+    const compas = getShortBar(id);
+    if (!/^[xT-]{8}$/.test(compas) || compas[4] !== 'T') mal.push(id + ' sin tambor en el 2');
+    if (id[0] === 'b' && compas[0] !== 'x') mal.push(id + ' no arranca con bombo');
+  });
+  const links = ['c1', 'c1-bombo', 'c1-final', 'c2-m1', 'c3-anterior', 'c4-kick2-4t', 'c5-comb3', 'c6-malabar',
+    'r44-ride-92bpm', 'seq=1-44-7', 'sil4-seq=1-44', 'bombo-seq=f5r3-f7r1', 'tambor-seq=b5r3-b7r1-160bpm'];
+  STAGES.slice(1, 6).forEach(s => s.rhythms.forEach(r => links.push('r' + r)));
+  OSTINATOS.forEach(o => getStageConfig('etapa7').rhythms.forEach(r => links.push(o.id + '-r' + r)));
+  cortos.forEach(id => links.push((id[0] === 'f' ? 'bombo-' : 'tambor-') + id));
+  links.forEach(link => {
+    history.replaceState(null, '', '#' + link);
+    parseHashRoute();
+    if (currentLinkHash() !== link) mal.push('link ' + link + ' abre ' + currentLinkHash());
+  });
+  return { mal, links: links.length };
+});
+revisar('datos', !datos.mal.length, datos.mal.slice(0, 5).join(' / '));
+
+// 2. Tiempos: 4 golpes de cuenta y después cada golpe en su lugar exacto
+const BOMBO = 0.36, TAMBOR = 0.22, PALILLOS = 0.06;
+for (const [link, bpm, lugares, bombo, tambor] of [
+  ['#r44-160bpm', 160, 8, [0, 4], [2, 3, 6, 7]], ['#semis-r1', 70, 16, [0, 8], [4, 12]],
+  ['#bombo-f5r3-116bpm', 116, 8, [0, 1, 6], [4]], ['#tambor-b8r7-160bpm', 160, 8, [0, 2, 5, 7], [1, 3, 4, 6]]
+]) {
+  p = await abrir(390, 664, link);
+  const porPulso = link.startsWith('#r') ? 2 : 4;
+  await p.click('#btn-play');
+  await p.waitForTimeout(60000 / bpm * (4 + lugares / porPulso * 2) + 300);
+  const golpes = await p.evaluate(() => window.golpes);
+  const cuenta = golpes.filter(g => g.dura === PALILLOS);
+  const inicio = cuenta[0].t + 240 / bpm;
+  const enLugar = (dura, esperado) => golpes.filter(g => g.dura === dura).length >= esperado.length * 2
+    && golpes.filter(g => g.dura === dura).slice(0, esperado.length * 2).every((g, i) => Math.abs((g.t - inicio) * bpm * porPulso / 60
+      - (Math.floor(i / esperado.length) * lugares + esperado[i % esperado.length])) < 0.001);
+  revisar('tiempos ' + link, cuenta.length === 4 && enLugar(BOMBO, bombo) && enLugar(TAMBOR, tambor));
+}
+
+// 3. Pantallas: sin scroll horizontal y con Reproducir siempre a la vista
+for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [1024, 700], [1366, 625], [1920, 945]]) {
+  for (const link of ['#c1', '#c4-4t', '#r107', '#semis-r44', '#bombo-f15r8', '#tambor-b8r8', '#tambor-seq=b8r8-b7r8']) {
+    p = await abrir(ancho, alto, link);
+    const r = await p.evaluate(() => ({
+      ancho: document.documentElement.scrollWidth <= innerWidth,
+      boton: document.getElementById('btn-play').getBoundingClientRect().bottom <= innerHeight
+    }));
+    revisar('pantalla ' + ancho + 'x' + alto + ' ' + link, r.ancho && r.boton);
+    await p.context().close();
+  }
+}
+
+console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
+await navegador.close();
+```
+
+</details>
+
+## 13. Publicar
+
+- GitHub Pages publica solo lo que hay en `main`. Tarda uno o dos minutos.
+- El navegador de cada alumno puede guardar la versión anterior unos 10 minutos más. Para ver la nueva al instante, agregar algo a la dirección: `…/metodo-bateria/?v=2`.
+- Antes de avisar a los alumnos, esperar unos 15 minutos. Si alguien ve la versión vieja, que cierre la página y la vuelva a abrir.
+- **Para volver atrás:** `git revert` del último cambio y subir. El historial tiene cada paso por separado.
+- El repositorio es público: no subir datos de alumnos, claves ni nada personal.
+- En esta nota no escribir dos llaves seguidas ni llave con signo de porcentaje: GitHub Pages las interpreta y puede fallar la publicación.
+
+## 14. Decisiones tomadas y por qué
+
+Ya se conversaron. No volver atrás sin hablarlo con Imanol.
+
+| Decisión | Por qué |
+|---|---|
+| Un solo archivo, sin framework | Simple de mantener y rápido de abrir |
+| Estilos incluidos en el archivo | Antes dependía de un servidor externo: si fallaba, la app se veía rota |
+| Cuenta de entrada de 4 palillos | Da tiempo a agarrar los palillos y fija el pulso |
+| Velocidades 52, 70, 92 y 116, más − y + | Cuatro referencias claras y ajuste fino para el que lo necesita |
+| Logo cuadrado en WhatsApp | La captura de la app no gustó y el logo apaisado salía pixelado |
+| Silencios de semicorchea en vez de puntillos | Se lee exactamente dónde no se toca |
+| Etapa 7 separada por ostinato | El alumno elige uno y recorre los ritmos que ya conoce |
+| Etapas 8 y 9 en compases de 2 tiempos | Frases cortas, más fáciles de leer y de combinar |
+| Tambor en una etapa propia, la 9 | No mezclar dos dificultades nuevas a la vez |
+| Dos compases a la vista en las secuencias de la 8 y la 9 | Son tan cortos que, si no, no da tiempo a leer el que viene |
+| Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
+
+## 15. Límites conocidos
+
+- En iPhone muy chicos (375 × 553 útiles), algunos ritmos cargados quedan unos píxeles cortos y hay que deslizar apenas. En pantalla completa entran enteros.
+- El sonido con el iPhone en silencio se comprobó en un iPhone real antes de la Etapa 7. Lo posterior se revisó con el motor de Safari, pero sin un iPhone en la mano.
+- Las marcas de aprendido no pasan de un aparato a otro.
+- Hace falta internet para abrir la app.
