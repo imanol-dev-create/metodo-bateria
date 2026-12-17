@@ -77,7 +77,7 @@ Además:
 - **En las etapas 8 y 9 el tambor del pulso 2 está siempre.** Es el ancla.
 - **En las etapas 8 y 9, bombo y tambor nunca caen juntos.** En las etapas 5 y 10 sí pueden coincidir.
 - **En la Etapa 9 todos los ritmos arrancan con bombo.** Por eso el máximo es 3 tambores en el pulso 1 y 4 en el pulso 2.
-- **Sin ritmos repetidos:** ni entre las etapas 2 a 6, ni en la 8, ni en la 9, ni en la 10. La única excepción es el ritmo 13 de la Etapa 10, que es el base, sin aperturas.
+- **Sin ritmos repetidos:** ni entre las etapas 2 a 6, ni en la 8, ni en la 9, ni en la 10.
 - **Hi-hat abierto, solo en la Etapa 10:** abre en una corchea y cierra siempre en la siguiente. Se escribe con O (open) y C (close), como en la hoja de Imanol.
 
 ## 5. Contenido: las 10 etapas
@@ -151,7 +151,7 @@ Trabaja la mano izquierda: el bombo queda fijo y el tambor se mueve, de más fá
 Compases de 4 tiempos en corcheas, con el catálogo de siempre (ritmos 201 a 224). `o` son los lugares donde el hi-hat abre.
 
 - **Bloque 1 (ritmos 1 a 12):** la hoja «Secuencia para comenzar a usar hi-hat abierto», escrita por Imanol, en su orden. No cambiarla.
-- **Bloque 2 (ritmos 13 a 24):** más variaciones. El 13 va sin aperturas, para armar secuencias que abren recién en el último compás. El 23 es el ritmo disco: bombo en negras y el hi-hat abre en todas las «y».
+- **Bloque 2 (ritmos 13 a 24):** más variaciones. Todos abren y cierran: no va ninguno con el hi-hat siempre cerrado, porque esos ya están en las otras etapas. El 23 es el ritmo disco: bombo en negras y el hi-hat abre en todas las «y».
 - **En una secuencia, lo que abre al final de un compás cierra en el 1 del que sigue.** Si el que sigue arranca abierto, no hay C.
 - **Solo hi-hat:** en esta etapa no aparece el botón de Ride.
 - **El creador no tiene open / close.** Si se toca «Crear» desde acá, el ritmo pasa sin las aperturas.
@@ -214,7 +214,7 @@ Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una ve
 | Etapa 8 | `#bombo-f5r3` (frase 5, ritmo 3) · `#bombo-seq=f5r3-f7r1` |
 | Etapa 8 con otro ostinato | `#semis-bombo-f5r3` · `#sil4-bombo-seq=f5r3-f7r1` |
 | Etapa 9 | `#tambor-b5r3` (bloque 5, ritmo 3) · `#tambor-seq=b5r3-b7r1` |
-| Etapa 10 | `#r205` (ritmo 5) · `#seq=213-213-214` |
+| Etapa 10 | `#r205` (ritmo 5) · `#seq=201-205` |
 | Creador | `#crear-corcheas-1000200010002000` · con 2 compases, se agrega otro grupo de 16 |
 
 En el creador, cada número es un lugar del compás: `0` nada, `1` bombo, `2` tambor, `3` los dos. Adelante va el id del ostinato.
