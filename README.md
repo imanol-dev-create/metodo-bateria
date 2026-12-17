@@ -43,7 +43,7 @@ Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. 
 ## 2. Cómo trabajamos
 
 1. **Explicar o dibujar la propuesta** y esperar el OK de Imanol. Si es contenido musical, mostrar un dibujo de los ritmos, no una lista de números.
-2. **Armarla en una copia de prueba:** copiar `index.html` como `prueba.html`, hacer ahí el cambio y subirla. Se ve en `https://imanol-dev-create.github.io/metodo-bateria/prueba.html`. La app de los alumnos no cambia. Lo único que comparten son las marcas de aprendido, si se abren en el mismo navegador.
+2. **Armarla en una copia de prueba:** copiar `index.html` como `prueba.html`, hacer ahí el cambio y subirla. Se ve en `https://imanol-dev-create.github.io/metodo-bateria/prueba.html`. La app de los alumnos no cambia. Lo único que comparten son las marcas de aprendido, si se abren en el mismo navegador. Los links copiados desde ahí dejan de andar cuando se borra la copia: no mandárselos a los alumnos.
 3. **Revisarla** (sección 12) y pasarle el link, con dos o tres cosas concretas para que pruebe.
 4. **Con su OK, pasarla a la app:** copiar `prueba.html` sobre `index.html`, volver a revisar y subir.
 5. **Abrir la app ya publicada** y confirmar que se ve el cambio.
@@ -124,7 +124,7 @@ Cada signo es un lugar del pulso: `x` suena, `-` es silencio escrito.
 
 ### Etapa 8: 15 frases × 8 finales
 
-Salió de las hojas escritas por Imanol. El hi-hat va en corcheas. Cada ritmo es una **frase** de bombo (pulso 1) más un **final** (pulso 2, que empieza con el tambor). `x` es bombo, `T` es tambor y `-` es nada.
+Salió de las hojas escritas por Imanol. Arranca siempre con el hi-hat en corcheas, que es lo fundamental, y se puede elegir cualquiera de los 7 ostinatos de la Etapa 7. El ostinato cambia solo el platillo: los 120 ritmos son los mismos. Cada ritmo es una **frase** de bombo (pulso 1) más un **final** (pulso 2, que empieza con el tambor). `x` es bombo, `T` es tambor y `-` es nada.
 
 - **Frases 1 a 15:** `x---` `-x--` `--x-` `---x` `xx--` `x-x-` `x--x` `-xx-` `-x-x` `--xx` `xxx-` `xx-x` `x-xx` `-xxx` `xxxx`
 - **Finales 1 a 8:** `T---` `Tx--` `T-x-` `T--x` `Txx-` `Tx-x` `T-xx` `Txxx`
@@ -167,7 +167,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las 9 etapas a propósito:
 - **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
 - **Imprimir** (etapas 2 a 9 y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
-- **Selector de borde amarillo:** el ostinato en la Etapa 7, la frase en la 8 y el bloque en la 9.
+- **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 9, y dos en la 8: el ostinato y la frase. En las secuencias de la 8 queda el del ostinato, que vale para todos los compases. En la 8 y en el creador se cambia sin cortar lo que suena.
 - **En el menú de ritmos de las etapas 8 y 9 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 8, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **Pantalla completa**, para ver en grande. Al girar el celular se abre sola y al enderezarlo se cierra. En la Etapa 1, sus flechas avanzan paso por paso.
 - **La pantalla no se apaga** mientras suena o está en pantalla completa.
@@ -185,7 +185,7 @@ El botón está arriba a la izquierda del dibujo. En el celular es solo el ícon
 - **Dos compases van uno debajo del otro.** Solo van en el mismo renglón si así el dibujo queda un 30 % más grande. Con 3 o 4 compases, van de a dos por renglón si no pierden tamaño.
 - **El bombo nunca es más chico que el hi-hat ni que el tambor.** Dos bombos seguidos se enciman un poco, sin tapar el parche: si no, había que achicarlos a todos.
 - **Imprime lo que está en pantalla:** el ritmo solo o la secuencia entera, con hi-hat o ride.
-- **En el creador, con el ostinato en corcheas,** se escriben los silencios de bombo, como en la Etapa 8.
+- **Con el ostinato en corcheas** se escriben los silencios de bombo, en la Etapa 8 y en el creador. Con los otros, solo los del platillo.
 - **Si la app se abrió adentro de Instagram o Facebook,** no se puede imprimir: un cartelito pide abrir el link en Chrome o Safari.
 
 ## 7. Links: no se pueden romper
@@ -200,6 +200,7 @@ Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una ve
 | Secuencia de las etapas 2 a 6 | `#seq=1-44-7` |
 | Etapa 7 | `#semis-r44` · `#sil4-seq=1-44` |
 | Etapa 8 | `#bombo-f5r3` (frase 5, ritmo 3) · `#bombo-seq=f5r3-f7r1` |
+| Etapa 8 con otro ostinato | `#semis-bombo-f5r3` · `#sil4-bombo-seq=f5r3-f7r1` |
 | Etapa 9 | `#tambor-b5r3` (bloque 5, ritmo 3) · `#tambor-seq=b5r3-b7r1` |
 | Creador | `#crear-corcheas-1000200010002000` · con 2 compases, se agrega otro grupo de 16 |
 
@@ -225,7 +226,7 @@ Se guardan en el navegador de cada alumno, en `localStorage`, con la clave `iman
 | 8 | Frase y ritmo | `"bombo:f5r3"` |
 | 9 | Bloque y ritmo | `"tambor:b5r3"` |
 
-No cambiar la clave ni los formatos. El creador guarda aparte el último ritmo armado, con la clave `imanol_garcia_creador_v1`. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
+No cambiar la clave ni los formatos. En la Etapa 8 la marca es una por ritmo, sin importar el ostinato. El creador guarda aparte el último ritmo armado, con la clave `imanol_garcia_creador_v1`. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
 
 ## 9. Cómo está hecho el código
 
@@ -254,7 +255,8 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Clases y frases de la Etapa 1 | `ETAPA1_CLASSES` |
 | Los 78 ritmos en corcheas | `RHYTHM_CATALOG` |
 | Las 9 etapas: nombre, color, ritmos y bloques | `STAGES` |
-| Ostinatos | `OSTINATOS` |
+| Ostinatos | `OSTINATOS` (los 7 de la Etapa 7) y `ALL_OSTINATOS` (más corcheas: Etapa 8 y creador) |
+| Un pulso del platillo, con silencios y barras | `getCymbalPulse()` |
 | Etapa 8 | `KICK_PHRASES` y `KICK_ENDINGS` |
 | Etapa 9 | `SNARE_BLOCKS` |
 | Tips del profe | En el HTML, `#tips-list` |
@@ -264,7 +266,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Dibujar la partitura | `renderSingleLineScore()` |
 | Qué silencios se escriben (etapas 8 y 9) | `getPulseRests()` |
 | Plicas y barras | `getBeamParts()` |
-| Selector de arriba (etapas 7 a 9) | `getStageSelector()` |
+| Selector de arriba (etapas 7 a 9) | `getStageSelector()`, y `getOstinatoSelector()` para el segundo de la Etapa 8 |
 | Menú de ritmos | `openRhythmModal()` y `renderRhythmModalContent()` |
 | Cambiar frase o bloque desde ese menú | `changeMenuGroup()` |
 | Lista de frases o bloques | `openGroupModal()` |
@@ -286,7 +288,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
   44: { k: [0,4], s: [2,3,6,7] }   // bombo en 1 y 3 · tambor en 2, 2-y, 4 y 4-y
   ```
 
-- **Etapas 8 y 9:** compás de 2 tiempos en semicorcheas, escrito con 8 signos: los 4 primeros son el pulso 1 y los otros 4, el pulso 2. El hi-hat en corcheas lo agrega el código.
+- **Etapas 8 y 9:** compás de 2 tiempos en semicorcheas, escrito con 8 signos: los 4 primeros son el pulso 1 y los otros 4, el pulso 2. El platillo lo agrega el código: en corcheas o, en la 8, con el ostinato elegido.
 
   ```js
   'x-TxT-x-'   // bombo en 1, 4 y 7 · tambor en 3 y 5
@@ -348,7 +350,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 **Agregar un ritmo a las etapas 2 a 6.** Sumarlo a `RHYTHM_CATALOG` con un número nuevo, desde el 112, y poner ese número en la lista `rhythms` de su etapa. Entra solo en la Etapa 7. Ajustar los `blocks` de las etapas 5, 6 y 7, que tienen las cantidades escritas.
 
-**Agregar un ostinato.** Una línea en `OSTINATOS` con un `id` nuevo en minúsculas, sin espacios ni guiones. El pulso se escribe con 2 lugares (corcheas) o con 4 (semicorcheas).
+**Agregar un ostinato.** Una línea en `OSTINATOS` con un `id` nuevo en minúsculas, sin espacios ni guiones. Con eso ya aparece en la Etapa 7, en la 8 y en el creador. El pulso se escribe con 2 lugares (corcheas) o con 4 (semicorcheas).
 
 **Agregar un bloque a la Etapa 9.** Un objeto más al final de `SNARE_BLOCKS`, con **8 ritmos exactos** (la app cuenta de a 8) y cumpliendo las reglas de la sección 4. `base` es el dibujo del menú y `note` es el nombre, si no es una base de bombo.
 
@@ -377,7 +379,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 823 links, los tiempos, las pantallas principales y que cada hoja impresa salga en una sola página. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 1.665 links, los tiempos, las pantallas principales y que cada hoja impresa salga en una sola página. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -429,6 +431,8 @@ const datos = await p.evaluate(() => {
   STAGES.slice(1, 6).forEach(s => s.rhythms.forEach(r => links.push('r' + r)));
   OSTINATOS.forEach(o => getStageConfig('etapa7').rhythms.forEach(r => links.push(o.id + '-r' + r)));
   cortos.forEach(id => links.push((id[0] === 'f' ? 'bombo-' : 'tambor-') + id));
+  OSTINATOS.forEach(o => getStageConfig('etapa8').rhythms.forEach(id => links.push(o.id + '-bombo-' + id)));
+  links.push('sil4-bombo-seq=f5r3-f7r1-ride-92bpm', 'bombo-f5r3');   // sin ostinato adelante, vuelve a corcheas
   links.forEach(link => {
     history.replaceState(null, '', '#' + link);
     parseHashRoute();
@@ -443,7 +447,7 @@ const BOMBO = 0.36, TAMBOR = 0.22, PALILLOS = 0.06;
 for (const [link, bpm, lugares, bombo, tambor] of [
   ['#r44-160bpm', 160, 8, [0, 4], [2, 3, 6, 7]], ['#semis-r1', 70, 16, [0, 8], [4, 12]],
   ['#crear-y-1200300010022021-116bpm', 116, 16, [0, 4, 8, 15], [1, 4, 11, 12, 14]],
-  ['#bombo-f5r3-116bpm', 116, 8, [0, 1, 6], [4]], ['#tambor-b8r7-160bpm', 160, 8, [0, 2, 5, 7], [1, 3, 4, 6]]
+  ['#bombo-f5r3-116bpm', 116, 8, [0, 1, 6], [4]], ['#semis-bombo-f5r3', 70, 8, [0, 1, 6], [4]], ['#tambor-b8r7-160bpm', 160, 8, [0, 2, 5, 7], [1, 3, 4, 6]]
 ]) {
   p = await abrir(390, 664, link);
   const porPulso = link.startsWith('#r') ? 2 : 4;
@@ -460,7 +464,8 @@ for (const [link, bpm, lugares, bombo, tambor] of [
 
 // 3. Pantallas: sin scroll horizontal y con Reproducir siempre a la vista
 for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [1024, 700], [1366, 625], [1920, 945]]) {
-  for (const link of ['#c1', '#c4-4t', '#r107', '#semis-r44', '#bombo-f15r8', '#tambor-b8r8', '#tambor-seq=b8r8-b7r8',
+  for (const link of ['#c1', '#c4-4t', '#r107', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
+    '#tambor-b8r8', '#tambor-seq=b8r8-b7r8',
     '#crear-semis-1200300010022021-3333333333333333']) {
     p = await abrir(ancho, alto, link);
     const r = await p.evaluate(() => ({
@@ -521,6 +526,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Logo cuadrado en WhatsApp | La captura de la app no gustó y el logo apaisado salía pixelado |
 | Silencios de semicorchea en vez de puntillos | Se lee exactamente dónde no se toca |
 | Etapa 7 separada por ostinato | El alumno elige uno y recorre los ritmos que ya conoce |
+| Ostinatos también en la Etapa 8, pero no en la 9 | El bombo en semicorcheas con distintos ostinatos se usa mucho. El tambor en semicorcheas, no tanto |
+| En la Etapa 8, silencios de bombo solo con el ostinato en corcheas | Escribir los del platillo y los del bombo juntos llena de signos |
 | Etapas 8 y 9 en compases de 2 tiempos | Frases cortas, más fáciles de leer y de combinar |
 | Tambor en una etapa propia, la 9 | No mezclar dos dificultades nuevas a la vez |
 | Dos compases a la vista en las secuencias de la 8 y la 9 | Son tan cortos que, si no, no da tiempo a leer el que viene |

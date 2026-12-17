@@ -230,10 +230,50 @@
     @media (max-width: 639px) and (max-height: 600px), (max-width: 767px) and (max-height: 480px) {
       #nav-rhythms.has-selector { display: grid; grid-template-columns: 1fr 1fr; }
       .has-selector #bar-r-single, .has-selector #bar-r-seq { grid-column: 1 / -1; }
-      .has-selector #selector-mini { display: none; }
-      .has-selector #selector-label { font-size: 12px; white-space: normal; }
+      .has-selector .selector-mini { display: none; }
+      .has-selector .selector-label { font-size: 12px; white-space: normal; }
       .has-selector #btn-r-single, .has-selector #btn-r-seq { padding: 2px; font-size: 11px; line-height: 1.15; }
       .is-notated { --beam-h: 14px; --pulse-size: 17px; }
+    }
+
+    /* Etapa 8: ostinato y frase van juntos, en la misma fila */
+    .has-two-selectors #btn-ostinato .selector-mini { display: none; }
+    .has-two-selectors .selector-mini { width: 76px; }
+    .has-two-selectors .selector-title { white-space: nowrap; }
+    @media (max-width: 767px) {
+      #nav-rhythms.has-two-selectors { display: grid; grid-template-columns: 1fr 1fr; }
+      .has-two-selectors > * { min-width: 0; }
+      .has-two-selectors #switch-single-seq, .has-two-selectors #bar-r-single { grid-column: 1 / -1; }
+      #btn-ostinato, .has-two-selectors #btn-selector { padding-left: 10px; padding-right: 7px; gap: 4px; }
+      .has-two-selectors .selector-label { font-size: 13px; white-space: normal; }
+      .has-two-selectors .selector-mini { width: clamp(42px, calc(33vw - 76px), 76px); }
+    }
+    @media (max-width: 379px) { .has-two-selectors .selector-label { font-size: 12px; } }
+    @media (max-width: 359px) { .has-two-selectors #btn-selector .selector-mini { display: none; } }
+    /* Pantallas bajas: los dos y "1 Ritmo / Secuencia" en una sola fila */
+    @media (max-width: 639px) and (max-height: 600px), (max-width: 767px) and (max-height: 480px) {
+      #nav-rhythms.has-two-selectors { grid-template-columns: 1.28fr 0.68fr 1.04fr; gap: 6px; }
+      .has-two-selectors #switch-single-seq { grid-column: auto; }
+      .has-two-selectors #btn-selector .selector-mini, .has-two-selectors #btn-selector .selector-title { display: none; }
+      .has-two-selectors #btn-ostinato, .has-two-selectors #btn-selector { padding-left: 8px; padding-right: 3px; gap: 0; }
+      .has-two-selectors .selector-label { font-size: 11px; }
+      .has-two-selectors #switch-single-seq button { font-size: clamp(9px, 2.75vw, 10px); padding: 2px 0; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .has-two-selectors #btn-ostinato, .has-two-selectors #btn-selector { flex: 1 0 40%; width: auto; }
+    }
+    @media (min-width: 1024px) {
+      .has-two-selectors #btn-ostinato { width: 190px; }
+      .has-two-selectors #btn-selector { width: 190px; }
+      .has-two-selectors #btn-ostinato, .has-two-selectors #btn-selector { padding-left: 12px; padding-right: 8px; gap: 4px; }
+      .has-two-selectors #btn-selector .selector-mini { width: 60px; }
+      .has-two-selectors #switch-single-seq { width: 196px; }
+    }
+    @media (min-width: 1260px) {
+      .has-two-selectors #btn-ostinato { width: 284px; }
+      .has-two-selectors #btn-selector { width: 220px; }
+      .has-two-selectors #btn-selector .selector-mini { width: 84px; }
+      .has-two-selectors #btn-ostinato .selector-mini { display: flex; width: 84px; }
     }
 
     @media (max-width: 639px) and (max-height: 660px) {
@@ -288,7 +328,7 @@
     }
     .tap-cell:active .tap-dot { opacity: 1; transform: scale(1.4); }
     .is-creator #btn-selector { grid-column: 1 / -1; }
-    .is-creator #nav-rhythms #selector-mini { display: flex; }
+    .is-creator #nav-rhythms .selector-mini { display: flex; }
     @media (max-width: 639px) { .is-creator #fs-title { display: none; } }   /* parado, primero los botones */
     @media (max-width: 639px) { #fs-seq-pills .bar-word { display: none; } }
     @media (max-width: 359px) { .bar-word { display: none; } }
@@ -304,7 +344,14 @@
     .conn-notated.conn-open { top: 0; }
 
     @media (min-width: 640px) { #fs-heading.has-selector { display: flex; align-items: center; gap: 12px; } }
-    #btn-fs-selector::after { content: ""; position: absolute; inset: -8px; } /* más fácil de tocar */
+    @media (max-width: 639px) {
+      .is-fullscreen #fs-heading.has-selector ~ #fs-seq-pills > span { padding: 3px 5px; }
+      #fs-heading.has-two-selectors { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+      #fs-heading.has-two-selectors #fs-title { width: 100%; margin-bottom: -5px; }
+      #fs-heading.has-two-selectors button { white-space: nowrap; }
+    }
+    #btn-fs-ostinato::after, #btn-fs-selector::after { content: ""; position: absolute; inset: -8px; } /* más fácil de tocar */
+    .has-two-selectors #btn-fs-ostinato::after, .has-two-selectors #btn-fs-selector::after { inset: -4px -8px; }
 
     /* Dibujo chico de cada ostinato en el menú */
     .slots-mini { display: flex; width: 92px; flex: none; color: var(--cymbal); }
@@ -313,8 +360,8 @@
     /* Compás entero (Etapa 9): cada dibujo se ajusta a su lugar y los dos pulsos van separados */
     .slots-mini.is-full-bar { width: auto; flex: 0 1 168px; min-width: 0; }
     .is-ending .slots-mini.is-full-bar { flex-basis: 290px; }
-    #selector-mini.is-full-bar, #menu-group-mini.is-full-bar { flex: none; width: 160px; }
-    #selector-mini:empty, #menu-group-mini:empty { display: none; }
+    .selector-mini.is-full-bar, #menu-group-mini.is-full-bar { flex: none; width: 160px; }
+    .selector-mini:empty, #menu-group-mini:empty { display: none; }
     @media (max-width: 359px) {
       #menu-group-mini.is-full-bar { width: 116px; }
       .is-ending { gap: 6px; padding-left: 8px; padding-right: 8px; }
@@ -697,14 +744,26 @@
 
     <!-- Etapas 2–9 Nav: selector de ostinato (7), de frase (8) o de bloque (9) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
     <div id="nav-rhythms" class="hidden flex-col md:flex-row gap-2">
+      <!-- Solo en la Etapa 8, que también elige ostinato -->
+      <button id="btn-ostinato" type="button" class="hidden items-center justify-between gap-2 md:w-full lg:w-[300px] shrink-0 px-3.5 py-0.5 min-h-[40px] rounded-2xl bg-[#131924] border border-yellow-400/45 hover:border-yellow-400/80 text-left transition-all active:scale-[0.99]">
+        <span class="min-w-0">
+          <span class="selector-title block text-[10px] font-bold text-slate-400 leading-tight"></span>
+          <span class="selector-label block text-sm lg:text-[13px] font-black text-white leading-tight truncate"></span>
+        </span>
+        <span class="flex items-center gap-1.5 shrink-0">
+          <span class="selector-mini slots-mini"></span>
+          <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+
       <!-- Etapa 7: ostinato elegido. Etapa 8: frase de bombo. Etapa 9: bloque -->
       <button id="btn-selector" type="button" class="hidden items-center justify-between gap-2 md:w-full lg:w-[300px] shrink-0 px-3.5 py-0.5 min-h-[40px] rounded-2xl bg-[#131924] border border-yellow-400/45 hover:border-yellow-400/80 text-left transition-all active:scale-[0.99]">
         <span class="min-w-0">
-          <span id="selector-title" class="block text-[10px] font-bold text-slate-400 leading-tight"></span>
-          <span id="selector-label" class="block text-sm lg:text-[13px] font-black text-white leading-tight truncate"></span>
+          <span class="selector-title block text-[10px] font-bold text-slate-400 leading-tight"></span>
+          <span class="selector-label block text-sm lg:text-[13px] font-black text-white leading-tight truncate"></span>
         </span>
         <span class="flex items-center gap-1.5 shrink-0">
-          <span id="selector-mini" class="slots-mini"></span>
+          <span class="selector-mini slots-mini"></span>
           <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </span>
       </button>
@@ -782,6 +841,7 @@
           <div id="fs-heading" class="min-w-0">
             <p id="fs-title" class="text-sm sm:text-lg font-black text-white truncate leading-tight"></p>
             <p id="fs-sub" class="text-[11px] sm:text-xs font-semibold text-slate-400 leading-tight"></p>
+            <button id="btn-fs-ostinato" type="button" class="hidden relative text-[11px] sm:text-xs font-bold text-yellow-400 leading-tight text-left sm:h-9 sm:px-3 sm:rounded-xl sm:bg-[#131924] sm:border sm:border-yellow-400/45"></button>
             <button id="btn-fs-selector" type="button" class="hidden relative text-[11px] sm:text-xs font-bold text-yellow-400 leading-tight text-left sm:h-9 sm:px-3 sm:rounded-xl sm:bg-[#131924] sm:border sm:border-yellow-400/45"></button>
           </div>
           <div id="fs-seq-pills" class="hidden items-center gap-1.5"></div>
@@ -1780,18 +1840,19 @@
     }
 
     function getShortBarPattern(rId) {
-      const beams = getBeamParts('x x ');
+      const ostinato = parseGroupId(rId).letter === 'f' ? getKickOstinato() : ALL_OSTINATOS[0];
+      const cymbals = getCymbalPulse(ostinato);
       const steps = splitPulses(getShortBar(rId)).flatMap((pulse, beat) => {
-        const rests = getPulseRests(pulse);
+        // Con otros ostinatos se escriben solo los silencios del platillo, para no llenar de signos
+        const rests = ostinato === ALL_OSTINATOS[0] ? getPulseRests(pulse) : [];
         return [...pulse].map((c, i) => ({
           label: String(i + 1),
           pulse: i === 0 ? beat + 1 : 0,
-          cymbal: i % 2 === 0,
+          ...cymbals[i],
           snare: c === 'T',
           kick: c === 'x',
           kickRest: rests[i],
-          isStrong: c !== '-',
-          beams: beams[i]
+          isStrong: c !== '-'
         }));
       });
       return {
@@ -1808,25 +1869,40 @@
       return OSTINATOS.find(o => o.id === id) || OSTINATOS[0];
     }
 
+    // La Etapa 8 y el creador suman el de corcheas, que es con el que arrancan
+    const ALL_OSTINATOS = [{ id: 'corcheas', label: 'Corcheas', hits: 'x x ' }, ...OSTINATOS];
+
+    function getKickOstinato() {
+      return ALL_OSTINATOS.find(o => o.id === state.kickOstinato);
+    }
+
+    // Un pulso del platillo en 4 lugares: golpes, silencios y barras
+    function getCymbalPulse({ hits }) {
+      const isEighths = hits.length === 2;
+      const places = isEighths ? `${hits[0]} ${hits[1]} ` : hits;
+      const beams = getBeamParts(places);
+      return [...places].map((c, i) => ({
+        cymbal: c === 'x',
+        rest: c === '-' ? (isEighths ? 'c' : 's') : '',
+        beams: beams[i]
+      }));
+    }
+
     /**
      * CREADOR DE RITMOS: fuera de las 9 etapas. 1 o 2 compases de 4 tiempos, con 16 lugares cada uno.
      * Cada lugar: 0 nada · 1 bombo · 2 tambor · 3 los dos. Así va también en el link: no cambiarlo.
      */
     const CREATOR = { id: 'crear', label: 'Tu ritmo' };
-    const CREATOR_OSTINATOS = [{ id: 'corcheas', label: 'Corcheas', hits: 'x x ' }, ...OSTINATOS];
     const CREATOR_BASE = 'corcheas-1000200010002000';
     const EMPTY_BAR = '0'.repeat(16);
 
     function getCreatorOstinato() {
-      return CREATOR_OSTINATOS.find(o => o.id === state.creator.ostinato);
+      return ALL_OSTINATOS.find(o => o.id === state.creator.ostinato);
     }
 
     function getCreatorPattern(barIdx) {
       const { bars } = state.creator;
-      const { hits } = getCreatorOstinato();
-      const isEighths = hits.length === 2;
-      const places = isEighths ? `${hits[0]} ${hits[1]} ` : hits;   // siempre 4 lugares por pulso
-      const beams = getBeamParts(places);
+      const cymbals = getCymbalPulse(getCreatorOstinato());
       return {
         subdivision: 'sixteenth',
         perBeat: 4,
@@ -1838,12 +1914,10 @@
         steps: [...(bars[barIdx] || bars[0])].map((c, i) => ({
           label: String(i % 4 + 1),
           pulse: i % 4 === 0 ? i / 4 + 1 : 0,
-          cymbal: places[i % 4] === 'x',
-          rest: places[i % 4] === '-' ? (isEighths ? 'c' : 's') : '',
+          ...cymbals[i % 4],
           snare: c === '2' || c === '3',
           kick: c === '1' || c === '3',
-          isStrong: c !== '0',
-          beams: beams[i % 4]
+          isStrong: c !== '0'
         }))
       };
     }
@@ -1855,7 +1929,7 @@
 
     function parseCreatorCode(code) {
       const match = String(code).match(/^([a-z0-9]+)-([0-3]{16})(?:-([0-3]{16}))?$/);
-      if (!match || !CREATOR_OSTINATOS.some(o => o.id === match[1])) return null;
+      if (!match || !ALL_OSTINATOS.some(o => o.id === match[1])) return null;
       return { ostinato: match[1], bars: [match[2], match[3]].filter(Boolean) };
     }
 
@@ -1869,7 +1943,7 @@
         // Compases de 2 tiempos: se juntan de a dos. Uno solo se repite; si sobra lugar, queda vacío
         const halves = ids.map(id => getShortBar(id).replace(/./g, c => ({ x: 1, T: 2 }[c] || 0)));
         const all = isSingle ? halves[0].repeat(2) : halves.join('');
-        return ['corcheas', ...all.padEnd(Math.ceil(all.length / 16) * 16, '0').match(/.{16}/g)].join('-');
+        return [state.stage === 'etapa8' ? state.kickOstinato : 'corcheas', ...all.padEnd(Math.ceil(all.length / 16) * 16, '0').match(/.{16}/g)].join('-');
       }
       // Compases de 4 tiempos en corcheas. De una secuencia larga, los dos que se están viendo
       const first = isSingle ? 0 : state.seqActiveMeasure - (state.seqActiveMeasure % 2);
@@ -2029,6 +2103,7 @@
       },
       ostinato: 'negras',     // Etapa 7
       ostinatoChosen: false,
+      kickOstinato: 'corcheas',   // Etapa 8
       creator: { ostinato: 'corcheas', bars: ['1000200010002000'], from: '', cleared: null },
       seqActiveMeasure: 0,
       seqEditingSlot: null,
@@ -2589,8 +2664,7 @@
     const elNavRhythmLabel = document.getElementById('nav-rhythm-label');
     const elNavRhythmSub = document.getElementById('nav-rhythm-sub');
     const elBtnSelector = document.getElementById('btn-selector');
-    const elSelectorLabel = document.getElementById('selector-label');
-    const elSelectorMini = document.getElementById('selector-mini');
+    const elBtnOstinato = document.getElementById('btn-ostinato');
     const elBtnPrevRhythm = document.getElementById('btn-prev-rhythm');
     const elBtnNextRhythm = document.getElementById('btn-next-rhythm');
     const elBtnToggleLearned = document.getElementById('btn-toggle-learned');
@@ -2700,15 +2774,12 @@
         elHalvesHeader.classList.remove('grid');
 
         const selector = getStageSelector();
-        elNavRhythms.classList.toggle('has-selector', !!selector);
-        elBtnSelector.classList.toggle('hidden', !selector);
-        elBtnSelector.classList.toggle('flex', !!selector);
-        if (selector) {
-          document.getElementById('selector-title').textContent = selector.title;
-          elSelectorLabel.textContent = selector.label;
-          elSelectorMini.innerHTML = selector.mini;
-          elSelectorMini.classList.toggle('is-full-bar', state.stage === 'etapa9');
-        }
+        const ostinatoSelector = getOstinatoSelector();
+        elNavRhythms.classList.toggle('has-selector', !!(selector || ostinatoSelector));
+        elNavRhythms.classList.toggle('has-two-selectors', !!(selector && ostinatoSelector));
+        fillSelector(elBtnSelector, selector);
+        fillSelector(elBtnOstinato, ostinatoSelector);
+        elBtnSelector.querySelector('.selector-mini').classList.toggle('is-full-bar', state.stage === 'etapa9');
 
         const isSingle = !isCreator && state.rhythmMode === 'single';
         elBtnRSingle.className = isSingle
@@ -2903,7 +2974,7 @@
               ${step.cymbal
                 ? `<div class="inst-wrap inst-cymbal w-full" data-inst="${idx}">${cymbalSVG}</div>`
                 : step.rest
-                  ? `<div class="rest-wrap">${isDense && step.rest !== 'c' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
+                  ? `<div class="rest-wrap">${hasPulse && step.rest !== 'c' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
                   : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
@@ -3223,16 +3294,19 @@
      * 9. MODALS, LEARNED PROGRESS & CONTROLS UI
      * =========================================================================
      */
-    // Botón de arriba en las etapas avanzadas: qué dice y qué menú abre
+    // Botones de arriba en las etapas avanzadas: qué dice cada uno y qué menú abre
+    function describeOstinato(o) {
+      return { title: 'Ostinato', label: o.label, mini: getOstinatoMiniHTML(o), open: openOstinatoModal };
+    }
+
+    // La Etapa 8 tiene dos: el ostinato y la frase
+    function getOstinatoSelector() {
+      return state.stage === 'etapa8' ? describeOstinato(getKickOstinato()) : null;
+    }
+
     function getStageSelector() {
-      if (state.stage === 'crear') {
-        const o = getCreatorOstinato();
-        return { title: 'Ostinato', label: o.label, mini: getOstinatoMiniHTML(o), open: openOstinatoModal };
-      }
-      if (state.stage === 'etapa7') {
-        const o = getOstinato();
-        return { title: 'Ostinato', label: o.label, mini: getOstinatoMiniHTML(o), open: openOstinatoModal };
-      }
+      if (state.stage === 'crear') return describeOstinato(getCreatorOstinato());
+      if (state.stage === 'etapa7') return describeOstinato(getOstinato());
       // En las secuencias cada compás puede ser de una frase distinta: se elige en cada compás
       const st = getStageConfig(state.stage);
       if (st.group && state.rhythmMode === 'single') {
@@ -3240,6 +3314,15 @@
         return { title: block.title, label: block.label, mini: getMiniHTML(block.shape, st.id === 'etapa8'), open: changeGroup };
       }
       return null;
+    }
+
+    function fillSelector(btn, selector) {
+      btn.classList.toggle('hidden', !selector);
+      btn.classList.toggle('flex', !!selector);
+      if (!selector) return;
+      btn.querySelector('.selector-title').textContent = selector.title;
+      btn.querySelector('.selector-label').textContent = selector.label;
+      btn.querySelector('.selector-mini').innerHTML = selector.mini;
     }
 
     function changeGroup() {
@@ -3313,12 +3396,15 @@
     }
 
     function openOstinatoModal() {
-      const isCreator = state.stage === 'crear';
+      // En la Etapa 7 cada ostinato lleva su cuenta de aprendidos
+      const isStage7 = state.stage === 'etapa7';
+      const current = isStage7 ? (state.ostinatoChosen ? getOstinato() : null)
+        : state.stage === 'crear' ? getCreatorOstinato() : getKickOstinato();
       const total = getStageConfig('etapa7').rhythms.length;
       const list = document.getElementById('ostinatos-list');
       list.innerHTML = '';
-      (isCreator ? CREATOR_OSTINATOS : OSTINATOS).forEach(o => {
-        const isCurrent = isCreator ? o === getCreatorOstinato() : state.ostinatoChosen && o.id === state.ostinato;
+      (isStage7 ? OSTINATOS : ALL_OSTINATOS).forEach(o => {
+        const isCurrent = o === current;
         const learnedCount = getStageConfig('etapa7').rhythms.filter(rId => state.learned.has(learnedKey(rId, o.id))).length;
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -3328,19 +3414,20 @@
         btn.innerHTML = `
           <span class="slots-mini">${getOstinatoMiniHTML(o)}</span>
           <span class="flex-1 min-w-0 text-sm font-extrabold text-white leading-tight">${o.label}</span>
-          ${isCreator ? '' : `<span class="text-[11px] font-extrabold shrink-0 ${learnedCount ? 'text-emerald-400' : 'text-slate-500'}">${learnedCount} / ${total}</span>`}
+          ${!isStage7 ? '' : `<span class="text-[11px] font-extrabold shrink-0 ${learnedCount ? 'text-emerald-400' : 'text-slate-500'}">${learnedCount} / ${total}</span>`}
         `;
         btn.addEventListener('click', () => {
-          if (isCreator) {
+          // Se queda en el mismo ritmo, para poder comparar
+          if (isStage7) {
+            stopPlayback();
+            state.ostinato = o.id;
+            state.ostinatoChosen = true;
+          } else if (state.stage === 'crear') {
             state.creator.ostinato = o.id;   // sin cortar: el cambio se escucha en el momento
             saveCreation();
-            closeModal('modal-ostinatos');
-            renderApp();
-            return;
+          } else {
+            state.kickOstinato = o.id;       // sin cortar, igual que en el creador
           }
-          stopPlayback();
-          state.ostinato = o.id;       // se queda en el mismo ritmo, para poder comparar
-          state.ostinatoChosen = true;
           closeModal('modal-ostinatos');
           renderApp();
         });
@@ -3672,6 +3759,7 @@
     const elFsTitle = document.getElementById('fs-title');
     const elFsSub = document.getElementById('fs-sub');
     const elBtnFsSelector = document.getElementById('btn-fs-selector');
+    const elBtnFsOstinato = document.getElementById('btn-fs-ostinato');
     const elFsArrows = document.getElementById('fs-arrows');
     const elBtnFsPrev = document.getElementById('btn-fs-prev');
     const elBtnFsNext = document.getElementById('btn-fs-next');
@@ -3688,10 +3776,16 @@
       elBtnFsNext.disabled = !getMove(1);
       elFsSub.textContent = '';
       const selector = getStageSelector();
-      document.getElementById('fs-heading').classList.toggle('has-selector', !!selector);
-      elFsSub.classList.toggle('hidden', !!selector);
-      elBtnFsSelector.classList.toggle('hidden', !selector);
-      elBtnFsSelector.textContent = selector ? `${selector.label} ▾` : '';
+      const ostinatoSelector = getOstinatoSelector();
+      const hasSelector = !!(selector || ostinatoSelector);
+      const heading = document.getElementById('fs-heading');
+      heading.classList.toggle('has-selector', hasSelector);
+      heading.classList.toggle('has-two-selectors', !!(selector && ostinatoSelector));
+      elFsSub.classList.toggle('hidden', hasSelector);
+      [[elBtnFsOstinato, ostinatoSelector], [elBtnFsSelector, selector]].forEach(([btn, sel]) => {
+        btn.classList.toggle('hidden', !sel);
+        btn.textContent = sel ? `${sel.label} ▾` : '';
+      });
       if (state.stage === 'etapa1') {
         const cls = getCurrentClass();
         elFsTitle.textContent = cls.shortTitle;
@@ -3810,6 +3904,7 @@
     //   #c5  ·  #c5-comb3  ·  #c4-kick2-4t  ·  #r44-92bpm  ·  #seq=1-44-7-ride-92bpm
     //   Etapa 7, con el ostinato adelante:  #semis-r44-60bpm  ·  #sil4-seq=1-44
     //   Etapa 8, frase y ritmo:  #bombo-f5r3-60bpm  ·  #bombo-seq=f5r3-f7r1
+    //     Con otro ostinato, va adelante:  #semis-bombo-f5r3  ·  #sil4-bombo-seq=f5r3-f7r1
     //   Etapa 9, bloque y ritmo:  #tambor-b5r3-60bpm  ·  #tambor-seq=b5r3-b7r1
     //   Creador, ostinato y compases:  #crear-corcheas-1000200010002000-92bpm
     function currentLinkHash() {
@@ -3831,6 +3926,7 @@
       if (state.stage === 'etapa7') hash = `${state.ostinato}-${hash}`;
       const { group } = getStageConfig(state.stage);
       if (group) hash = `${group.link}-${hash.replace(/^r(?=[fb])/, '')}`;
+      if (state.stage === 'etapa8' && state.kickOstinato !== 'corcheas') hash = `${state.kickOstinato}-${hash}`;
       if (hasCymbal && state.cymbalType === 'ride') hash += '-ride';
       if (state.bpm !== DEFAULT_BPM) hash += `-${state.bpm}bpm`;
       return hash;
@@ -3909,7 +4005,9 @@
         return;
       }
       // Etapas 8 y 9: #bombo-f5r3 o #bombo-seq=f5r3-f7r1 · #tambor-b5r3 o #tambor-seq=b5r3-b7r1
-      const groupMatch = hash.match(/^([a-z]+)-(seq=)?([fbr0-9-]+)$/);
+      // La 8 puede llevar un ostinato adelante (#semis-bombo-f5r3); si no, es en corcheas
+      const [, kickOstinato = 'corcheas', groupHash] = hash.match(/^(?:([a-z0-9]+)-(?=bombo-))?(.*)$/);
+      const groupMatch = ALL_OSTINATOS.some(o => o.id === kickOstinato) && groupHash.match(/^([a-z]+)-(seq=)?([fbr0-9-]+)$/);
       const groupStage = groupMatch && STAGES.find(s => s.group && s.group.link === groupMatch[1]);
       if (groupStage) {
         const all = groupStage.rhythms;
@@ -3918,6 +4016,7 @@
         if (ids.every(id => all.includes(id)) && (isSequence ? ids.length >= 2 && ids.length <= 4 : ids.length === 1)) {
           stopPlayback();
           state.stage = groupStage.id;
+          if (groupStage.id === 'etapa8') state.kickOstinato = kickOstinato;
           state.rhythmMode = isSequence ? 'sequence' : 'single';
           if (isSequence) state.stageSequences[groupStage.id] = ids;
           else state.stageRhythmIdx[groupStage.id] = all.indexOf(ids[0]);
@@ -4250,6 +4349,8 @@
 
     elBtnSelector.addEventListener('click', () => getStageSelector().open());
     elBtnFsSelector.addEventListener('click', () => getStageSelector().open());
+    elBtnOstinato.addEventListener('click', openOstinatoModal);
+    elBtnFsOstinato.addEventListener('click', openOstinatoModal);
 
     document.getElementById('btn-menu-group').addEventListener('click', changeMenuGroup);
 
