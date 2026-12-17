@@ -4,7 +4,7 @@ App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo,
 
 - **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
 - **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
-- **Estado:** completa y en uso, con 9 etapas (diciembre de 2026).
+- **Estado:** completa y en uso, con 9 etapas y un creador de ritmos (diciembre de 2026).
 
 Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
 
@@ -28,6 +28,7 @@ Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. 
 13. [Publicar](#13-publicar)
 14. [Decisiones tomadas y por qué](#14-decisiones-tomadas-y-por-qué)
 15. [Límites conocidos](#15-límites-conocidos)
+16. [Lo que sigue](#16-lo-que-sigue)
 
 ---
 
@@ -92,7 +93,7 @@ Además:
 | 8 | Bombo en semis | 120 | Compases de 2 tiempos, con el bombo en semicorcheas |
 | 9 | Tambor en semis | 64 | Compases de 2 tiempos, con el tambor en semicorcheas |
 
-Una línea fina separa las etapas de base (1 a 6) de las avanzadas (7 a 9).
+Una línea fina separa las etapas de base (1 a 6) de las avanzadas (7 a 9). Aparte de las etapas está el **creador de ritmos**, que se explica al final de esta sección.
 
 ### Etapa 1: las clases
 
@@ -143,6 +144,19 @@ Trabaja la mano izquierda: el bombo queda fijo y el tambor se mueve, de más fá
 | 7 | Bases mezcladas | Más tambor, con el bombo en movimiento |
 | 8 | Todo junto | Más bombo y más tambor |
 
+### El creador de ritmos
+
+Botón **«Crear»**, al lado de Tips. Queda fuera de las 9 etapas a propósito: el método es el camino y esto es una herramienta aparte, para armar cualquier ritmo y mandarlo por link.
+
+- **1 o 2 compases de 4 tiempos**, con 16 lugares cada uno, siempre en un solo renglón.
+- **El ostinato se elige y queda fijo:** los 7 de la Etapa 7 más corcheas. Se tocan los puntos de tambor y de bombo para poner o sacar golpes. Pueden caer juntos.
+- **Arranca con el ritmo que estaba en pantalla.** Los compases de 2 tiempos de las etapas 8 y 9 se juntan de a dos; uno solo se repite; si sobra lugar, queda vacío. De una secuencia larga trae los dos compases que se están viendo. Desde la Etapa 1 arranca con un ritmo básico.
+- **Se edita en pausa o sonando.** El segundo compás empieza igual al primero, para hacerle una variación.
+- **«Vaciar»** borra el compás a la vista y el mismo botón pasa a «Deshacer».
+- **No hay lista de ritmos guardados:** para guardar uno, se copia su link. La app recuerda solo el último y lo ofrece con «Volver a mi último ritmo».
+- **Los lugares vacíos muestran puntos, no silencios**, porque ahí se toca. Los silencios del ostinato sí se escriben.
+- **Se edita cómodo en la computadora o con el celular acostado.** Parado se puede, pero queda chico. Es una decisión tomada: no partirlo en dos renglones.
+
 ## 6. Qué hace la app
 
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada y después el ritmo en loop. El golpe que suena se ilumina.
@@ -173,6 +187,9 @@ Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una ve
 | Etapa 7 | `#semis-r44` · `#sil4-seq=1-44` |
 | Etapa 8 | `#bombo-f5r3` (frase 5, ritmo 3) · `#bombo-seq=f5r3-f7r1` |
 | Etapa 9 | `#tambor-b5r3` (bloque 5, ritmo 3) · `#tambor-seq=b5r3-b7r1` |
+| Creador | `#crear-corcheas-1000200010002000` · con 2 compases, se agrega otro grupo de 16 |
+
+En el creador, cada número es un lugar del compás: `0` nada, `1` bombo, `2` tambor, `3` los dos. Adelante va el id del ostinato.
 
 Al final pueden llevar el platillo y la velocidad, en ese orden: `#r44-ride-92bpm`. Si no dicen nada, es hi-hat a 70.
 
@@ -194,7 +211,7 @@ Se guardan en el navegador de cada alumno, en `localStorage`, con la clave `iman
 | 8 | Frase y ritmo | `"bombo:f5r3"` |
 | 9 | Bloque y ritmo | `"tambor:b5r3"` |
 
-No cambiar la clave ni los formatos. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
+No cambiar la clave ni los formatos. El creador guarda aparte el último ritmo armado, con la clave `imanol_garcia_creador_v1`. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
 
 ## 9. Cómo está hecho el código
 
@@ -237,6 +254,8 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Menú de ritmos | `openRhythmModal()` y `renderRhythmModalContent()` |
 | Cambiar frase o bloque desde ese menú | `changeMenuGroup()` |
 | Lista de frases o bloques | `openGroupModal()` |
+| Creador: datos y conversión | `getCreatorPattern()`, `getCodeFromScreen()` y `parseCreatorCode()` |
+| Creador: acciones | `openCreator()`, `toggleCreatorHit()` y `renderCreatorBars()` |
 | Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
 | Clave de cada marca | `learnedKey()` |
 | Sonidos | `preRenderDrumBuffers()` |
@@ -265,17 +284,19 @@ Según el ritmo, `renderSingleLineScore()` le pone estas clases a `#score-line`:
 | Clase | Cuándo |
 |---|---|
 | `is-notated` | Etapas 7, 8 y 9: con pulso, barras y silencios escritos |
-| `is-dense` | 16 columnas: Etapa 7 en semicorcheas y secuencias de la 8 y la 9 |
+| `is-dense` | 16 columnas: Etapa 7 en semicorcheas, secuencias de la 8 y la 9, y el creador |
 | `is-two-beats` | 8 columnas con pulso: un ritmo de la 8 o la 9 |
-| `is-tight` | Dos compases a la vista, en las secuencias de la 8 y la 9 |
-| `has-snare-runs` | Etapa 9: tambores seguidos, cada uno en su columna |
+| `is-tight` | Puede haber bombos seguidos en 16 columnas: secuencias de la 8 y la 9, y el creador |
+| `has-snare-runs` | Puede haber tambores seguidos: Etapa 9 y el creador |
 
 El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en alguna pantalla, se ajusta ahí y no en cada ritmo.
+
+En el creador, cada lugar de tambor y de bombo es un botón (`tap-cell`) y los vacíos muestran un punto (`tap-dot`).
 
 ### Sonido y tiempo
 
 - Los sonidos se fabrican por código al primer toque, con Web Audio. No hay archivos de audio.
-- El tempo lo marca el reloj del audio, no el de la pantalla: cada 25 ms se programan los golpes de los próximos 100 ms. Por eso es exacto aunque el celular esté lento. **No reemplazarlo por `setTimeout` por golpe.**
+- El tempo lo marca el reloj del audio, no el de la pantalla: cada 25 ms se programan los golpes de los próximos 160 ms (con menos, un celular lento atrasa los ritmos más cargados). Por eso es exacto aunque el celular esté lento. **No reemplazarlo por `setTimeout` por golpe.**
 - La pantalla sigue al audio con una cola (`visualQueue`) y `requestAnimationFrame`.
 - El audio se activa dentro de un toque del usuario, porque iPhone lo exige. Si el sistema lo corta (una llamada, el bloqueo), el botón vuelve a «Reproducir».
 
@@ -292,7 +313,7 @@ El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en algu
 
 - **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar.
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
-- **Etapas en el celular:** la palabra «Etapa» y los números, sin puntitos de color. En pantallas de menos de 360 px, solo los números. Desde 768 px, «Etapa 1» con su puntito. Desde 1180 px, también el nombre.
+- **Etapas en el celular:** la palabra «Etapa» y los números, sin puntitos de color. En pantallas de menos de 360 px, solo los números. Desde 768 px, «Etapa 1» con su puntito, que se oculta entre 1024 y 1119 px. Desde 1260 px, también el nombre.
 - Con 9 etapas la fila del celular está llena: cada botón mide unos 30 px en un teléfono de 360. Una décima obliga a repensarla.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
 
@@ -332,7 +353,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 821 links, los tiempos y las pantallas principales. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 823 links, los tiempos y las pantallas principales. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -379,7 +400,8 @@ const datos = await p.evaluate(() => {
     if (id[0] === 'b' && compas[0] !== 'x') mal.push(id + ' no arranca con bombo');
   });
   const links = ['c1', 'c1-bombo', 'c1-final', 'c2-m1', 'c3-anterior', 'c4-kick2-4t', 'c5-comb3', 'c6-malabar',
-    'r44-ride-92bpm', 'seq=1-44-7', 'sil4-seq=1-44', 'bombo-seq=f5r3-f7r1', 'tambor-seq=b5r3-b7r1-160bpm'];
+    'r44-ride-92bpm', 'seq=1-44-7', 'sil4-seq=1-44', 'bombo-seq=f5r3-f7r1', 'tambor-seq=b5r3-b7r1-160bpm',
+    'crear-sil3-1200300010022021-ride-92bpm', 'crear-corcheas-1000200010002000-0000000000000000'];
   STAGES.slice(1, 6).forEach(s => s.rhythms.forEach(r => links.push('r' + r)));
   OSTINATOS.forEach(o => getStageConfig('etapa7').rhythms.forEach(r => links.push(o.id + '-r' + r)));
   cortos.forEach(id => links.push((id[0] === 'f' ? 'bombo-' : 'tambor-') + id));
@@ -396,6 +418,7 @@ revisar('datos', !datos.mal.length, datos.mal.slice(0, 5).join(' / '));
 const BOMBO = 0.36, TAMBOR = 0.22, PALILLOS = 0.06;
 for (const [link, bpm, lugares, bombo, tambor] of [
   ['#r44-160bpm', 160, 8, [0, 4], [2, 3, 6, 7]], ['#semis-r1', 70, 16, [0, 8], [4, 12]],
+  ['#crear-y-1200300010022021-116bpm', 116, 16, [0, 4, 8, 15], [1, 4, 11, 12, 14]],
   ['#bombo-f5r3-116bpm', 116, 8, [0, 1, 6], [4]], ['#tambor-b8r7-160bpm', 160, 8, [0, 2, 5, 7], [1, 3, 4, 6]]
 ]) {
   p = await abrir(390, 664, link);
@@ -413,7 +436,8 @@ for (const [link, bpm, lugares, bombo, tambor] of [
 
 // 3. Pantallas: sin scroll horizontal y con Reproducir siempre a la vista
 for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [1024, 700], [1366, 625], [1920, 945]]) {
-  for (const link of ['#c1', '#c4-4t', '#r107', '#semis-r44', '#bombo-f15r8', '#tambor-b8r8', '#tambor-seq=b8r8-b7r8']) {
+  for (const link of ['#c1', '#c4-4t', '#r107', '#semis-r44', '#bombo-f15r8', '#tambor-b8r8', '#tambor-seq=b8r8-b7r8',
+    '#crear-semis-1200300010022021-3333333333333333']) {
     p = await abrir(ancho, alto, link);
     const r = await p.evaluate(() => ({
       ancho: document.documentElement.scrollWidth <= innerWidth,
@@ -456,6 +480,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Tambor en una etapa propia, la 9 | No mezclar dos dificultades nuevas a la vez |
 | Dos compases a la vista en las secuencias de la 8 y la 9 | Son tan cortos que, si no, no da tiempo a leer el que viene |
 | La frase se elige con su dibujo, nunca por número suelto | Antes las secuencias tenían una fila de «Frase 1, Frase 2…» sin dibujo y con la mitad escondida: ni Imanol la encontró |
+| Creador de ritmos en vez de más opciones de tambor | En un compás de 2 tiempos hay 6.561 combinaciones sin golpes juntos: una lista nunca alcanza |
+| El creador usa compases de 4 tiempos | Para inventar un ritmo, lo natural es pensar en 4 |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
@@ -464,3 +490,11 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - El sonido con el iPhone en silencio se comprobó en un iPhone real antes de la Etapa 7. Lo posterior se revisó con el motor de Safari, pero sin un iPhone en la mano.
 - Las marcas de aprendido no pasan de un aparato a otro.
 - Hace falta internet para abrir la app.
+
+## 16. Lo que sigue
+
+**Imprimir.** Un botón que arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Lo que pidió Imanol:
+
+- En blanco y negro, sin botones ni fondo.
+- El ritmo ocupa **la mayor parte posible de la hoja**, tenga uno o dos compases: los alumnos se quejan de que lo impreso sale chico.
+- Siempre con su logo, chiquito.
