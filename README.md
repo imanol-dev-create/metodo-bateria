@@ -149,10 +149,11 @@ Trabaja la mano izquierda: el bombo queda fijo y el tambor se mueve, de más fá
 - **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116.
 - **Hi-Hat o Ride** en todo, salvo en la Clase 1.
 - **Tocar una columna** del dibujo hace sonar ese golpe suelto.
-- **Secuencia (etapas 2 a 9):** encadena de 2 a 4 compases. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
+- **Secuencia (etapas 2 a 9):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
 - **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
-- **Selector de arriba:** el ostinato en la Etapa 7, la frase en la 8 y el bloque en la 9.
+- **Selector de borde amarillo:** el ostinato en la Etapa 7, la frase en la 8 y el bloque en la 9.
+- **En el menú de ritmos de las etapas 8 y 9 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 8, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **Pantalla completa**, para ver en grande. Al girar el celular se abre sola y al enderezarlo se cierra. En la Etapa 1, sus flechas avanzan paso por paso.
 - **La pantalla no se apaga** mientras suena o está en pantalla completa.
 - **En iPhone suena aunque el teléfono esté en silencio.**
@@ -233,6 +234,9 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Qué silencios se escriben (etapas 8 y 9) | `getPulseRests()` |
 | Plicas y barras | `getBeamParts()` |
 | Selector de arriba (etapas 7 a 9) | `getStageSelector()` |
+| Menú de ritmos | `openRhythmModal()` y `renderRhythmModalContent()` |
+| Cambiar frase o bloque desde ese menú | `changeMenuGroup()` |
+| Lista de frases o bloques | `openGroupModal()` |
 | Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
 | Clave de cada marca | `learnedKey()` |
 | Sonidos | `preRenderDrumBuffers()` |
@@ -322,7 +326,8 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Links viejos y nuevos, de ida y vuelta.
 - Marcas de aprendido que ya existían.
 - Pantallas de 320, 360, 390, 768, 1024, 1366 y 1920 px de ancho, más el celular acostado y la pantalla completa. Nada desborda y Reproducir queda a la vista.
-- Secuencias de 2, 3 y 4 compases.
+- Secuencias de 2, 3 y 4 compases, **armadas desde los menús** y no solo abriendo un link.
+- Que nada importante quede escondido a un costado: en computadora no se ve que una fila se desliza.
 - Velocidades extremas: 40 y 160.
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
@@ -450,6 +455,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Etapas 8 y 9 en compases de 2 tiempos | Frases cortas, más fáciles de leer y de combinar |
 | Tambor en una etapa propia, la 9 | No mezclar dos dificultades nuevas a la vez |
 | Dos compases a la vista en las secuencias de la 8 y la 9 | Son tan cortos que, si no, no da tiempo a leer el que viene |
+| La frase se elige con su dibujo, nunca por número suelto | Antes las secuencias tenían una fila de «Frase 1, Frase 2…» sin dibujo y con la mitad escondida: ni Imanol la encontró |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
