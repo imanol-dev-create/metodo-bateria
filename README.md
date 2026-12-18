@@ -95,7 +95,7 @@ Además:
 | 9 | Tambor en semis | 64 | Compases de 2 tiempos, con el tambor en semicorcheas |
 | 10 | Open / close | 24 | Corcheas, con el hi-hat que abre y cierra |
 
-Una línea fina separa las etapas de base (1 a 6), las avanzadas (7 a 9) y el open / close (10), que es un bloque aparte. Aparte de las etapas está el **creador de ritmos**, que se explica al final de esta sección.
+En el menú están agrupadas por tema: Base (1 a 6), Ostinatos y semicorcheas (7 a 9) y Hi-hat abierto (10). Aparte de las etapas está el **creador de ritmos**, que se explica al final de esta sección.
 
 ### Etapa 1: las clases
 
@@ -171,6 +171,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 
 ## 6. Qué hace la app
 
+- **Menú de etapas:** el botón de arriba muestra en qué etapa se está y abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada y después el ritmo en loop. El golpe que suena se ilumina.
 - **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116.
 - **Hi-Hat o Ride** en todo, salvo en la Clase 1 y en la Etapa 10.
@@ -269,7 +270,8 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Los 78 ritmos en corcheas y los 24 de la Etapa 10 | `RHYTHM_CATALOG` |
 | Dónde abre y dónde cierra el hi-hat | `getRhythmPattern()` |
 | Grabación del hi-hat abierto | `OPEN_HIHAT_MP3` y `loadOpenHiHat()` |
-| Las 10 etapas: nombre, ritmos y bloques | `STAGES` |
+| Las 10 etapas: nombre, grupo, ritmos y bloques | `STAGES` |
+| Menú de etapas | `renderStageButton()`, `openStagesModal()` y `selectStage()` |
 | Ostinatos | `OSTINATOS` (los 7 de la Etapa 7) y `ALL_OSTINATOS` (más corcheas: Etapa 8 y creador) |
 | Un pulso del platillo, con silencios y barras | `getCymbalPulse()` |
 | Etapa 8 | `KICK_PHRASES` y `KICK_ENDINGS` |
@@ -355,8 +357,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 - **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar.
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
-- **Etapas en el celular:** solo los números. Desde 768 px, «Etapa 1». Desde 1260 px, también el nombre.
-- **Con 10 etapas la fila está llena,** en el celular y en la computadora: para la décima hubo que sacar la palabra «Etapa» en el celular y los puntitos de color. Una más obliga a repensarla.
+- **Las etapas van en un menú,** no en una fila de botones: un solo botón con el número y el nombre, igual en el celular y en la computadora. En pantallas bajas, la lista va en dos o tres columnas para que entre entera.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
 
 ## 11. Recetas para los cambios más comunes
@@ -371,7 +372,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 **Agregar un bloque a la Etapa 9.** Un objeto más al final de `SNARE_BLOCKS`, con **8 ritmos exactos** (la app cuenta de a 8) y cumpliendo las reglas de la sección 4. `base` es el dibujo del menú y `note` es el nombre, si no es una base de bombo.
 
-**Agregar una etapa.** Hay que tocar `STAGES`, los valores iniciales en `state` (`stageRhythmIdx` y `stageSequences`), los links en `currentLinkHash` y `parseHashRoute`, la marca en `learnedKey`, la letra del id en `parseGroupId` si usa compases de 2 tiempos, y el número de columnas de `#stage-tabs` en sus clases y en los estilos propios.
+**Agregar una etapa.** Hay que tocar `STAGES`, los valores iniciales en `state` (`stageRhythmIdx` y `stageSequences`), los links en `currentLinkHash` y `parseHashRoute`, la marca en `learnedKey`, la letra del id en `parseGroupId` si usa compases de 2 tiempos. En el menú aparece sola, porque la lista sale de `STAGES`. Si arranca un grupo nuevo, lleva `section` con el título. **No cargar una etapa en `STAGES` hasta que esté completa:** nadie tiene que poder entrar a algo vacío.
 
 **Usar una clase de Tailwind que no estaba.** Si no se regenera el bloque de estilos, la clase no hace nada:
 
@@ -396,7 +397,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 1.690 links, los tiempos, las pantallas principales y que cada hoja impresa salga en una sola página. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 1.690 links, los tiempos, las pantallas principales, que cada hoja impresa salga en una sola página y que ninguna etapa del menú abra vacía. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -516,6 +517,18 @@ for (const [link, golpes] of [['#r44', 14], ['#r209', 15], ['#seq=1-44-7', 0], [
   await p.context().close();
 }
 
+// 5. Menú de etapas: están todas y ninguna abre vacía
+p = await abrir(390, 664, '');
+const etapas = await p.evaluate(() => STAGES.map(st => {
+  openStagesModal();
+  const boton = [...document.querySelectorAll('#stages-list button')].find(b => b.getAttribute('aria-label') === `${st.label}: ${st.sub}`);
+  boton?.click();
+  closeModal('modal-ostinatos');
+  return !!boton && state.stage === st.id && document.querySelectorAll('#score-line .step-col').length > 0;
+}));
+revisar('menú de etapas', etapas.length === 10 && etapas.every(Boolean), etapas.join());
+await p.context().close();
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -550,6 +563,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Tambor en una etapa propia, la 9 | No mezclar dos dificultades nuevas a la vez |
 | Dos compases a la vista en las secuencias de la 8 y la 9 | Son tan cortos que, si no, no da tiempo a leer el que viene |
 | La frase se elige con su dibujo, nunca por número suelto | Antes las secuencias tenían una fila de «Frase 1, Frase 2…» sin dibujo y con la mitad escondida: ni Imanol la encontró |
+| Menú de etapas en vez de una fila de botones | Con 10 la fila estaba llena. Entran las que hagan falta y saca mucho ruido visual |
 | Open / close en una etapa propia, la 10 | Es una técnica aparte. Imanol no lo quiere en las demás etapas |
 | La Etapa 10 tiene 24 ritmos y no más | Alcanza: lo demás sale combinándolos en secuencias |
 | Creador de ritmos en vez de más opciones de tambor | En un compás de 2 tiempos hay 6.561 combinaciones sin golpes juntos: una lista nunca alcanza |
@@ -568,4 +582,13 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 
 ## 16. Lo que sigue
 
-No hay nada pendiente. Los próximos cambios los propone Imanol, a partir de lo que ve en clase y de lo que le cuentan los alumnos.
+La app es solo de ritmos. La técnica de tambor y el repertorio de canciones van aparte, no acá.
+
+Lo que charlamos con Imanol, en este orden y **de a una cosa por vez**. Nada de esto está empezado, y no tiene que aparecer en el menú hasta que esté listo:
+
+1. **Tresillos:** el hi-hat toca los 3 golpes de cada pulso y abajo van las combinaciones. Se cuentan 1, 2, 3. Hay que enseñarle a la app a dividir el pulso en 3: hoy divide en 1, 2 o 4.
+2. **Shuffle y shuffle rock:** salen de la misma base.
+3. **Reggae:** necesita el golpe de aro.
+4. **Otros estilos:** cumbia, bossa nova, bolero, chacarera, songo y jazz. Versiones simples, pocos ritmos de cada uno. Cada estilo va con su nombre, en su propio renglón y sin número de etapa, en un grupo «Estilos». El jazz necesita el hi-hat pisado con el pie. Antes de armarlos, Imanol quiere ver cómo los trabajan otros métodos.
+
+Lo binario y lo ternario no se mezclan en una misma secuencia. El creador de ritmos queda como está.
