@@ -149,7 +149,7 @@
     .inst-wrap .inst-svg-crash { width: 110%; }
 
     /* =========================================================================
-       PARTITURA ESCRITA (ETAPAS 7, 8 Y 9): pulso, barras, cuenta y silencios
+       PARTITURA ESCRITA (ETAPAS 7, 8, 9 Y 11): pulso, barras, cuenta y silencios
        Cada columna dibuja su pedacito de barra; juntas forman la figura completa.
        ========================================================================= */
     .is-notated {
@@ -199,6 +199,7 @@
     .step-col:first-child .open-row.is-closing::before { left: auto; right: calc(50% + 0.6em); width: calc(50% - 0.6em); min-width: 0.6em; }
     @media (max-width: 639px) and (max-height: 600px) {
       .has-open-row { --lane: 33px; }
+      .is-triplet { --lane: 34px; }
       .open-row { font-size: 13px; }
     }
     .fullscreen-mode .open-row { font-size: clamp(13px, min(4vw, 5.2dvh), 34px); }
@@ -237,6 +238,19 @@
     .beam-cell .to-right { left: calc(50% - 1px); right: -0.5px; }
     .beam-cell .stub-left { left: 12%; right: 50%; }
     .beam-cell .stub-right { left: 50%; right: 12%; }
+    /* El 3 del tresillo, en el medio de la barra */
+    .beam-cell b {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--beam-w) / 2);
+      transform: translate(-50%, -50%);
+      padding: 0 0.28em;
+      background: #0d131b;
+      color: var(--ink);
+      font-size: calc(var(--pulse-size) * 0.62);
+      font-weight: 900;
+      line-height: 1;
+    }
     .beam-cell svg { position: absolute; left: calc(50% - 1px); top: 0; height: 100%; width: auto; color: var(--ink); }
 
     .rest-wrap {
@@ -324,6 +338,10 @@
     .is-dense .inst-wrap .inst-svg-kick { width: 205%; }
     /* Con bombos en semicorcheas seguidas, cada uno ocupa su columna */
     .is-dense.is-tight .inst-wrap .inst-svg-kick { width: 128%; }
+    /* Tresillos: 12 columnas, y los tres golpes seguidos tienen que leerse por separado */
+    .is-dense.is-triplet .inst-wrap .inst-svg-cymbal { width: 122%; }
+    .is-dense.is-triplet .inst-wrap .inst-svg-kick { width: 138%; }
+    .is-dense.is-triplet .inst-wrap .inst-svg-snare { width: 138%; }
     .is-dense.has-snare-runs .inst-wrap .inst-svg-snare { width: 135%; }
     @media (min-width: 1024px) {
       .is-dense .lane-row { height: var(--lane); }
@@ -667,6 +685,7 @@
     }
 
     /* Lista de etapas: en pantallas bajas, en más columnas para que entre sin deslizar */
+    @media (max-width: 639px) and (min-height: 601px) and (max-height: 700px) { #stages-list button { min-height: 36px; } }
     @media (max-width: 639px) and (max-height: 600px) {
       #stages-list section > div { grid-template-columns: 1fr 1fr; }
       #stages-list button { gap: 8px; }
@@ -741,7 +760,7 @@
     </header>
 
     <!-- =======================================================================
-         3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–10)
+         3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–11)
          ======================================================================= -->
     <!-- Etapa 1 Nav -->
     <div id="nav-etapa1" class="flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
@@ -767,7 +786,7 @@
       </button>
     </div>
 
-    <!-- Etapas 2–10 Nav: selector de ostinato (7), de frase (8) o de bloque (9) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
+    <!-- Etapas 2–11 Nav: selector de ostinato (7), de frase (8) o de bloque (9) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
     <div id="nav-rhythms" class="hidden flex-col md:flex-row gap-2">
       <!-- Solo en la Etapa 8, que también elige ostinato -->
       <button id="btn-ostinato" type="button" class="hidden items-center justify-between gap-2 md:w-full lg:w-[300px] shrink-0 px-3.5 py-0.5 min-h-[40px] rounded-2xl bg-[#131924] border border-yellow-400/45 hover:border-yellow-400/80 text-left transition-all active:scale-[0.99]">
@@ -1610,7 +1629,7 @@
 
     /**
      * =========================================================================
-     * 3. RHYTHM CATALOG (78 RITMOS DE LAS ETAPAS 2 A 6 Y 24 DE LA 10, SIN REPETIDOS) & 10 STAGES
+     * 3. RHYTHM CATALOG (78 RITMOS DE LAS ETAPAS 2 A 6 Y 24 DE LA 10, SIN REPETIDOS) & 11 STAGES
      *    El número de cada ritmo va en los links y en las marcas: no cambiarlo.
      * =========================================================================
      */
@@ -1895,6 +1914,53 @@
       ]
     });
 
+    /**
+     * Etapa 11, tresillos: compás de 4 pulsos con 3 golpes cada uno, 12 lugares del 0 al 11.
+     * El hi-hat va en todos. En el catálogo son los ritmos 301 a 324, en este orden.
+     * Sale de la hoja de Imanol: el 1 al 6 son sus tres primeras líneas y el 7, su último compás.
+     */
+    const TRIPLET_BARS = [
+      { k: [0,6], s: [3,9] },   // ritmo 1
+      { k: [0,6], s: [3,4,5,9,10,11] },
+      { k: [0,6], s: [3,4,5,9] },
+      { k: [0,1,2,6,7,8], s: [3,9] },
+      { k: [0,1,2,6], s: [3,9] },
+      { k: [0,6,7,8], s: [3,4,5,9] },
+      { k: [0,5,6], s: [3,9] },
+      { k: [0,5,6,11], s: [3,9] },
+      { k: [0,5,6], s: [3,9,10,11] },
+      { k: [0,1,2,5,6], s: [3,9] },
+      { k: [0,5,6,7,8], s: [3,9] },
+      { k: [0,1,2,5,6], s: [3,9,10,11] },
+      { k: [0,5,6,7,8], s: [3,9,10,11] },   // ritmo 13
+      { k: [0,6], s: [3,5,9,11] },
+      { k: [0,2,6,8], s: [3,9] },
+      { k: [0,6,8], s: [3,9] },
+      { k: [0,6,8], s: [3,9,11] },
+      { k: [0,1,2,6,8], s: [3,9,11] },
+      { k: [0,3,6,9], s: [3,9] },
+      { k: [0,6,11], s: [3,9] },
+      { k: [0,5,6], s: [3,9,11] },
+      { k: [0,5,6,8], s: [3,9] },
+      { k: [0,2,5,6], s: [3,9] },
+      { k: [0,5], s: [3,9] }
+    ];
+    TRIPLET_BARS.forEach((bar, i) => { RHYTHM_CATALOG[301 + i] = { ...bar, perBeat: 3 }; });
+
+    STAGES.push({
+      id: 'etapa11',
+      num: 11,
+      label: 'Etapa 11',
+      sub: 'Tresillos',
+      section: 'Ritmos ternarios',
+      isTernary: true,
+      rhythms: TRIPLET_BARS.map((_, i) => 301 + i),
+      blocks: [
+        { id: 's11-1', label: 'Bloque 1', startIdx: 0, endIdx: 11 },
+        { id: 's11-2', label: 'Bloque 2', startIdx: 12, endIdx: 23 }
+      ]
+    });
+
     // Etapas 8 y 9: f5r3 = frase 5, ritmo 3 · b5r3 = bloque 5, ritmo 3
     function parseGroupId(rId) {
       const [, letter, group, num] = String(rId).match(/^([fb])(\d+)r(\d+)$/);
@@ -2021,7 +2087,7 @@
     // Lo que está en pantalla, pasado a compases de 4 tiempos, para seguir a partir de ahí
     function getCodeFromScreen() {
       const st = getStageConfig(state.stage);
-      if (!st.rhythms) return CREATOR_BASE;
+      if (!st.rhythms || st.isTernary) return CREATOR_BASE;   // el creador es solo binario
       const isSingle = state.rhythmMode === 'single';
       const ids = isSingle ? [getCurrentStageRhythmId()] : getCurrentSequence();
       if (st.group) {
@@ -2132,10 +2198,38 @@
       return `${st.group.word} ${group}, ritmo ${num}`;
     }
 
+    function getTripletPattern({ k, s }) {
+      const beams = getBeamParts('xxx');
+      const steps = Array.from({ length: 12 }, (_, i) => {
+        const place = i % 3;
+        const snare = s.includes(i);
+        const kick = k.includes(i);
+        return {
+          label: String(place + 1),
+          pulse: place ? 0 : i / 3 + 1,
+          cymbal: true,
+          snare,
+          kick,
+          isStrong: snare || kick,
+          beams: beams[place],
+          isTripletMid: place === 1
+        };
+      });
+      // Golpe, silencio, golpe: el silencio se escribe, como en la hoja de Imanol
+      for (let i = 0; i < 12; i += 3) {
+        const [first, mid, last] = steps.slice(i, i + 3);
+        if (first.isStrong && last.isStrong && !mid.isStrong) {
+          mid[first.snare && last.snare ? 'snareRest' : 'kickRest'] = 'c';
+        }
+      }
+      return { subdivision: 'triplet', perBeat: 3, loop: true, lanes: ['cymbal', 'snare', 'kick'], steps };
+    }
+
     // En una secuencia importa qué compases hay al lado: lo que abre al final de uno cierra en el 1 del otro
     function getRhythmPattern(rId, idx = 0, seq = [rId]) {
       const getBar = id => RHYTHM_CATALOG[id] || RHYTHM_CATALOG[1];
       const r = getBar(rId);
+      if (r.perBeat === 3) return getTripletPattern(r);
       const steps = buildEighthMeasure(r.k, r.s);
       const prev = getBar(seq[(idx + seq.length - 1) % seq.length]);
       const next = getBar(seq[(idx + 1) % seq.length]);
@@ -2185,14 +2279,14 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa10' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa11' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
       class4Count: 2,
-      // Etapas 2..10
+      // Etapas 2..11
       rhythmMode: 'single',   // 'single' | 'sequence'
-      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0 },
+      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0, etapa11: 0 },
       stageSequences: {
         etapa2: [1, 44],
         etapa3: [17, 20],
@@ -2202,7 +2296,8 @@
         etapa7: [1, 44],
         etapa8: ['f1r1', 'f1r2'],
         etapa9: ['b1r1', 'b1r2'],
-        etapa10: [201, 202]
+        etapa10: [201, 202],
+        etapa11: [301, 302]
       },
       ostinato: 'negras',     // Etapa 7
       ostinatoChosen: false,
@@ -2626,7 +2721,7 @@
     let rafId = null;
 
     function getStepDurationSeconds() {
-      const stepsPerBeat = { quarter: 1, eighth: 2, sixteenth: 4 }[getActivePattern().subdivision];
+      const stepsPerBeat = { quarter: 1, eighth: 2, triplet: 3, sixteenth: 4 }[getActivePattern().subdivision];
       return 60.0 / state.bpm / stepsPerBeat;
     }
 
@@ -3066,13 +3161,15 @@
     function renderSingleLineScore(pattern) {
       const steps = pattern.steps;
       const isEight = steps.length === 8;
-      const isNotated = !!pattern.perBeat;        // Etapas 7, 8 y 9: plicas, barras y silencios escritos
-      const hasPulse = pattern.perBeat === 4;     // 4 lugares por pulso, con la cuenta 1 y 2 y arriba
-      const isDense = hasPulse && steps.length === 16;
+      const isNotated = !!pattern.perBeat;        // Etapas 7, 8, 9 y 11: plicas, barras y silencios escritos
+      const hasPulse = pattern.perBeat > 2;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
+      const isTriplet = pattern.perBeat === 3;
+      const isDense = hasPulse && steps.length > 8;
       const { isEditable } = pattern;             // Creador: los lugares de tambor y bombo se tocan
       const cymbalSVG = getCymbalType() === 'hihat' ? SVG_HIHAT : SVG_RIDE;
       elScoreLine.classList.toggle('is-notated', isNotated);
       elScoreLine.classList.toggle('is-dense', isDense);
+      elScoreLine.classList.toggle('is-triplet', isTriplet);
       elScoreLine.classList.toggle('is-tight', !!(pattern.isTwoBars || pattern.hasKickRuns));
       elScoreLine.classList.toggle('is-two-beats', hasPulse && !isDense);
       elScoreLine.classList.toggle('has-open-row', !!pattern.hasOpen);
@@ -3147,7 +3244,11 @@
           }
           if (lane === 'snare') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
-              ${step.snare ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${SVG_SNARE}</div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
+              ${step.snare
+                ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${SVG_SNARE}</div>`
+                : step.snareRest
+                  ? `<div class="rest-wrap">${SVG_REST_EIGHTH}</div>`
+                  : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'tom') {
@@ -3168,9 +3269,10 @@
         }).join('');
 
         const notationHTML = !isNotated ? '' : `
-          ${hasPulse ? `<span class="pulse-num">${step.pulse || (idx % 4 === 2 ? 'y' : '')}</span>` : ''}
+          ${hasPulse ? `<span class="pulse-num">${step.pulse || (!isTriplet && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
           <div class="beam-cell" aria-hidden="true">
             ${step.beams.map(part => (part === 'flag' ? SVG_EIGHTH_FLAG : `<i class="${part}"></i>`)).join('')}
+            ${step.isTripletMid ? '<b>3</b>' : ''}
           </div>`;
 
         const countBadgeClass = step.isFinal
@@ -4205,7 +4307,7 @@
       const rMatch = hash.match(/^r(\d{1,3})$/);
       if (rMatch) {
         const num = Number(rMatch[1]);
-        if (RHYTHM_CATALOG[num]) {
+        if (RHYTHM_CATALOG[num] && locate(num).idx >= 0) {
           stopPlayback();
           const loc = locate(num);
           state.stage = loc.stageId;
@@ -4218,7 +4320,8 @@
       // #seq=1-44-7
       if (hash.startsWith('seq=')) {
         const parts = hash.slice(4).split('-').map(Number).filter(n => !!RHYTHM_CATALOG[n]);
-        if (parts.length >= 2 && parts.length <= 4) {
+        const isMixed = parts.some(n => RHYTHM_CATALOG[n].perBeat !== RHYTHM_CATALOG[parts[0]].perBeat);   // binario con ternario
+        if (parts.length >= 2 && parts.length <= 4 && !isMixed && locate(parts[0]).idx >= 0) {
           stopPlayback();
           const loc = locate(parts[0]);
           state.stage = loc.stageId;
@@ -4277,14 +4380,14 @@
       // Parte dibujada de cada SVG, a lo ancho, y su alto por cada milímetro de ancho
       const lanes = [
         { hit: 'cymbal', rest: 'rest', svg: isHat ? SVG_HIHAT : SVG_RIDE, visible: isHat ? [12, 68] : [6, 78], tall: isHat ? 0.84 : 0.68, ratio: 1.05, close: 0.96 },
-        { hit: 'snare', svg: SVG_SNARE, visible: [14, 70], tall: 0.76, ratio: 1, close: 0.96 },
+        { hit: 'snare', rest: 'snareRest', svg: SVG_SNARE, visible: [14, 70], tall: 0.76, ratio: 1, close: 0.96 },
         // Dos bombos seguidos se enciman un poco: el de la izquierda tapa el casco del otro, nunca el parche
         { hit: 'kick', rest: 'kickRest', svg: SVG_KICK, visible: [9, 80], tall: 0.76, ratio: 1.15, close: 1.3 }
       ];
       const rows = [];
       for (let i = 0; i < bars.length; i += barsPerRow) rows.push(bars.slice(i, i + barsPerRow));
       const perBeat = bars[0].perBeat || 2;
-      const hasPulse = perBeat === 4;
+      const hasPulse = perBeat > 2;
       const pulseGap = hasPulse ? 0.3 : 0.12;
 
       // Posición de cada lugar, medida en columnas
@@ -4294,7 +4397,7 @@
         const cols = row.flatMap((bar, b) => bar.steps.map((step, i) => {
           if (i > 0) at += 1 + (i % perBeat === 0 ? pulseGap : 0);
           else if (b > 0) { edges.push(at + 1); at += 2; }
-          return { ...step, at, beatPlace: i % perBeat, isBeamed: bar.beamed };
+          return { ...step, at, beatPlace: i % perBeat, hasY: perBeat === 4 && i % 4 === 2, isBeamed: bar.beamed };
         }));
         return { cols, edges, span: at };
       };
@@ -4379,13 +4482,14 @@
 
         let lines = '';
         let marks = '';
+        let over = '';   // lo que va encima de las barras
         const beamLines = [];
         // De derecha a izquierda, para que en dos bombos seguidos quede adelante el primero
         [...cols].reverse().forEach(c => {
           const cx = x(c.at);
           const isHit = c.isStrong === undefined ? c.label !== 'y' : c.isStrong;
           const isSilent = c.isStrong === false;   // gris: en ese lugar no suena nada
-          const pulseLabel = c.pulse || (c.beatPlace === 2 ? 'y' : '');
+          const pulseLabel = c.pulse || (c.hasY ? 'y' : '');
           if (hasPulse && pulseLabel) marks += text(cx, beamY - head.pulse * 0.28, head.pulse, 900, '#000', pulseLabel);
           marks += text(cx, countY, head.count, isHit ? 900 : 500, isSilent ? '#777' : '#000', c.label);
 
@@ -4400,6 +4504,11 @@
               beamLines.push(part.includes('left') ? { from: cx - reach, to: cx + ink / 2, y, thick } : { from: cx - ink / 2, to: cx + reach, y, thick });
             }
           });
+
+          if (c.isTripletMid) {
+            const size = head.pulse * 0.6;
+            over += `<rect x="${cx - size * 0.5}" y="${beamY - size * 0.4}" width="${size}" height="${size}" fill="#fff"/>` + text(cx, beamY + size * 0.46, size, 900, '#000', '3');
+          }
 
           // O donde abre, C donde cierra y el arco que las une. Si cruza de un compás a otro, se dibuja cortado
           const openY = countY + head.count * 0.23 + head.open * 0.92;
@@ -4430,7 +4539,7 @@
           else joined.push({ ...b });
           return joined;
         }, []).forEach(b => { marks += line(b.from, b.y, b.to, b.y, b.thick); });
-        sheet += lines + marks;
+        sheet += lines + marks + over;
       });
 
       const logo = document.querySelector('#logo-home svg').outerHTML
@@ -4484,7 +4593,7 @@
       copyLink(`¡Link de Clase ${getCurrentClass().id} copiado!`);
     });
 
-    // Etapas 2–10 navigation
+    // Etapas 2–11 navigation
     elBtnRSingle.addEventListener('click', () => {
       if (state.rhythmMode === 'single') return;
       stopPlayback();
