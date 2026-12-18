@@ -149,7 +149,7 @@
     .inst-wrap .inst-svg-crash { width: 110%; }
 
     /* =========================================================================
-       PARTITURA ESCRITA (ETAPAS 7, 8, 9, 11 Y 12): pulso, barras, cuenta y silencios
+       PARTITURA ESCRITA (ETAPAS 7, 8, 9, 11, 12 Y 13): pulso, barras, cuenta y silencios
        Cada columna dibuja su pedacito de barra; juntas forman la figura completa.
        ========================================================================= */
     .is-notated {
@@ -170,6 +170,18 @@
     @media (min-width: 1024px) { .is-two-beats { --pulse-gap: 44px; } }
 
     /* Etapa 10: O donde el hi-hat abre, C donde cierra, y un arco que las une */
+    /* Etapa 13: qué mano toca, debajo de la cuenta y con su misma regla de color */
+    .hand-row {
+      margin-bottom: 4px;
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .hand-row.is-strong, .is-active-col .hand-row { color: #fff; }
+    @media (min-width: 640px) { .hand-row { font-size: 15px; } }
+    .fullscreen-mode .hand-row { font-size: clamp(10px, min(2.9vw, 4.4dvh), 26px); }
+
     .open-row {
       position: relative;
       flex: none;
@@ -200,6 +212,9 @@
     @media (max-width: 639px) and (max-height: 600px) {
       .has-open-row { --lane: 33px; }
       .is-triplet { --lane: 34px; }
+      .has-hands { --lane: 32px; }
+      .has-hands .count-wrap { height: 20px; margin-bottom: 2px; }
+      .hand-row { margin-bottom: 2px; }
       .open-row { font-size: 13px; }
     }
     .fullscreen-mode .open-row { font-size: clamp(13px, min(4vw, 5.2dvh), 34px); }
@@ -343,6 +358,9 @@
     .is-dense.is-triplet .inst-wrap .inst-svg-kick { width: 138%; }
     .is-dense.is-triplet .inst-wrap .inst-svg-snare { width: 138%; }
     .is-dense.has-snare-runs .inst-wrap .inst-svg-snare { width: 135%; }
+    /* Etapa 13: los bombos seguidos caen siempre en pulsos distintos, con aire en el medio */
+    .is-dense.is-tight.has-hands .inst-wrap .inst-svg-kick { width: 165%; }
+    @media (max-width: 359px) { #stages-name { font-size: 13.5px; } }
     @media (min-width: 1024px) {
       .is-dense .lane-row { height: var(--lane); }
       .is-dense .inst-wrap svg { height: calc(var(--lane) * 0.98); }
@@ -759,7 +777,7 @@
     </header>
 
     <!-- =======================================================================
-         3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–12)
+         3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–13)
          ======================================================================= -->
     <!-- Etapa 1 Nav -->
     <div id="nav-etapa1" class="flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
@@ -785,7 +803,7 @@
       </button>
     </div>
 
-    <!-- Etapas 2–12 Nav: selector de ostinato (7), de frase (8) o de bloque (9) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
+    <!-- Etapas 2–13 Nav: selector de ostinato (7), de frase (8) o de bloque (9) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
     <div id="nav-rhythms" class="hidden flex-col md:flex-row gap-2">
       <!-- Solo en la Etapa 8, que también elige ostinato -->
       <button id="btn-ostinato" type="button" class="hidden items-center justify-between gap-2 md:w-full lg:w-[300px] shrink-0 px-3.5 py-0.5 min-h-[40px] rounded-2xl bg-[#131924] border border-yellow-400/45 hover:border-yellow-400/80 text-left transition-all active:scale-[0.99]">
@@ -1628,7 +1646,7 @@
 
     /**
      * =========================================================================
-     * 3. RHYTHM CATALOG (78 RITMOS DE LAS ETAPAS 2 A 6 Y 24 DE LA 10, SIN REPETIDOS) & 12 STAGES
+     * 3. RHYTHM CATALOG (78 RITMOS DE LAS ETAPAS 2 A 6 Y 24 DE LA 10, SIN REPETIDOS) & 13 STAGES
      *    El número de cada ritmo va en los links y en las marcas: no cambiarlo.
      * =========================================================================
      */
@@ -2006,6 +2024,63 @@
       ]
     });
 
+    /**
+     * Etapa 13, ostinato a dos manos: semicorcheas alternadas, derecha e izquierda, 16 lugares del 0 al 15.
+     * Los pares son de la derecha y los impares, de la izquierda. Donde la mano baja al tambor no hay hi-hat.
+     * En el catálogo son los ritmos 501 a 531, en este orden.
+     */
+    const TWO_HANDS_BARS = [
+      { k: [0,4,8,12], s: [] },   // ritmo 1: hasta el 12, todo lo que baja es con la derecha
+      { k: [], s: [0,4,8,12] },
+      { k: [0,8], s: [4,12] },
+      { k: [0,2,8,10], s: [4,12] },
+      { k: [0,8,10], s: [4,12] },
+      { k: [0,8], s: [4,6,12,14] },
+      { k: [0,2,8], s: [4,6,12] },
+      { k: [0,6,8], s: [4,12] },
+      { k: [0,2,6,8], s: [4,12,14] },
+      { k: [0,6,8], s: [12] },
+      { k: [0,6,8,10], s: [4,12] },
+      { k: [0,4,8,12], s: [4,12] },
+      { k: [0,8], s: [4,7,12] },   // ritmo 13: aparece la izquierda
+      { k: [0,8], s: [4,7,12,15] },
+      { k: [0,8], s: [4,5,12] },
+      { k: [0,8], s: [4,5,12,15] },
+      { k: [0,8], s: [4,5,7,12] },
+      { k: [0,8], s: [4,5,7,12,15] },
+      { k: [0,7,8], s: [4,12] },
+      { k: [0,7,8,10], s: [4,12] },
+      { k: [0,3,8], s: [4,12] },
+      { k: [0,3,8,11], s: [4,12] },
+      { k: [0,8], s: [4,9,11,12] },
+      { k: [0,3,8,10], s: [4,7,9,12] },
+      { k: [3,11], s: [] },   // ritmo 25: el tumbado, de a un paso (25 a 27)
+      { k: [0,3,6,8,11,14], s: [] },
+      { k: [3,6,11,14], s: [] },
+      { k: [0,4,8,12], s: [2,5,8,11,14] },   // ritmo 28: clave de bossa 2-3 y 3-2
+      { k: [0,4,8,12], s: [0,3,6,10,13] },
+      { k: [0,4,8,12], s: [2,4,8,11,14] },   // ritmo 30: clave de son 2-3 y 3-2
+      { k: [0,4,8,12], s: [0,3,6,10,12] }
+    ];
+    TWO_HANDS_BARS.forEach((bar, i) => {
+      RHYTHM_CATALOG[501 + i] = { ...bar, perBeat: 4, isTwoHands: true };
+    });
+
+    STAGES.push({
+      id: 'etapa13',
+      num: 13,
+      label: 'Etapa 13',
+      sub: 'Ostinato a dos manos',
+      section: 'Derecha e izquierda',
+      onlyHiHat: true,
+      rhythms: TWO_HANDS_BARS.map((_, i) => 501 + i),
+      blocks: [
+        { id: 's13-1', label: 'Bloque 1', startIdx: 0, endIdx: 11 },
+        { id: 's13-2', label: 'Bloque 2', startIdx: 12, endIdx: 23 },
+        { id: 's13-3', label: 'Bloque 3', startIdx: 24, endIdx: 30 }
+      ]
+    });
+
     // Etapas 8 y 9: f5r3 = frase 5, ritmo 3 · b5r3 = bloque 5, ritmo 3
     function parseGroupId(rId) {
       const [, letter, group, num] = String(rId).match(/^([fb])(\d+)r(\d+)$/);
@@ -2141,13 +2216,15 @@
         const all = isSingle ? halves[0].repeat(2) : halves.join('');
         return [state.stage === 'etapa8' ? state.kickOstinato : 'corcheas', ...all.padEnd(Math.ceil(all.length / 16) * 16, '0').match(/.{16}/g)].join('-');
       }
-      // Compases de 4 tiempos en corcheas. De una secuencia larga, los dos que se están viendo
+      // Compases de 4 tiempos. De una secuencia larga, los dos que se están viendo
       const first = isSingle ? 0 : state.seqActiveMeasure - (state.seqActiveMeasure % 2);
       const bars = ids.slice(first, first + 2).map(id => {
-        const { k, s } = RHYTHM_CATALOG[id];
-        return Array.from({ length: 16 }, (_, i) => (k.includes(i / 2) ? 1 : 0) + (s.includes(i / 2) ? 2 : 0)).join('');
+        const { k, s, isTwoHands } = RHYTHM_CATALOG[id];
+        const size = isTwoHands ? 1 : 2;   // cuántos lugares de semicorchea ocupa cada uno
+        return Array.from({ length: 16 }, (_, i) => (k.includes(i / size) ? 1 : 0) + (s.includes(i / size) ? 2 : 0)).join('');
       });
-      return [state.stage === 'etapa7' ? state.ostinato : 'corcheas', ...bars].join('-');
+      const ostinato = { etapa7: state.ostinato, etapa13: 'semis' }[state.stage] || 'corcheas';
+      return [ostinato, ...bars].join('-');
     }
 
     // Plica y barras que le tocan a cada lugar del pulso
@@ -2243,6 +2320,28 @@
       return `${st.group.word} ${group}, ritmo ${num}`;
     }
 
+    // Etapa 13: las manos no paran. Cada golpe es hi-hat o tambor, nunca los dos, y por eso no se escriben silencios
+    function getTwoHandsPattern({ k, s }) {
+      const hasRuns = hits => hits.some(i => hits.includes(i + 1));   // golpes seguidos: cada uno en su columna
+      const beams = getBeamParts('xxxx');
+      const steps = Array.from({ length: 16 }, (_, i) => {
+        const place = i % 4;
+        const snare = s.includes(i);
+        const kick = k.includes(i);
+        return {
+          label: String(place + 1),
+          pulse: place ? 0 : i / 4 + 1,
+          hand: i % 2 ? 'I' : 'D',
+          cymbal: !snare,
+          snare,
+          kick,
+          isStrong: snare || kick,
+          beams: beams[place]
+        };
+      });
+      return { subdivision: 'sixteenth', perBeat: 4, loop: true, hasHands: true, hasKickRuns: hasRuns(k), hasSnareRuns: hasRuns(s), lanes: ['cymbal', 'snare', 'kick'], steps };
+    }
+
     // Etapas 11 y 12: en el shuffle, el hi-hat hace silencio en el medio de cada pulso
     function getTripletPattern({ k, s, isShuffle }) {
       const beams = getBeamParts(isShuffle ? 'x-x' : 'xxx');
@@ -2278,6 +2377,7 @@
       const getBar = id => RHYTHM_CATALOG[id] || RHYTHM_CATALOG[1];
       const r = getBar(rId);
       if (r.perBeat === 3) return getTripletPattern(r);
+      if (r.isTwoHands) return getTwoHandsPattern(r);
       const steps = buildEighthMeasure(r.k, r.s);
       const prev = getBar(seq[(idx + seq.length - 1) % seq.length]);
       const next = getBar(seq[(idx + 1) % seq.length]);
@@ -2327,14 +2427,14 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa12' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
       class4Count: 2,
-      // Etapas 2..12
+      // Etapas 2..13
       rhythmMode: 'single',   // 'single' | 'sequence'
-      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0, etapa11: 0, etapa12: 0 },
+      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0, etapa11: 0, etapa12: 0, etapa13: 0 },
       stageSequences: {
         etapa2: [1, 44],
         etapa3: [17, 20],
@@ -2346,7 +2446,8 @@
         etapa9: ['b1r1', 'b1r2'],
         etapa10: [201, 202],
         etapa11: [301, 302],
-        etapa12: [401, 402]
+        etapa12: [401, 402],
+        etapa13: [501, 502]
       },
       ostinato: 'negras',     // Etapa 7
       ostinatoChosen: false,
@@ -2489,6 +2590,8 @@
           audioCtx = new AudioContextClass();
         }
         preRenderDrumBuffers();
+        drumBuffers.hihatLeft = makeLeftHand(drumBuffers.hihat, 0.9, 0.5, 1.43);
+        drumBuffers.snareLeft = makeLeftHand(drumBuffers.snare, 0.93, 0.6, 1.1);
         loadOpenHiHat();
         // Si el teléfono corta el audio (llamada, bloqueo, Siri), el botón vuelve a "Reproducir"
         audioCtx.addEventListener('statechange', () => {
@@ -2709,6 +2812,22 @@
       }
     }
 
+    // Etapa 13: el mismo golpe, tocado con la izquierda: apenas más grave, menos brillante y más suave
+    function makeLeftHand(buf, pitch, bright, level) {
+      const right = buf.getChannelData(0);
+      const left = audioCtx.createBuffer(1, Math.floor((right.length - 1) / pitch), buf.sampleRate);
+      const data = left.getChannelData(0);
+      let soft = 0;
+      for (let i = 0; i < data.length; i++) {
+        const at = i * pitch;
+        const j = Math.floor(at);
+        const value = right[j] + ((right[j + 1] || 0) - right[j]) * (at - j);
+        soft += bright * (value - soft);
+        data[i] = soft * level;
+      }
+      return left;
+    }
+
     const scheduledHits = new Set();
     function cancelScheduledHits() {
       scheduledHits.forEach(hit => {
@@ -2747,13 +2866,14 @@
     }
 
     function triggerStepSound(step, time) {
+      const isLeft = step.hand === 'I';
       if (step.crash) playBuffer('crash', time, 0.9);
       if (step.cymbal) {
         if (step.open && drumBuffers.openhat) playBuffer('openhat', time, 0.94, time + 30 / state.bpm);   // dura una corchea
-        else if (getCymbalType() === 'hihat') playBuffer('hihat', time, 0.82);
+        else if (getCymbalType() === 'hihat') playBuffer(isLeft ? 'hihatLeft' : 'hihat', time, 0.82);
         else playBuffer('ride', time, 0.56);
       }
-      if (step.snare) playBuffer('snare', time, 0.96);
+      if (step.snare) playBuffer(isLeft ? 'snareLeft' : 'snare', time, 0.96);
       if (step.kick) playBuffer('kick', time, 1.0);
       if (step.tom) playBuffer('tom', time, 1.0);
     }
@@ -3210,7 +3330,7 @@
     function renderSingleLineScore(pattern) {
       const steps = pattern.steps;
       const isEight = steps.length === 8;
-      const isNotated = !!pattern.perBeat;        // Etapas 7, 8, 9, 11 y 12: plicas, barras y silencios escritos
+      const isNotated = !!pattern.perBeat;        // Etapas 7, 8, 9, 11, 12 y 13: plicas, barras y silencios escritos
       const hasPulse = pattern.perBeat > 2;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
       const isTriplet = pattern.perBeat === 3;
       const isDense = hasPulse && steps.length > 8;
@@ -3222,6 +3342,7 @@
       elScoreLine.classList.toggle('is-tight', !!(pattern.isTwoBars || pattern.hasKickRuns));
       elScoreLine.classList.toggle('is-two-beats', hasPulse && !isDense);
       elScoreLine.classList.toggle('has-open-row', !!pattern.hasOpen);
+      elScoreLine.classList.toggle('has-hands', !!pattern.hasHands);
       elScoreLine.classList.toggle('has-snare-runs', !!pattern.hasSnareRuns);
 
       if (pattern.beamed) {
@@ -3248,7 +3369,7 @@
         col.dataset.idx = idx;
         if (!isEditable) {
           col.type = 'button';
-          col.setAttribute('aria-label', `Golpe ${step.label}`);
+          col.setAttribute('aria-label', `Golpe ${step.label}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}`);
         }
 
         const centerSpacer = hasPulse
@@ -3341,6 +3462,7 @@
               ${step.label}
             </span>
           </div>
+          ${step.hand ? `<div class="hand-row ${step.isStrong ? 'is-strong' : ''}">${step.hand}</div>` : ''}
           ${pattern.hasOpen ? `<div class="open-row ${step.open ? 'is-open' : ''} ${step.opensToClose ? 'has-arc' : ''} ${step.closes ? 'is-closing' : ''}">${step.open ? 'O' : step.closes ? 'C' : ''}</div>` : ''}
           <div class="lanes relative w-full flex flex-col items-center">
             ${connectorHTML}
@@ -4369,7 +4491,7 @@
       // #seq=1-44-7
       if (hash.startsWith('seq=')) {
         const parts = hash.slice(4).split('-').map(Number).filter(n => !!RHYTHM_CATALOG[n]);
-        // Lo ternario no se mezcla con lo binario, ni los tresillos con el shuffle
+        // Las etapas 11, 12 y 13 no se mezclan con otras
         const kindOf = n => (RHYTHM_CATALOG[n].perBeat ? findStageForRhythmId(n).stageId : 'binario');
         const isMixed = parts.some(n => kindOf(n) !== kindOf(parts[0]));
         if (parts.length >= 2 && parts.length <= 4 && !isMixed && locate(parts[0]).idx >= 0) {
@@ -4483,9 +4605,10 @@
           pulse: hasPulse ? Math.min(cw * 0.95, rowH * 0.13, 17) : 0,
           beam: Math.min(cw * 0.45, rowH * 0.075, 10),
           count: Math.min(cw * 0.72, rowH * 0.12, 16),
+          hand: bars[0].hasHands ? Math.min(cw * 0.55, rowH * 0.09, 11) : 0,
           open: bars.some(bar => bar.steps.some(s => s.open || s.closes)) ? Math.min(cw * 0.55, rowH * 0.1, 12) : 0
         };
-        headH = head.pulse + head.beam + head.count * 1.15 + head.open * 1.15;
+        headH = head.pulse + head.beam + head.count * 1.15 + head.hand * 1.15 + head.open * 1.15;
         usable = rowH * (rows.length > 1 ? 0.92 : 0.96) - headH;
         const scale = Math.min(maxScale, usable / cw / heightOf(lanes.map(lane => lane.ratio)));
         sizes = lanes.map(lane => lane.ratio * scale);
@@ -4544,6 +4667,9 @@
           if (hasPulse && pulseLabel) marks += text(cx, beamY - head.pulse * 0.28, head.pulse, 900, '#000', pulseLabel);
           marks += text(cx, countY, head.count, isHit ? 900 : 500, isSilent ? '#777' : '#000', c.label);
 
+          const handY = countY + head.count * 0.23 + head.hand * 0.85;
+          if (c.hand) marks += text(cx, handY, head.hand, isSilent ? 600 : 900, isSilent ? '#777' : '#000', c.hand);
+
           const beams = c.isBeamed ? ['stem', c.beatPlace ? 'b1 to-left' : 'b1 to-right'] : c.beams;
           const thick = head.beam / 5;
           beams.forEach(part => {
@@ -4573,7 +4699,7 @@
           if (c.closes && c === cols[0]) marks += arc(cx - letter - cw * 0.3, cx - letter);
 
           // La línea une el golpe con su lugar en la cuenta
-          if (c.kick || c.snare) lines += line(cx, c.cymbal || c.rest ? laneY[0] : countY + head.count * 0.25, cx, laneY[c.kick ? 2 : 1]);
+          if (c.kick || c.snare) lines += line(cx, c.cymbal || c.rest ? laneY[0] : c.hand ? handY + head.hand * 0.25 : countY + head.count * 0.25, cx, laneY[c.kick ? 2 : 1]);
           lanes.forEach((lane, i) => {
             if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? SVG_HIHAT_OPEN : lane.svg, lane.visible, cx, laneY[i], widths[i]);
             else if (lane.rest && c[lane.rest]) {
@@ -4644,7 +4770,7 @@
       copyLink(`¡Link de Clase ${getCurrentClass().id} copiado!`);
     });
 
-    // Etapas 2–12 navigation
+    // Etapas 2–13 navigation
     elBtnRSingle.addEventListener('click', () => {
       if (state.rhythmMode === 'single') return;
       stopPlayback();
