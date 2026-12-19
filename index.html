@@ -149,7 +149,7 @@
     .inst-wrap .inst-svg-crash { width: 110%; }
 
     /* =========================================================================
-       PARTITURA ESCRITA (ETAPAS 7, 8, 9, 11, 12 Y 13): pulso, barras, cuenta y silencios
+       PARTITURA ESCRITA (ETAPAS 7, 8, 9, 11, 12 Y 13, Y REGGAE): pulso, barras, cuenta y silencios
        Cada columna dibuja su pedacito de barra; juntas forman la figura completa.
        ========================================================================= */
     .is-notated {
@@ -201,7 +201,7 @@
       position: absolute;
       top: 0.1em;
       left: calc(50% + 0.6em);
-      width: calc(100% - 1.2em);
+      width: calc(var(--arc, 1) * 100% - 1.2em);
       height: 0.45em;
       border-top: 2px solid #fde68a;
       border-radius: 50% / 100% 100% 0 0;
@@ -350,6 +350,10 @@
     .is-dense .inst-wrap svg { height: calc(var(--lane) * 0.8); }
     .is-dense .inst-wrap .inst-svg-cymbal { width: 128%; }
     .is-dense .inst-wrap .inst-svg-snare { width: 215%; }
+    .is-dense .inst-wrap .inst-svg-crash { width: 175%; }
+    /* El palillo del aro sobresale: un poco más chico y con aire al final del compás */
+    .is-dense.has-rim { padding-right: clamp(3px, 1.2vw, 22px); }
+    .is-dense.has-rim:not(.has-snare-runs):not(.is-triplet) .inst-wrap .inst-svg-snare { width: 190%; }
     .is-dense .inst-wrap .inst-svg-kick { width: 205%; }
     /* Con bombos en semicorcheas seguidas, cada uno ocupa su columna */
     .is-dense.is-tight .inst-wrap .inst-svg-kick { width: 128%; }
@@ -514,6 +518,8 @@
       transition: transform 60ms ease-out;
     }
     .inst-snare.is-lit .snare-stick { transform: rotate(-7deg); }
+    .rim-stick { transform-origin: 22px 22px; will-change: transform; transition: transform 60ms ease-out; }
+    .inst-snare.is-lit .rim-stick { transform: rotate(-5deg); }
 
     /* Bombo (Kick) */
     .inst-kick { color: var(--kick); }
@@ -712,6 +718,19 @@
       #stages-list { gap: 8px; }
       #stages-list section > div { grid-template-columns: repeat(3, 1fr); }
       #stages-list button { min-height: 38px; }
+    }
+    /* Reggae con crash: cuatro nombres entre los dos botones */
+    @media (max-width: 419px) {
+      #color-legend.is-long { gap: 4px 8px; font-size: 11px; }
+      #color-legend.is-long > div { gap: 4px; }
+      #color-legend.is-long > div > span:first-child { width: 8px; height: 8px; }
+    }
+    /* Celulares muy angostos: el ritmo y su nombre, cada uno en un renglón */
+    @media (max-width: 359px) {
+      .is-style #nav-rhythm-label, .is-style #nav-rhythm-sub { white-space: nowrap; letter-spacing: -0.02em; }
+      .is-style #nav-rhythm-label { font-size: 12.5px; }
+      .is-style #nav-rhythm-sub { max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
+      .is-style #btn-open-rhythm-menu { padding-left: 0; padding-right: 0; gap: 2px; }
     }
     #btn-stages.is-idle { padding-left: 14px; }   /* en el creador no hay etapa elegida */
 
@@ -1308,6 +1327,19 @@
       </svg>
     `;
 
+    // Golpe de aro: el palillo acostado sobre el tambor, pegando en el borde
+    const SVG_RIM = `
+      <svg class="inst-svg-snare" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Aro">
+        <path d="M14 21 V37 C14 43.5 25.6 47.5 40 47.5 C54.4 47.5 66 43.5 66 37 V21" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.3"/>
+        <line x1="22" y1="29" x2="22" y2="41" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <line x1="34" y1="32" x2="34" y2="43.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <line x1="46" y1="32" x2="46" y2="43.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <line x1="58" y1="29" x2="58" y2="41" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <ellipse cx="40" cy="21" rx="26" ry="8.5" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.4"/>
+        <line class="rim-stick" x1="21" y1="22.5" x2="72" y2="11.2" stroke="#E0F2FE" stroke-width="5.6" stroke-linecap="round"/>
+      </svg>
+    `;
+
     const SVG_KICK = `
       <svg class="inst-svg-kick" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bombo">
         <path d="M23 13 L50 10 A23 23 0 0 1 50 56 L23 53 C13 51.5 9 43 9 33 C9 23 13 14.5 23 13 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.3"/>
@@ -1358,6 +1390,16 @@
         <circle cx="4.5" cy="22" r="4.1" fill="currentColor"/>
       </svg>
     `;
+    const SVG_REST_QUARTER = `
+      <svg class="inst-svg-rest" viewBox="0 0 24 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Silencio de negra">
+        <path transform="translate(6.6 3.6) scale(1.2)" d="M1.5 0 L8 8 C4.5 11.5 4.5 13.5 9 19 C4 17.5 2 20.5 5.5 25.5 C-1.5 21.5 -0.5 15.5 5 16.5 L0.5 10.5 C4 7.5 4.5 5 1.5 0 Z" fill="currentColor"/>
+      </svg>
+    `;
+    // 'n' negra, 'c' corchea, 's' semicorchea; si no dice, la del ostinato
+    function getRestSVG(rest, hasPulse) {
+      if (rest === 'n') return SVG_REST_QUARTER;
+      return hasPulse && rest !== 'c' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH;
+    }
     const SVG_EIGHTH_FLAG = `
       <svg viewBox="0 0 14 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M1 1 Q3 8 9 12 Q13 16 8.5 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
@@ -2081,6 +2123,70 @@
       ]
     });
 
+    /**
+     * ESTILOS: aparte de las etapas, con nombre y sin número.
+     * Reggae: h hi-hat, r aro, k bombo, o donde abre el hi-hat, x crash.
+     * 16 lugares por compás, del 0 al 15; los atresillados (perBeat: 3) tienen 12.
+     * En el catálogo son los ritmos 601 a 628, en este orden. `two` es un ejercicio de 2 compases.
+     */
+    const ALL_EIGHTHS = [0, 2, 4, 6, 8, 10, 12, 14];
+    const ALL_SIXTEENTHS = Array.from({ length: 16 }, (_, i) => i);
+    const CRASH_BAR = { x: [0], h: [4, 6, 8, 10, 12, 14], r: [4, 12], k: [0, 4, 12] };
+    const REGGAE_BARS = [
+      // One drop: bombo y aro en 2 y 4. Cambia el hi-hat
+      { h: ALL_EIGHTHS, r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: [0, 2, 4, 6, 8, 12, 14], r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: [0, 2, 4, 6, 12, 14], r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: [4, 6, 12, 14], r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: [2, 4, 6, 10, 12, 14], r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: [0, 2, 4, 5, 6, 7, 8, 10, 12, 14], r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: ALL_SIXTEENTHS, r: [4, 12], k: [4, 12], tag: 'One drop en semis' },
+      { h: [0, 2, 4, 5, 6, 10, 12, 14], r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: [2, 4, 6, 10, 12, 13, 14], r: [4, 12], k: [4, 12], tag: 'One drop' },
+      { h: [0, 2, 4, 6, 7, 10, 12, 14], r: [4, 12], k: [4, 12], tag: 'One drop · Carlton Barrett' },
+      // El aro se mueve
+      { h: ALL_EIGHTHS, r: [4, 12, 15], k: [4, 12], tag: 'El aro contesta' },
+      { h: ALL_EIGHTHS, r: [4, 7, 12, 15], k: [4, 12], tag: 'El aro contesta' },
+      { h: ALL_EIGHTHS, r: [4, 9, 12], k: [4, 12], tag: 'El aro contesta' },
+      { h: [0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14], r: [4, 9, 12], k: [4, 12], tag: 'El aro contesta · Carlton Barrett' },
+      { h: ALL_SIXTEENTHS, r: [4, 8, 9, 12], k: [4, 12], tag: 'Doble golpe de aro · Sly Dunbar' },
+      // Rockers y steppers: el bombo camina
+      { h: ALL_EIGHTHS, r: [4, 12], k: [0, 4, 8, 12], tag: 'Rockers' },
+      { h: ALL_EIGHTHS, r: [4, 12, 15], k: [0, 4, 8, 12], tag: 'Rockers' },
+      { h: ALL_EIGHTHS, r: [4, 12], k: ALL_EIGHTHS, tag: 'Steppers' },
+      { h: ALL_EIGHTHS, r: [4, 7, 12, 15], k: ALL_EIGHTHS, tag: 'Steppers' },
+      // Crash y open
+      { ...CRASH_BAR, tag: 'Crash en el 1' },
+      { two: [CRASH_BAR, { h: ALL_EIGHTHS, r: [4, 12], k: [4, 12] }], tag: 'Crash cada 2 compases' },
+      { h: ALL_EIGHTHS, r: [4, 12], k: [4, 12], o: [14], tag: 'Abre en la última y' },
+      { h: ALL_EIGHTHS, r: [4, 12], k: [4, 12], o: [2, 6, 10, 14], tag: 'Abre en todas las y' },
+      { h: [0, 2, 4, 6, 7, 10, 12, 14, 15], r: [4, 12], k: [4, 12], o: [7, 15], tag: 'Open · Carlton Barrett' },
+      // Atresillado: se cuenta al doble y la caída pasa al 3
+      { perBeat: 3, h: [0, 2, 3, 5, 6, 8, 9, 11], r: [6], k: [6], tag: 'Atresillado' },
+      { perBeat: 3, h: [0, 1, 2, 3, 5, 6, 8, 9, 11], r: [6], k: [6], tag: 'Atresillado' },
+      { perBeat: 3, h: [0, 3, 5, 6, 9, 11], r: [6], k: [6], tag: 'Atresillado · Carlton Barrett' },
+      { perBeat: 3, h: [0, 3, 5, 6, 9, 11], r: [6], k: [0, 3, 6, 9], tag: 'Atresillado · Steppers' }
+    ];
+    REGGAE_BARS.forEach((bar, i) => {
+      RHYTHM_CATALOG[601 + i] = { perBeat: 4, ...bar, isReggae: true };
+    });
+
+    STAGES.push({
+      id: 'reggae',
+      label: 'Reggae',
+      section: 'Estilos',
+      isStyle: true,
+      onlyHiHat: true,
+      rhythms: REGGAE_BARS.map((_, i) => 601 + i),
+      blocks: [
+        { id: 'rg-1', label: 'One drop', startIdx: 0, endIdx: 9 },
+        { id: 'rg-2', label: 'El aro', startIdx: 10, endIdx: 14 },
+        { id: 'rg-3', label: 'Rockers y steppers', startIdx: 15, endIdx: 18 },
+        { id: 'rg-4', label: 'Crash y open', startIdx: 19, endIdx: 23 },
+        { id: 'rg-5', label: 'Atresillado', startIdx: 24, endIdx: 27 }
+      ]
+    });
+
     // Etapas 8 y 9: f5r3 = frase 5, ritmo 3 · b5r3 = bloque 5, ritmo 3
     function parseGroupId(rId) {
       const [, letter, group, num] = String(rId).match(/^([fb])(\d+)r(\d+)$/);
@@ -2207,7 +2313,7 @@
     // Lo que está en pantalla, pasado a compases de 4 tiempos, para seguir a partir de ahí
     function getCodeFromScreen() {
       const st = getStageConfig(state.stage);
-      if (!st.rhythms || st.isTernary) return CREATOR_BASE;   // el creador es solo binario
+      if (!st.rhythms || st.isTernary || st.isStyle) return CREATOR_BASE;   // el creador es solo binario y sin aro
       const isSingle = state.rhythmMode === 'single';
       const ids = isSingle ? [getCurrentStageRhythmId()] : getCurrentSequence();
       if (st.group) {
@@ -2372,10 +2478,86 @@
       return { subdivision: 'triplet', perBeat: 3, loop: true, lanes: ['cymbal', 'snare', 'kick'], steps };
     }
 
+    // Reggae. Si alguno de los compases tiene semicorcheas van 16 lugares; si no, 8, y se lee más grande
+    function getReggaePattern(rId, idx, seq) {
+      const bar = RHYTHM_CATALOG[rId];
+      if (bar.two) {
+        const [first, second] = bar.two.map(b => getReggaeSteps(b, 2));
+        second[0].startsBar = true;
+        return { ...getReggaeInfo(bar.two), subdivision: 'eighth', perBeat: 2, steps: [...first, ...second] };
+      }
+      const bars = seq.map(id => RHYTHM_CATALOG[id]);
+      const usesSixteenths = b => [...b.h, ...b.r, ...b.k].some(i => i % 2);
+      const perBeat = bar.perBeat === 3 ? 3 : bars.some(usesSixteenths) ? 4 : 2;
+      const prev = bars[(idx + bars.length - 1) % bars.length];
+      const opens = [bar, prev].some(b => (b.o || []).length);
+      return {
+        ...getReggaeInfo(bars),
+        subdivision: { 2: 'eighth', 3: 'triplet', 4: 'sixteenth' }[perBeat],
+        perBeat,
+        hasOpen: opens,
+        hasSnareRuns: perBeat === 4 && bar.r.some(i => bar.r.includes(i + 1)),
+        steps: getReggaeSteps(bar, perBeat, prev)
+      };
+    }
+
+    function getReggaeInfo(bars) {
+      return { loop: true, hasRim: true, hasCrash: bars.some(b => b.x), lanes: ['cymbal', 'snare', 'kick'] };
+    }
+
+    function getReggaeSteps(bar, perBeat, prev = bar) {
+      const size = perBeat === 2 ? 2 : 1;   // cuántos lugares del catálogo ocupa cada columna
+      const perPulse = perBeat * size;
+      const isOpen = (b, i) => (b.o || []).includes(i);
+      return Array.from({ length: 4 }, (_, beat) => {
+        const at = i => beat * perPulse + i * size;
+        const sounds = i => bar.h.includes(at(i)) || (bar.x || []).includes(at(i));
+        const on = Array.from({ length: perBeat }, (_, i) => sounds(i));
+        // Cómo se escribe el pulso: x golpe, - silencio, espacio si es más largo que su lugar
+        const isFine = perBeat === 4 && (on[1] || on[3]);
+        let figure = on.map(hit => (hit ? 'x' : isFine ? '-' : ' '));
+        if (!on.includes(true)) figure[0] = 'n';
+        else if (perBeat === 3) figure = on[2] && !on[1] ? ['x', '-', 'x'] : figure;
+        else if (!isFine && !on[0]) figure[0] = '-';
+        const beams = getBeamParts(figure.join('').replace('n', '-'));
+        // Lo que abre en un pulso cierra donde empieza el que sigue
+        const before = beat ? bar : prev;
+        const lastPulse = (beat + 3) % 4 * perPulse;
+        const closes = [...Array(perPulse).keys()].some(i => isOpen(before, lastPulse + i));
+        return on.map((hit, i) => {
+          const crash = (bar.x || []).includes(at(i));
+          const snare = bar.r.includes(at(i));
+          const kick = bar.k.includes(at(i));
+          const open = isOpen(bar, at(i));
+          const isOffbeat = perBeat === 3 ? beat % 2 === 1 && i === 0 : i * size === 2;
+          return {
+            label: perBeat === 2 ? (i ? 'y' : String(beat + 1)) : String(i + 1),
+            pulse: i ? 0 : beat + 1,
+            cymbal: hit && !crash,
+            crash,
+            hatGain: isOffbeat ? 0.88 : 0.6,   // en el reggae la «y» va apenas más fuerte
+            open,
+            openBeats: (perBeat - i) / perBeat,
+            opensToClose: open,
+            closesIn: perBeat - i,             // a cuántas columnas cierra
+            closes: closes && i === 0,
+            rest: figure[i] === 'n' ? 'n' : figure[i] === '-' ? (isFine ? 's' : 'c') : '',
+            snare,
+            rim: snare,
+            kick,
+            isStrong: snare || kick || (perBeat === 2 && hit),
+            beams: beams[i],
+            isTripletMid: perBeat === 3 && i === 1 && on[2]
+          };
+        });
+      }).flat();
+    }
+
     // En una secuencia importa qué compases hay al lado: lo que abre al final de uno cierra en el 1 del otro
     function getRhythmPattern(rId, idx = 0, seq = [rId]) {
       const getBar = id => RHYTHM_CATALOG[id] || RHYTHM_CATALOG[1];
       const r = getBar(rId);
+      if (r.isReggae) return getReggaePattern(rId, idx, seq);
       if (r.perBeat === 3) return getTripletPattern(r);
       if (r.isTwoHands) return getTwoHandsPattern(r);
       const steps = buildEighthMeasure(r.k, r.s);
@@ -2427,14 +2609,14 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'reggae' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
       class4Count: 2,
       // Etapas 2..13
       rhythmMode: 'single',   // 'single' | 'sequence'
-      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0, etapa11: 0, etapa12: 0, etapa13: 0 },
+      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0, etapa11: 0, etapa12: 0, etapa13: 0, reggae: 0 },
       stageSequences: {
         etapa2: [1, 44],
         etapa3: [17, 20],
@@ -2447,7 +2629,8 @@
         etapa10: [201, 202],
         etapa11: [301, 302],
         etapa12: [401, 402],
-        etapa13: [501, 502]
+        etapa13: [501, 502],
+        reggae: [620, 601, 601, 601]   // el crash en el 1 cada 4 compases, como en un tema
       },
       ostinato: 'negras',     // Etapa 7
       ostinatoChosen: false,
@@ -2498,6 +2681,19 @@
         state.stageSequences[state.stage] = st.rhythms ? [st.rhythms[0], st.rhythms[1] || st.rhythms[0]] : [1, 2];
       }
       return state.stageSequences[state.stage];
+    }
+
+    // Qué se puede encadenar con qué: ni binario con ternario, ni las etapas 11, 12 y 13 entre ellas,
+    // ni los estilos con las etapas. Los ejercicios de 2 compases van solos
+    function getSequenceKind(rId) {
+      const r = RHYTHM_CATALOG[rId];
+      if (!r || !r.perBeat) return 'binario';
+      return r.two ? 'solo' : `${findStageForRhythmId(rId).stageId}-${r.perBeat}`;
+    }
+
+    // Los ritmos que pueden ir en la secuencia que está armada
+    function canJoinSequence(rId) {
+      return !RHYTHM_CATALOG[rId] || getSequenceKind(rId) === getSequenceKind(getCurrentSequence()[0]);
     }
 
     function getActivePattern() {
@@ -2563,8 +2759,11 @@
     // Los demás sonidos se fabrican en preRenderDrumBuffers().
     const OPEN_HIHAT_MP3 = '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kBcPpVdSUHiorlVBRykozEqsZvramuMHr/DWLHE1CkkmrxLSOayTUFhhVjwU52IK/9oXSl+qCLpoaKgi9DlIpilgmER/NluIp9M8cu2suXMuDkbGMEdVrMXrcbJKhUBYDW5bemrMR0qOWD45pBa2pkcRKfemh0+tia/aH0MS7dJL7tv5r5tXqJWRKquRMWRI5Lc1BI2NljVEkvh25zSJEoBW1GqdlkcefMlL//uCxOcA0nFxQIewzcL9vKVQxKMxIwlLxWmo0+dqrkUafXnGJb+8AyTVXZqqu1onQk+VOaiJQJbjCOa/zsdmWysoIGCBggwUMFBAwgdCaoZNfzJljjCVy06OS8UykUw5FQpGoax4JYkE9GEgwkUBiAcgYmpKTjSixIoDMPhNSRISBHkE1VmVNGlFlAYkUJFAYgHIE01VJxpRZRxZVxebk07O3/+bNGlFmFFlPF5SJEGEgQsQeYfbOzs7O9ScaUWZd5/+z0cacaKAxAswosp4vNk040p4uLf7myztRYqCZn+LCwuKsdVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//uCxOoDFI3dDASw10qcOM5ENhrIVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 
-    function loadOpenHiHat() {
-      const bytes = Uint8Array.from(atob(OPEN_HIHAT_MP3), c => c.charCodeAt(0));
+    // Golpe de aro, de la misma batería y también de uso libre (CC0)
+    const RIM_MP3 = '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';
+
+    function loadRecording(name, mp3) {
+      const bytes = Uint8Array.from(atob(mp3), c => c.charCodeAt(0));
       return new Promise((resolve, reject) => {
         audioCtx.decodeAudioData(bytes.buffer, resolve, reject);
       }).then(decoded => {
@@ -2573,8 +2772,8 @@
         const start = Math.max(0, data.findIndex(v => Math.abs(v) > 0.03) - 20);
         const buf = audioCtx.createBuffer(1, data.length - start, decoded.sampleRate);
         buf.getChannelData(0).set(data.subarray(start));
-        drumBuffers.openhat = buf;
-      }).catch(() => {});   // si no se puede leer, suena el hi-hat común
+        drumBuffers[name] = buf;
+      }).catch(() => {});   // si no se puede leer, suena el hi-hat o el tambor común
     }
 
     async function initAudio() {
@@ -2592,7 +2791,8 @@
         preRenderDrumBuffers();
         drumBuffers.hihatLeft = makeLeftHand(drumBuffers.hihat, 0.9, 0.5, 1.43);
         drumBuffers.snareLeft = makeLeftHand(drumBuffers.snare, 0.93, 0.6, 1.1);
-        loadOpenHiHat();
+        loadRecording('openhat', OPEN_HIHAT_MP3);
+        loadRecording('rim', RIM_MP3);
         // Si el teléfono corta el audio (llamada, bloqueo, Siri), el botón vuelve a "Reproducir"
         audioCtx.addEventListener('statechange', () => {
           if (audioCtx.state !== 'running' && state.isPlaying) stopPlayback();
@@ -2869,11 +3069,12 @@
       const isLeft = step.hand === 'I';
       if (step.crash) playBuffer('crash', time, 0.9);
       if (step.cymbal) {
-        if (step.open && drumBuffers.openhat) playBuffer('openhat', time, 0.94, time + 30 / state.bpm);   // dura una corchea
-        else if (getCymbalType() === 'hihat') playBuffer(isLeft ? 'hihatLeft' : 'hihat', time, 0.82);
+        if (step.open && drumBuffers.openhat) playBuffer('openhat', time, 0.94, time + 60 / state.bpm * (step.openBeats || 0.5));   // hasta donde cierra
+        else if (getCymbalType() === 'hihat') playBuffer(isLeft ? 'hihatLeft' : 'hihat', time, step.hatGain || 0.82);
         else playBuffer('ride', time, 0.56);
       }
-      if (step.snare) playBuffer(isLeft ? 'snareLeft' : 'snare', time, 0.96);
+      if (step.rim && drumBuffers.rim) playBuffer('rim', time, 0.9);
+      else if (step.snare) playBuffer(isLeft ? 'snareLeft' : 'snare', time, 0.96);
       if (step.kick) playBuffer('kick', time, 1.0);
       if (step.tom) playBuffer('tom', time, 1.0);
     }
@@ -3101,15 +3302,20 @@
 
     const flashTimers = {};
 
+    // Los estilos llevan solo el nombre
+    function getStageTitle(st) {
+      return st.sub ? `${st.label}: ${st.sub}` : st.label;
+    }
+
     // Botón de arriba: en qué etapa se está. En el creador, solo invita a elegir una
     function renderStageButton() {
       const st = STAGES.find(x => x.id === state.stage);
       const elNum = document.getElementById('stages-num');
-      elNum.textContent = st ? st.label : '';
+      elNum.textContent = !st ? '' : st.isStyle ? 'Estilo' : st.label;
       elNum.classList.toggle('hidden', !st);
       elNum.classList.toggle('flex', !!st);
-      document.getElementById('stages-name').textContent = st ? st.sub : 'Etapas';
-      elBtnStages.setAttribute('aria-label', st ? `${st.label}: ${st.sub}. Cambiar de etapa` : 'Elegir etapa');
+      document.getElementById('stages-name').textContent = st ? st.sub || st.label : 'Etapas';
+      elBtnStages.setAttribute('aria-label', st ? `${getStageTitle(st)}. Cambiar de etapa` : 'Elegir etapa');
       elBtnStages.classList.toggle('is-idle', !st);
     }
 
@@ -3134,8 +3340,8 @@
         btn.className = isCurrent
           ? 'w-full text-left px-1.5 min-h-[44px] rounded-xl bg-white/15 border border-white/40 flex items-center gap-3 transition-all'
           : 'w-full text-left px-1.5 min-h-[44px] rounded-xl bg-[#0b0e14] border border-white/10 hover:border-white/30 flex items-center gap-3 transition-all';
-        btn.setAttribute('aria-label', `${st.label}: ${st.sub}`);
-        btn.innerHTML = `
+        btn.setAttribute('aria-label', getStageTitle(st));
+        btn.innerHTML = st.isStyle ? `<span class="flex-1 min-w-0 px-2 text-sm font-extrabold text-white leading-tight">${st.label}</span>` : `
           <span class="w-8 h-7 rounded-lg flex items-center justify-center text-sm font-black shrink-0 ${isCurrent ? 'bg-white text-slate-950' : 'bg-white/10 text-white'}">${st.num}</span>
           <span class="flex-1 min-w-0 text-sm font-extrabold text-white leading-tight">${st.sub}</span>
         `;
@@ -3200,6 +3406,7 @@
         elHalvesHeader.classList.add('hidden');
         elHalvesHeader.classList.remove('grid');
 
+        elNavRhythms.classList.toggle('is-style', !!st.isStyle);
         const selector = getStageSelector();
         const ostinatoSelector = getOstinatoSelector();
         elNavRhythms.classList.toggle('has-selector', !!(selector || ostinatoSelector));
@@ -3307,11 +3514,11 @@
       if (pattern.lanes.includes('cymbal')) {
         items.push({ dot: 'bg-yellow-400', text: 'text-yellow-400', label: getCymbalType() === 'hihat' ? 'Hi-Hat' : 'Ride' });
       }
-      if (pattern.lanes.includes('crash')) {
+      if (pattern.lanes.includes('crash') || pattern.hasCrash) {
         items.push({ dot: 'bg-yellow-300', text: 'text-yellow-300', label: 'Crash' });
       }
       if (pattern.lanes.includes('snare')) {
-        items.push({ dot: 'bg-sky-400', text: 'text-sky-400', label: 'Tambor' });
+        items.push({ dot: 'bg-sky-400', text: 'text-sky-400', label: pattern.hasRim ? 'Aro' : 'Tambor' });
       }
       if (pattern.lanes.includes('tom')) {
         items.push({ dot: 'bg-emerald-400', text: 'text-emerald-400', label: 'Chancha' });
@@ -3319,6 +3526,7 @@
       if (pattern.lanes.includes('kick')) {
         items.push({ dot: 'bg-rose-400', text: 'text-rose-400', label: 'Bombo' });
       }
+      elColorLegend.classList.toggle('is-long', items.length > 3 && !elBtnPrint.classList.contains('hidden'));
       elColorLegend.innerHTML = items.map(it => `
         <div class="flex items-center gap-1.5 ${it.text}">
           <span class="w-2.5 h-2.5 rounded-full ${it.dot}"></span>
@@ -3330,10 +3538,10 @@
     function renderSingleLineScore(pattern) {
       const steps = pattern.steps;
       const isEight = steps.length === 8;
-      const isNotated = !!pattern.perBeat;        // Etapas 7, 8, 9, 11, 12 y 13: plicas, barras y silencios escritos
+      const isNotated = !!pattern.perBeat;        // Etapas 7, 8, 9, 11, 12 y 13, y reggae: plicas, barras y silencios escritos
       const hasPulse = pattern.perBeat > 2;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
       const isTriplet = pattern.perBeat === 3;
-      const isDense = hasPulse && steps.length > 8;
+      const isDense = isNotated && steps.length > 8;
       const { isEditable } = pattern;             // Creador: los lugares de tambor y bombo se tocan
       const cymbalSVG = getCymbalType() === 'hihat' ? SVG_HIHAT : SVG_RIDE;
       elScoreLine.classList.toggle('is-notated', isNotated);
@@ -3344,6 +3552,7 @@
       elScoreLine.classList.toggle('has-open-row', !!pattern.hasOpen);
       elScoreLine.classList.toggle('has-hands', !!pattern.hasHands);
       elScoreLine.classList.toggle('has-snare-runs', !!pattern.hasSnareRuns);
+      elScoreLine.classList.toggle('has-rim', !!pattern.hasRim);
 
       if (pattern.beamed) {
         const pairCount = Math.floor(steps.length / 2);
@@ -3374,13 +3583,14 @@
 
         const centerSpacer = hasPulse
           ? (step.startsBar ? 'bar-start' : step.pulse > 1 ? 'pulse-start' : '')
+          : isDense ? (step.startsBar ? 'bar-start' : step.pulse > 1 ? 'pulse-start' : '')   // 2 compases en corcheas
           : (isEight && idx === 4) ? 'ml-2 sm:ml-4' : '';
         col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 ${isNotated ? '' : 'px-[1px] sm:px-1'} cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''} ${step.isPreview ? 'is-preview' : ''}`;
 
         let connectorHTML = '';
         if (isNotated && (step.kick || step.snare)) {
           const reach = step.kick ? 'sync-top-bottom' : 'sync-top-mid';
-          const from = step.cymbal ? '' : step.rest ? 'conn-silent' : 'conn-silent conn-open';
+          const from = step.cymbal || step.crash ? '' : step.rest ? 'conn-silent' : 'conn-silent conn-open';
           connectorHTML = `<div class="sync-connector conn-notated ${reach} ${from}" data-conn="${idx}"></div>`;
         } else if ((step.cymbal || step.crash) && step.kick) {
           connectorHTML = `<div class="sync-connector sync-top-bottom" data-conn="${idx}"></div>`;
@@ -3400,10 +3610,12 @@
           }
           if (lane === 'cymbal') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
-              ${step.cymbal
+              ${step.crash && !pattern.lanes.includes('crash')
+                ? `<div class="inst-wrap inst-crash w-full" data-inst="${idx}">${SVG_CRASH}</div>`
+                : step.cymbal
                 ? `<div class="inst-wrap inst-cymbal w-full" data-inst="${idx}">${step.open ? SVG_HIHAT_OPEN : cymbalSVG}</div>`
                 : step.rest
-                  ? `<div class="rest-wrap">${hasPulse && step.rest !== 'c' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
+                  ? `<div class="rest-wrap">${getRestSVG(step.rest, hasPulse)}</div>`
                   : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
@@ -3415,7 +3627,7 @@
           if (lane === 'snare') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
               ${step.snare
-                ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${SVG_SNARE}</div>`
+                ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${step.rim ? SVG_RIM : SVG_SNARE}</div>`
                 : step.snareRest
                   ? `<div class="rest-wrap">${SVG_REST_EIGHTH}</div>`
                   : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
@@ -3447,6 +3659,8 @@
 
         const countBadgeClass = step.isFinal
           ? 'is-word px-2 h-7 text-[10px] sm:text-xs bg-yellow-400/20 text-yellow-300 border border-yellow-400/40'
+          : isDense && !hasPulse
+            ? `w-[19px] h-[22px] sm:w-7 sm:h-7 lg:w-9 lg:h-9 text-sm sm:text-lg lg:text-xl ${step.label === 'y' ? 'text-slate-400' : 'text-white'}`
           : isDense
             ? `w-[19px] h-[22px] sm:w-7 sm:h-7 lg:w-9 lg:h-9 text-[11px] sm:text-sm lg:text-lg ${step.isStrong ? 'text-white' : 'text-slate-500'}`
           : hasPulse
@@ -3463,7 +3677,7 @@
             </span>
           </div>
           ${step.hand ? `<div class="hand-row ${step.isStrong ? 'is-strong' : ''}">${step.hand}</div>` : ''}
-          ${pattern.hasOpen ? `<div class="open-row ${step.open ? 'is-open' : ''} ${step.opensToClose ? 'has-arc' : ''} ${step.closes ? 'is-closing' : ''}">${step.open ? 'O' : step.closes ? 'C' : ''}</div>` : ''}
+          ${pattern.hasOpen ? `<div class="open-row ${step.open ? 'is-open' : ''} ${step.opensToClose ? 'has-arc' : ''} ${step.closes ? 'is-closing' : ''}"${step.closesIn > 1 && step.open ? ` style="--arc: ${idx + step.closesIn < steps.length ? step.closesIn : step.closesIn - 0.5}"` : ''}>${step.open ? 'O' : step.closes ? 'C' : ''}</div>` : ''}
           <div class="lanes relative w-full flex flex-col items-center">
             ${connectorHTML}
             ${lanesHTML}
@@ -3564,7 +3778,7 @@
         addBtn.textContent = '+';
         addBtn.addEventListener('click', () => {
           stopPlayback();
-          seq.push(st.rhythms ? st.rhythms[0] : 1);
+          seq.push(st.rhythms ? st.rhythms.find(canJoinSequence) : 1);
           state.seqActiveMeasure = seq.length - 1;
           renderApp();
         });
@@ -3913,7 +4127,7 @@
         : `${st.label} · Elegí un ritmo${st.group ? '' : ` (1 al ${st.rhythms.length})`}`;
 
       const learnedCount = st.rhythms.filter(rId => state.learned.has(learnedKey(rId))).length;
-      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : 'en esta etapa';
+      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isStyle ? 'en este estilo' : 'en esta etapa';
       document.getElementById('rhythms-progress-text').textContent = `${learnedCount} / ${st.rhythms.length} aprendidos ${where}`;
 
       const isEditing = state.seqEditingSlot !== null;
@@ -3936,6 +4150,9 @@
       const gridEl = document.getElementById('rhythm-grid-numbers');
 
       tabsEl.innerHTML = '';
+      tabsEl.classList.toggle('flex-wrap', !!st.isStyle);   // los nombres son largos: que se vean todos
+      // En una secuencia, solo los que se pueden encadenar
+      const canPick = i => state.seqEditingSlot === null || canJoinSequence(st.rhythms[i]);
       let startIdx = 0;
       let endIdx = st.rhythms.length - 1;
 
@@ -3958,6 +4175,7 @@
       } else if (st.blocks && st.blocks.length > 0) {
         tabsEl.classList.remove('hidden');
         st.blocks.forEach(blk => {
+          if (!canPick(blk.startIdx)) return;
           const active = blk.id === state.modalBlockId;
           const b = document.createElement('button');
           if (active) requestAnimationFrame(() => { tabsEl.scrollLeft = b.offsetLeft - tabsEl.offsetLeft - 60; });
@@ -3988,6 +4206,7 @@
       const isFullBar = st.id === 'etapa9';   // se dibuja el compás entero: un ritmo por renglón
       gridEl.className = `grid overflow-y-auto py-1 ${isFullBar ? 'gap-1.5 grid-cols-1' : st.group ? 'gap-2 grid-cols-2' : 'gap-2 grid-cols-4 sm:grid-cols-5'}`;
       for (let i = startIdx; i <= endIdx; i++) {
+        if (!canPick(i)) continue;
         const rId = st.rhythms[i];
         const displayNum = st.group ? i - startIdx + 1 : i + 1;
         const isSelected = rId === activeRId;
@@ -4491,9 +4710,8 @@
       // #seq=1-44-7
       if (hash.startsWith('seq=')) {
         const parts = hash.slice(4).split('-').map(Number).filter(n => !!RHYTHM_CATALOG[n]);
-        // Las etapas 11, 12 y 13 no se mezclan con otras
-        const kindOf = n => (RHYTHM_CATALOG[n].perBeat ? findStageForRhythmId(n).stageId : 'binario');
-        const isMixed = parts.some(n => kindOf(n) !== kindOf(parts[0]));
+        const kinds = parts.map(getSequenceKind);
+        const isMixed = kinds.some(kind => kind !== kinds[0] || kind === 'solo');
         if (parts.length >= 2 && parts.length <= 4 && !isMixed && locate(parts[0]).idx >= 0) {
           stopPlayback();
           const loc = locate(parts[0]);
@@ -4524,7 +4742,10 @@
       if (state.stage === 'crear') return state.creator.bars.map((_, i) => addPrintRests(getCreatorPattern(i)));
       const ids = state.rhythmMode === 'single' ? [getCurrentStageRhythmId()] : getCurrentSequence();
       if (state.stage === 'etapa7') return ids.map(id => getOstinatoPattern(id, getOstinato()));
-      return ids.map(getStageConfig(state.stage).group ? getShortBarPattern : getRhythmPattern);
+      return ids.map(getStageConfig(state.stage).group ? getShortBarPattern : getRhythmPattern).flatMap(pattern => {
+        const second = pattern.steps.findIndex(s => s.startsBar);   // ejercicio de 2 compases: cada uno entero
+        return second < 0 ? pattern : [pattern.steps.slice(0, second), pattern.steps.slice(second)].map(steps => ({ ...pattern, steps }));
+      });
     }
 
     // En el papel no hay puntos para tocar: con el hi-hat en corcheas van los silencios, como en la Etapa 8
@@ -4540,6 +4761,7 @@
       const [, , w, h] = svg.match(/viewBox="([\d. ]+)"/)[1].split(' ').map(Number);
       const scale = width / (visible[1] - visible[0]);
       const ink = svg
+        .replace(/<g class="crash-rays"[\s\S]*?<\/g>/, '')
         .replace(/<(ellipse|circle) class="[\w-]*(ripple|pulse)"[^>]*\/>/g, '')
         .replace(/fill="currentColor" fill-opacity="[\d.]+"/g, 'fill="#fff"')
         .replace(/ (opacity|class)="[^"]*"/g, '')
@@ -4578,15 +4800,16 @@
 
       // Cuánto puede crecer cada fila sin que se toquen dos dibujos vecinos (en columnas)
       const REST = 0.44;
+      const isHit = (c, lane) => c[lane.hit] || (lane.hit === 'cymbal' && c.crash);
       const limits = lanes.map(lane => {
         let limit = 1.7;
         laid.forEach(({ cols }) => {
-          const marks = cols.filter(c => c[lane.hit] || (lane.rest && c[lane.rest]));
+          const marks = cols.filter(c => isHit(c, lane) || (lane.rest && c[lane.rest]));
           marks.slice(1).forEach((c, i) => {
             const prev = marks[i];
             const gap = c.at - prev.at;
-            if (c[lane.hit] && prev[lane.hit]) limit = Math.min(limit, lane.close * gap);
-            else if (c[lane.hit] || prev[lane.hit]) limit = Math.min(limit, 2 * 0.96 * gap - REST);
+            if (isHit(c, lane) && isHit(prev, lane)) limit = Math.min(limit, lane.close * gap);
+            else if (isHit(c, lane) || isHit(prev, lane)) limit = Math.min(limit, 2 * 0.96 * gap - REST);
           });
         });
         return limit;
@@ -4693,19 +4916,19 @@
           const letter = head.open * 0.5;
           if (c.open || c.closes) marks += text(cx, openY, head.open * 0.95, 900, '#000', c.open ? 'O' : 'C');
           if (c.opensToClose) {
-            const next = cols[cols.indexOf(c) + 1];
+            const next = cols.slice(cols.indexOf(c) + 1).find(n => n.closes);
             marks += next ? arc(cx + letter, x(next.at) - letter) : arc(cx + letter, cx + letter + cw * 0.3, openY - head.open * 0.65);
           }
           if (c.closes && c === cols[0]) marks += arc(cx - letter - cw * 0.3, cx - letter);
 
           // La línea une el golpe con su lugar en la cuenta
-          if (c.kick || c.snare) lines += line(cx, c.cymbal || c.rest ? laneY[0] : c.hand ? handY + head.hand * 0.25 : countY + head.count * 0.25, cx, laneY[c.kick ? 2 : 1]);
+          if (c.kick || c.snare) lines += line(cx, c.cymbal || c.crash || c.rest ? laneY[0] : c.hand ? handY + head.hand * 0.25 : countY + head.count * 0.25, cx, laneY[c.kick ? 2 : 1]);
           lanes.forEach((lane, i) => {
-            if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? SVG_HIHAT_OPEN : lane.svg, lane.visible, cx, laneY[i], widths[i]);
+            if (c.crash && lane.hit === 'cymbal') marks += getPrintIcon(SVG_CRASH, [8, 76], cx, laneY[i], widths[i] * 1.08);
+            else if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? SVG_HIHAT_OPEN : c.rim && lane.hit === 'snare' ? SVG_RIM : lane.svg, lane.visible, cx, laneY[i], widths[i]);
             else if (lane.rest && c[lane.rest]) {
-              const isSixteenth = c[lane.rest] === 's' || (c[lane.rest] === true && hasPulse);
               lines += `<circle cx="${cx}" cy="${laneY[i]}" r="${rest * 0.8}" fill="#fff"/>`;   // corta la línea sin tapar dibujos
-              marks += getPrintIcon(isSixteenth ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH, [0, 27], cx, laneY[i], rest * 1.15);
+              marks += getPrintIcon(getRestSVG(c[lane.rest], hasPulse), [0, 27], cx, laneY[i], rest * 1.15);
             }
           });
         });
@@ -4770,7 +4993,7 @@
       copyLink(`¡Link de Clase ${getCurrentClass().id} copiado!`);
     });
 
-    // Etapas 2–13 navigation
+    // Etapas 2–13 y estilos: navegación
     elBtnRSingle.addEventListener('click', () => {
       if (state.rhythmMode === 'single') return;
       stopPlayback();
@@ -4783,6 +5006,12 @@
       stopPlayback();
       state.rhythmMode = 'sequence';
       state.seqActiveMeasure = 0;
+      // Desde un ritmo que no se encadena con lo que había armado, empieza otra con los de su clase
+      const kind = getSequenceKind(getCurrentStageRhythmId());
+      const st = getStageConfig(state.stage);
+      if (st.isStyle && kind !== 'solo' && !canJoinSequence(getCurrentStageRhythmId())) {
+        state.stageSequences[st.id] = st.rhythms.filter(id => getSequenceKind(id) === kind).slice(0, 2);
+      }
       renderApp();
     });
 
