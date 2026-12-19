@@ -722,6 +722,14 @@ La app es solo de ritmos. La técnica de tambor y el repertorio de canciones van
 
 Lo que charlamos con Imanol, en este orden y **de a una cosa por vez**. Lo que sigue no está empezado, y no tiene que aparecer en el menú hasta que esté listo:
 
-- **Otros estilos:** cumbia, bossa nova, bolero, chacarera, songo y jazz. Versiones simples, pocos ritmos de cada uno. Van en el grupo «Estilos», como el reggae. El jazz necesita el hi-hat pisado con el pie. Con cada uno, el mismo camino que con el reggae: las hojas de Imanol, una investigación de cómo lo trabajan otros métodos, una guía dibujada con audio para que elija y recién después la copia de prueba.
+1. **Jazz.** Un camino corto, no un método entero: ride solo, hi-hat pisado en 2 y 4, bombo y la izquierda contestando en el tambor. Lo nuevo es el hi-hat pisado, que va en un cuarto renglón, debajo del bombo. Imanol tiene material.
+2. **Cumbia,** en su propio espacio y con más ritmos que los demás: Imanol la quiere para poder tocar cumbias en el repertorio.
+3. **Ritmos latinos:** una sola entrada en el menú, con un bloque por estilo. Es para conocerlos: pocos ritmos de cada uno, sin variaciones de relleno. Candidatos: reggaetón, bolero, cha-cha-chá, bossa nova, songo y salsa. Imanol tiene algo de songo. Van a hacer falta sonidos nuevos, como el cencerro.
+
+La chacarera queda para más adelante, aparte, porque es en 6/8.
+
+En la partitura, **cuatro renglones como máximo** para que se lea en el celular: platillo o cencerro, lo que toque la izquierda, bombo y hi-hat pisado.
+
+Con cada estilo, el mismo camino que con el reggae: las hojas de Imanol, una investigación de cómo lo trabajan otros métodos, una guía dibujada con audio para que elija y recién después la copia de prueba.
 
 El creador de ritmos queda como está.
