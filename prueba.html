@@ -2360,7 +2360,8 @@
      * 16 lugares por compás, del 0 al 15 (cuatro por pulso). El hi-hat es siempre la figura del güiro, salvo que diga otra cosa.
      * En el catálogo son los ritmos 801 a 813, en este orden. `two` es un ejercicio de 2 compases, que se ve de a uno.
      * `hands`: se toca a dos manos y la mano va escrita. `roll`: desde dónde el repique crece hacia el 1.
-     * `note` es la referencia que se lee arriba del dibujo: qué es y por qué se toca así. Corta, de un renglón.
+     * `note` es la referencia que se lee arriba del dibujo. Corta, de un renglón, y solo si el dato está comprobado: si no, no va.
+     * Las de los ritmos 1, 4, 5, 6 y 12 salen de Jonás Gómez Dip, «Cumbia Argentina» (UNLP), con sus partituras. Las del 2 y el 3, de las hojas de Imanol.
      */
     const CUMBIA_HAT = [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15];
     const ON_BEATS = [0, 4, 8, 12];
@@ -2369,23 +2370,23 @@
       // La base
       { k: ON_BEATS, hands: true, tag: 'La base', note: 'El hi-hat hace de güiro: derecha, derecha, izquierda' },
       { h: [0, 2, 3, 6, 7, 8, 10, 11, 14, 15], s: [4, 12], k: [0, 8], hands: true, tag: 'Tambor en el 2 y el 4', note: 'La derecha baja al tambor y vuelve al hi-hat' },
-      { t: OFF_BEATS, k: ON_BEATS, tag: 'Villera y santafesina', note: 'La base completa: el tom hace de conga, en la «y»' },
+      { t: OFF_BEATS, k: ON_BEATS, tag: 'La base con tom', note: 'El tom hace de conga, en la «y»' },
       // Argentina: la estrofa y el estribillo se tocan distinto
-      { h: [0, 3, 4, 7, 8, 11, 12, 15], t: OFF_BEATS, k: ON_BEATS, tag: 'Villera · primera estrofa', note: 'Más vacía a propósito: así la segunda pega más' },
-      { h: [2, 3, 6, 7, 10, 11, 14, 15], r: ON_BEATS, k: ON_BEATS, tag: 'Años 90 · estrofa', note: '«Noche de Luna» (Malagata): el aro es la campana' },
-      { h: [], x: OFF_BEATS, r: ON_BEATS, k: ON_BEATS, tag: 'Años 90 · estribillo', note: 'En el estribillo, el crash pasa a la «y»' },
-      // Colombiana y otras variantes
-      { t: OFF_BEATS, k: [4, 6, 12, 14], tag: 'Colombiana', note: 'La distingue el bombo: en el 2 y el 4, con su «y»' },
-      { r: ON_BEATS, k: [4, 6, 12, 14], tag: 'Colombiana con aro', note: 'El aro va en negras y el bombo le contesta' },
-      { t: OFF_BEATS, k: [0, 4, 6, 12, 14], tag: 'Bombo también en el 1', note: 'Como la colombiana, con un bombo más para apoyarse' },
-      { s: [2, 10], t: [6, 14], k: ON_BEATS, tag: 'Tambor y tom', note: 'Se contestan en la «y»: uno el tambor, uno el tom' },
-      { h: [...ON_BEATS, ...OFF_BEATS], o: OFF_BEATS, r: ON_BEATS, k: ON_BEATS, tag: 'Hi-hat abierto en la «y»', note: '«Pum-chas, pum-chas»: cae el bombo y abre el hi-hat' },
+      { h: [0, 3, 4, 7, 8, 11, 12, 15], t: OFF_BEATS, k: ON_BEATS, tag: 'Villera · primera estrofa', note: 'Más vacía, para que la segunda estrofa pegue más' },
+      { h: [2, 3, 6, 7, 10, 11, 14, 15], r: ON_BEATS, k: ON_BEATS, tag: 'Años 90 · estrofa', note: 'Como en «Noche de Luna», de Malagata' },
+      { h: [], x: OFF_BEATS, r: ON_BEATS, k: ON_BEATS, tag: 'Años 90 · estribillo', note: 'En los estribillos, el crash va en la «y»' },
+      // Variantes: lo que cambia es el bombo, y quién toca la «y»
+      { t: OFF_BEATS, k: [4, 6, 12, 14], tag: 'Bombo en el 2 y el 4' },
+      { r: ON_BEATS, k: [4, 6, 12, 14], tag: 'Aro en negras' },
+      { t: OFF_BEATS, k: [0, 4, 6, 12, 14], tag: 'Bombo también en el 1' },
+      { s: [2, 10], t: [6, 14], k: ON_BEATS, tag: 'Tambor y tom' },
+      { h: [...ON_BEATS, ...OFF_BEATS], o: OFF_BEATS, r: ON_BEATS, k: ON_BEATS, tag: 'Hi-hat abierto en la «y»' },
       // Repiques
-      { h: [...CUMBIA_HAT, 13], k: ON_BEATS, hands: true, tag: 'Repique en el hi-hat', note: 'Cierra la frase, como Ráfaga en «Una traición»' },
+      { h: [...CUMBIA_HAT, 13], k: ON_BEATS, hands: true, tag: 'Repique en el hi-hat', note: 'Como en «Una traición», de Ráfaga' },
       { two: [
         { x: [0], h: CUMBIA_HAT.filter(i => i), k: ON_BEATS, hands: true },
         { h: [0, 2, 3, 4, 6, 7], s: [8, 9, 10, 11], t: [12], c: [14], k: ON_BEATS, hands: true, roll: 8 }
-      ], tag: 'Repique en tambores', note: 'Un compás de base, uno de repique, y se cae en el 1' }
+      ], tag: 'Repique en tambores' }
     ];
     CUMBIA_BARS.forEach((bar, i) => {
       RHYTHM_CATALOG[801 + i] = { perBeat: 4, ...bar, isCumbia: true };
@@ -2914,7 +2915,7 @@
             hat: i % 4 === 0 ? 0.62 : i % 4 === 2 ? 0.48 : 0.39,      // en la cumbia el peso va en el pulso
             crash: i ? 0.48 : 0.42,
             left: r.includes(i) ? 0.46 : s.includes(i) ? (i >= roll ? 0.4 + (i - roll) * 0.035 : 0.51) : 0.62,
-            kick: 0.62
+            kick: 0.77
           }
         };
       });
@@ -3530,7 +3531,7 @@
       else if (step.drum === 'floor') play('jazzFloor', left);
       else if (step.rim && drumBuffers.rim) play('rim', left);
       else if (step.snare && !step.drum) play(step.hand === 'I' ? 'snareLeft' : 'snare', left);
-      if (step.kick) play('jazzKick', kick);
+      if (step.kick) play(ride ? 'jazzKick' : 'kick', kick);   // el golpe de madera es solo para el jazz: en cumbia parecía un tom
     }
 
     function triggerStepSound(step, time) {
