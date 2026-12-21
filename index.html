@@ -5881,7 +5881,7 @@
       rows.forEach(({ cols, edges, span }, r) => {
         const heights = lanes.map((lane, i) => widths[i] * lane.tall * spread);
         const total = headH + heights.reduce((a, b) => a + b, 0) + head.word * 1.5;
-        const top = r * rowH + (rowH - total) / 2;
+        const top = r * rowH + Math.max((rowH - total) / 2, bars[0].isFolk ? head.pulse * 0.25 : 0);   // folklore: el número del pulso, muy grande, sobresale un poco hacia arriba
         const beamY = top + head.pulse;
         const countY = beamY + head.beam + head.count * 0.92;
         const laneY = heights.map((h, i) => top + headH + heights.slice(0, i).reduce((a, b) => a + b, 0) + h / 2);
