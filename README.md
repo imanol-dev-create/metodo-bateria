@@ -296,7 +296,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 - **Hi-Hat o Ride** en todo, salvo en la Clase 1, en las etapas 10 y 13 y en los estilos.
 - **Tocar una columna** del dibujo hace sonar ese golpe suelto.
 - **Secuencia (etapas 2 a 13 y estilos):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
-- **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús.
+- **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús. Sin apretar es gris, sin nada de verde, para que no parezca marcado; en la computadora dice «¿Te sale?». Al apretarlo se pinta entero de verde, dice «Aprendido» y el recuadro de la partitura se pone verde y más grueso. Así, al volver a un ritmo, se ve enseguida si ya está aprendido. En el celular, en la tablet y en las etapas 7 a 9 va solo el ✓, del mismo ancho de siempre: con la palabra, el nombre del ritmo se parte en dos renglones.
 - **Referencia del ritmo:** en la cumbia, algunos ritmos llevan un renglón arriba del dibujo que dice qué son. En pantalla completa se ve si hay lugar; en la hoja impresa no va.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
 - **Imprimir** (etapas 2 a 13, estilos y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
@@ -433,6 +433,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Hoja impresa: dibujo | `buildPrintSheet()` |
 | Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
 | Clave de cada marca | `learnedKey()` |
+| Botón de aprendido y recuadro verde | `updateLearnedButtonUI()`, y en los estilos `#btn-toggle-learned` y `#score-card.is-learned` |
 | Sonidos | `preRenderDrumBuffers()`, `makeLeftHand()` para la mano izquierda, `addKnock()` para el bombo del jazz y los toms de los estilos, y `makeShort()` para el crash corto de la cumbia |
 | Qué suena en cada columna | `triggerStepSound()`, y `triggerStyleSound()` en el jazz y la cumbia |
 | Secuenciador | `scheduler()` y `visualLoop()` |
@@ -542,6 +543,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
 - **Las etapas van en un menú,** no en una fila de botones: un solo botón con el número y el nombre, igual en el celular y en la computadora. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
+- **El verde de aprendido (`#10b981`) se usa solo para lo que ya está aprendido.** Un botón sin apretar no lleva verde.
 
 ## 11. Recetas para los cambios más comunes
 
@@ -582,7 +584,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 1.839 links, los tiempos, las pantallas principales, que cada hoja impresa salga en una sola página y que ninguna etapa del menú abra vacía. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 1.839 links, los tiempos, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -724,6 +726,18 @@ const etapas = await p.evaluate(() => STAGES.map(st => {
 revisar('menú de etapas', etapas.length === 16 && etapas.every(Boolean), etapas.join());
 await p.context().close();
 
+// 6. Aprendido: al apretarlo se pintan el botón y el recuadro, y la marca queda guardada
+p = await abrir(390, 664, '#r805');
+const antes = await p.evaluate(() => document.getElementById('score-card').classList.contains('is-learned'));
+await p.click('#btn-toggle-learned');
+const marca = await p.evaluate(() => ({
+  boton: document.getElementById('btn-toggle-learned').classList.contains('is-on'),
+  recuadro: document.getElementById('score-card').classList.contains('is-learned'),
+  guardado: localStorage.getItem('imanol_garcia_learned_rhythms_v1')
+}));
+revisar('aprendido', !antes && marca.boton && marca.recuadro && marca.guardado === '[805]', JSON.stringify(marca));
+await p.context().close();
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -780,6 +794,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | El «tin, chin, ti» va escrito | Es como lo enseña Imanol y explica dónde cae cada golpe mejor que cualquier número |
 | La cumbia lleva referencias cortas, y solo algunas | Imanol quería que el alumno sepa qué está tocando y por qué, sin frases largas. Y sin inventar: si el dato no está comprobado, va solo el ritmo |
 | La cumbia va sin cencerro | Son ritmos para tocar con la batería que cada uno tiene. El aro y el tom hacen esos lugares |
+| El botón de aprendido no es verde hasta que se aprieta | Lo pidió Imanol: si ya está verde, parece que el ritmo ya está marcado |
+| Un ritmo aprendido se ve con el recuadro verde | El alumno lo nota al volver a ese ritmo, sin tener que mirar el botón |
 | Creador de ritmos en vez de más opciones de tambor | En un compás de 2 tiempos hay 6.561 combinaciones sin golpes juntos: una lista nunca alcanza |
 | El creador usa compases de 4 tiempos | Para inventar un ritmo, lo natural es pensar en 4 |
 | Un compás impreso, siempre en un renglón | Partirlo en dos no se parece a lo que trabajan en clase |
