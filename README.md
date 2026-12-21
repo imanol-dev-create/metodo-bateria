@@ -904,7 +904,13 @@ La app es solo de ritmos. La técnica de tambor y el repertorio de canciones van
 
 Lo que charlamos con Imanol, en este orden y **de a una cosa por vez**. Lo que sigue no está empezado, y no tiene que aparecer en el menú hasta que esté listo:
 
-Por ahora no hay nada empezado. El cuarteto queda pendiente hasta tener una referencia de cómo se toca en la batería: un tema o un video que elija Imanol.
+El orden que eligió Imanol:
+
+1. **Fills** (rellenos o breaks): solo en binario, sobre una base simple, y que se puedan tocar más lento o más rápido. Él no tiene hojas: sale de una investigación. Es lo primero.
+2. **Técnica:** un grupo nuevo en el menú, con ejercicios simples de tambor y bombo (golpes, manos, acentos), un timer que cuenta hacia atrás (por ejemplo, un minuto) y la opción de escuchar solo el metrónomo.
+3. **Candombe:** el estilo que más le interesa sumar.
+
+**Descartados por Imanol:** chamamé, cuarteto y funk (se parece mucho a lo que ya está), y las ideas de subir la velocidad sola y de dejar compases en silencio.
 
 En la partitura, **cuatro renglones como máximo** para que se lea en el celular: platillo o campana, lo que toque la izquierda, bombo y hi-hat pisado.
 
