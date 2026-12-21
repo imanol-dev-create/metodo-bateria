@@ -279,6 +279,10 @@
       color: #e2e8f0;
     }
     .rest-wrap svg { height: 62%; width: 62%; overflow: visible; }
+    /* Zamba: el acento del bombo, debajo del dibujo, en un lugar propio para que no toque el marco */
+    .accent-mark { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 105%); font-size: 14px; font-weight: 900; line-height: 1; color: #fff; pointer-events: none; }
+    #score-line.has-accent .lanes { margin-bottom: 15px; }
+    @media (min-width: 640px) { .accent-mark { font-size: 18px; } #score-line.has-accent .lanes { margin-bottom: 19px; } }
     .is-playing .rest-wrap { opacity: 0.75; }
 
     @media (max-width: 639px) {
@@ -2559,16 +2563,23 @@
     });
 
     /**
-     * Folklore. La chacarera va en 6/8: cada compás tiene dos pulsos de tres corcheas, y se cuenta como en las hojas de
-     * Imanol, 1 2 3 | 1 2 3. Los lugares son las corcheas, del 0 al 5 (para la zamba, la semicorchea del medio irá con ,5).
+     * Folklore. La chacarera y la zamba van en 6/8: cada compás tiene dos pulsos de tres corcheas, y se cuenta como en las
+     * hojas de Imanol, 1 2 3 | 1 2 3. Los lugares son las corcheas, del 0 al 5; la semicorchea del medio va con ,5
+     * (1.5 es la que anticipa el 2º tiempo del 3/4). Si un compás tiene semicorcheas, se cuenta 1 y 2 y 3 y.
      * Arriba, h hi-hat o rd ride; en el renglón de los tambores, s tambor, g tambor suave, t tom y c chancha; abajo,
-     * k bombo y f hi-hat pisado. `two`: ejercicio de 2 compases, que se ve entero. Son los ritmos 1001 a 1015, en este orden.
-     * Todos salen de las hojas de Imanol (lo que marcó como opcional quedó afuera). `note` va solo con fuente: Madoery y
-     * Mola, «Del bombo legüero a la batería», Revista Argentina de Musicología 15-16 (2014-2015): en la batería, el bombo
-     * hace el parche del legüero y el hi-hat o el tambor, el aro; y el bombo de los Hermanos Simón (1967).
-     * Las velocidades son las de siempre: el Bombómetro pone la chacarera entre 100 y 180 negras, o sea 67 a 120 pulsos.
+     * k bombo y f hi-hat pisado. `two`: ejercicio de 2 compases, que se ve entero. `accent`: el bombo que va más fuerte.
+     * Son los ritmos 1001 a 1017, en este orden: 13 chacareras y 4 zambas.
+     * Las chacareras salen de las hojas de Imanol (lo que marcó como opcional quedó afuera). `note` va solo con fuente:
+     * Madoery y Mola, «Del bombo legüero a la batería», Revista Argentina de Musicología 15-16 (2014-2015): en la batería,
+     * el bombo hace el parche del legüero y el hi-hat o el tambor, el aro; y el bombo de los Hermanos Simón (1967).
+     * Las zambas son el bombo legüero de Sergio Mola («Bombo legüero: una propuesta metodológica…», 9ª JIDAP, UNLP, 2019:
+     * base 1, base 2 y variación), pasado a la batería igual que la chacarera. El acento en el 2º tiempo del 3/4 es de Mola;
+     * que el 1 puede estar o no, de la «Cajita de Música Argentina» (Juan Falú, Ministerio de Educación, 2011).
+     * La chacarera usa las velocidades de siempre: el Bombómetro la pone entre 100 y 180 negras, o sea 67 a 120 pulsos.
+     * La zamba, más lentas: el Bombómetro la pone entre 50 y 140 negras, o sea 33 a 93 pulsos.
      */
     const CHACARERA = { s: [3], k: [2, 4] };   // el patrón básico: tambor en el 1 del 2º pulso; bombo en el 3 y en el 2
+    const ZAMBA = { h: [0, 3], s: [3], accent: [2], speeds: [40, 50, 60, 70] };   // Muy lento, Lento, Medio y Rápido
     const FOLK_BARS = [
       // La base: cambia solo el hi-hat
       { h: [0, 3], ...CHACARERA, tag: 'Chacarera · básico', note: 'Bombo: el parche del legüero. Tambor: el aro' },
@@ -2582,14 +2593,17 @@
       // Con el hi-hat pisado
       { rd: [0, 2, 3, 5], k: [2, 4], f: [0, 3], tag: 'Chacarera · pisado', note: 'El pie marca el 6/8, como el aro del legüero' },
       { rd: [0, 2, 3, 5], s: [0, 3], k: [2, 4], f: [0, 3], tag: 'Chacarera · pisado 2' },
-      // Las tres bases. La 2 tiene los dos compases iguales: se ve uno solo
-      { two: [{ h: [0, 2, 3, 5], s: [4], k: [0] }, { h: [0, 2, 3, 5], k: [2, 3] }], tag: 'Chacarera · estrofas' },
+      // Dos de las bases de Imanol. La del estribillo tiene los dos compases iguales: se ve uno solo
       { rd: [0, 3], s: [3], g: [5], k: [2, 4], tag: 'Chacarera · estribillos' },
       { two: [{ h: [0, 2, 3, 5], k: [2, 4] }, { h: [0, 2, 3], s: [1, 5], k: [2, 4] }], tag: 'Chacarera · base 3' },
-      // Toms y break
+      // Toms
       { rd: [0, 2, 3, 5], t: [1], ...CHACARERA, tag: 'Chacarera · tom' },
       { rd: [0, 2, 3, 5], c: [1], ...CHACARERA, tag: 'Chacarera · chancha' },
-      { h: [0], ...CHACARERA, tag: 'Chacarera · break' }
+      // Zamba: el bombo legüero de Mola, con la semicorchea antes del 2º tiempo del 3/4
+      { ...ZAMBA, k: [0, 1.5, 2, 4], tag: 'Zamba · básico', note: 'Bombo: el legüero de la zamba (Mola, 2019)' },
+      { ...ZAMBA, k: [1.5, 2, 4], tag: 'Zamba · sin el 1', note: 'El 1 es débil: puede estar o no' },
+      { ...ZAMBA, k: [0, 1.5, 2, 4, 5.5], tag: 'Zamba · llega al 1' },
+      { ...ZAMBA, h: [0, 1, 2, 3, 4, 5], k: [0, 1.5, 2, 4], tag: 'Zamba · corcheas' }
     ];
     FOLK_BARS.forEach((bar, i) => {
       RHYTHM_CATALOG[1001 + i] = { perBeat: 3, ...bar, isFolk: true };
@@ -2606,8 +2620,9 @@
         { id: 'fo-1', label: 'La base', startIdx: 0, endIdx: 3 },
         { id: 'fo-2', label: 'Bombo', startIdx: 4, endIdx: 6 },
         { id: 'fo-3', label: 'Pisado', startIdx: 7, endIdx: 8 },
-        { id: 'fo-4', label: 'Estrofa y estribillo', startIdx: 9, endIdx: 11 },
-        { id: 'fo-5', label: 'Toms y break', startIdx: 12, endIdx: 14 }
+        { id: 'fo-4', label: 'Bases', startIdx: 9, endIdx: 10 },
+        { id: 'fo-5', label: 'Toms', startIdx: 11, endIdx: 12 },
+        { id: 'fo-6', label: 'Zamba', startIdx: 13, endIdx: 16 }
       ]
     });
 
@@ -3226,19 +3241,22 @@
       };
     }
 
-    // Folklore. Un compás de 6/8 son 6 columnas, en dos pulsos de 3; los de 2 compases se ven enteros, uno al lado del otro.
-    // Los nombres de arriba, los renglones y los volúmenes son los de los ritmos latinos
+    // Folklore. Un compás de 6/8 son 6 columnas, en dos pulsos de 3; si tiene semicorcheas (la zamba), 12, en dos pulsos de 6.
+    // Los de 2 compases se ven enteros, uno al lado del otro. Los nombres de arriba y los renglones son los de los latinos
     function getFolkPattern(rId) {
       const r = RHYTHM_CATALOG[rId];
       const bars = r.two || [r];
       const used = getLatinVoices(bars);
+      const all = b => ['h', 'rd', 's', 'g', 't', 'c', 'k', 'f'].flatMap(key => b[key] || []);
       const left = b => ['s', 'g', 't', 'c'].flatMap(key => b[key] || []);
-      const hasRuns = list => list.some(i => list.includes(i + 1));   // golpes en columnas seguidas
-      const [first, second] = bars.map(getFolkSteps);
+      const isFine = bars.some(b => all(b).some(i => i % 1));
+      const size = isFine ? 0.5 : 1;   // cuántas corcheas ocupa cada columna
+      const hasRuns = list => list.some(i => list.includes(i + size));   // golpes en columnas seguidas
+      const [first, second] = bars.map(b => getFolkSteps(b, size));
       if (second) second[0].startsBar = true;
       return {
-        subdivision: 'triplet',
-        perBeat: 3,
+        subdivision: isFine ? 'sextuplet' : 'triplet',
+        perBeat: 3 / size,
         pulsesPerBar: 2,   // la cuenta de entrada dice 1 2 1 2, como los pulsos de arriba
         loop: true,
         isFolk: true,
@@ -3250,21 +3268,25 @@
       };
     }
 
-    function getFolkSteps(bar) {
-      const { h = [], rd = [], s = [], g = [], t = [], c = [], k = [], f = [] } = bar;
+    function getFolkSteps(bar, size) {
+      const { h = [], rd = [], s = [], g = [], t = [], c = [], k = [], f = [], accent = [] } = bar;
       const hat = [...h, ...rd];
       const isLeft = i => [s, g, t, c].some(v => v.includes(i));
-      return Array.from({ length: 6 }, (_, i) => {
-        const place = i % 3;
-        const beat = i - place;
+      const perPulse = 3 / size;
+      return Array.from({ length: 2 * perPulse }, (_, n) => {
+        const i = n * size;            // el lugar, en corcheas
+        const place = n % perPulse;    // la columna dentro del pulso
+        const beat = n < perPulse ? 0 : 3;
         const on = [0, 1, 2].map(p => hat.includes(beat + p));
-        // Cómo se escribe el pulso: si el platillo toca solo en el 1, es una negra con puntillo; si no, corcheas y silencios
-        const figure = on[0] && !on[1] && !on[2] ? 'x  ' : on.some(Boolean) ? on.map(hit => (hit ? 'x' : '-')).join('') : '   ';
+        // Cómo se escribe el pulso: si el platillo toca solo en el 1, es una negra con puntillo; si no, corcheas y silencios.
+        // Con semicorcheas, cada corchea ocupa dos columnas: la segunda es la «y»
+        const eighths = on[0] && !on[1] && !on[2] ? 'x  ' : on.some(Boolean) ? on.map(hit => (hit ? 'x' : '-')).join('') : '   ';
+        const figure = size === 1 ? eighths : [...eighths].map(e => e + ' ').join('');
         const left = isLeft(i);
         const kick = k.includes(i);
         const foot = f.includes(i);
         return {
-          label: String(place + 1),
+          label: size === 1 ? String(place + 1) : place % 2 ? 'y' : String(place / 2 + 1),
           pulse: place ? 0 : beat / 3 + 1,
           cymbal: hat.includes(i),
           cymbalKind: h.length ? 'hihat' : 'ride',
@@ -3275,15 +3297,23 @@
           rim: false,
           drum: t.includes(i) ? 'tom' : c.includes(i) ? 'floor' : '',
           kick,
+          accent: kick && accent.includes(i),
           foot,
           hand: '',
           isStrong: left || kick || foot,
           beams: getBeamParts(figure)[place],
           rideSound: 'jazzRide',
           kickSound: 'kick',
-          volume: getLatinVolume(bar, i)
+          volume: getFolkVolume(bar, i)
         };
       });
+    }
+
+    // Los volúmenes de los ritmos latinos. Si el ritmo tiene acento, el bombo acentuado queda igual y los otros, más suaves
+    function getFolkVolume(bar, i) {
+      const volume = getLatinVolume(bar, i);
+      if (bar.accent && !bar.accent.includes(i)) volume.kick = 0.56;
+      return volume;
     }
 
     // En una secuencia importa qué compases hay al lado: lo que abre al final de uno cierra en el 1 del otro
@@ -3942,7 +3972,7 @@
     let rafId = null;
 
     function getStepDurationSeconds() {
-      const stepsPerBeat = { quarter: 1, eighth: 2, triplet: 3, sixteenth: 4 }[getActivePattern().subdivision];
+      const stepsPerBeat = { quarter: 1, eighth: 2, triplet: 3, sixteenth: 4, sextuplet: 6 }[getActivePattern().subdivision];
       return 60.0 / state.bpm / stepsPerBeat;
     }
 
@@ -4434,6 +4464,7 @@
       elScoreLine.classList.toggle('is-cumbia', !!pattern.isCumbia);
       elScoreLine.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk));   // el folklore se dibuja igual
       elScoreLine.classList.toggle('is-folk', !!pattern.isFolk);
+      elScoreLine.classList.toggle('has-accent', steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
       elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
       elScoreLine.classList.toggle('is-pair', !!getPairedBars());
@@ -4536,7 +4567,7 @@
           if (lane === 'kick') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
               ${step.kick
-                ? `<div class="inst-wrap inst-kick w-full" data-inst="${idx}">${SVG_KICK}</div>`
+                ? `<div class="inst-wrap inst-kick w-full" data-inst="${idx}">${SVG_KICK}</div>${step.accent ? '<span class="accent-mark" aria-label="Acento">&gt;</span>' : ''}`
                 : step.kickRest
                   ? `<div class="rest-wrap">${step.kickRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
                   : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
@@ -4551,7 +4582,7 @@
         }).join('');
 
         const notationHTML = !isNotated ? '' : `
-          ${hasPulse ? `<span class="pulse-num">${step.pulse || (!isTriplet && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
+          ${hasPulse ? `<span class="pulse-num">${step.pulse || (pattern.perBeat === 4 && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
           <div class="beam-cell" aria-hidden="true">
             ${step.beams.map(part => (part === 'flag' ? SVG_EIGHTH_FLAG : `<i class="${part}"></i>`)).join('')}
             ${step.isTripletMid ? '<b>3</b>' : ''}
@@ -5907,6 +5938,7 @@
           if (lowest || (lanes[0].hit !== 'cymbal' && c[lanes[0].hit])) lines += line(cx, c.cymbal || c.crash || c.rest ? laneY[0] : c.hand ? handY + head.hand * 0.25 : countY + head.count * 0.25, cx, laneY[lowest]);
           if (c.word) marks += text(cx, top + total - head.word * 0.15, head.word, 900, '#000', c.word);
           lanes.forEach((lane, i) => {
+            if (c.accent && lane.hit === 'kick') marks += text(cx, laneY[i] + heights[i] * 0.5 + head.count * 0.75, head.count, 900, '#000', '&gt;');   // el acento de la zamba
             if (c.crash && lane.hit === 'cymbal') marks += getPrintIcon(SVG_CRASH, [8, 76], cx, laneY[i], widths[i] * 1.08);
             else if (c[lane.hit] && lane.hit === 'cymbal' && c.cymbalKind) marks += getPrintIcon(LATIN_CYMBALS[c.cymbalKind], c.cymbalKind === 'hihat' ? [12, 68] : [6, 78], cx, laneY[i], widths[i]);
             else if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? SVG_HIHAT_OPEN : lane.hit !== 'snare' ? lane.svg : JAZZ_DRUMS[c.drum] || (c.rim ? SVG_RIM : c.ghost ? SVG_GHOST : lane.svg), c.drum === 'kick' && lane.hit === 'snare' ? [9, 80] : lane.visible, cx, laneY[i], widths[i]);
