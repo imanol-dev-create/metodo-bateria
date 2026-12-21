@@ -2509,6 +2509,9 @@
     const CLAVE_3 = [0, 6, 12];   // la clave: el compás de 3 golpes
     const CLAVE_2 = [4, 10];      // y el de 2
     const SAMBA_FEET = { k: [0, 3, 4, 7, 8, 11, 12, 15], f: [2, 6, 10, 14] };
+    // La salsa va más rápido: casi siempre entre 160 y 220 BPM (Wikipedia), y para estudiarla, de 90 a 110 (Soundbrenner).
+    // Sus cuatro velocidades de referencia: Muy lento, Lento, Medio y Rápido. El − / + llega hasta 220
+    const SALSA_TEMPO = { speeds: [90, 120, 160, 200], maxBpm: 220 };
     const LATIN_BARS = [
       // Reggaetón
       { h: ALL_EIGHTHS, s: [3, 6, 11, 14], k: ON_BEATS, softAnd: true, tag: 'Reggaetón · dembow', note: 'El nombre sale de «Dem Bow», de Shabba Ranks (1990)' },
@@ -2522,8 +2525,8 @@
       // Bolero
       { h: [0, 2, 3, 4, 6, 8, 10, 12, 14], r: [4], c: [10, 14], t: [12], k: [0, 6, 8], tag: 'Bolero', note: 'El hi-hat hace las maracas y los toms, la conga' },
       // Salsa: dos compases que siguen la clave 2-3
-      { two: [{ h: [0, 4, 8, 10, 14], r: [4, 8], k: [6, 12] }, { h: [0, 4, 6, 10, 14], r: CLAVE_3, k: [6, 12] }], tag: 'Salsa · cáscara y clave', note: 'La cáscara suele ir en las estrofas' },
-      { two: [{ bl: [0, 4, 8, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }, { bl: [0, 4, 6, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }], tag: 'Salsa · tumbao cubano', note: 'La campana va en el montuno y el mambo' },
+      { two: [{ h: [0, 4, 8, 10, 14], r: [4, 8], k: [6, 12] }, { h: [0, 4, 6, 10, 14], r: CLAVE_3, k: [6, 12] }], tag: 'Salsa · cáscara y clave', note: 'La cáscara suele ir en las estrofas', ...SALSA_TEMPO },
+      { two: [{ bl: [0, 4, 8, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }, { bl: [0, 4, 6, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }], tag: 'Salsa · tumbao cubano', note: 'La campana va en el montuno y el mambo', ...SALSA_TEMPO },
       // Samba: las manos en semicorcheas y los pies, siempre iguales
       { s: [0, 3, 4, 7, 8, 11, 12, 15], g: [1, 2, 5, 6, 9, 10, 13, 14], hands: true, ...SAMBA_FEET, tag: 'Samba · acentos' },
       { s: [0, 2, 7, 9], g: [1, 3, 5, 6, 8, 10, 11, 13, 14, 15], c: [4, 12], hands: true, ...SAMBA_FEET, tag: 'Samba · con el surdo', note: 'El tom de piso hace de surdo, en el 2 y el 4' },
@@ -4104,6 +4107,7 @@
 
     function renderApp() {
       if (getStageConfig(state.stage).noSequence) state.rhythmMode = 'single';
+      syncSpeedSet();
       renderStageButton();
       const isE1 = state.stage === 'etapa1';
       const isCreator = state.stage === 'crear';
@@ -5117,8 +5121,39 @@
     const BPM_MIN = 40;
     const BPM_MAX = 160;
     const BPM_STEP = 5;
+    // Muy lento, Lento, Medio y Rápido. Algunos ritmos (la salsa) traen las suyas
+    const DEFAULT_SPEEDS = [52, 70, 92, 116];
+    function getTempoRhythm() {
+      return ['etapa1', 'crear'].includes(state.stage) ? null : RHYTHM_CATALOG[getCurrentStageRhythmId()] || null;
+    }
+    function getSpeedSet() {
+      const r = getTempoRhythm();
+      return (r && r.speeds) || DEFAULT_SPEEDS;
+    }
+    function getBpmMax() {
+      const r = getTempoRhythm();
+      return (r && r.maxBpm) || BPM_MAX;
+    }
     function clampBpm(bpm) {
-      return Math.max(BPM_MIN, Math.min(BPM_MAX, bpm));
+      return Math.max(BPM_MIN, Math.min(getBpmMax(), bpm));
+    }
+
+    // Al cambiar de ritmo: si estaba en una velocidad de referencia, sigue en la del mismo nombre.
+    // Recién abierto un link sin velocidad, arranca en Lento
+    function syncSpeedSet() {
+      const set = getSpeedSet();
+      if (state.speedSet !== set) {
+        if (state.speedSet) {
+          const i = state.speedSet.indexOf(state.bpm);
+          if (i >= 0) state.bpm = set[i];
+        } else if (!state.bpmFromLink) {
+          state.bpm = set[1];
+        }
+        state.speedSet = set;
+      }
+      state.bpm = clampBpm(state.bpm);
+      document.querySelectorAll('.speed-btn').forEach((btn, i) => { btn.dataset.bpm = set[i]; });
+      updateSpeedUI();
     }
 
     function setBpm(bpm) {
@@ -5130,7 +5165,7 @@
     function updateSpeedUI() {
       elBpmReadout.textContent = state.bpm;
       elBtnBpmDown.disabled = state.bpm <= BPM_MIN;
-      elBtnBpmUp.disabled = state.bpm >= BPM_MAX;
+      elBtnBpmUp.disabled = state.bpm >= getBpmMax();
       document.querySelectorAll('.speed-btn').forEach(btn => {
         const isMatch = Number(btn.dataset.bpm) === state.bpm;
         btn.className = isMatch
@@ -5400,7 +5435,7 @@
       if (group) hash = `${group.link}-${hash.replace(/^r(?=[fb])/, '')}`;
       if (state.stage === 'etapa8' && state.kickOstinato !== 'corcheas') hash = `${state.kickOstinato}-${hash}`;
       if (hasCymbal && getCymbalType() === 'ride' && !getStageConfig(state.stage).onlyRide && !getStageConfig(state.stage).ownCymbal) hash += '-ride';
-      if (state.bpm !== DEFAULT_BPM) hash += `-${state.bpm}bpm`;
+      if (state.bpm !== getSpeedSet()[1]) hash += `-${state.bpm}bpm`;   // la velocidad Lento no se escribe
       return hash;
     }
 
@@ -5443,8 +5478,11 @@
       // Velocidad y platillo van al final y son opcionales
       state.bpm = DEFAULT_BPM;
       state.cymbalType = 'hihat';
+      state.speedSet = null;       // el ritmo del link decide sus velocidades
+      state.bpmFromLink = false;
       hash = hash.replace(/-(\d{2,3})bpm$/, (_, bpm) => {
-        state.bpm = clampBpm(Number(bpm));
+        state.bpm = Math.max(BPM_MIN, Math.min(220, Number(bpm)));   // el tope de ese ritmo se aplica al abrirlo
+        state.bpmFromLink = true;
         return '';
       });
       hash = hash.replace(/-ride$/, () => {
