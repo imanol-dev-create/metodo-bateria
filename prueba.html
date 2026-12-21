@@ -576,7 +576,12 @@
     .is-dense.is-latin .inst-wrap .inst-svg-tom { width: 205%; }
     .is-dense.is-latin.has-snare-runs .inst-wrap .inst-svg-tom { width: 150%; }
     .is-dense.is-latin .inst-wrap .inst-svg-foot { width: 165%; }
-    .is-dense.is-latin .inst-wrap .inst-svg-ride { width: 205%; }   /* la campana, en negras: tiene lugar */
+    .is-dense.is-latin .inst-wrap .inst-svg-ride { width: 128%; }
+    .is-dense.is-latin.has-wide-cymbal .inst-wrap .inst-svg-ride { width: 205%; }   /* la campana, en negras: tiene lugar */
+    /* Los bombos seguidos caen en pulsos distintos, con aire en el medio (como en la Etapa 13) */
+    .is-dense.is-latin.is-tight .inst-wrap .inst-svg-kick { width: 165%; }
+    /* Los dos compases juntos: que se vea bien dónde termina uno y empieza el otro */
+    .is-latin .bar-start::before { width: 3px; left: calc(var(--pulse-gap) * -1 - 3.5px); top: 0; bottom: 0; background: rgba(255, 255, 255, 0.8); }
 
     /* Jazz y cumbia: tom, hi-hat pisado y las palabras del ostinato */
     .inst-high-tom { color: var(--high-tom); }
@@ -612,10 +617,7 @@
       .is-jazz.is-pair.has-hands { --lane: clamp(34px, 42.7dvh - 237px, 56px); }
       .is-cumbia { --lane: clamp(34px, 33.3dvh - 169px, 56px); }
       .is-cumbia.is-pair { --lane: clamp(30px, 42.7dvh - 248px, 56px); }
-      .is-latin { --lane: clamp(34px, 33.3dvh - 169px, 56px); }
-      .is-latin.has-hands { --lane: clamp(34px, 33.3dvh - 176px, 56px); }
-      .is-latin.is-pair { --lane: clamp(30px, 42.7dvh - 248px, 56px); }
-      .is-latin.is-pair.has-four-lanes { --lane: clamp(28px, 32dvh - 182px, 56px); }
+      .is-latin, .is-latin.has-four-lanes { --lane: clamp(34px, 33.3dvh - 169px, 56px); }   /* sin el botón de secuencia hay más lugar */
       #color-legend.is-pair:has(> :nth-child(5)) { gap: 4px 6px; letter-spacing: -0.02em; }
       #color-legend.is-pair:has(> :nth-child(5)) > div { gap: 3px; }
     }
@@ -629,9 +631,8 @@
       .is-jazz.is-pair, .is-jazz.is-pair.has-hands { --lane: 32px; }
       .is-cumbia { --lane: 30px; }
       .is-cumbia.has-hands, .is-cumbia.is-pair { --lane: 28px; }
-      .is-latin { --lane: 30px; }
-      .is-latin.has-hands, .is-latin.is-pair { --lane: 28px; }
-      .is-latin.is-pair.has-four-lanes { --lane: 24px; }
+      .is-latin { --lane: 34px; }
+      .is-latin.has-hands, .is-latin.has-four-lanes { --lane: 32px; }
       #rhythm-note { margin: -5px 0; }
       #pair-row button { height: 22px; }
     }
@@ -643,8 +644,7 @@
       .is-cumbia.is-pair { --lane: clamp(44px, min(10.4dvh, 33.3dvh - 168px), 94px); }
       .is-latin { --lane: clamp(44px, min(10.4dvh, 33.3dvh - 150px), 94px); }
       .is-latin.has-hands { --lane: clamp(44px, min(10.4dvh, 33.3dvh - 157px), 94px); }
-      .is-latin.is-pair { --lane: clamp(44px, min(10.4dvh, 33.3dvh - 168px), 94px); }
-      .is-latin.is-pair.has-four-lanes { --lane: clamp(40px, min(10.4dvh, 25dvh - 128px), 94px); }
+      .is-latin.has-four-lanes { --lane: clamp(40px, min(10.4dvh, 25dvh - 110px), 94px); }
     }
 
     /* =========================================================================
@@ -2541,6 +2541,7 @@
       label: 'Ritmos latinos',
       isStyle: true,
       ownCymbal: true,   // cada ritmo trae su platillo: no hay botones de hi-hat o ride
+      noSequence: true,  // cada ritmo se toca solo, entero: no se encadena con otros
       rhythms: LATIN_BARS.map((_, i) => 901 + i),
       blocks: [
         { id: 'la-1', label: 'Reggaetón', startIdx: 0, endIdx: 0 },
@@ -3081,17 +3082,21 @@
       };
     }
 
-    // Ritmos latinos. Si nada cae en semicorcheas, el compás se dibuja en 8 lugares, más grande (como en la cumbia)
-    function getLatinPattern(rId, idx, seq) {
+    // Ritmos latinos. Si nada cae en semicorcheas, el compás se dibuja en 8 lugares, más grande (como en la cumbia).
+    // Los de 2 compases se ven enteros, uno al lado del otro: la vuelta completa del ritmo se lee de una vez
+    function getLatinPattern(rId) {
       const r = RHYTHM_CATALOG[rId];
-      const bars = r.two || seq.map(id => RHYTHM_CATALOG[id]);
-      const bar = bars[r.two ? idx % bars.length : idx];
+      const bars = r.two || [r];
       const used = getLatinVoices(bars);
       const all = b => ['h', 'rd', 'bl', 's', 'g', 'r', 't', 'c', 'k', 'f'].flatMap(key => b[key] || []);
       const left = b => ['s', 'g', 'r', 't', 'c'].flatMap(key => b[key] || []);
-      const hasRuns = list => list.some(i => list.includes(i + 1));
       const isFine = bars.some(b => all(b).some(i => i % 2));
       const perBeat = isFine ? 4 : 2;
+      const size = 4 / perBeat;
+      const hasRuns = list => list.some(i => list.includes(i + size));   // golpes en columnas seguidas
+      const [first, second] = bars.map(b => getLatinSteps(b, perBeat));
+      if (second) second[0].startsBar = true;
+      const sparse = b => { const hat = [...(b.h || []), ...(b.rd || []), ...(b.bl || [])]; return !hat.some(i => hat.some(j => j > i && j - i < 4)); };
       return {
         subdivision: isFine ? 'sixteenth' : 'eighth',
         perBeat,
@@ -3101,10 +3106,11 @@
         hasRim: used.rim,
         hasSnareRuns: bars.some(b => hasRuns(left(b))),
         hasKickRuns: bars.some(b => hasRuns(b.k || [])),
-        voices: getLatinVoices(r.two ? [bar] : bars),
+        hasWideCymbal: bars.every(sparse),   // platillo en negras: el dibujo puede ser más grande
+        voices: used,
         // La samba no tiene platillo: arriba de todo van los tambores
         lanes: [used.cymbal && 'cymbal', used.left && 'snare', used.kick && 'kick', used.foot && 'foot'].filter(Boolean),
-        steps: getLatinSteps(bar, perBeat)
+        steps: second ? [...first, ...second] : first
       };
     }
 
@@ -3170,7 +3176,7 @@
       if (r.isReggae) return getReggaePattern(rId, idx, seq);
       if (r.isJazz) return getJazzPattern(rId, idx, seq);
       if (r.isCumbia) return getCumbiaPattern(rId, idx, seq);
-      if (r.isLatin) return getLatinPattern(rId, idx, seq);
+      if (r.isLatin) return getLatinPattern(rId);
       if (r.perBeat === 3) return getTripletPattern(r);
       if (r.isTwoHands) return getTwoHandsPattern(r);
       const steps = buildEighthMeasure(r.k, r.s);
@@ -3286,7 +3292,7 @@
 
     // Jazz y cumbia: los ejercicios de 2 compases tienen 24 o 32 lugares. Se ven de a un compás, como en una secuencia
     function getPairedBars() {
-      if (state.rhythmMode !== 'single' || !['jazz', 'cumbia', 'latinos'].includes(state.stage)) return null;
+      if (state.rhythmMode !== 'single' || !['jazz', 'cumbia'].includes(state.stage)) return null;
       return RHYTHM_CATALOG[getCurrentStageRhythmId()].two || null;
     }
 
@@ -3347,7 +3353,7 @@
     function getCymbalType() {
       const st = getStageConfig(state.stage);
       if (st.ownCymbal) {   // ritmos latinos: el platillo es el del ritmo (la campana se dibuja aparte)
-        const r = RHYTHM_CATALOG[state.rhythmMode === 'single' ? getCurrentStageRhythmId() : getCurrentSequence()[0]] || {};
+        const r = RHYTHM_CATALOG[getCurrentStageRhythmId()] || {};
         const bar = (r.two || [r])[0];
         return bar.rd || bar.bl ? 'ride' : 'hihat';
       }
@@ -4097,6 +4103,7 @@
     }
 
     function renderApp() {
+      if (getStageConfig(state.stage).noSequence) state.rhythmMode = 'single';
       renderStageButton();
       const isE1 = state.stage === 'etapa1';
       const isCreator = state.stage === 'crear';
@@ -4107,8 +4114,9 @@
           : 'bg-[#131924] border-white/10 hover:border-white/30 text-slate-200 hover:text-white'
       }`;
       document.body.classList.toggle('is-creator', isCreator);
-      elSwitchMode.classList.toggle('hidden', isCreator);
-      elSwitchMode.classList.toggle('grid', !isCreator);
+      const noSwitch = isCreator || !!getStageConfig(state.stage).noSequence;
+      elSwitchMode.classList.toggle('hidden', noSwitch);
+      elSwitchMode.classList.toggle('grid', !noSwitch);
       elBtnCreatorLast.classList.toggle('hidden', !isCreator || !getOfferedCode());
       elCreatorHint.classList.toggle('hidden', !isCreator || !!getOfferedCode());
 
@@ -4304,6 +4312,7 @@
       elScoreLine.classList.toggle('is-jazz', !!pattern.isJazz);
       elScoreLine.classList.toggle('is-cumbia', !!pattern.isCumbia);
       elScoreLine.classList.toggle('is-latin', !!pattern.isLatin);
+      elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
       elScoreLine.classList.toggle('is-pair', !!getPairedBars());
 
@@ -5521,7 +5530,7 @@
         const parts = hash.slice(4).split('-').map(Number).filter(n => !!RHYTHM_CATALOG[n]);
         const kinds = parts.map(getSequenceKind);
         const isMixed = kinds.some(kind => kind !== kinds[0] || kind === 'solo');
-        if (parts.length >= 2 && parts.length <= 4 && !isMixed && locate(parts[0]).idx >= 0) {
+        if (parts.length >= 2 && parts.length <= 4 && !isMixed && locate(parts[0]).idx >= 0 && !getStageConfig(locate(parts[0]).stageId).noSequence) {
           stopPlayback();
           const loc = locate(parts[0]);
           state.stage = loc.stageId;
@@ -5673,6 +5682,7 @@
       const gain = bars.length > 2 ? 0.95 : 1.3;
       const options = [1, 2]
         .filter(n => n <= bars.length && n * bars[0].steps.length <= 16)
+        .filter(n => n === 2 || !bars[0].isLatin || bars.length !== 2)   // ritmos latinos de 2 compases: enteros, en un renglón
         .map(n => getSheetLayout(bars, n));
       const { rows, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest } = options
         .reduce((best, o) => (o.widths[1] > best.widths[1] * gain ? o : best));
