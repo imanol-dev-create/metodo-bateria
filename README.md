@@ -56,7 +56,7 @@ Además:
 - Los mensajes de los commits van en español y dicen qué cambió para el alumno.
 - Si una idea puede empeorar la app, decírselo con franqueza y proponer una alternativa.
 - Informar con honestidad: qué se probó, qué no se pudo probar y qué quedó pendiente.
-- **No escribirles ni avisarles nada a los alumnos.** Si hay que contarles una novedad, se prepara el texto y Imanol lo manda cuando quiera. En WhatsApp, el link va al final.
+- **No hay avisos a los alumnos, cambie lo que cambie.** No se les escribe ni se les prepara ningún mensaje. Lo decidió Imanol.
 
 ## 3. Principios de la app
 
@@ -787,7 +787,7 @@ await navegador.close();
 
 - GitHub Pages publica solo lo que hay en `main`. Tarda uno o dos minutos.
 - El navegador de cada alumno puede guardar la versión anterior unos 10 minutos más. Para ver la nueva al instante, agregar algo a la dirección: `…/metodo-bateria/?v=2`.
-- Antes de avisar a los alumnos, esperar unos 15 minutos. Si alguien ve la versión vieja, que cierre la página y la vuelva a abrir.
+- Si alguien ve la versión vieja, que cierre la página y la vuelva a abrir.
 - **Para volver atrás:** `git revert` del último cambio y subir. El historial tiene cada paso por separado.
 - El repositorio es público: no subir datos de alumnos, claves ni nada personal.
 - En esta nota no escribir dos llaves seguidas ni llave con signo de porcentaje: GitHub Pages las interpreta y puede fallar la publicación.
