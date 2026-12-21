@@ -2504,6 +2504,7 @@
      * `note` es la referencia, solo si el dato está comprobado: Wikipedia (dembow, cha-cha-chá, songo), Victor López (la clave
      * de la bossa en el aro), Fred Bolder (los toms del cha-cha-chá), Kevin Zahner, rhythmnotes.net (el bolero), Hudson Music
      * (la cáscara), Modern Drummer (la campana), Alfred (el surdo), timba.com (Changuito) y Reverb (el songo lineal).
+     * El montuno es la parte del coro de la salsa, después de las estrofas: Wikipedia, «Salsa (musical structure)».
      */
     const BOSSA_KICK = [0, 6, 8, 14];
     const CLAVE_3 = [0, 6, 12];   // la clave: el compás de 3 golpes
@@ -2526,7 +2527,7 @@
       { h: [0, 2, 3, 4, 6, 8, 10, 12, 14], r: [4], c: [10, 14], t: [12], k: [0, 6, 8], tag: 'Bolero', note: 'El hi-hat hace las maracas y los toms, la conga' },
       // Salsa: dos compases que siguen la clave 2-3
       { two: [{ h: [0, 4, 8, 10, 14], r: [4, 8], k: [6, 12] }, { h: [0, 4, 6, 10, 14], r: CLAVE_3, k: [6, 12] }], tag: 'Salsa · cáscara y clave', note: 'La cáscara suele ir en las estrofas', ...SALSA_TEMPO },
-      { two: [{ bl: [0, 4, 8, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }, { bl: [0, 4, 6, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }], tag: 'Salsa · tumbao cubano', note: 'La campana va en el montuno y el mambo', ...SALSA_TEMPO },
+      { two: [{ bl: [0, 4, 8, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }, { bl: [0, 4, 6, 10, 14], r: [4], t: [12, 14], k: [6], f: [4, 12] }], tag: 'Salsa · tumbao cubano', note: 'La campana va en el montuno, la parte del coro', ...SALSA_TEMPO },
       // Samba: las manos en semicorcheas y los pies, siempre iguales
       { s: [0, 3, 4, 7, 8, 11, 12, 15], g: [1, 2, 5, 6, 9, 10, 13, 14], hands: true, ...SAMBA_FEET, tag: 'Samba · acentos' },
       { s: [0, 2, 7, 9], g: [1, 3, 5, 6, 8, 10, 11, 13, 14, 15], c: [4, 12], hands: true, ...SAMBA_FEET, tag: 'Samba · con el surdo', note: 'El tom de piso hace de surdo, en el 2 y el 4' },
