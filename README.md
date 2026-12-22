@@ -4,7 +4,7 @@ App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo,
 
 - **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
 - **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
-- **Estado:** completa y en uso, con 13 etapas, 43 fills y 16 en seisillos, seis estilos (reggae, jazz, cumbia, ritmos latinos, folklore y candombe), un creador de ritmos y hojas para imprimir (diciembre de 2026).
+- **Estado:** completa y en uso, con 13 etapas, 43 fills y 16 en seisillos, seis estilos (reggae, jazz, cumbia, ritmos latinos, folklore y candombe), un metrónomo, un creador de ritmos y hojas para imprimir (diciembre de 2026).
 
 Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
 
@@ -399,7 +399,8 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 - **Menú de etapas:** el botón de arriba muestra en qué etapa se está y abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada (en el folklore dice 1 2 1 2) y después el ritmo en loop. El golpe que suena se ilumina.
 - **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116. La salsa y la zamba tienen las suyas (sección 5).
-- **Hi-Hat o Ride** en todo, salvo en la Clase 1, en las etapas 10 y 13, en los fills, en los seisillos y en los estilos.
+- **Metrónomo:** el botón de al lado de Reproducir, del mismo tamaño. Marca el pulso con un bip, más agudo en el 1. Hay una sola velocidad para el ritmo y el metrónomo. Se explica en la sección «El metrónomo», más abajo.
+- **Hi-Hat o Ride** en todo, salvo en la Clase 1, en las etapas 10 y 13, en los fills, en los seisillos y en los estilos. Se cambia arriba del dibujo, en la leyenda: el nombre del platillo es un botón amarillo, «Hi-Hat ⇄», que pasa a Ride y vuelve. En pantalla completa no está: el platillo se elige antes de entrar.
 - **Tocar una columna** del dibujo hace sonar ese golpe suelto.
 - **Secuencia (etapas 2 a 13, reggae, jazz y cumbia):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
 - **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús. Sin apretar es gris, sin nada de verde, para que no parezca marcado; en la computadora dice «¿Te sale?». Al apretarlo se pinta entero de verde, dice «Aprendido» y el recuadro de la partitura se pone verde y más grueso. Así, al volver a un ritmo, se ve enseguida si ya está aprendido. En el celular, en la tablet y en las etapas 7 a 9 va solo el ✓, del mismo ancho de siempre: con la palabra, el nombre del ritmo se parte en dos renglones.
@@ -409,10 +410,26 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 - **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 9, y dos en la 8: el ostinato y la frase. En las secuencias de la 8 queda el del ostinato, que vale para todos los compases. En la 8 y en el creador se cambia sin cortar lo que suena.
 - **En el menú de ritmos de las etapas 8 y 9 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 8, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **Pantalla completa**, para ver en grande. Al girar el celular se abre sola y al enderezarlo se cierra. En la Etapa 1, sus flechas avanzan paso por paso.
-- **La pantalla no se apaga** mientras suena o está en pantalla completa.
+- **La pantalla no se apaga** mientras suena el ritmo o el metrónomo, o está en pantalla completa.
 - **En iPhone suena aunque el teléfono esté en silencio.**
-- **Teclado:** barra espaciadora para reproducir o pausar, flechas para cambiar de ritmo y Esc para cerrar.
+- **Teclado:** barra espaciadora para reproducir o pausar el ritmo, M para el metrónomo, flechas para cambiar de ritmo y Esc para cerrar.
 - **No depende de ningún servicio externo:** ni tipografías, ni librerías, ni estadísticas.
+
+### El metrónomo
+
+Lo pidió Imanol para que el pulso esté siempre a mano, en clase y cuando practican los alumnos: en los ritmos con muchas síncopas es fácil perder el golpe a tierra.
+
+- **Está en toda la app,** al lado de Reproducir: clases de la Etapa 1, etapas, fills, seisillos, estilos, «Crear» y pantalla completa.
+- **Cada botón prende y apaga su sonido:** Reproducir, el ritmo; Metrónomo, el pulso. Los dos van siempre en el mismo pulso.
+- **Solo:** arranca enseguida, en el 1, a la velocidad que está puesta.
+- **Con el metrónomo andando, Reproducir no lleva palillos:** la cuenta grande muestra los pulsos que faltan y el ritmo entra justo en el próximo 1.
+- **Al pausar el ritmo, el metrónomo sigue** a la misma velocidad, sin cortarse. Es lo que más pidió Imanol.
+- **Con el ritmo sonando,** el metrónomo se suma en el pulso que viene y se saca sin que el ritmo pare. Con el metrónomo apagado, todo es como antes: 4 palillos y el ritmo.
+- **Si se cambia la velocidad,** cambian los dos juntos. **Si se cambia de ritmo o de etapa,** el metrónomo no se corta. Con el metrónomo andando, al pasar a la salsa o a la zamba la velocidad no cambia, para no romper el pulso.
+- **Qué marca:** un clic por pulso y el 1 más agudo. En los compases de 4 tiempos (también los de tresillos, el shuffle, los fills y los seisillos) marca 4; en las etapas 8 y 9, 2, porque los compases son de 2 tiempos; en el folklore, 2, como la cuenta 1 2 1 2; en las clases de la Etapa 1, los números del dibujo.
+- **Lo que se ve:** el botón se pone violeta, el péndulo se mueve y los puntitos se prenden con cada pulso (el del 1, más grande). En el dibujo, el número de cada pulso se ilumina con un anillo amarillo, aunque el ritmo no suene: así se ve dónde cae el pulso en el ritmo escrito.
+- **El sonido** es un bip corto y afinado, fabricado por código: 2000 Hz en el 1 y 1000 Hz en los demás. Lo eligió Imanol entre tres (bip, madera y campanita): no se confunde con el aro, los palillos, la madera del candombe ni la campana del ride, y se escucha bien en un parlante de celular.
+- **No lleva más opciones,** a propósito: ni volumen, ni subdivisiones, ni marcar la velocidad tocando. Imanol no quiere complejidad sin sentido.
 
 ### La hoja impresa
 
@@ -561,7 +578,13 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Botón de aprendido y recuadro verde | `updateLearnedButtonUI()`, y en los estilos `#btn-toggle-learned` y `#score-card.is-learned` |
 | Sonidos | `preRenderDrumBuffers()`, `makeLeftHand()` para la mano izquierda, `addKnock()` para el bombo del jazz y los toms de los estilos y de los fills (también el tom 2, `drumBuffers.midTom`), y `makeShort()` para el crash corto de la cumbia |
 | Qué suena en cada columna | `triggerStepSound()`, y `triggerStyleSound()` en el jazz, la cumbia, los ritmos latinos, el folklore y los fills |
-| Secuenciador | `scheduler()` y `visualLoop()` |
+| Secuenciador | `scheduler()`, que reparte entre `scheduleRhythm()` (el ritmo y la cuenta de palillos) y `schedulePulse()` (el metrónomo solo, o la espera hasta el 1), y `visualLoop()` |
+| El reloj que programa los golpes, mientras suene el ritmo o el metrónomo | `startClock()` y `stopClock()` |
+| Metrónomo: prender, apagar y el botón | `toggleMetronome()`, `stopMetronome()`, `updateMetroUI()` y `renderMetroDots()` |
+| Metrónomo: el pulso compartido | `markBeat()` (anota cada pulso y deja listo el siguiente), `getStepBeats()`, `getBeatsPerBar()` y `getBeatColumns()` |
+| Metrónomo: el clic | `playClick()` y `cancelClicks()`, aparte de los golpes del ritmo; el sonido es `drumBuffers.metroHi` y `metroLo`, en `preRenderDrumBuffers()` |
+| Metrónomo: los puntitos y el pulso iluminado en el dibujo | `showMetroBeat()` y `clearMetroVisual()`, con las clases `.is-on`, `.lit` y `.is-beat-col` |
+| El Hi-Hat ⇄ de la leyenda | `canSwitchCymbal()` y `.cym-chip`, en `renderLegend()`. El selector viejo (`#cymbal-toggle-wrap`) quedó escondido |
 
 ### Cómo se escribe un ritmo
 
@@ -690,6 +713,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - **Cada golpe arranca justo en una muestra de audio** (`playBuffer()` redondea el tiempo). Si cae entre dos, Chrome lo suaviza y algunos golpes de hi-hat y de ride salen apagados.
 - El tempo lo marca el reloj del audio, no el de la pantalla: cada 25 ms se programan los golpes de los próximos 160 ms (con menos, un celular lento atrasa los ritmos más cargados). Por eso es exacto aunque el celular esté lento. **No reemplazarlo por `setTimeout` por golpe.**
 - La pantalla sigue al audio con una cola (`visualQueue`) y `requestAnimationFrame`.
+- **El metrónomo usa el mismo reloj que el ritmo.** Mientras suena el ritmo, el clic sale de las columnas donde empieza un pulso (`markBeat()`), así nunca se separan, ni con fills, seisillos, tresillos o 6/8. Cada pulso deja anotado cuándo cae el siguiente (`metroNextBeat`): si se pausa el ritmo, el metrónomo sigue desde ahí sin cortes. Si el ritmo arranca con el metrónomo andando, queda esperando (`rhythmWaiting`) hasta el próximo 1. Los clics van en su propia lista (`scheduledClicks`): al pausar el ritmo se cancelan sus golpes, no los clics.
 - El audio se activa dentro de un toque del usuario, porque iPhone lo exige. Si el sistema lo corta (una llamada, el bloqueo), el botón vuelve a «Reproducir».
 
 ## 10. Diseño
@@ -705,8 +729,9 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 | Tom (tom 1 en los fills) | `#a3e635` |
 | Tom 2 | `#4ade80` |
 | Hi-hat pisado | `#a78bfa` |
+| Metrónomo prendido | `#4f46e5`, con los puntitos y el pulso del dibujo en `#facc15` |
 
-- **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar.
+- **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar. **El Metrónomo va al lado, del mismo alto:** oscuro cuando está apagado y violeta cuando suena (no blanco: Reproducir se pone blanco cuando dice «Pausar»).
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
 - **Las etapas van en un menú,** no en una fila de botones: un solo botón con el número y el nombre, igual en el celular y en la computadora. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
@@ -752,12 +777,13 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Velocidades extremas: 40 y 160 (220 en la salsa).
 - En el folklore, que la cuenta de entrada diga 1 2 1 2 y que en el resto de la app siga diciendo 1 2 3 4.
 - En los fills y los seisillos, que suene lo que se dibuja, con la mano izquierda donde va la I, y que al volver al 1 suene el crash.
+- El metrónomo, en cada tipo de ritmo que se toque: que el clic caiga en el pulso, que el ritmo entre en el 1 y que al pausarlo el clic siga parejo.
 - En el candombe, que suene lo que se dibuja y que las manos (D, I) sean las del libro.
 - La hoja impresa, si cambió algo del dibujo: un ritmo, secuencias de 2, 3 y 4 compases y el creador, guardadas como PDF. Siempre una sola página y nada encimado.
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 1.949 links, los tiempos, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 1.949 links, los tiempos, el metrónomo, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -917,6 +943,26 @@ const marca = await p.evaluate(() => ({
 revisar('aprendido', !antes && marca.boton && marca.recuadro && marca.guardado === '[805]', JSON.stringify(marca));
 await p.context().close();
 
+// 7. Metrónomo: suena solo, el ritmo entra en el 1 sin palillos y, al pausar el ritmo, el clic sigue parejo
+const CLIC = 0.09, PULSO = 60 / 92;
+for (const link of ['#r1206-92bpm', '#r1139-92bpm', '#r1004-92bpm']) {
+  p = await abrir(390, 664, link);
+  await p.click('#btn-metro');
+  await p.waitForTimeout(1500);
+  await p.click('#btn-play');
+  await p.waitForTimeout(PULSO * 12000);
+  await p.click('#btn-play');
+  await p.waitForTimeout(PULSO * 5000);
+  const golpes = await p.evaluate(() => window.golpes);
+  const clics = golpes.filter(g => g.dura === CLIC).map(g => g.t);
+  const ritmo = golpes.filter(g => g.dura !== CLIC);
+  const parejo = clics.slice(1).every((t, i) => Math.abs(t - clics[i] - PULSO) < 0.001);
+  const enUno = ritmo.length > 0 && Math.abs(Math.round((ritmo[0].t - clics[0]) / PULSO) - (ritmo[0].t - clics[0]) / PULSO) < 0.001;
+  const sigue = clics.filter(t => t > Math.max(...ritmo.map(g => g.t)) + 0.1).length >= 4;
+  revisar('metrónomo ' + link, parejo && enUno && sigue && !ritmo.some(g => g.dura === PALILLOS), JSON.stringify({ parejo, enUno, sigue }));
+  await p.context().close();
+}
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -1009,11 +1055,20 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | En el candombe, la fuente completa arriba de cada ritmo | Lo pidió Imanol: quién y qué ejemplo es un dato real que sirve para guiarse y entender. Vale aunque ocupe dos renglones |
 | En el candombe, las manos del libro escritas (D, I) | Lo pidió Imanol, sobre todo en el hi-hat. Donde tocan las dos manos juntas, van en la fuente: la app pone una letra por golpe |
 | Candombe en versión simple | El libro acentúa algunos hi-hats y lo abre en el 4. La app no dibuja acentos en el hi-hat; Imanol aprobó la versión simple |
+| Metrónomo al lado de Reproducir, del mismo tamaño | Lo pidió Imanol: tiene que estar a mano todo el tiempo, sin botones chicos ni raros. En los celulares chicos no sobra alto: por eso va en la misma fila |
+| Cada botón, su sonido, y una sola velocidad | El ritmo y el metrónomo se prenden y apagan por separado, pero siempre en el mismo pulso. Al pausar el ritmo, el metrónomo sigue a la misma velocidad: es lo que más pidió Imanol |
+| Con el metrónomo andando, el ritmo entra en el 1 sin palillos | El clic ya es la cuenta. En clase se mete y se saca el ritmo de referencia sin cortar el pulso |
+| El sonido es un bip, más agudo en el 1 | Lo eligió Imanol entre bip, madera y campanita. La madera se confunde con el aro y los palillos; la campanita, con la campana del ride |
+| El metrónomo sin volumen, subdivisiones ni marcar la velocidad tocando | Imanol no quiere complejidad sin sentido: solo el metrónomo |
+| El Hi-Hat / Ride pasó a la leyenda, como «Hi-Hat ⇄» | Para que el metrónomo entre en la fila de Reproducir en todos los celulares. En pantalla completa no está: el platillo se elige antes |
+| El pulso se ilumina en el dibujo | Así se ve dónde cae el pulso en el ritmo escrito, y se puede tocar leyendo con el metrónomo solo |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
 
 - En iPhone muy chicos (375 × 553 útiles), algunos ritmos cargados quedan unos píxeles cortos y hay que deslizar apenas. En pantalla completa entran enteros.
+- El metrónomo lo probó Imanol en un Android. En iPhone se revisó con el motor de Safari, pero no en un iPhone de verdad.
+- Si se cambia la velocidad en el medio de un pulso con el ritmo sonando, el clic siguiente cae en el medio de las dos velocidades: el ritmo termina ese pulso a la velocidad nueva. Desde ahí sigue parejo.
 - El sonido con el iPhone en silencio se comprobó en un iPhone real antes de la Etapa 7. Lo posterior se revisó con el motor de Safari, pero sin un iPhone en la mano.
 - La hoja impresa se revisó en PDF, en A4 y en carta, y con el motor de Safari. Falta verla salir de una impresora y desde un iPhone de verdad.
 - Las marcas de aprendido no pasan de un aparato a otro.
@@ -1026,14 +1081,13 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 
 ## 16. Lo que sigue
 
-La app es de ritmos. El repertorio de canciones va aparte, no acá. La técnica entra como un grupo propio (punto 2).
+La app es de ritmos. El repertorio de canciones va aparte, no acá. La técnica entra como un grupo propio (punto 1).
 
 Lo que charlamos con Imanol, en este orden y **de a una cosa por vez**. Lo que sigue no está empezado, y no tiene que aparecer en el menú hasta que esté listo:
 
-El orden que eligió Imanol (el candombe, que iba antes, ya está):
+El orden que eligió Imanol (el candombe y el metrónomo, que iban antes, ya están):
 
-1. **Metrónomo, para charlar.** Un sonido bien de metrónomo que marque el pulso, que se pueda prender solo, sin el ritmo, o junto con el ritmo. Ya están las velocidades abajo; falta algo que marque dónde cae el pulso. Sirve sobre todo en los ritmos con muchas síncopas, donde es fácil perder el golpe a tierra. Todavía no se decidió cómo.
-2. **Técnica:** un grupo nuevo en el menú, con ejercicios simples de tambor y bombo (golpes, manos, acentos) y un timer que cuenta hacia atrás (por ejemplo, un minuto).
+1. **Técnica:** un grupo nuevo en el menú, con ejercicios simples de tambor y bombo (golpes, manos, acentos) y un timer que cuenta hacia atrás (por ejemplo, un minuto). El metrónomo ya está: la técnica lo puede usar.
 
 **Descartados por Imanol:** chamamé, cuarteto y funk (se parece mucho a lo que ya está), y las ideas de subir la velocidad sola y de dejar compases en silencio.
 
