@@ -396,7 +396,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 
 ## 6. Qué hace la app
 
-- **Menú de etapas:** el botón de arriba muestra en qué etapa se está y abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
+- **Menú de etapas:** el botón de arriba es el menú de todo el método. Dice dónde se está (arriba, chico, «ETAPA 2»; abajo, grande, «Bombo en 1 y 3») y tiene a la derecha un botón blanco que dice «Menú». Tocándolo en cualquier parte se abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada (en el folklore dice 1 2 1 2) y después el ritmo en loop. El golpe que suena se ilumina.
 - **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116. La salsa y la zamba tienen las suyas (sección 5).
 - **Metrónomo:** el botón de al lado de Reproducir, del mismo tamaño. Marca el pulso con un bip, más agudo en el 1. Hay una sola velocidad para el ritmo y el metrónomo. Se explica en la sección «El metrónomo», más abajo.
@@ -552,7 +552,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Dónde abre y dónde cierra el hi-hat | `getRhythmPattern()` |
 | Grabaciones del hi-hat abierto, el aro, el ride de jazz, el hi-hat pisado y la campana del ride | `OPEN_HIHAT_MP3`, `RIM_MP3`, `JAZZ_RIDE_MP3`, `JAZZ_RIDE_2_MP3`, `HIHAT_FOOT_MP3`, `BELL_MP3` y `loadRecording()` |
 | Las 13 etapas y los estilos: nombre, grupo, ritmos y bloques | `STAGES` |
-| Menú de etapas | `renderStageButton()`, `openStagesModal()` y `selectStage()` |
+| Menú de etapas | `renderStageButton()`, `openStagesModal()` y `selectStage()`. El botón es `#btn-stages`, con `#stages-num` (la etapa, chica) y `#stages-name` (el nombre, grande, hasta 2 renglones) dentro de `.stages-text`, y `.stages-menu` (el «Menú» blanco) |
 | Ostinatos | `OSTINATOS` (los 7 de la Etapa 7) y `ALL_OSTINATOS` (más corcheas: Etapa 8 y creador) |
 | Un pulso del platillo, con silencios y barras | `getCymbalPulse()` |
 | Etapa 8 | `KICK_PHRASES` y `KICK_ENDINGS` |
@@ -730,10 +730,11 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 | Tom 2 | `#4ade80` |
 | Hi-hat pisado | `#a78bfa` |
 | Metrónomo prendido | `#4f46e5`, con los puntitos y el pulso del dibujo en `#facc15` |
+| Borde del botón de las etapas | De `#facc15` a `#38bdf8` y `#fb7185`: los colores del hi-hat, el tambor y el bombo |
 
 - **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar. **El Metrónomo va al lado, del mismo alto:** oscuro cuando está apagado y violeta cuando suena (no blanco: Reproducir se pone blanco cuando dice «Pausar»).
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
-- **Las etapas van en un menú,** no en una fila de botones: un solo botón con el número y el nombre, igual en el celular y en la computadora. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
+- **Las etapas van en un menú,** no en una fila de botones: un solo botón, igual en el celular y en la computadora. **Es lo más grande de arriba,** porque es el índice de todo: 74 px de alto (60 con el celular acostado), con el borde de colores y un brillo suave. Arriba, chica, la etapa; abajo, grande, su nombre, que si es largo pasa a un segundo renglón en vez de cortarse; a la derecha, «Menú» en blanco. Debajo, la barra de los ritmos va sin fondo, más liviana, para que el menú se note primero. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
 - **El verde de aprendido (`#10b981`) se usa solo para lo que ya está aprendido.** Un botón sin apretar no lleva verde.
 - **La campana del ride** es el ride con la campana pintada entera, del color del platillo. **El tambor suave** es el tambor más chico y entre paréntesis. En celulares muy angostos, si la leyenda tiene muchos nombres, los ritmos latinos y el folklore la muestran sin el puntito de color: los nombres ya van en su color. **El acento de la zamba** es un «>» blanco debajo del bombo, con su propio lugar para que no toque el marco. **En los fills,** la parte del fill va con el fondo de la columna más claro, y el tom 2 es un tom colgado, un poco más grande que el tom 1. **El 6 del seisillo** va chico, arriba de la barra.
@@ -783,7 +784,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 1.949 links, los tiempos, el metrónomo, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 1.949 links, los tiempos, el metrónomo, el botón de las etapas, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -963,6 +964,21 @@ for (const link of ['#r1206-92bpm', '#r1139-92bpm', '#r1004-92bpm']) {
   await p.context().close();
 }
 
+// 8. Botón de las etapas: dice dónde se está, ningún nombre se corta en el celular más chico y «Menú» abre la lista
+p = await abrir(320, 568, '#r44');
+const nombres = await p.evaluate(() => STAGES.map(st => {
+  openStagesModal();
+  [...document.querySelectorAll('#stages-list button')].find(b => b.getAttribute('aria-label') === (st.sub ? `${st.label}: ${st.sub}` : st.label))?.click();
+  closeModal('modal-ostinatos');
+  const n = document.getElementById('stages-name');
+  return state.stage === st.id && n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1 && document.getElementById('stages-num').offsetHeight > 0;
+}));
+const menu = await p.evaluate(() => document.querySelector('.stages-menu').innerText.trim());
+await p.click('.stages-menu');
+const abre = await p.evaluate(() => document.getElementById('stages-list').offsetParent !== null);
+revisar('botón de las etapas', nombres.every(Boolean) && menu === 'Menú' && abre, JSON.stringify({ nombres, menu, abre }));
+await p.context().close();
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -1062,6 +1078,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | El metrónomo sin volumen, subdivisiones ni marcar la velocidad tocando | Imanol no quiere complejidad sin sentido: solo el metrónomo |
 | El Hi-Hat / Ride pasó a la leyenda, como «Hi-Hat ⇄» | Para que el metrónomo entre en la fila de Reproducir en todos los celulares. En pantalla completa no está: el platillo se elige antes |
 | El pulso se ilumina en el dibujo | Así se ve dónde cae el pulso en el ritmo escrito, y se puede tocar leyendo con el metrónomo solo |
+| El botón de las etapas es lo más grande de arriba, con el borde de colores | Imanol no se daba cuenta enseguida de dónde se abría todo: se veía igual que la barra de los ritmos. Eligió entre tres versiones (con relieve, con color y más grande) la más grande, con el borde de colores |
+| Dice «Menú» y no «Índice», y sigue mostrando la etapa | El botón tiene que decir dónde se está. El «Menú» en blanco alcanza para saber qué abre |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
