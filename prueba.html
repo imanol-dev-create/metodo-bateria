@@ -2747,7 +2747,7 @@
       isStyle: true,
       ownCymbal: true,   // hi-hat y crash, siempre
       noSequence: true,  // la base y el fill van juntos en el mismo dibujo
-      rhythms: [...FILL_BARS.map((_, i) => 1101 + i), ...FILL_SEIS.map((_, i) => 1136 + i)],
+      rhythms: FILL_BARS.map((_, i) => 1101 + i),
       blocks: [
         { id: 'fi-1', label: 'En el 4', startIdx: 0, endIdx: 3 },
         { id: 'fi-2', label: 'Desde el 3', startIdx: 4, endIdx: 9 },
@@ -2756,8 +2756,24 @@
         { id: 'fi-5', label: 'Con silencios', startIdx: 21, endIdx: 22 },
         { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 23, endIdx: 25 },
         { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 26, endIdx: 27 },
-        { id: 'fi-8', label: 'Manos y bombo', startIdx: 28, endIdx: 34 },
-        { id: 'fi-9', label: 'Seisillos', startIdx: 35, endIdx: 50 }
+        { id: 'fi-8', label: 'Manos y bombo', startIdx: 28, endIdx: 34 }
+      ]
+    });
+
+    // Los seisillos van aparte, en el mismo grupo que los fills, para llegar directo
+    STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
+      id: 'seisillos',
+      label: 'Seisillos',
+      sub: 'Fills sobre la base de rock',
+      chip: 'Seisillos',
+      isStyle: true,
+      ownCymbal: true,
+      noSequence: true,
+      rhythms: FILL_SEIS.map((_, i) => 1136 + i),
+      blocks: [
+        { id: 'se-1', label: 'En el 4', startIdx: 0, endIdx: 2 },
+        { id: 'se-2', label: 'Desde el 3', startIdx: 3, endIdx: 8 },
+        { id: 'se-3', label: 'Compás entero', startIdx: 9, endIdx: 15 }
       ]
     });
 
