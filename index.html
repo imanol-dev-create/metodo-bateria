@@ -2656,6 +2656,55 @@
     });
 
     /**
+     * Candombe. 16 lugares por compás (cuatro por pulso), como los ritmos latinos: arriba, h hi-hat o rd ride; en el renglón
+     * de los tambores, s tambor y r aro; abajo, k bombo y f hi-hat pisado. Son los ritmos 1201 a 1209, en este orden.
+     * La batería hace la cuerda de tambores: la madera (la clave) va en el aro o en el hi-hat, el chico en el hi-hat y el
+     * piano en el bombo. Salen del capítulo de batería de Willy Muñoz en «El toque de candombe» (Hugo «Foca» Machado, Willy
+     * Muñoz y Jorge Sadi, Chas-Chas Producciones Musicales, Montevideo, 1999-2008), salvo el 1207: Chuck Silverman,
+     * «Candombe Rhythms from Uruguay» (artdrum.com), que consultó a Osvaldo Fattoruso. La madera es la de Machado (su ejemplo 1).
+     * Los pasos previos (1201, 1202 y 1205) son el ritmo del libro con una parte menos, para aprenderlo por capas.
+     * Versión simple, la que eligió Imanol: el libro acentúa algunos golpes del hi-hat y lo abre en el 4; acá van parejos y cerrados.
+     * `note` es la fuente; `handMap`, las manos que da el libro (D derecha, I izquierda, un punto donde no hay golpe), solo
+     * donde cada lugar lo toca una mano. Si tocan las dos juntas, las manos van en la `note`.
+     */
+    const MADERA = [0, 3, 6, 10, 12];                         // la clave del candombe
+    const PIANO = [0, 3, 8, 11, 12];                          // el tambor piano, en el bombo
+    const CHICO = [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15];  // el tambor chico: no toca en el pulso
+    const CANDOMBE_BARS = [
+      // Primeros pasos
+      { r: MADERA, k: [0, 3, 11, 12], handMap: 'I..I..I...I.I...', tag: 'Madera y bombo', note: 'Willy Muñoz, ejemplo 5 sin el hi-hat: la madera, con la izquierda en el aro' },
+      { h: MADERA, k: PIANO, handMap: 'D..D..D...D.D...', tag: 'Madera en el hi-hat', note: 'Willy Muñoz, ejemplo 1: la madera en el hi-hat y el piano en el bombo' },
+      // Patrones básicos
+      { h: ALL_SIXTEENTHS, r: MADERA, k: [0, 3, 11, 12], tag: 'Patrón básico', note: 'Willy Muñoz, ejemplo 5: la derecha en el hi-hat y la izquierda hace la madera en el aro' },
+      { h: ALL_SIXTEENTHS.filter(i => i !== 12 && i !== 13), s: [12], k: [0, 3, 8, 11], handMap: 'DIDIDIDIDIDID.DI', tag: 'Tambor en el 4', note: 'Willy Muñoz, ejemplo 7: manos alternadas en el hi-hat y el tambor en el 4' },
+      // El chico
+      { h: CHICO, k: PIANO, handMap: '.DDD.DDD.DDD.DDD', tag: 'Chico en el hi-hat', note: 'Willy Muñoz, ejemplo 15 sin el tambor: el chico, con la derecha en el hi-hat' },
+      { h: CHICO, s: [1, 5, 9, 13], k: PIANO, tag: 'Chico y tambor', note: 'Willy Muñoz, ejemplo 15: el acento del chico, con la izquierda en el tambor' },
+      // Avanzados
+      { h: [0, 2, 3, 5, 7, 8, 10, 12, 14, 15], s: [5, 12], k: [0, 3, 8, 10], tag: 'Madera, chico y piano', note: 'Chuck Silverman, que consultó a Osvaldo Fattoruso' },
+      { rd: [2, 3, 6, 7, 10, 11, 14, 15], s: [1, 5, 9, 13], k: PIANO, f: ON_BEATS, tag: 'Groove de José Luis Pérez', note: 'Willy Muñoz, ejemplo 13: el final de «Caller\'s Suite», con el pie en los pulsos' },
+      { rd: ALL_SIXTEENTHS, r: [12], k: [0, 3, 11], f: OFF_BEATS, tag: 'Ride y pie en la «y»', note: 'Willy Muñoz, ejemplo 8: la izquierda en el aro y el pie del hi-hat en la «y»' }
+    ];
+    CANDOMBE_BARS.forEach((bar, i) => {
+      RHYTHM_CATALOG[1201 + i] = { perBeat: 4, ...bar, isLatin: true };
+    });
+
+    STAGES.push({
+      id: 'candombe',
+      label: 'Candombe',
+      isStyle: true,
+      ownCymbal: true,   // cada ritmo trae su platillo
+      noSequence: true,  // cada ritmo se toca solo, entero
+      rhythms: CANDOMBE_BARS.map((_, i) => 1201 + i),
+      blocks: [
+        { id: 'ca-1', label: 'Primeros pasos', startIdx: 0, endIdx: 1 },
+        { id: 'ca-2', label: 'Patrones básicos', startIdx: 2, endIdx: 3 },
+        { id: 'ca-3', label: 'El chico', startIdx: 4, endIdx: 5 },
+        { id: 'ca-4', label: 'Avanzados', startIdx: 6, endIdx: 8 }
+      ]
+    });
+
+    /**
      * Fills. Compás de 4 tiempos en semicorcheas, lugares 0 a 15, todo binario, sobre la base de rock: hi-hat en corcheas,
      * bombo en 1 y 3 y tambor en 2 y 4. Cada fill reemplaza la base desde `desde` y cae en el 1 con crash y bombo.
      * La base y el fill se ven a la vez (lo pidió Imanol): si el fill ocupa el compás entero, va al lado de un compás de la
@@ -3696,7 +3745,7 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'fills' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'candombe' | 'fills' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
