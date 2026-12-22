@@ -269,6 +269,7 @@
       font-weight: 900;
       line-height: 1;
     }
+    .beam-cell b.is-six { left: 100%; top: calc(var(--beam-w) * -1.3); background: none; padding: 0; font-size: calc(var(--pulse-size) * 0.5); }   /* el 6 del seisillo, arriba de la barra, entre la 3ª y la 4ª columna */
     .beam-cell svg { position: absolute; left: calc(50% - 1px); top: 0; height: 100%; width: auto; color: var(--ink); }
 
     .rest-wrap {
@@ -2712,6 +2713,30 @@
       RHYTHM_CATALOG[1101 + i] = { perBeat: 4, ...bar, isFill: true };
     });
 
+    // Seisillos: 6 lugares por pulso, 24 en el compás (0 a 23). Se cuentan 1 2 3 4 5 6, como Imanol
+    const FILL_BASE_SEIS = { h: [0, 3, 6, 9, 12, 15, 18, 21], s: [6, 18], k: [0, 12] };
+    const FILL_SEIS = [
+      { seis: true, desde: 18, s: [18, 19, 20, 21, 22, 23], manos: '..................DIDIDI', tag: 'Seisillo en el tambor' },
+      { seis: true, desde: 18, s: [18, 19, 20], c: [21, 22, 23], manos: '..................DIDIDI', tag: 'Tambor y chancha' },
+      { seis: true, desde: 18, s: [18, 19], c: [21, 22], k: [20, 23], manos: '..................DI.DI.', tag: 'D I y bombo, tambor y chancha' },
+      { seis: true, desde: 12, s: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], manos: '............DIDIDIDIDIDI', tag: 'Seisillos en el tambor' },
+      { seis: true, desde: 12, s: [12, 13, 14], t: [15, 16, 17], m: [18, 19, 20], c: [21, 22, 23], manos: '............DIDIDIDIDIDI', tag: 'Bajando de a tres' },
+      { seis: true, desde: 12, s: [13, 16, 17, 19, 22, 23], t: [12, 14, 15], c: [18, 20, 21], manos: '............DIDDIIDIDDII', tag: 'Paradiddle-diddle a los toms' },
+      { seis: true, desde: 12, s: [12, 13, 14], t: [16, 17], m: [18, 19, 20], c: [22, 23], k: [15, 21], manos: '............DID.DIDID.DI', tag: 'D I D, bombo, D I' },
+      { seis: true, desde: 12, s: [12, 17, 18, 23], g: [13, 14, 15, 16, 19, 20, 21, 22], manos: '............DIIDDIDIIDDI', tag: 'Six stroke roll' },
+      { seis: true, desde: 12, t: [12], m: [15], c: [18, 21], k: [13, 14, 16, 17, 19, 20, 22, 23], manos: '............D..I..D..I..', tag: 'Mano y dos bombos' },
+      { seis: true, desde: 0, s: [0, 1, 2, 3, 4, 5], t: [6, 7, 8, 9, 10, 11], m: [12, 13, 14, 15, 16, 17], c: [18, 19, 20, 21, 22, 23], manos: 'DIDIDIDIDIDIDIDIDIDIDIDI', tag: 'Un pulso en cada tambor' },
+      { seis: true, desde: 0, s: [0, 1, 8, 9, 16, 17], t: [2, 3, 10, 11, 18, 19], m: [4, 5, 12, 13, 20, 21], c: [6, 7, 14, 15, 22, 23], manos: 'DIDIDIDIDIDIDIDIDIDIDIDI', tag: 'De a dos por los toms' },
+      { seis: true, desde: 0, s: [0, 6, 12, 18], t: [1, 7, 13, 19], c: [2, 3, 4, 8, 9, 10, 14, 15, 16, 20, 21, 22], k: [5, 11, 17, 23], manos: 'DIDID.DIDID.DIDID.DIDID.', tag: 'Tambor, tom, chancha y bombo' },
+      { seis: true, desde: 0, s: [1, 2, 5, 7, 8, 11, 13, 14, 17, 19, 20, 23], t: [0, 4], m: [6, 10], c: [12, 16, 18, 22], k: [3, 9, 15, 21], manos: 'DII.DIDII.DIDII.DIDII.DI', tag: 'D I I, bombo, D I por los toms' },
+      { seis: true, desde: 0, s: [0, 1, 2, 3], t: [6, 7, 8, 9], m: [12, 13, 14, 15], c: [18, 19, 20, 21], k: [4, 5, 10, 11, 16, 17, 22, 23], manos: 'DIDI..DIDI..DIDI..DIDI..', tag: 'D I D I y dos bombos' },
+      { seis: true, desde: 0, g: [1, 2, 3, 4, 7, 8, 9, 10, 13, 14, 15, 16, 19, 20, 21, 22], t: [5, 11, 17, 23], c: [0, 6, 12, 18], manos: 'DIIDDIDIIDDIDIIDDIDIIDDI', tag: 'Six stroke roll a los toms' },
+      { seis: true, desde: 0, s: [0, 5, 12, 17], g: [1, 2, 3, 4, 13, 14, 15, 16], t: [8], m: [9], c: [20, 21], k: [6, 7, 10, 11, 18, 19, 22, 23], manos: 'DIIDDI..DI..DIIDDI..DI..', tag: 'Six stroke roll y bombos' }
+    ];
+    FILL_SEIS.forEach((bar, i) => {
+      RHYTHM_CATALOG[1136 + i] = { perBeat: 4, ...bar, isFill: true };
+    });
+
     // Va en su propio grupo del menú, antes de los estilos
     STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
       id: 'fills',
@@ -2732,6 +2757,23 @@
         { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 23, endIdx: 25 },
         { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 26, endIdx: 27 },
         { id: 'fi-8', label: 'Manos y bombo', startIdx: 28, endIdx: 34 }
+      ]
+    });
+
+    // Los seisillos van aparte, en el mismo grupo que los fills, para llegar directo
+    STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
+      id: 'seisillos',
+      label: 'Seisillos',
+      sub: 'Fills sobre la base de rock',
+      chip: 'Seisillos',
+      isStyle: true,
+      ownCymbal: true,
+      noSequence: true,
+      rhythms: FILL_SEIS.map((_, i) => 1136 + i),
+      blocks: [
+        { id: 'se-1', label: 'En el 4', startIdx: 0, endIdx: 2 },
+        { id: 'se-2', label: 'Desde el 3', startIdx: 3, endIdx: 8 },
+        { id: 'se-3', label: 'Compás entero', startIdx: 9, endIdx: 15 }
       ]
     });
 
@@ -3427,10 +3469,11 @@
 
     // Fills: el compás con la base hasta donde arranca el fill. Con el fill de compás entero, dos compases: la base y el fill
     function getFillBar(r) {
+      const base = r.seis ? FILL_BASE_SEIS : FILL_BASE;
       const before = list => list.filter(i => i < r.desde);
       return {
-        h: before(FILL_BASE.h), s: [...before(FILL_BASE.s), ...(r.s || [])], k: [...before(FILL_BASE.k), ...(r.k || [])],
-        g: r.g || [], t: r.t || [], m: r.m || [], c: r.c || [], desde: r.desde, manos: r.manos
+        h: before(base.h), s: [...before(base.s), ...(r.s || [])], k: [...before(base.k), ...(r.k || [])],
+        g: r.g || [], t: r.t || [], m: r.m || [], c: r.c || [], desde: r.desde, manos: r.manos, seis: !!r.seis
       };
     }
 
@@ -3445,7 +3488,7 @@
       voices.left = true;
       const steps = bars.flatMap((b, n) => {
         const fine = ['h', 's', 'g', 't', 'm', 'c', 'k'].some(key => (b[key] || []).some(i => i % 2));
-        const barSteps = getFillSteps(b, fine ? 1 : 2);
+        const barSteps = b.seis ? getFillSeisSteps(b) : getFillSteps(b, fine ? 1 : 2);
         if (n) barSteps[0].startsBar = true;
         return barSteps;
       });
@@ -3463,6 +3506,62 @@
         lanes: ['cymbal', 'snare', 'kick'],
         steps
       };
+    }
+
+    function getFillSeisSteps(bar) {
+      const { h = [], x = [], s = [], g = [], t = [], m = [], c = [], k = [], desde = 24, manos = '' } = bar;
+      const isLeft = i => [s, g, t, m, c].some(v => v.includes(i));
+      return [0, 1, 2, 3].flatMap(beat => {
+        const first = beat * 6;
+        const isSix = first + 5 >= desde;   // el pulso donde está el fill va en seisillos
+        const places = isSix ? [0, 1, 2, 3, 4, 5] : [0, 3];
+        const inFigure = j => (j >= desde ? isLeft(j) || k.includes(j) : h.includes(j) || x.includes(j));
+        const figure = places.map(p => (inFigure(first + p) ? 'x' : ' ')).join('');
+        const beams = isSix ? getSixBeams(figure) : getBeamParts(figure);
+        return places.map((p, n) => {
+          const i = first + p;
+          const left = isLeft(i);
+          const kick = k.includes(i);
+          return {
+            label: isSix ? String(n + 1) : n ? 'y' : String(beat + 1),
+            pulse: n ? 0 : beat + 1,
+            pulseMark: isSix && !n ? String(beat + 1) : '',   // arriba, el número del pulso sobre el seisillo
+            dur: isSix ? 2 / 3 : 2,
+            fill: i >= desde,
+            cymbal: h.includes(i) && !x.includes(i),
+            cymbalKind: 'hihat',
+            crash: x.includes(i),
+            rest: '',
+            snare: left,
+            ghost: g.includes(i),
+            rim: false,
+            drum: t.includes(i) ? 'tom' : m.includes(i) ? 'mid' : c.includes(i) ? 'floor' : '',
+            kick,
+            foot: false,
+            hand: (manos[i] || '.').replace('.', ''),
+            isStrong: left || kick || !isSix,
+            beams: beams[n],
+            sixMark: isSix && n === 2,   // el 6 va en el medio de la barra, entre la 3ª y la 4ª columna
+            kickSound: 'kick',
+            volume: {
+              hat: h.includes(i) ? 0.56 : 0, ride: 0, bell: 0, crash: x.includes(i) ? 0.42 : 0,
+              left: g.includes(i) ? 0.18 : t.includes(i) || m.includes(i) || c.includes(i) ? 0.7 : 0.63, kick: 0.77
+            }
+          };
+        });
+      });
+    }
+
+    // Seis golpes unidos con dos barras, como las semicorcheas
+    function getSixBeams(hits) {
+      const on = [...hits].map((c, i) => (c === 'x' ? i : -1)).filter(i => i >= 0);
+      const first = on[0], last = on[on.length - 1];
+      return [...hits].map((c, i) => {
+        const parts = c === 'x' ? ['stem'] : [];
+        if (i > first && i <= last) parts.push('b1 to-left', 'b2 to-left');
+        if (i >= first && i < last) parts.push('b1 to-right', 'b2 to-right');
+        return parts;
+      });
     }
 
     function getFillSteps(bar, size) {
@@ -4806,7 +4905,7 @@
           ${hasPulse ? `<span class="pulse-num">${step.pulseMark !== undefined ? step.pulseMark : step.pulse || (pattern.perBeat === 4 && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
           <div class="beam-cell" aria-hidden="true">
             ${step.beams.map(part => (part === 'flag' ? SVG_EIGHTH_FLAG : `<i class="${part}"></i>`)).join('')}
-            ${step.isTripletMid ? '<b>3</b>' : ''}
+            ${step.isTripletMid ? '<b>3</b>' : ''}${step.sixMark ? '<b class="is-six">6</b>' : ''}
           </div>`;
 
         const countBadgeClass = step.isFinal
@@ -6141,9 +6240,10 @@
             }
           });
 
-          if (c.isTripletMid) {
+          if (c.isTripletMid || c.sixMark) {
             const size = head.pulse * 0.6;
-            over += `<rect x="${cx - size * 0.5}" y="${beamY - size * 0.4}" width="${size}" height="${size}" fill="#fff"/>` + text(cx, beamY + size * 0.46, size, 900, '#000', '3');
+            if (c.sixMark) over += text(cx + cw / 2, beamY - size * 0.25, size * 0.85, 900, '#000', '6');   // el 6, arriba de la barra, entre la 3ª y la 4ª columna
+            else over += `<rect x="${cx - size * 0.5}" y="${beamY - size * 0.4}" width="${size}" height="${size}" fill="#fff"/>` + text(cx, beamY + size * 0.46, size, 900, '#000', '3');
           }
 
           // O donde abre, C donde cierra y el arco que las une. Si cruza de un compás a otro, se dibuja cortado
