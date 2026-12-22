@@ -2737,6 +2737,32 @@
       RHYTHM_CATALOG[1136 + i] = { perBeat: 4, ...bar, isFill: true };
     });
 
+    // Frases que Imanol usa en clase y no estaban (su hoja de diciembre de 2026). Van por dificultad, en el medio de los otros
+    const FILL_IMANOL = [
+      { desde: 8, s: [8, 10, 12, 13, 14, 15], manos: '........D.I.DIDI', tag: 'Dos corcheas y cuatro semis' },
+      { desde: 8, s: [8, 9, 10, 11, 12, 14], manos: '........DIDID.I.', tag: 'Cuatro semis y dos corcheas' },
+      { desde: 8, s: [8, 10], t: [12, 13], c: [14, 15], manos: '........D.I.DIDI', tag: 'Dos corcheas y semis por toms' },
+      { desde: 8, s: [8, 9, 10, 11], t: [12], c: [14], manos: '........DIDID.I.', tag: 'Semis y dos corcheas por toms' },
+      { desde: 12, s: [12, 14, 15], manos: '............D.DI', tag: 'Semi, silencio y dos semis' },
+      { desde: 12, s: [12, 13, 15], manos: '............DI.I', tag: 'Dos semis, silencio y una' },
+      { desde: 12, s: [12], t: [14], c: [15], manos: '............D.DI', tag: 'Semi, silencio, tom y chancha' },
+      { desde: 12, s: [12, 13], c: [15], manos: '............DI.I', tag: 'Dos semis, silencio, chancha' }
+    ];
+    FILL_IMANOL.forEach((bar, i) => {
+      RHYTHM_CATALOG[1152 + i] = { perBeat: 4, ...bar, isFill: true };
+    });
+    // El orden de los fills en pantalla: los números internos no cambian, así los links y los «aprendidos» siguen andando
+    const FILL_ORDER = [
+      1101, 1102, 1103, 1104,                                   // En el 4
+      1105, 1106, 1107, 1108, 1152, 1153, 1154, 1155, 1109, 1110,   // Desde el 3
+      1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118,           // Compás entero
+      1119, 1120, 1121,                                         // Otros recorridos
+      1156, 1157, 1158, 1159, 1122, 1123,                       // Con silencios
+      1124, 1125, 1126,                                         // Dobles y paradiddle
+      1127, 1128,                                               // Grupos de 5 y 7
+      1129, 1130, 1131, 1132, 1133, 1134, 1135                  // Manos y bombo
+    ];
+
     // Va en su propio grupo del menú, antes de los estilos
     STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
       id: 'fills',
@@ -2747,16 +2773,16 @@
       isStyle: true,
       ownCymbal: true,   // hi-hat y crash, siempre
       noSequence: true,  // la base y el fill van juntos en el mismo dibujo
-      rhythms: FILL_BARS.map((_, i) => 1101 + i),
+      rhythms: FILL_ORDER,
       blocks: [
         { id: 'fi-1', label: 'En el 4', startIdx: 0, endIdx: 3 },
-        { id: 'fi-2', label: 'Desde el 3', startIdx: 4, endIdx: 9 },
-        { id: 'fi-3', label: 'Compás entero', startIdx: 10, endIdx: 17 },
-        { id: 'fi-4', label: 'Otros recorridos', startIdx: 18, endIdx: 20 },
-        { id: 'fi-5', label: 'Con silencios', startIdx: 21, endIdx: 22 },
-        { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 23, endIdx: 25 },
-        { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 26, endIdx: 27 },
-        { id: 'fi-8', label: 'Manos y bombo', startIdx: 28, endIdx: 34 }
+        { id: 'fi-2', label: 'Desde el 3', startIdx: 4, endIdx: 13 },
+        { id: 'fi-3', label: 'Compás entero', startIdx: 14, endIdx: 21 },
+        { id: 'fi-4', label: 'Otros recorridos', startIdx: 22, endIdx: 24 },
+        { id: 'fi-5', label: 'Con silencios', startIdx: 25, endIdx: 30 },
+        { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 31, endIdx: 33 },
+        { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 34, endIdx: 35 },
+        { id: 'fi-8', label: 'Manos y bombo', startIdx: 36, endIdx: 42 }
       ]
     });
 
