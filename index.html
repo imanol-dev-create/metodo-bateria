@@ -29,6 +29,7 @@
       --cymbal: #fbbf24;
       --crash: #fde047;
       --high-tom: #a3e635;
+      --mid-tom: #4ade80;
       --foot: #a78bfa;
       --snare: #38bdf8;
       --kick: #fb7185;
@@ -588,6 +589,15 @@
     .is-latin .bar-start::before { width: 3px; left: calc(var(--pulse-gap) * -1 - 3.5px); top: 0; bottom: 0; background: rgba(255, 255, 255, 0.8); }
 
     /* Jazz y cumbia: tom, hi-hat pisado y las palabras del ostinato */
+    .inst-mid-tom { color: var(--mid-tom); }
+    .inst-mid-tom::before { background: radial-gradient(circle, rgba(74, 222, 128, 0.34) 0%, transparent 70%); }
+    .inst-mid-tom.is-lit { opacity: 1; transform: scale(1.15) translateY(1.5px); }
+    .inst-mid-tom .tom-ripple { transform-origin: 40px 21px; }
+    .inst-mid-tom.is-lit .tom-ripple { opacity: 0.9; transform: scale(1.2); }
+    .legend-mid-tom { color: var(--mid-tom); }
+    .legend-mid-tom-dot { background: var(--mid-tom); }
+    /* Fills: las columnas del fill, con un fondo apenas más claro */
+    .step-col.is-fill { background: rgba(255, 255, 255, 0.055); }
     .inst-high-tom { color: var(--high-tom); }
     .inst-high-tom::before { background: radial-gradient(circle, rgba(163, 230, 53, 0.34) 0%, transparent 70%); }
     .inst-high-tom.is-lit { opacity: 1; transform: scale(1.15) translateY(1.5px); }
@@ -834,6 +844,10 @@
     }
     @media (max-width: 419px) {
       #color-legend.is-latin:has(> :nth-child(5)) > div > span:first-child { display: none; }
+    }
+    /* Fills en celulares muy angostos: «Tambor Tom 1 Tom 2 Chancha Bombo» entre los dos botones */
+    @media (max-width: 359px) {
+      #color-legend.is-fill:has(> :nth-child(5)) { gap: 4px 5px; letter-spacing: -0.03em; }
     }
     /* Celulares muy angostos: el ritmo y su nombre, cada uno en un renglón */
     @media (max-width: 359px) {
@@ -1552,6 +1566,20 @@
       </svg>
     `;
 
+    // Tom 2: colgado como el tom 1, un poco más grande
+    const SVG_MID_TOM = `
+      <svg class="inst-svg-tom" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tom 2">
+        <path d="M13 21 V43 C13 49.5 25 54 40 54 C55 54 67 49.5 67 43 V21" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.3"/>
+        <line x1="25" y1="28" x2="25" y2="47" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+        <line x1="40" y1="30" x2="40" y2="49" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+        <line x1="55" y1="28" x2="55" y2="47" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+        <ellipse cx="40" cy="21" rx="27" ry="8.6" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="2.4"/>
+        <ellipse class="tom-ripple" cx="40" cy="21" rx="15" ry="4.8" stroke="#ECFDF5" stroke-width="2"/>
+        <line x1="68" y1="6" x2="41" y2="20.5" stroke="#ECFDF5" stroke-width="2.5" stroke-linecap="round" opacity="0.92"/>
+        <circle cx="40" cy="21" r="2.4" fill="#ECFDF5"/>
+      </svg>
+    `;
+
     // Hi-hat pisado: los platillos cerrados y el pedal
     const SVG_HIHAT_FOOT = `
       <svg class="inst-svg-foot" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hi-Hat pisado">
@@ -1564,7 +1592,7 @@
     `;
 
     // Lo que puede ir en el renglón de los tambores, además del tambor y el aro
-    const JAZZ_DRUMS = { tom: SVG_HIGH_TOM, floor: SVG_TOM, kick: SVG_KICK };
+    const JAZZ_DRUMS = { tom: SVG_HIGH_TOM, mid: SVG_MID_TOM, floor: SVG_TOM, kick: SVG_KICK };
 
     // Ritmos latinos. La campana del ride: el ride con la campana pintada entera
     const SVG_RIDE_BELL = SVG_RIDE
@@ -2626,6 +2654,87 @@
       ]
     });
 
+    /**
+     * Fills. Compás de 4 tiempos en semicorcheas, lugares 0 a 15, todo binario, sobre la base de rock: hi-hat en corcheas,
+     * bombo en 1 y 3 y tambor en 2 y 4. Cada fill reemplaza la base desde `desde` y cae en el 1 con crash y bombo.
+     * La base y el fill se ven a la vez (lo pidió Imanol): si el fill ocupa el compás entero, va al lado de un compás de la
+     * base. s tambor, g tambor suave, t tom 1, m tom 2, c chancha, k bombo. `manos`: D derecha, I izquierda, un signo por
+     * lugar. Son los ritmos 1101 a 1135, en este orden. La base sola no va: es el ritmo 1 de la Etapa 2. Fuentes, en el README.
+     */
+    const FILL_BASE = { h: [0, 2, 4, 6, 8, 10, 12, 14], s: [4, 12], k: [0, 8] };
+    const ALL_16 = [...Array(16).keys()];
+    const FILL_BARS = [
+      // En el 4
+      { desde: 12, s: [12, 14], manos: '............D.I.', tag: 'Corcheas en el tambor' },
+      { desde: 12, s: [12, 13, 14, 15], manos: '............DIDI', tag: 'Semis en el tambor' },
+      { desde: 12, s: [12, 13], t: [14], c: [15], manos: '............DIDI', tag: 'Tambor, tom y chancha' },
+      { desde: 12, s: [12, 13, 14], k: [15], manos: '............DID.', tag: 'D I D y bombo' },
+      // Desde el 3
+      { desde: 8, s: [8, 10, 12, 14], manos: '........D.I.D.I.', tag: 'Corcheas en el tambor' },
+      { desde: 8, s: [8, 10], t: [12], c: [14], manos: '........D.I.D.I.', tag: 'Corcheas por la batería' },
+      { desde: 8, s: [8, 9, 10, 11, 12, 13, 14, 15], manos: '........DIDIDIDI', tag: 'Semis en el tambor' },
+      { desde: 8, s: [8, 9, 10, 11], t: [12, 13], c: [14, 15], manos: '........DIDIDIDI', tag: 'Semis por los toms' },
+      { desde: 8, s: [8, 10, 12, 13, 14], manos: '........D.I.DID.', tag: 'Corcheas y semis' },
+      { desde: 8, s: [8, 9], t: [11, 12], c: [14, 15], k: [10, 13], manos: '........DI.DI.DI', tag: 'D I y bombo' },
+      // Compás entero
+      { desde: 0, s: [0, 2, 4, 6, 8, 10, 12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: 'Corcheas en el tambor' },
+      { desde: 0, s: [0, 2, 4, 6], t: [8, 10], c: [12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: 'Corcheas por la batería' },
+      { desde: 0, s: ALL_16, manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis en el tambor' },
+      { desde: 0, s: [0, 1, 2, 3, 4, 5, 6, 7], t: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis por los toms' },
+      { desde: 0, s: ALL_16, k: [0, 4, 8, 12], manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis y bombo en negras' },
+      { desde: 0, s: [0, 1, 3, 4], t: [6, 7, 9, 10], c: [12, 13, 15], k: [2, 5, 8, 11, 14], manos: 'DI.DI.DI.DI.DI.D', tag: 'D I y bombo, por toms' },
+      { desde: 0, s: [0, 1, 2, 4, 5, 6], t: [8, 9, 10], c: [12, 13, 14], k: [3, 7, 11, 15], manos: 'DID.DID.DID.DID.', tag: 'D I D y bombo, por toms' },
+      { desde: 0, t: [0, 3, 6, 9, 12, 15], s: [1, 2, 4, 5, 7, 8, 10, 11, 13, 14], manos: 'IDDIDDIDDIDDIDDI', tag: 'Grupos de 3: I D D' },
+      // Otros recorridos, con el tom 2
+      { desde: 0, s: [0, 2], t: [4, 6], m: [8, 10], c: [12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: 'Corcheas por 3 toms' },
+      { desde: 0, s: [0, 1, 2, 3], t: [4, 5, 6, 7], m: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis por 3 toms' },
+      { desde: 8, t: [8, 9], s: [10, 11, 12, 13], c: [14, 15], manos: '........DIDIDIDI', tag: 'Tom, tambor y chancha' },
+      // Con silencios
+      { desde: 0, s: [2, 6, 10, 14], manos: '..D...I...D...I.', tag: 'Todo en la «y»' },
+      { desde: 0, s: [0, 2, 4, 6], t: [10], c: [14], manos: 'D.I.D.I...D...I.', tag: 'Cuatro y dos en la «y»' },
+      // Dobles y paradiddle
+      { desde: 8, s: [8, 9, 10, 11], t: [12, 13], c: [14, 15], manos: '........DDIIDDII', tag: 'Dobles desde el 3' },
+      { desde: 0, s: [0, 1, 2, 3], t: [4, 5, 6, 7], m: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DDIIDDIIDDIIDDII', tag: 'Dobles por 3 toms' },
+      { desde: 0, c: [0, 8], t: [4, 12], g: [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15], manos: 'DIDDIDIIDIDDIDII', tag: 'Paradiddle a los toms' },
+      // Grupos de 5 y de 7
+      { desde: 0, t: [0, 5, 10, 15], s: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14], manos: 'IDIDDIDIDDIDIDDI', tag: 'Grupos de 5' },
+      { desde: 0, t: [0, 7, 14], s: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15], manos: 'IDIDIDDIDIDIDDII', tag: 'Grupos de 7' },
+      // Manos y bombo
+      { desde: 8, s: [8, 10], t: [12], c: [14], k: [9, 11, 13, 15], manos: '........D.I.D.I.', tag: 'Alternado con el bombo' },
+      { desde: 8, s: [9, 10], t: [12, 13], c: [15], k: [8, 11, 14], manos: '.........DI.DI.D', tag: 'Grupos de 3 con bombo' },
+      { desde: 0, s: [1, 2, 3], t: [5, 6, 7], m: [9, 10, 11], c: [13, 14, 15], k: [0, 4, 8, 12], manos: '.DID.IDI.DID.IDI', tag: 'Bombo en cada pulso' },
+      { desde: 0, s: [0, 2], t: [4, 6], m: [8, 10], c: [12, 14], k: [1, 3, 5, 7, 9, 11, 13, 15], manos: 'D.D.D.D.D.D.D.D.', tag: 'Una mano y el bombo' },
+      { desde: 0, s: [0, 1], t: [4, 5], m: [8, 9], c: [12, 13], k: [2, 3, 6, 7, 10, 11, 14, 15], manos: 'DI..DI..DI..DI..', tag: 'D I y bombo doble' },
+      { desde: 0, s: [0, 1, 2, 3], t: [5, 6, 7, 8], c: [10, 11, 12, 13, 15], k: [4, 9, 14], manos: 'DIDI.DIDI.DIDI.D', tag: 'D I D I y bombo' },
+      { desde: 0, s: [0, 1, 2, 3, 4], t: [6, 7, 8], m: [9, 10], c: [12, 13, 14, 15], k: [5, 11], manos: 'DIDII.DIDII.DIDI', tag: 'Grupos de 6 con bombo' }
+    ];
+    FILL_BARS.forEach((bar, i) => {
+      RHYTHM_CATALOG[1101 + i] = { perBeat: 4, ...bar, isFill: true };
+    });
+
+    // Va en su propio grupo del menú, antes de los estilos
+    STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
+      id: 'fills',
+      label: 'Fills',
+      sub: 'Sobre la base de rock',
+      chip: 'Fills',
+      section: 'Fills',
+      isStyle: true,
+      ownCymbal: true,   // hi-hat y crash, siempre
+      noSequence: true,  // la base y el fill van juntos en el mismo dibujo
+      rhythms: FILL_BARS.map((_, i) => 1101 + i),
+      blocks: [
+        { id: 'fi-1', label: 'En el 4', startIdx: 0, endIdx: 3 },
+        { id: 'fi-2', label: 'Desde el 3', startIdx: 4, endIdx: 9 },
+        { id: 'fi-3', label: 'Compás entero', startIdx: 10, endIdx: 17 },
+        { id: 'fi-4', label: 'Otros recorridos', startIdx: 18, endIdx: 20 },
+        { id: 'fi-5', label: 'Con silencios', startIdx: 21, endIdx: 22 },
+        { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 23, endIdx: 25 },
+        { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 26, endIdx: 27 },
+        { id: 'fi-8', label: 'Manos y bombo', startIdx: 28, endIdx: 34 }
+      ]
+    });
+
     // Etapas 8 y 9: f5r3 = frase 5, ritmo 3 · b5r3 = bloque 5, ritmo 3
     function parseGroupId(rId) {
       const [, letter, group, num] = String(rId).match(/^([fb])(\d+)r(\d+)$/);
@@ -3316,6 +3425,91 @@
       return volume;
     }
 
+    // Fills: el compás con la base hasta donde arranca el fill. Con el fill de compás entero, dos compases: la base y el fill
+    function getFillBar(r) {
+      const before = list => list.filter(i => i < r.desde);
+      return {
+        h: before(FILL_BASE.h), s: [...before(FILL_BASE.s), ...(r.s || [])], k: [...before(FILL_BASE.k), ...(r.k || [])],
+        g: r.g || [], t: r.t || [], m: r.m || [], c: r.c || [], desde: r.desde, manos: r.manos
+      };
+    }
+
+    function getFillPattern(rId) {
+      const r = RHYTHM_CATALOG[rId];
+      // Al volver al 1 después del fill, crash y bombo. La base sola no lleva crash
+      const bars = r.base ? [FILL_BASE] : r.desde === 0 ? [{ ...FILL_BASE, x: [0] }, getFillBar(r)] : [{ ...getFillBar(r), x: [0] }];
+      const has = key => bars.some(b => (b[key] || []).length > 0);
+      const voices = { hihat: true, ride: false, bell: false, crash: has('x'), snare: has('s') || has('g'), rim: false, tom: has('t'), mid: has('m'), floor: has('c'), kick: true, foot: false, tomLabel: 'Tom 1' };
+      voices.cymbal = true;
+      voices.cymbalLabels = ['Hi-Hat'];
+      voices.left = true;
+      const steps = bars.flatMap((b, n) => {
+        const fine = ['h', 's', 'g', 't', 'm', 'c', 'k'].some(key => (b[key] || []).some(i => i % 2));
+        const barSteps = getFillSteps(b, fine ? 1 : 2);
+        if (n) barSteps[0].startsBar = true;
+        return barSteps;
+      });
+      const left = b => ['s', 'g', 't', 'm', 'c'].flatMap(key => b[key] || []);
+      const runs = list => list.some(i => list.includes(i + 1));
+      return {
+        subdivision: 'sixteenth',
+        perBeat: 4,
+        loop: true,
+        isFill: true,
+        hasHands: true,
+        hasSnareRuns: bars.some(b => runs(left(b))),
+        hasKickRuns: bars.some(b => runs(b.k || [])),
+        voices,
+        lanes: ['cymbal', 'snare', 'kick'],
+        steps
+      };
+    }
+
+    function getFillSteps(bar, size) {
+      const { h = [], x = [], s = [], g = [], t = [], m = [], c = [], k = [], desde = 16, manos = '' } = bar;
+      const perBeat = 4 / size;
+      const isLeft = i => [s, g, t, m, c].some(v => v.includes(i));
+      const isFill = i => i >= desde;
+      return Array.from({ length: 4 * perBeat }, (_, n) => {
+        const i = n * size;
+        const place = n % perBeat;
+        const beat = i - place * size;
+        // La figura la hace el hi-hat; en el fill, las manos y el bombo
+        const inFigure = j => (isFill(j) ? isLeft(j) || k.includes(j) : h.includes(j) || x.includes(j));
+        const on = Array.from({ length: perBeat }, (_, p) => inFigure(beat + p * size));
+        const isFine = perBeat === 4 && (on[1] || on[3]);
+        const startsLate = !on[0] && !on[1];
+        const figure = on.map((hit, p) => (hit ? 'x' : (isFine && !startsLate) || (!on[0] && p === 0) ? '-' : ' '));
+        const left = isLeft(i);
+        const kick = k.includes(i);
+        return {
+          label: size === 2 ? (place ? 'y' : String(beat / 4 + 1)) : String(place + 1),
+          pulse: place ? 0 : beat / 4 + 1,
+          pulseMark: size === 2 ? '' : place === 0 ? String(beat / 4 + 1) : place === 2 ? 'y' : '',   // arriba: el pulso y la «y»
+          dur: size,
+          fill: isFill(i),
+          cymbal: h.includes(i) && !x.includes(i),
+          cymbalKind: 'hihat',
+          crash: x.includes(i),
+          rest: figure[place] === '-' && !left && !kick ? (isFine && !startsLate ? 's' : 'c') : '',
+          snare: left,
+          ghost: g.includes(i),
+          rim: false,
+          drum: t.includes(i) ? 'tom' : m.includes(i) ? 'mid' : c.includes(i) ? 'floor' : '',
+          kick,
+          foot: false,
+          hand: (manos[i] || '.').replace('.', ''),
+          isStrong: left || kick || (size === 2 && on[place]),
+          beams: getBeamParts(figure.join(''))[place],
+          kickSound: 'kick',
+          volume: {
+            hat: h.includes(i) ? 0.56 : 0, ride: 0, bell: 0, crash: x.includes(i) ? 0.42 : 0,
+            left: g.includes(i) ? 0.18 : t.includes(i) || m.includes(i) || c.includes(i) ? 0.7 : 0.63, kick: 0.77
+          }
+        };
+      });
+    }
+
     // En una secuencia importa qué compases hay al lado: lo que abre al final de uno cierra en el 1 del otro
     function getRhythmPattern(rId, idx = 0, seq = [rId]) {
       const getBar = id => RHYTHM_CATALOG[id] || RHYTHM_CATALOG[1];
@@ -3325,6 +3519,7 @@
       if (r.isCumbia) return getCumbiaPattern(rId, idx, seq);
       if (r.isLatin) return getLatinPattern(rId);
       if (r.isFolk) return getFolkPattern(rId);
+      if (r.isFill) return getFillPattern(rId);
       if (r.perBeat === 3) return getTripletPattern(r);
       if (r.isTwoHands) return getTwoHandsPattern(r);
       const steps = buildEighthMeasure(r.k, r.s);
@@ -3376,7 +3571,7 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'fills' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
@@ -3593,6 +3788,7 @@
         drumBuffers.jazzKick = addKnock(drumBuffers.kick, 1, 0.55);
         drumBuffers.jazzFloor = addKnock(drumBuffers.tom, 1.25, 0.5);
         drumBuffers.highTom = addKnock(drumBuffers.highTom, 1.8, 0.42);
+        drumBuffers.midTom = addKnock(drumBuffers.midTom, 1.5, 0.46);
         drumBuffers.shortCrash = makeShort(drumBuffers.crash, 0.17, 0.6);
         loadRecording('openhat', OPEN_HIHAT_MP3);
         loadRecording('rim', RIM_MP3);
@@ -3803,6 +3999,26 @@
         drumBuffers.highTom = buf;
       }
 
+      // Tom 2: la misma receta, entre el tom y la chancha
+      {
+        const len = Math.floor(sr * 0.41);
+        const buf = audioCtx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        let phase = 0, phase2 = 0, lpNoise = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const freq = 100 + 84 * Math.exp(-t * 19);
+          phase += (2 * Math.PI * freq) / sr;
+          phase2 += (2 * Math.PI * freq * 1.58) / sr;
+          const attack = t < 0.002 ? t / 0.002 : 1;
+          const tonal = Math.sin(phase) * Math.exp(-t * 9.4) + Math.sin(phase2) * Math.exp(-t * 24) * 0.24;
+          lpNoise += 0.15 * (Math.random() * 2 - 1 - lpNoise);
+          data[i] = (Math.tanh(tonal * attack * 1.48) * 0.94 + lpNoise * Math.exp(-t * 125) * attack * 0.34) * 0.84;
+        }
+        applyTailFade(data, 0.042);
+        drumBuffers.midTom = buf;
+      }
+
       // Palillos (cuenta de entrada)
       {
         const len = Math.floor(sr * 0.06);
@@ -3936,6 +4152,7 @@
       if (step.cymbal && bell) play(drumBuffers.bell ? 'bell' : 'ride', drumBuffers.bell ? bell : bell * 0.8);
       if (step.foot) play(drumBuffers.hihatFoot ? 'hihatFoot' : 'hihat', HIHAT_FOOT_LEVEL);
       if (step.drum === 'tom') play('highTom', left);
+      else if (step.drum === 'mid') play('midTom', left);
       else if (step.drum === 'floor') play('jazzFloor', left);
       else if (step.rim && drumBuffers.rim) play('rim', left);
       else if (step.snare && !step.drum) play(step.hand === 'I' ? 'snareLeft' : 'snare', left);
@@ -4030,7 +4247,7 @@
           isFinalHit: !!stepObj.isFinal
         });
 
-        state.nextNoteTime += getStepDurationSeconds();
+        state.nextNoteTime += stepObj.dur ? 60.0 / state.bpm / 4 * stepObj.dur : getStepDurationSeconds();   // fills: cada columna con su largo
         state.stepPointer += 1;
       }
     }
@@ -4197,7 +4414,7 @@
     function renderStageButton() {
       const st = STAGES.find(x => x.id === state.stage);
       const elNum = document.getElementById('stages-num');
-      elNum.textContent = !st ? '' : st.isStyle ? 'Estilo' : st.label;
+      elNum.textContent = !st ? '' : st.chip || (st.isStyle ? 'Estilo' : st.label);
       elNum.classList.toggle('hidden', !st);
       elNum.classList.toggle('flex', !!st);
       document.getElementById('stages-name').textContent = st ? st.sub || st.label : 'Etapas';
@@ -4406,7 +4623,7 @@
 
     function renderLegend(pattern) {
       const items = [];
-      elColorLegend.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk));
+      elColorLegend.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk || pattern.isFill));
       if (pattern.voices ? pattern.voices.cymbal : pattern.lanes.includes('cymbal')) {
         const labels = pattern.voices && pattern.voices.cymbalLabels || [getCymbalType() === 'hihat' ? 'Hi-Hat' : 'Ride'];
         labels.forEach(label => items.push({ dot: 'bg-yellow-400', text: 'text-yellow-400', label }));
@@ -4415,11 +4632,12 @@
         items.push({ dot: 'bg-yellow-300', text: 'text-yellow-300', label: 'Crash' });
       }
       if (pattern.voices) {
-        const { crash, snare, rim, tom, floor } = pattern.voices;
+        const { crash, snare, rim, tom, mid, floor, tomLabel } = pattern.voices;
         if (crash) items.push({ dot: 'bg-yellow-300', text: 'text-yellow-300', label: 'Crash' });
         if (snare) items.push({ dot: 'bg-sky-400', text: 'text-sky-400', label: 'Tambor' });
         if (rim) items.push({ dot: 'bg-sky-400', text: 'text-sky-400', label: 'Aro' });
-        if (tom) items.push({ dot: 'bg-lime-400', text: 'text-lime-400', label: 'Tom' });
+        if (tom) items.push({ dot: 'bg-lime-400', text: 'text-lime-400', label: tomLabel || 'Tom' });
+        if (mid) items.push({ dot: 'legend-mid-tom-dot', text: 'legend-mid-tom', label: 'Tom 2' });
         if (floor) items.push({ dot: 'bg-emerald-400', text: 'text-emerald-400', label: 'Chancha' });
       } else if (pattern.lanes.includes('snare')) {
         items.push({ dot: 'bg-sky-400', text: 'text-sky-400', label: pattern.hasRim ? 'Aro' : 'Tambor' });
@@ -4433,7 +4651,10 @@
       if (pattern.lanes.includes('foot')) {
         items.push({ dot: 'bg-violet-400', text: 'text-violet-400', label: 'Pisado' });
       }
+      // Fills: con muchos nombres, primero sale el hi-hat y después el crash (se reconocen por el dibujo)
+      if (pattern.isFill) ['Hi-Hat', 'Crash'].forEach(name => { if (items.length > 5) items.splice(items.findIndex(it => it.label === name), 1); });
       elColorLegend.classList.toggle('is-long', items.length > 3 && !elBtnPrint.classList.contains('hidden'));
+      elColorLegend.classList.toggle('is-fill', !!pattern.isFill);
       elColorLegend.innerHTML = items.map(it => `
         <div class="flex items-center gap-1.5 ${it.text}">
           <span class="w-2.5 h-2.5 rounded-full ${it.dot}"></span>
@@ -4462,7 +4683,7 @@
       elScoreLine.classList.toggle('has-rim', !!pattern.hasRim);
       elScoreLine.classList.toggle('is-jazz', !!pattern.isJazz);
       elScoreLine.classList.toggle('is-cumbia', !!pattern.isCumbia);
-      elScoreLine.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk));   // el folklore se dibuja igual
+      elScoreLine.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk || pattern.isFill));   // el folklore y los fills se dibujan igual
       elScoreLine.classList.toggle('is-folk', !!pattern.isFolk);
       elScoreLine.classList.toggle('has-accent', steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
       elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
@@ -4500,14 +4721,14 @@
           ? (step.startsBar ? 'bar-start' : step.pulse > 1 ? 'pulse-start' : '')
           : isDense ? (step.startsBar ? 'bar-start' : step.pulse > 1 ? 'pulse-start' : '')   // 2 compases en corcheas
           : (isEight && idx === 4) ? 'ml-2 sm:ml-4' : '';
-        col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 ${isNotated ? '' : 'px-[1px] sm:px-1'} cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''} ${step.isPreview ? 'is-preview' : ''}`;
+        col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 ${isNotated ? '' : 'px-[1px] sm:px-1'} cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''} ${step.isPreview ? 'is-preview' : ''} ${step.fill ? 'is-fill' : ''}`;
 
         let connectorHTML = '';
         if (pattern.voices) {
           // Jazz y cumbia: del platillo, o de la cuenta si la mano derecha está en los tambores, hasta el golpe de más abajo
           const last = pattern.lanes.reduce((low, lane, i) => (step[lane] ? i : low), 0);
           const size = 100 / pattern.lanes.length;
-          const drumColor = { tom: 'var(--high-tom)', floor: 'var(--tom)', kick: 'var(--kick)' }[step.drum] || 'var(--snare)';
+          const drumColor = { tom: 'var(--high-tom)', mid: 'var(--mid-tom)', floor: 'var(--tom)', kick: 'var(--kick)' }[step.drum] || 'var(--snare)';
           const color = { snare: drumColor, kick: 'var(--kick)', foot: 'var(--foot)' }[pattern.lanes[last]];
           const isSilent = !step.cymbal && !step.crash;
           const fromDrums = pattern.lanes[0] !== 'cymbal' && step[pattern.lanes[0]];   // samba: sin platillo, la línea sale de la cuenta
@@ -4551,7 +4772,7 @@
           if (lane === 'snare') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
               ${step.drum
-                ? `<div class="inst-wrap ${{ tom: 'inst-high-tom', floor: 'inst-tom', kick: 'inst-kick' }[step.drum]} w-full" data-inst="${idx}">${JAZZ_DRUMS[step.drum]}</div>`
+                ? `<div class="inst-wrap ${{ tom: 'inst-high-tom', mid: 'inst-mid-tom', floor: 'inst-tom', kick: 'inst-kick' }[step.drum]} w-full" data-inst="${idx}">${JAZZ_DRUMS[step.drum]}</div>`
                 : step.snare
                 ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${step.rim ? SVG_RIM : step.ghost ? SVG_GHOST : SVG_SNARE}</div>`
                 : step.snareRest
@@ -4582,7 +4803,7 @@
         }).join('');
 
         const notationHTML = !isNotated ? '' : `
-          ${hasPulse ? `<span class="pulse-num">${step.pulse || (pattern.perBeat === 4 && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
+          ${hasPulse ? `<span class="pulse-num">${step.pulseMark !== undefined ? step.pulseMark : step.pulse || (pattern.perBeat === 4 && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
           <div class="beam-cell" aria-hidden="true">
             ${step.beams.map(part => (part === 'flag' ? SVG_EIGHTH_FLAG : `<i class="${part}"></i>`)).join('')}
             ${step.isTripletMid ? '<b>3</b>' : ''}
@@ -5799,9 +6020,9 @@
         let at = 0;
         const edges = [];
         const cols = row.flatMap((bar, b) => bar.steps.map((step, i) => {
-          if (i > 0) at += 1 + (i % perBeat === 0 ? pulseGap : 0);
+          if (i > 0) at += 1 + ((step.pulseMark !== undefined ? step.pulse > 0 : i % perBeat === 0) ? pulseGap : 0);
           else if (b > 0) { edges.push(at + 1); at += 2; }
-          return { ...step, at, beatPlace: i % perBeat, hasY: perBeat === 4 && i % 4 === 2, isBeamed: bar.beamed };
+          return { ...step, at, beatPlace: i % perBeat, hasY: step.pulseMark !== undefined ? step.pulseMark === 'y' : perBeat === 4 && i % 4 === 2, isBeamed: bar.beamed };
         }));
         return { cols, edges, span: at };
       };
@@ -5839,10 +6060,11 @@
           count: Math.min(cw * 0.72, rowH * 0.12, 16),
           hand: bars[0].hasHands ? Math.min(cw * 0.55, rowH * 0.09, 11) : 0,
           open: bars.some(bar => bar.steps.some(s => s.open || s.closes)) ? Math.min(cw * 0.55, rowH * 0.1, 12) : 0,
-          word: bars[0].hasWords ? Math.min(cw * 0.62, rowH * 0.1, 12) : 0   // va abajo de todo
+          word: bars[0].hasWords ? Math.min(cw * 0.62, rowH * 0.1, 12) : 0,   // va abajo de todo
+          name: bars[0].isFill ? Math.min(cw * 0.5, rowH * 0.06, 10) : 0   // fills: tambor, tom 1, tom 2 o chancha, en dos renglones
         };
         headH = head.pulse + head.beam + head.count * 1.15 + head.hand * 1.15 + head.open * 1.15;
-        usable = rowH * (rows.length > 1 ? 0.92 : 0.96) - headH - head.word * 1.5;
+        usable = rowH * (rows.length > 1 ? 0.92 : 0.96) - headH - head.word * 1.5 - head.name * 2.6;
         const scale = Math.min(maxScale, usable / cw / heightOf(lanes.map(lane => lane.ratio)));
         sizes = lanes.map(lane => lane.ratio * scale);
         // Si todavía sobra alto, crece un poco más el que tenga lugar a los costados
@@ -5869,7 +6091,7 @@
       const gain = bars.length > 2 ? 0.95 : 1.3;
       const options = [1, 2]
         .filter(n => n <= bars.length && n * bars[0].steps.length <= 16)
-        .filter(n => n === 2 || !(bars[0].isLatin || bars[0].isFolk) || bars.length !== 2)   // latinos y folklore de 2 compases: enteros, en un renglón
+        .filter(n => n === 2 || !(bars[0].isLatin || bars[0].isFolk || bars[0].isFill) || bars.length !== 2)   // latinos y folklore de 2 compases: enteros, en un renglón
         .map(n => getSheetLayout(bars, n));
       const { rows, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest } = options
         .reduce((best, o) => (o.widths[1] > best.widths[1] * gain ? o : best));
@@ -5880,11 +6102,13 @@
 
       rows.forEach(({ cols, edges, span }, r) => {
         const heights = lanes.map((lane, i) => widths[i] * lane.tall * spread);
-        const total = headH + heights.reduce((a, b) => a + b, 0) + head.word * 1.5;
+        const nameAt = head.name ? lanes.findIndex(lane => lane.hit === 'snare') : -1;   // los nombres van debajo de los tambores
+        const nameH = nameAt < 0 ? 0 : head.name * 2.6;
+        const total = headH + heights.reduce((a, b) => a + b, 0) + head.word * 1.5 + nameH;
         const top = r * rowH + Math.max((rowH - total) / 2, bars[0].isFolk ? head.pulse * 0.25 : 0);   // folklore: el número del pulso, muy grande, sobresale un poco hacia arriba
         const beamY = top + head.pulse;
         const countY = beamY + head.beam + head.count * 0.92;
-        const laneY = heights.map((h, i) => top + headH + heights.slice(0, i).reduce((a, b) => a + b, 0) + h / 2);
+        const laneY = heights.map((h, i) => top + headH + heights.slice(0, i).reduce((a, b) => a + b, 0) + h / 2 + (nameAt >= 0 && i > nameAt ? nameH : 0));
         const x = at => 1 + (at + edge) * cw;
         const barTop = beamY - (hasPulse ? head.pulse * 0.8 : 0);
         [-edge, ...edges, span + edge].forEach(at => { sheet += line(x(at), barTop, x(at), top + total, ink * 1.5); });
@@ -5898,7 +6122,7 @@
           const cx = x(c.at);
           const isHit = c.isStrong === undefined ? c.label !== 'y' : c.isStrong;
           const isSilent = c.isStrong === false;   // gris: en ese lugar no suena nada
-          const pulseLabel = c.pulse || (c.hasY ? 'y' : '');
+          const pulseLabel = c.pulseMark !== undefined ? c.pulseMark : c.pulse || (c.hasY ? 'y' : '');
           if (hasPulse && pulseLabel) marks += text(cx, beamY - head.pulse * 0.28, head.pulse, 900, '#000', pulseLabel);
           marks += text(cx, countY, head.count, isHit ? 900 : 500, isSilent ? '#777' : '#000', c.label);
 
@@ -5955,6 +6179,23 @@
           else joined.push({ ...b });
           return joined;
         }, []).forEach(b => { marks += line(b.from, b.y, b.to, b.y, b.thick); });
+        if (nameAt >= 0) {   // el nombre va la primera vez que suena cada tambor en el fill; si no entra, en el renglón de abajo
+          const DRUM_NAMES = { tom: 'tom 1', mid: 'tom 2', floor: 'chancha' };
+          const ends = [-Infinity, -Infinity];
+          cols.forEach((c, k) => {
+            if (!c.fill || !c.snare) return;
+            const drum = c.drum || '';
+            if (cols.slice(Math.max(0, k - 2), k).some(p => p.fill && p.snare && (p.drum || '') === drum)) return;
+            const name = DRUM_NAMES[drum] || 'tambor';
+            const long = name.length * head.name * 0.62;
+            const from = Math.min(x(c.at) - widths[nameAt] * 0.42, x(span + edge) - head.name * 0.4 - long), to = from + long;   // sin pasarse de la última barra
+            const fits = n => from > ends[n] + head.name * 0.25;
+            const row = fits(0) ? 0 : fits(1) ? 1 : ends[0] <= ends[1] ? 0 : 1;
+            ends[row] = to;
+            const y = laneY[nameAt] + heights[nameAt] / 2 + head.name * (1.05 + row * 1.3);
+            marks += `<text x="${from}" y="${y}" font-size="${head.name}" font-weight="800" fill="#000" stroke="#fff" stroke-width="${head.name * 0.35}" paint-order="stroke">${name}</text>`;
+          });
+        }
         sheet += lines + marks + over;
       });
 
