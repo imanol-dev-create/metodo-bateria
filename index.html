@@ -857,6 +857,12 @@
       .is-style #nav-rhythm-sub { max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
       .is-style #btn-open-rhythm-menu { padding-left: 0; padding-right: 0; gap: 2px; }
     }
+    /* PANTALLA GRANDE DE COMPUTADORA (1280 px o más, con mouse o touchpad): la app usa todo el ancho, hasta 1800 px,
+       y el dibujo crece hasta llenar el alto (fitWideScore). En celulares y tablets no cambia nada */
+    @media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+      #app-shell { max-width: 1800px; }
+      #stage-workspace:not(.fullscreen-mode) .inst-wrap svg { max-width: calc(100% + 48px); }   /* con columnas muy anchas, el aire a los costados no se sale de la pantalla */
+    }
     /* El botón de las etapas es el menú de todo el método: más grande que lo demás y con el borde de los
        colores de la app (hi-hat, tambor, bombo). Arriba, chico, la etapa; abajo, grande, su nombre (hasta 2 renglones);
        a la derecha, «Menú» en blanco. Reproducir sigue siendo el único botón amarillo */
@@ -966,7 +972,7 @@
 <body class="studio-bg flex flex-col items-center px-2 py-2 sm:px-5 sm:py-4 lg:px-8">
 
   <!-- RESPONSIVE CONTAINER: 100% on mobile, wide studio layout on notebook/desktop -->
-  <div class="w-full max-w-[1140px] mx-auto flex flex-col gap-2 sm:gap-3">
+  <div id="app-shell" class="w-full max-w-[1140px] mx-auto flex flex-col gap-2 sm:gap-3">
 
     <!-- =======================================================================
          1. COMPACT HEADER: IMANOL GARCÍA SVG LOGO + TIPS BUTTON
@@ -5194,6 +5200,37 @@
       `).join('');
     }
 
+    // Pantalla grande de computadora: las filas del dibujo crecen hasta que la página llena el alto, sin pasarse.
+    // Se mide cuánto baja la página por cada píxel de fila y se elige el alto que entra justo. Nunca más chico que hoy,
+    // ni más de 170 px, ni más alto que lo que permite el ancho de cada columna (si no, el dibujo no crece y solo deja aire)
+    const wideScreen = window.matchMedia('(min-width: 1280px) and (hover: hover) and (pointer: fine)');
+    const WIDE_LANE_MAX = 170;
+    function fitWideScore() {
+      elScoreLine.style.removeProperty('--lane');
+      if (!wideScreen.matches || state.isFullscreen || !elScoreLine.querySelector('.lane-row')) return;
+      const footer = document.querySelector('#app-shell > footer');
+      const bottom = () => footer.getBoundingClientRect().bottom + window.scrollY + 16;
+      const today = bottom();
+      elScoreLine.style.setProperty('--lane', '100px');
+      const at100 = bottom();
+      elScoreLine.style.setProperty('--lane', '140px');
+      const perPx = (bottom() - at100) / 40;
+      elScoreLine.style.removeProperty('--lane');
+      if (!(perPx > 0.5)) return;
+      const laneToday = 100 + (today - at100) / perPx;
+      const colW = elScoreLine.querySelector('.step-col')?.getBoundingClientRect().width || 0;
+      const lane = Math.floor(Math.min(100 + (window.innerHeight - at100) / perPx, WIDE_LANE_MAX, colW * 1.2));
+      if (lane > laneToday + 2) elScoreLine.style.setProperty('--lane', lane + 'px');
+    }
+    let wideFitPending = false;
+    function refitWideScore() {
+      if (wideFitPending) return;
+      wideFitPending = true;
+      requestAnimationFrame(() => { wideFitPending = false; fitWideScore(); });
+    }
+    window.addEventListener('resize', refitWideScore);
+    wideScreen.addEventListener?.('change', refitWideScore);
+
     function renderSingleLineScore(pattern) {
       const steps = pattern.steps;
       const isEight = steps.length === 8;
@@ -5382,6 +5419,7 @@
 
         elScoreLine.appendChild(col);
       });
+      fitWideScore();
     }
 
     function flashColumn(idx, isFinal = false) {
@@ -6234,6 +6272,7 @@
       state.isFullscreen = true;
       document.body.classList.add('is-fullscreen');
       elStageWorkspace.classList.add('fullscreen-mode');
+      fitWideScore();   // en pantalla completa, el tamaño de siempre
       elFsTopBar.classList.remove('hidden');
       elFsTopBar.classList.add('flex');
       elBtnFullscreen.classList.add('hidden');
@@ -6257,6 +6296,7 @@
       elFsTopBar.classList.remove('flex');
       elBtnFullscreen.classList.remove('hidden');
       syncWakeLock();
+      fitWideScore();   // ya sin la barra de pantalla completa
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
