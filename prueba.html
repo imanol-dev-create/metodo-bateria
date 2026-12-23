@@ -5264,9 +5264,8 @@
       updateLearnedButtonUI();
       updateHashSilently();
 
-      const noPrint = isE1 || !!getStageConfig(state.stage).isTech;   // Técnica: la hoja impresa todavía no dibuja las manos
-      elBtnPrint.classList.toggle('hidden', noPrint);
-      elBtnPrint.classList.toggle('flex', !noPrint);
+      elBtnPrint.classList.toggle('hidden', isE1);
+      elBtnPrint.classList.toggle('flex', !isE1);
       document.body.classList.toggle('is-tech', !!getStageConfig(state.stage).isTech);
 
       const pattern = getVisiblePattern();
@@ -6900,8 +6899,73 @@
       return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest };
     }
 
+    // Técnica: una fila por mano. En blanco y negro, la derecha va llena y la izquierda vacía. Los pulsos miden lo mismo
+    // en todos los renglones: en las escaleras se ve cómo entran 1, 2, 3 o 4 golpes en el mismo lugar
+    function buildTechSheet(bars) {
+      const areaH = SHEET_H - SHEET_FOOTER;
+      const rowH = areaH / bars.length;
+      const most = Math.max(...bars.map(bar => bar.perBeat));
+      const airy = most > 2 ? 0.3 : 0.12;                      // aire entre pulsos, en columnas
+      const cw = (SHEET_W - 2) / (4 * (most + airy) + 0.1);    // la columna de la figura más rápida
+      const beatW = cw * (most + airy);
+      const xOf = (beat, place, perBeat) => 1 + cw * (0.55 + airy / 2) + beat * beatW + place * cw * most / perBeat;
+      // El círculo crece hasta el vecino de su fila, sin pisar las líneas de la otra mano
+      const gap = Math.min(...bars.flatMap(bar => {
+        const lines = bar.steps.map((s, i) => ({ hand: s.hand, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) }));
+        return lines.flatMap((a, i) => lines.slice(i + 1, i + 3).map((c, k) => (c.hand === a.hand ? 0.92 : k ? 9 : 1.4) * (c.x - a.x)));
+      }));
+      const hasPulse = most > 2;
+      const pulse = hasPulse ? Math.min(cw * 0.95, rowH * 0.15, 17) : 0;
+      const beam = Math.min(cw * 0.5, rowH * 0.085, 10);
+      const count = Math.min(cw * 0.75, rowH * 0.13, 17);
+      const headH = pulse + beam + count * 1.3;
+      const free = rowH * (bars.length > 1 ? 0.9 : 0.96) - headH;
+      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / 2.2, 34);   // tampoco toca la raya del costado
+      const laneH = Math.min(free / 2, size * 1.35);
+      const total = headH + laneH * 2;
+      const ink = Math.max(0.5, Math.min(1, size * 0.035));
+      const line = (x1, y1, x2, y2, w = ink) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
+      const text = (x, y, s, fill, t) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="${fill}" text-anchor="middle">${t}</text>`;
+      let sheet = '';
+      bars.forEach((bar, r) => {
+        const top = r * rowH + (rowH - total) / 2;
+        const beamY = top + pulse;
+        const countY = beamY + beam + count * 0.92;
+        const thick = beam / 5;
+        const n = bar.perBeat;
+        [1, SHEET_W - 1].forEach(x => { sheet += line(x, top, x, top + total, ink * 1.5); });
+        for (let beat = 0; beat < 4 && n > 1; beat++) {   // las barras de la figura: una en corcheas y tresillos, dos en semicorcheas
+          const from = xOf(beat, 0, n) - ink / 2, to = xOf(beat, n - 1, n) + ink / 2;
+          sheet += line(from, beamY + thick / 2, to, beamY + thick / 2, thick);
+          if (n === 4) sheet += line(from, beamY + thick * 2.1, to, beamY + thick * 2.1, thick);
+        }
+        bar.steps.forEach((s, i) => {
+          const x = xOf(Math.floor(i / n), i % n, n);
+          const y = top + headH + laneH * (s.right ? 0.5 : 1.5);
+          if (s.pulseMark) sheet += text(x, beamY - pulse * 0.28, pulse, '#000', s.pulseMark);
+          sheet += line(x, beamY, x, beamY + beam * 0.85) + text(x, countY, count, '#000', s.label) + line(x, countY + count * 0.25, x, y);
+          if (s.isTripletMid) {
+            const three = beam * 1.1;
+            sheet += `<rect x="${x - three * 0.5}" y="${beamY - three * 0.45}" width="${three}" height="${three * 0.9}" fill="#fff"/>` + text(x, beamY + three * 0.4, three, '#000', '3');
+          }
+          sheet += `<circle cx="${x}" cy="${y}" r="${(size - ink * 1.6) / 2}" fill="${s.right ? '#000' : '#fff'}" stroke="#000" stroke-width="${ink * 1.6}"/>` + text(x, y + size * 0.235, size * 0.66, s.right ? '#fff' : '#000', s.hand);
+        });
+      });
+      return wrapSheet(sheet);
+    }
+
+    // La hoja entera: el dibujo y el logo, abajo a la derecha
+    function wrapSheet(sheet) {
+      const logo = document.querySelector('#logo-home svg').outerHTML
+        .replace(/#FFFFFF/g, '#000')
+        .replace(/ (opacity|class)="[^"]*"/g, '')
+        .replace('<svg', `<svg x="${SHEET_W - 28}" y="${SHEET_H - 8.7}" width="28" height="8.7"`);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHEET_W} ${SHEET_H}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${sheet}${logo}</svg>`;
+    }
+
     function buildPrintSheet() {
       const bars = getPrintBars();
+      if (bars[0].isTech) return buildTechSheet(bars);
       // Dos compases: uno debajo del otro. Con 3 o 4, de a dos por renglón si no pierden tamaño
       const gain = bars.length > 2 ? 0.95 : 1.3;
       const options = [1, 2]
@@ -7014,12 +7078,7 @@
         }
         sheet += lines + marks + over;
       });
-
-      const logo = document.querySelector('#logo-home svg').outerHTML
-        .replace(/#FFFFFF/g, '#000')
-        .replace(/ (opacity|class)="[^"]*"/g, '')
-        .replace('<svg', `<svg x="${SHEET_W - 28}" y="${SHEET_H - 8.7}" width="28" height="8.7"`);
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHEET_W} ${SHEET_H}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${sheet}${logo}</svg>`;
+      return wrapSheet(sheet);
     }
 
     // También sirve para quien imprime con el teclado (Ctrl + P)
