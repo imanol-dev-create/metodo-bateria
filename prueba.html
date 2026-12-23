@@ -682,6 +682,53 @@
     }
 
     /* =========================================================================
+       FLAMENCO
+       Los acentos del compás van en amarillo, en la cuenta. Parado, el ritmo va en dos renglones, con las columnas de uno
+       justo arriba de las del otro; acostado y en la computadora, en uno solo.
+       ========================================================================= */
+    .is-flamenco { --par-gap: 6px; }
+    .is-flamenco .count-badge.is-compas { background: #facc15; color: #0b0e14; min-width: 1.6em; border-radius: 7px; }
+    #score-line.is-flamenco .count-badge.is-compas.is-lit, #score-line.is-flamenco .is-beat-col .count-badge.is-compas { background: #fff; color: #0b0e14; box-shadow: 0 0 0 3px #facc15; }   /* sonando (o en el metrónomo): blanco, con borde amarillo */
+    .is-doce .count-badge.is-lit { transform: scale(1.06); }
+    @media (max-height: 480px) { .fullscreen-mode .is-dense.is-flamenco .count-badge { height: 19px; } }
+    @media (max-width: 639px) { body:has(.is-flamenco) #fs-title { white-space: normal; line-height: 1.1; } }   /* el nombre, entero */
+    @media (min-width: 1600px) { .fullscreen-mode #score-line.is-flamenco { padding-left: 1.7vw; padding-right: 1.2vw; } }   /* monitores grandes: que el primer bombo no toque el borde */
+    .legend-mark b { display: block; background: #facc15; color: #0b0e14; border-radius: 6px; padding: 1px 7px; font-weight: 800; }
+    .is-doce { --pulse-gap: 4px; }
+    @media (min-width: 640px) { body:has(.is-flamenco) #fs-top-bar > :first-child { flex-shrink: 0; } }   /* pantalla completa: si falta lugar, se achica la fuente y no el nombre del ritmo */
+    .is-doce .beam-cell { display: none; }
+    .is-dense.is-doce .inst-wrap .inst-svg-cymbal { width: 175%; }   /* nunca suenan dos columnas seguidas */
+    @media (min-width: 1024px) { .is-doce { --pulse-gap: 10px; } }
+    @media (orientation: portrait) and (max-width: 1023px) {
+      #score-line.is-flamenco {
+        display: grid; row-gap: 15px; padding-left: 3px; padding-right: 3px; --lane: 50px; --pulse-gap: 0px;
+        background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .16)) center / 100% 1px no-repeat;
+      }
+      .is-flamenco .step-col { padding-top: 0; padding-bottom: 0; }
+      .is-flamenco .step-col { margin-left: 0; }
+      .is-flamenco .bar-start::before { display: none; }
+      #score-line.is-flamenco .inst-wrap .inst-svg-cymbal { width: 112%; }
+      #score-line.is-flamenco .inst-wrap .inst-svg-snare, #score-line.is-flamenco .inst-wrap .inst-svg-kick { width: 128%; }
+      #score-line.is-doce .inst-wrap .inst-svg-cymbal { width: 160%; }
+      #score-line.is-doce:not(.has-snare-runs) .inst-wrap .inst-svg-snare, #score-line.is-doce:not(.is-tight) .inst-wrap .inst-svg-kick { width: 185%; }
+      .fullscreen-mode #score-line.is-flamenco.is-dense { max-height: calc(var(--lanes, 3) * 31vw + 210px); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+      .fullscreen-mode #score-line.is-doce.is-dense { max-height: calc(var(--lanes, 3) * 27vw + 160px); }
+    }
+    @media (orientation: portrait) and (max-width: 639px) and (max-height: 760px) {   /* celulares bajos: sin las barras de las corcheas, para que los dibujos crezcan */
+      #stage-workspace:not(.fullscreen-mode) #score-line.is-flamenco { row-gap: 11px; }
+      #stage-workspace:not(.fullscreen-mode) .is-flamenco .beam-cell { display: none; }
+      #stage-workspace:not(.fullscreen-mode) .is-flamenco .count-wrap { height: 22px !important; margin-bottom: 1px; }
+      #stage-workspace:not(.fullscreen-mode) .is-flamenco .open-row { font-size: 12px; height: 1.1em; line-height: 1.1; }
+      #stage-workspace:not(.fullscreen-mode) .is-flamenco .hand-row { margin-bottom: 0; line-height: 1.1; }
+    }
+    @media (orientation: portrait) and (max-width: 639px) and (max-height: 600px) {
+      #stage-workspace:not(.fullscreen-mode) #score-line.is-flamenco { row-gap: 5px; padding-top: 2px; padding-bottom: 2px; }
+    }
+    @media (orientation: portrait) and (min-width: 640px) and (max-width: 1023px) {
+      #score-line.is-flamenco { --par-gap: 14px; row-gap: 28px; --lane: 96px; }
+    }
+
+    /* =========================================================================
        REPRODUCIR SIEMPRE A LA VISTA
        ========================================================================= */
     #controls-card {
@@ -3089,6 +3136,58 @@
     });
 
     /**
+     * Flamenco. Son los ritmos 1401 a 1409, en este orden. Dos formas de escribirlos:
+     * · Rumba y tangos: dos compases de 4 (`two`), en 16 lugares cada uno, como los ritmos latinos.
+     * · Bulería y seguiriya (`doce`): un compás de 12 tiempos en 24 lugares. Cada tiempo ocupa dos, el tiempo y su «y», y el pulso del
+     *   metrónomo cae cada dos tiempos (12, 2, 4, 6, 8 y 10). La bulería se cuenta desde el 12; la seguiriya, 1 · 2 · 3 · · 4 · · 5 ·
+     * Las letras son las de los ritmos latinos, más `o`, el hi-hat que se abre (cierra en la columna que sigue), y `ha`, el hi-hat que va
+     * más fuerte. `card`: el nombre corto, para el menú. `acentos`: los lugares del compás que se marcan, que van en amarillo en la cuenta. `manos`: D I D I.
+     * Rumba, tangos y las tres primeras bulerías: Nan Mercader, «La percusión en el flamenco» (Carisch), capítulo «Batería», p. 44 a 46.
+     * El libro no aclara si el platillo de la bulería es el hi-hat o el ride, ni explica el signo que acá se leyó como aro.
+     * La última bulería y la seguiriya: Pancho Brañas, en Batacas. Los acentos: palmas de tangos (Centro Andaluz de Documentación del
+     * Flamenco), rumba (Gabriela Ordoñez, Universidad de Nevada, 2024), y bulería y seguiriya (Jerónimo Utrilla y Pancho Brañas).
+     */
+    const RUMBA = { acentos: [0, 6, 12], speeds: [70, 90, 115, 140] };
+    const TANGOS = { acentos: [4, 8, 12], speeds: [70, 90, 115, 140] };
+    const BULERIA = { acentos: [0, 6, 14, 16, 20], cuenta: ['12', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], speeds: [50, 60, 80, 100] };
+    const EVERY_COUNT = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];   // los 12 tiempos
+    const EVERY_AND = EVERY_COUNT.map(i => i + 1);                     // y sus «y»
+    const MERCADER = 'Nan Mercader, «La percusión en el flamenco», p. ';
+    const OPEN_1_3 = { h: ALL_EIGHTHS, o: [0, 8] };
+    const FLAMENCO_BARS = [
+      // Rumba y tangos
+      { two: [{ h: ALL_EIGHTHS, s: [8], k: [0, 12] }, { h: ALL_EIGHTHS, s: [8], k: [0] }], ...RUMBA, tag: 'Rumba catalana', card: 'Rumba catalana', note: MERCADER + '46' },
+      { two: [{ h: ALL_EIGHTHS, s: [6], k: [0] }, { h: ALL_EIGHTHS, s: [8], k: [0, 6] }], ...RUMBA, tag: 'Rumba flamenca', card: 'Rumba flamenca', note: MERCADER + '46' },
+      { two: [{ ...OPEN_1_3, k: [6, 12] }, { ...OPEN_1_3, s: [8], k: [6, 12] }], ...TANGOS, tag: 'Tangos', card: 'Tangos', note: MERCADER + '45' },
+      { two: [{ ...OPEN_1_3, s: [2, 4], k: [6, 12] }, { ...OPEN_1_3, s: [8], k: [6, 12] }], ...TANGOS, tag: 'Tangos · con más tambor', card: 'Más tambor', note: MERCADER + '45' },
+      // Bulería
+      { doce: { h: [0, 4, 8, 12, 16, 20], s: [3, 12, 20], k: [0, 6, 14, 16] }, ...BULERIA, tag: 'Bulería · rock', card: 'Rock', note: MERCADER + '44' },
+      { doce: { h: [0, 4, 8, 12, 16, 20], s: [3, 12, 20], k: [0, 5, 6, 14, 16, 19] }, ...BULERIA, tag: 'Bulería · rock con más bombo', card: 'Más bombo', note: MERCADER + '44' },
+      { doce: { h: EVERY_COUNT, r: [3, 9, 12, 13], s: [20], k: [0, 6, 14, 16, 19] }, ...BULERIA, tag: 'Bulería · funk', card: 'Funk', note: MERCADER + '44' },
+      { doce: { h: EVERY_COUNT.filter(i => i !== 6 && i !== 20), ha: [0, 14, 16], s: [6, 20], g: EVERY_AND, k: [0, 14, 16] }, ...BULERIA, manos: true, tag: 'Bulería · golpes simples', card: 'Golpes simples', note: 'Pancho Brañas, Batacas' },
+      // Seguiriya
+      { doce: { s: [0, 4, 8, 14, 20], g: [...EVERY_COUNT, ...EVERY_AND].filter(i => ![0, 4, 8, 14, 20].includes(i)), k: [0, 4, 8, 14, 20] }, acentos: [0, 4, 8, 14, 20], cuenta: ['1', '·', '2', '·', '3', '·', '·', '4', '·', '·', '5', '·'], speeds: [40, 50, 65, 85], manos: true, tag: 'Seguiriya', card: 'Seguiriya', note: 'Son 12 tiempos, pero se cuentan 5 · Pancho Brañas, Batacas' }
+    ];
+    FLAMENCO_BARS.forEach((bar, i) => {
+      RHYTHM_CATALOG[1401 + i] = { perBeat: 4, ...bar, isFlamenco: true };
+    });
+
+    STAGES.push({
+      id: 'flamenco',
+      label: 'Flamenco',
+      isStyle: true,
+      ownCymbal: true,   // cada ritmo trae su platillo
+      noSequence: true,  // cada ritmo se toca solo, entero
+      hasCards: true,    // en el menú, cada número con su nombre (`card`)
+      rhythms: FLAMENCO_BARS.map((_, i) => 1401 + i),
+      blocks: [
+        { id: 'fc-1', label: 'Rumba y tangos', startIdx: 0, endIdx: 3 },
+        { id: 'fc-2', label: 'Bulería · se cuenta desde el 12', startIdx: 4, endIdx: 7 },
+        { id: 'fc-3', label: 'Seguiriya · se cuentan 5', startIdx: 8, endIdx: 8 }
+      ]
+    });
+
+    /**
      * TÉCNICA · PALILLOS. Un compás en semicorcheas que se repite: `stick` es la digitación (D derecha, I izquierda) de un
      * pulso o dos, y se repite hasta llenar el compás. Las escaleras cambian de figura en cada compás (`ladder`: 1 negras,
      * 2 corcheas, 3 tresillos, 4 semicorcheas) con un golpe por mano, y se ven de a un compás. En orden de dificultad,
@@ -4145,6 +4244,58 @@
       });
     }
 
+    // Flamenco: se ve entero. En el celular parado, en dos renglones (los dos compases, o las dos mitades de los 12 tiempos); acostado y
+    // en la computadora, en uno. `compas`: ese lugar es un acento del compás. `fila` y `lugar`: dónde va cada columna en los dos renglones
+    function getFlamencoPattern(rId) {
+      const r = RHYTHM_CATALOG[rId];
+      const bars = r.two || [r.doce];
+      const used = getLatinVoices(bars);
+      let steps;
+      if (r.two) {
+        steps = r.two.flatMap((bar, b) => getLatinSteps(bar, 2).map((step, n) => {
+          const open = (bar.o || []).includes(n * 2);
+          return { ...step, startsBar: b === 1 && n === 0, open, opensToClose: open, openBeats: 0.5, closesIn: 1, closes: (bar.o || []).includes(n * 2 - 2), compas: r.acentos.includes(n * 2) };
+        }));
+      } else {
+        const bar = r.doce;
+        const has = (key, i) => (bar[key] || []).includes(i);
+        steps = Array.from({ length: 24 }, (_, i) => {
+          const left = ['s', 'g', 'r'].some(key => has(key, i));
+          const volume = getLatinVolume(bar, i);
+          if (bar.ha && has('h', i)) volume.hat = has('ha', i) ? 0.72 : 0.4;
+          return {
+            label: i % 2 ? (r.cuenta[1] === '·' ? '' : 'y') : r.cuenta[i / 2],
+            pulse: i % 2 ? 0 : i / 2 + 1,
+            startsHalf: i === 12,
+            cymbal: has('h', i), cymbalKind: 'hihat', rest: '',
+            snare: left, ghost: has('g', i), rim: has('r', i), drum: '',
+            kick: has('k', i), foot: false,
+            hand: r.manos ? (i % 2 ? 'I' : 'D') : '',
+            isStrong: i % 2 === 0,
+            compas: r.acentos.includes(i),
+            beams: [],
+            rideSound: 'jazzRide', kickSound: 'kick',
+            volume
+          };
+        });
+      }
+      const half = steps.length / 2;
+      const side = hit => steps.some((step, i) => hit(step) && i + 1 < steps.length && hit(steps[i + 1]));   // golpes en columnas seguidas
+      return {
+        subdivision: r.two ? 'eighth' : 'sixteenth',
+        perBeat: r.two ? 2 : 4,
+        ...(r.doce ? { pulsesPerBar: 6 } : {}),
+        loop: true, isLatin: true, isFlamenco: true, isDoce: !!r.doce,
+        hasHands: !!r.manos,
+        hasOpen: steps.some(step => step.open),
+        hasSnareRuns: side(step => step.snare),
+        hasKickRuns: side(step => step.kick),
+        voices: { ...used, accents: true },
+        lanes: [used.cymbal && 'cymbal', 'snare', 'kick'].filter(Boolean),
+        steps: steps.map((step, i) => ({ ...step, fila: i < half ? 1 : 2, lugar: i % half + Math.floor(i % half / 2) + 1 }))   // un lugar libre cada dos columnas
+      };
+    }
+
     // Técnica: una fila por mano (arriba la derecha, abajo la izquierda). Cada golpe es un círculo con su letra.
     // Suena el tambor con la mano que toca (la izquierda, un poco distinta). Las escaleras: el compás `barIdx`
     function getTechKickPattern(rId, barIdx = 0) {
@@ -4640,6 +4791,7 @@
       if (r.isJazz) return getJazzPattern(rId, idx, seq);
       if (r.isCumbia) return getCumbiaPattern(rId, idx, seq);
       if (r.isLatin) return getLatinPattern(rId);
+      if (r.isFlamenco) return getFlamencoPattern(rId);
       if (r.isFolk) return getFolkPattern(rId);
       if (r.isFill) return getFillPattern(rId);
       if (r.isTech) return getTechPattern(rId, idx);
@@ -4694,7 +4846,7 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'candombe' | 'fills' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'candombe' | 'flamenco' | 'fills' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
@@ -6172,6 +6324,7 @@
       if (pattern.lanes.includes('foot')) {
         items.push({ dot: 'bg-violet-400', text: 'text-violet-400', label: 'Pisado' });
       }
+      if (pattern.voices && pattern.voices.accents) items.push({ dot: '', text: '', label: 'Acento', isMark: true });   // flamenco: los números en amarillo
       // Fills: con muchos nombres, primero sale el hi-hat y después el crash (se reconocen por el dibujo)
       if (pattern.isFill) ['Hi-Hat', 'Crash'].forEach(name => { if (items.length > 5) items.splice(items.findIndex(it => it.label === name), 1); });
       elColorLegend.classList.toggle('is-long', items.length > 3 && !elBtnPrint.classList.contains('hidden'));
@@ -6182,7 +6335,7 @@
         <div class="flex items-center">
           <button type="button" class="cym-chip" aria-label="${it.label}. Cambiar a ${it.label === 'Hi-Hat' ? 'Ride' : 'Hi-Hat'}">${it.label} <span class="sw" aria-hidden="true">⇄</span></button>
         </div>
-      ` : `
+      ` : it.isMark ? `<div class="legend-mark"><b>${it.label}</b></div>` : `
         <div class="flex items-center gap-1.5 ${it.text}">
           <span class="w-2.5 h-2.5 rounded-full ${it.dot}"></span>
           <span>${it.label}</span>
@@ -6228,6 +6381,8 @@
       holdLadderHeight();
     }
 
+    // Flamenco, con el celular o la tablet parados: el ritmo va en dos renglones
+    const isTwoRows = () => elScoreLine.classList.contains('is-flamenco') && getComputedStyle(elScoreLine).display === 'grid';
     function fitLanes() {
       elScoreLine.style.removeProperty('--lane');
       if (state.isFullscreen || !elScoreLine.querySelector('.lane-row')) return;
@@ -6257,10 +6412,10 @@
         const s = slope(laneToday + 20);
         const colW = elScoreLine.querySelector('.step-col')?.getBoundingClientRect().width || 0;
         if (s > 0.5) lane = Math.max(laneToday, Math.min(laneToday + room / s, WIDE_LANE_MAX, colW * 1.2));
-      } else if (getCurrentGroup() && room < 0) {   // con las perillas y los compases: hasta que se vea Reproducir, sin tocarse los círculos
+      } else if ((getCurrentGroup() || isTwoRows()) && room < 0) {   // con las perillas y los compases: hasta que se vea Reproducir, sin tocarse los círculos
         const s = slope(laneToday - 10);
         const missing = window.innerHeight - (elStageWorkspace.getBoundingClientRect().bottom + window.scrollY + 8);
-        if (s > 0.5) lane = Math.max(Math.min(laneToday, laneToday + missing / s), 19);
+        if (s > 0.5) lane = Math.max(Math.min(laneToday, laneToday + missing / s), isTwoRows() ? window.innerHeight < 600 ? 17 : 21 : 19);
       } else if (titleH && room < 0) {
         const s = slope(laneToday - 10);
         if (s > 0.5) lane = Math.max(laneToday + room / s, laneToday - titleH / s, 24);
@@ -6294,7 +6449,7 @@
       const steps = pattern.steps;
       const isEight = steps.length === 8;
       const isNotated = !!pattern.perBeat;        // Etapas 7, 8, 9, 11, 12 y 13, y estilos: plicas, barras y silencios escritos
-      const hasPulse = pattern.perBeat > 2;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
+      const hasPulse = pattern.perBeat > 2 && !pattern.isDoce;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
       const isTriplet = pattern.perBeat === 3;
       const isDense = isNotated && steps.length > 8;
       const { isEditable } = pattern;             // Creador: los lugares de tambor y bombo se tocan
@@ -6312,6 +6467,9 @@
       elScoreLine.classList.toggle('is-cumbia', !!pattern.isCumbia);
       elScoreLine.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk || pattern.isFill));   // el folklore y los fills se dibujan igual
       elScoreLine.classList.toggle('is-folk', !!pattern.isFolk);
+      elScoreLine.classList.toggle('is-flamenco', !!pattern.isFlamenco);
+      elScoreLine.classList.toggle('is-doce', !!pattern.isDoce);
+      elScoreLine.style.gridTemplateColumns = pattern.isFlamenco ? Array(steps.length / 4).fill('minmax(0, 1fr) minmax(0, 1fr)').join(' var(--par-gap) ') : '';
       elScoreLine.classList.toggle('has-accent', !pattern.isGroup && !pattern.isPara && steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
       elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
@@ -6349,7 +6507,7 @@
         col.dataset.idx = idx;
         if (!isEditable) {
           col.type = 'button';
-          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}${pattern.isMix && step.kick ? (step.hand ? ' y bombo' : ', bombo') : ''}${(pattern.isGroup || pattern.isPara) && step.accent ? ', acento' : ''}`);
+          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}${step.compas ? ', acento del compás' : ''}${pattern.isMix && step.kick ? (step.hand ? ' y bombo' : ', bombo') : ''}${(pattern.isGroup || pattern.isPara) && step.accent ? ', acento' : ''}`);
         }
 
         const centerSpacer = hasPulse
@@ -6357,6 +6515,7 @@
           : isDense ? (step.startsBar ? 'bar-start' : step.pulse > 1 ? 'pulse-start' : '')   // 2 compases en corcheas
           : (isEight && idx === 4) ? 'ml-2 sm:ml-4' : '';
         col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 ${isNotated ? '' : 'px-[1px] sm:px-1'} cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''} ${step.isPreview ? 'is-preview' : ''} ${step.fill ? 'is-fill' : ''} ${step.isHold ? 'is-hold' : ''}`;
+        if (step.fila) col.style.gridArea = `${step.fila} / ${step.lugar}`;
 
         let connectorHTML = '';
         if (pattern.voices) {
@@ -6478,7 +6637,7 @@
         col.innerHTML = `
           ${notationHTML}
           <div class="count-wrap ${isDense ? 'h-6 sm:h-8 lg:h-9' : 'h-8 sm:h-10 lg:h-11'} flex items-center justify-center w-full mb-1">
-            <span data-count="${idx}" class="count-badge rounded-xl flex items-center justify-center font-black ${countBadgeClass}">
+            <span data-count="${idx}" class="count-badge rounded-xl flex items-center justify-center font-black ${countBadgeClass}${step.compas ? ' is-compas' : ''}">
               ${step.label}
             </span>
           </div>
@@ -7144,7 +7303,7 @@
           btn.classList.replace('py-3', 'py-1.5');
           btn.classList.add('px-3');
         }
-        const isNamed = !!st.withClick;   // Stickings y Fraseos lineales: qué grupo es. Que son fraseos lineales ya lo dice el título del menú
+        const isNamed = !!(st.withClick || st.hasCards);   // Flamenco: qué ritmo es. Stickings y Fraseos lineales: qué grupo es. Que son fraseos lineales ya lo dice el título del menú
         const linear = !st.group && (isNamed || isLinear(rId));
         btn.classList.toggle('has-linear', linear);
         btn.innerHTML = `${displayNum}${linear ? `<span class="menu-linear">${isNamed ? RHYTHM_CATALOG[rId].card || RHYTHM_CATALOG[rId].tag.split(' · ')[0] : LINEAR_LABEL}</span>` : ''}${miniHTML}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
@@ -7741,7 +7900,7 @@
       if (pair && pair[0].acc) return pair.map((_, i) => getRhythmPattern(ids[0], i)).filter((bar, i) => pair[i].name === '' || i === pair.findIndex(p => p.name === pair[i].name));   // Acentos: cada uno, una vez
       if (pair) return pair.map((_, i) => getRhythmPattern(ids[0], i));
       return ids.map(getStageConfig(state.stage).group ? getShortBarPattern : getRhythmPattern).flatMap(pattern => {
-        const second = pattern.steps.findIndex(s => s.startsBar);   // ejercicio de 2 compases: cada uno entero
+        const second = pattern.steps.findIndex(s => s.startsBar || s.startsHalf);   // ejercicio de 2 compases: cada uno entero. Los 12 tiempos del flamenco, en dos mitades
         return second < 0 ? pattern : [pattern.steps.slice(0, second), pattern.steps.slice(second)].map(steps => ({ ...pattern, steps }));
       });
     }
@@ -7785,7 +7944,7 @@
       if (isLadder && lanes.length > 3) rows.splice(1, 2, [bars[1], bars[2]]);   // con cuatro filas, los dos compases de tresillos van en un renglón
       const nameRow = isLadder ? 4.4 : 0;   // en la escalera, los nombres de los tambores van solo en el primer renglón
       const { isPara } = bars[0];
-      const perBeat = isPara ? Math.max(...bars.map(bar => bar.perBeat)) : bars[0].perBeat || 2;
+      const perBeat = isPara ? Math.max(...bars.map(bar => bar.perBeat)) : bars[0].isDoce ? 2 : bars[0].perBeat || 2;
       const hasPulse = perBeat > 2;
       const pulseGap = hasPulse ? 0.3 : 0.12;
 
@@ -7843,7 +8002,7 @@
         cw = (SHEET_W - 2) / (span + edge * 2);
         head = {
           pulse: hasPulse ? Math.min(cw * 0.95, rowH * 0.13 * small, 17) : 0,
-          beam: Math.min(cw * 0.45, rowH * 0.075 * small, 10),
+          beam: bars[0].isDoce ? 0 : Math.min(cw * 0.45, rowH * 0.075 * small, 10),
           count: Math.min(cw * 0.72, rowH * 0.12 * small, 16),
           hand: bars[0].hasHands ? Math.min(cw * 0.55, rowH * 0.09 * small, 11) : 0,
           open: bars.some(bar => bar.steps.some(s => s.open || s.closes)) ? Math.min(cw * 0.55, rowH * 0.1, 12) : 0,
@@ -8044,7 +8203,7 @@
       const gain = bars.length > 2 ? 0.95 : 1.3;
       const options = [1, 2]
         .filter(n => (bars[0].isPara ? n === 1 : n <= bars.length && n * bars[0].steps.length <= 16))
-        .filter(n => n === 2 || !(bars[0].isLatin || bars[0].isFolk || bars[0].isFill) || bars.length !== 2 || bars[0].isPara)   // latinos y folklore de 2 compases: enteros, en un renglón
+        .filter(n => n === 2 || !(bars[0].isLatin && !bars[0].isFlamenco || bars[0].isFolk || bars[0].isFill) || bars.length !== 2 || bars[0].isPara)   // latinos y folklore de 2 compases: enteros, en un renglón
         .map(n => getSheetLayout(bars, n));
       const { rows, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest, nameRow } = options
         .reduce((best, o) => (o.widths[1] > best.widths[1] * gain ? o : best));
@@ -8087,7 +8246,10 @@
           const isSilent = c.isStrong === false;   // gris: en ese lugar no suena nada
           const pulseLabel = c.pulseMark !== undefined ? c.pulseMark : c.pulse || (c.hasY ? 'y' : '');
           if (hasPulse && pulseLabel) marks += text(cx, beamY - head.pulse * 0.28, head.pulse, 900, '#000', pulseLabel);
-          marks += text(cx, countY, head.count, isHit ? 900 : 500, isSilent ? '#777' : '#000', c.label);
+          if (c.compas) {   // acento del compás: el número en blanco, adentro de un recuadro negro
+            const half = head.count * Math.max(0.55, c.label.length * 0.38 + 0.12);
+            marks += `<rect x="${cx - half}" y="${countY - head.count * 0.9}" width="${half * 2}" height="${head.count * 1.08}" rx="${head.count * 0.22}" fill="#000"/>` + text(cx, countY, head.count, 900, '#fff', c.label);
+          } else marks += text(cx, countY, head.count, isHit ? 900 : 500, isSilent ? '#777' : '#000', c.label);
 
           const handY = countY + head.count * 0.23 + head.hand * 0.85;
           if (c.hand) marks += text(cx, handY, head.hand, isSilent ? 600 : 900, isSilent ? '#777' : '#000', c.hand);
@@ -8128,7 +8290,7 @@
           lanes.forEach((lane, i) => {
             if (c.accent && lane.hit === 'kick' && !bars[0].isPara) marks += text(cx, laneY[i] + heights[i] * 0.5 + head.count * 0.75, head.count, 900, '#000', '&gt;');   // el acento de la zamba
             if (c.crash && lane.hit === 'cymbal') marks += getPrintIcon(SVG_CRASH, [8, 76], cx, laneY[i], widths[i] * 1.08);
-            else if (c[lane.hit] && lane.hit === 'cymbal' && c.cymbalKind) marks += getPrintIcon(LATIN_CYMBALS[c.cymbalKind], c.cymbalKind === 'hihat' ? [12, 68] : [6, 78], cx, laneY[i], widths[i]);
+            else if (c[lane.hit] && lane.hit === 'cymbal' && c.cymbalKind && !c.open) marks += getPrintIcon(LATIN_CYMBALS[c.cymbalKind], c.cymbalKind === 'hihat' ? [12, 68] : [6, 78], cx, laneY[i], widths[i]);
             else if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? SVG_HIHAT_OPEN : lane.hit !== 'snare' ? lane.svg : JAZZ_DRUMS[c.drum] || (c.rim ? SVG_RIM : c.ghost ? SVG_GHOST : lane.svg), c.drum === 'kick' && lane.hit === 'snare' ? [9, 80] : lane.visible, cx, laneY[i], widths[i]);
             else if (lane.rest && c[lane.rest]) {
               lines += `<circle cx="${cx}" cy="${laneY[i]}" r="${rest * 0.8}" fill="#fff"/>`;   // corta la línea sin tapar dibujos
