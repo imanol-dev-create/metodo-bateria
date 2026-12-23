@@ -897,7 +897,7 @@
     .tech-dot-kick { background: var(--kick); box-shadow: 0 0 0 2px rgba(251, 113, 133, .25); }
     .is-tech.is-foot { --lane: clamp(58px, 10.5dvh, 120px); }   /* un solo renglón: más alto */
     .is-tech.is-foot .lane-row { height: calc(var(--lane) * 1.1); }
-    .is-tech.is-foot .tech-dot { container-type: inline-size; }
+    .is-tech.is-foot .tech-dot { container-type: inline-size; width: min(88%, max(calc(var(--lane) * .66), min(calc(var(--lane) * .98), 52px))); }   /* si la fila es baja, el círculo la llena */
     .fullscreen-mode .is-tech.is-foot .tech-dot { width: min(88%, 26dvh); }
     .is-tech.is-foot .tech-dot span { font-size: clamp(10px, 44cqw, 52px); }
     @media (max-width: 639px) { .is-tech.is-foot.is-dense .lane-row { height: calc(var(--lane) * .72); } }
