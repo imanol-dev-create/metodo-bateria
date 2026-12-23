@@ -894,6 +894,19 @@
     }
     .tech-dot-right { background: var(--hand-d); box-shadow: 0 0 0 2px rgba(251, 146, 60, .25); }
     .tech-dot-left { background: var(--hand-i); box-shadow: 0 0 0 2px rgba(56, 189, 248, .25); }
+    .tech-dot-kick { background: var(--kick); box-shadow: 0 0 0 2px rgba(251, 113, 133, .25); }
+    .is-tech.is-foot { --lane: clamp(58px, 10.5dvh, 120px); }   /* un solo renglón: más alto */
+    .is-tech.is-foot .lane-row { height: calc(var(--lane) * 1.1); }
+    .is-tech.is-foot .tech-dot { container-type: inline-size; }
+    .fullscreen-mode .is-tech.is-foot .tech-dot { width: min(88%, 26dvh); }
+    .is-tech.is-foot .tech-dot span { font-size: clamp(10px, 44cqw, 52px); }
+    @media (max-width: 639px) { .is-tech.is-foot.is-dense .lane-row { height: calc(var(--lane) * .72); } }
+    .is-hold.is-active-col { background: none; }
+    .fullscreen-mode #score-line.is-foot { max-height: min(100%, 74dvh); margin-block: auto; }
+    .fullscreen-mode .is-foot .lanes { flex: 0 1 auto; height: min(34dvh, 48vw); }
+    .fullscreen-mode #score-line.is-foot .step-col { justify-content: center; }
+    .fullscreen-mode .is-tech.is-foot .lane-row { height: 100%; }
+    .fullscreen-mode .is-foot .rest-wrap svg { height: min(62%, 17dvh); }
     .fullscreen-mode .tech-dot { position: relative; inset: auto; width: min(84%, 13dvh); }   /* en pantalla completa, sin el lugar de la hoja */
     .tech-dot.is-lit { transform: scale(1.2); box-shadow: 0 0 0 4px rgba(255, 255, 255, .55), 0 0 22px rgba(255, 255, 255, .55); }
 
@@ -916,7 +929,19 @@
     body.is-tech #btn-fs-timer { display: flex; height: 36px; padding: 0 12px 0 10px; }
     #btn-fs-timer .tm-digits { font-size: 19px; }
     #btn-fs-timer .tm-ico { width: 19px; height: 19px; }
-    @media (max-width: 639px) { #btn-fs-timer .tm-label { display: none; } }
+    @media (max-width: 1023px) {   /* arriba tienen que entrar las flechas, el nombre, las figuras, el cronómetro y Salir */
+      #btn-fs-timer .tm-label, body.is-tech #fs-note, body.is-tech #fs-seq-pills .bar-word { display: none !important; }
+      body.is-tech #fs-title { white-space: normal; line-height: 1.1; }
+      body.is-tech #fs-sub { white-space: nowrap; }
+    }
+    @media (max-width: 1023px) and (max-height: 480px) { body.is-tech #fs-title { font-size: 15px; } }
+    @media (max-width: 639px) and (orientation: portrait) {   /* el nombre y las figuras, cada uno en su renglón */
+      body.is-tech #fs-top-bar { flex-wrap: wrap; row-gap: 6px; }
+      body.is-tech #fs-top-bar > div:first-child { display: contents; }
+      body.is-tech #fs-heading { order: 5; flex: 1 0 100%; text-align: center; }
+      body.is-tech #fs-title { font-size: 18px; }
+      body.is-tech #fs-seq-pills { order: 6; flex: 1 0 100%; justify-content: center; }
+    }
     @media (min-width: 1024px) { #btn-timer { height: 52px; } #btn-timer .tm-digits { font-size: 30px; } }
     @media (max-width: 639px) and (max-height: 600px) { #btn-timer { height: 38px; } #btn-timer .tm-digits { font-size: 21px; } }
 
@@ -2887,6 +2912,51 @@
     });
 
     /**
+     * Técnica · Bombo: un pie, un pedal. Sale de tres hojas de Imanol, que suman un pulso nuevo por vez, y de una
+     * investigación (la «y» y los golpes dobles). `kicks` son los 4 pulsos: x golpe, - silencio que se escribe y
+     * espacio, la nota de antes que sigue. Son los ejercicios 1321 en adelante, en este orden.
+     */
+    const KICK_WARMUP = 'Kyle Radomsky (Drumeo): calentamiento de bombo';
+    const TECH_KICKS = [
+      // Negras y corcheas
+      { tag: 'Negras', kicks: ['x', 'x', 'x', 'x'] },
+      { tag: 'Corcheas en el 4', kicks: ['x ', 'x ', 'x ', 'xx'] },
+      { tag: 'Corcheas en el 3 y el 4', kicks: ['x ', 'x ', 'xx', 'xx'] },
+      { tag: 'Corcheas en el 2, el 3 y el 4', kicks: ['x ', 'xx', 'xx', 'xx'] },
+      { tag: 'Todo corcheas', kicks: ['xx', 'xx', 'xx', 'xx'] },
+      { tag: 'Escalera · negras y corcheas', ladder: [1, 2] },
+      { tag: 'En la «y»', kicks: ['-x', '-x', '-x', '-x'], note: KICK_WARMUP },
+      // Golpes dobles
+      { tag: 'Golpes dobles · con descanso', kicks: ['xx--', '----', 'xx--', '----'], note: KICK_WARMUP },
+      { tag: 'Golpes dobles · en cada pulso', kicks: ['xx--', 'xx--', 'xx--', 'xx--'] },   // lo sumó Imanol
+      { tag: 'Golpes dobles · desde la «y»', kicks: ['--xx', '--xx', '--xx', '--xx'], note: 'Jared Falk (DrumLessons): velocidad con un solo pedal' },
+      // Semicorcheas
+      { tag: 'Semicorcheas en el 4', kicks: ['x x ', 'x x ', 'x x ', 'xxxx'] },
+      { tag: 'Semicorcheas en el 3 y el 4', kicks: ['x x ', 'x x ', 'xxxx', 'xxxx'] },
+      { tag: 'Semicorcheas en el 2, el 3 y el 4', kicks: ['x x ', 'xxxx', 'xxxx', 'xxxx'] },
+      { tag: 'Todo semicorcheas', kicks: ['xxxx', 'xxxx', 'xxxx', 'xxxx'] },
+      { tag: 'Escalera · hasta semicorcheas', ladder: [1, 2, 1, 4] }
+    ];
+    TECH_KICKS.forEach((ex, i) => { RHYTHM_CATALOG[1321 + i] = { perBeat: 4, ...ex, isTech: true, isFoot: true }; });
+
+    STAGES.push({
+      id: 'tecnica-bombo',
+      label: 'Bombo',
+      chip: 'Técnica',
+      isStyle: true,
+      isTech: true,
+      bpm: 60,           // un pie solo se cansa antes que dos manos
+      ownCymbal: true,
+      noSequence: true,
+      rhythms: TECH_KICKS.map((_, i) => 1321 + i),
+      blocks: [
+        { id: 'bo-1', label: 'Negras y corcheas', startIdx: 0, endIdx: 6 },
+        { id: 'bo-2', label: 'Golpes dobles', startIdx: 7, endIdx: 9 },
+        { id: 'bo-3', label: 'Semicorcheas', startIdx: 10, endIdx: 14 }
+      ]
+    });
+
+    /**
      * Fills. Compás de 4 tiempos en semicorcheas, lugares 0 a 15, todo binario, sobre la base de rock: hi-hat en corcheas,
      * bombo en 1 y 3 y tambor en 2 y 4. Cada fill reemplaza la base desde `desde` y cae en el 1 con crash y bombo.
      * La base y el fill se ven a la vez (lo pidió Imanol): si el fill ocupa el compás entero, va al lado de un compás de la
@@ -3639,8 +3709,34 @@
 
     // Técnica: una fila por mano (arriba la derecha, abajo la izquierda). Cada golpe es un círculo con su letra.
     // Suena el tambor con la mano que toca (la izquierda, un poco distinta). Las escaleras: el compás `barIdx`
+    function getTechKickPattern(rId, barIdx = 0) {
+      const r = RHYTHM_CATALOG[rId];
+      const beats = r.ladder ? Array(4).fill('x'.repeat(r.ladder[barIdx] || r.ladder[0])) : r.kicks;
+      const perBeat = beats[0].length;
+      const steps = beats.flatMap((pulse, beat) => {
+        const beams = getBeamParts(pulse);
+        const isSixteenths = perBeat === 4 && pulse !== 'x x ';   // en un pulso en corcheas alcanza con el 1 y la «y» de arriba
+        const rests = perBeat === 4 ? getPulseRests(pulse) : [...pulse].map(c => (c === '-' ? 'c' : ''));
+        return [...pulse].map((c, i) => ({
+          label: perBeat === 4 ? (isSixteenths ? String(i + 1) : '') : i ? (c === ' ' ? '' : 'y') : String(beat + 1),
+          pulse: i ? 0 : beat + 1,
+          pulseMark: perBeat < 4 ? '' : i === 0 ? String(beat + 1) : i === 2 ? 'y' : '',
+          dur: 4 / perBeat,
+          kick: c === 'x',
+          kickRest: rests[i],
+          isHold: c === ' ',
+          isStrong: c === 'x',
+          beams: beams[i],
+          cymbal: false, snare: false, foot: false, rest: '',
+          volume: { hat: 0, ride: 0, bell: 0, left: 0, kick: 0.77 }
+        }));
+      });
+      return { subdivision: perBeat === 4 ? 'sixteenth' : perBeat === 2 ? 'eighth' : 'quarter', perBeat, loop: true, isLatin: true, isTech: true, isFoot: true, lanes: ['kick'], steps };
+    }
+
     function getTechPattern(rId, barIdx = 0) {
       const r = RHYTHM_CATALOG[rId];
+      if (r.isFoot) return getTechKickPattern(rId, barIdx);
       const perBeat = r.ladder ? r.ladder[barIdx] || r.ladder[0] : 4;
       const beams = getBeamParts('x'.repeat(perBeat));
       const steps = Array.from({ length: 4 * perBeat }, (_, j) => {
@@ -5168,7 +5264,7 @@
     function selectStage(st) {
       if (state.stage === st.id) return;
       stopPlayback();
-      if (st.isTech && !state.metroOn) state.bpm = TECH_BPM;
+      if (st.isTech && !state.metroOn) state.bpm = st.bpm || TECH_BPM;
       state.stage = st.id;
       state.seqActiveMeasure = 0;
       state.stepPointer = 0;
@@ -5492,6 +5588,7 @@
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
       elScoreLine.classList.toggle('is-pair', !!getPairedBars());
       elScoreLine.classList.toggle('is-tech', !!pattern.isTech);
+      elScoreLine.classList.toggle('is-foot', !!pattern.isFoot);
 
       if (pattern.beamed) {
         const pairCount = Math.floor(steps.length / 2);
@@ -5517,14 +5614,14 @@
         col.dataset.idx = idx;
         if (!isEditable) {
           col.type = 'button';
-          col.setAttribute('aria-label', `Golpe ${step.label}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}`);
+          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}`);
         }
 
         const centerSpacer = hasPulse
           ? (step.startsBar ? 'bar-start' : step.pulse > 1 ? 'pulse-start' : '')
           : isDense ? (step.startsBar ? 'bar-start' : step.pulse > 1 ? 'pulse-start' : '')   // 2 compases en corcheas
           : (isEight && idx === 4) ? 'ml-2 sm:ml-4' : '';
-        col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 ${isNotated ? '' : 'px-[1px] sm:px-1'} cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''} ${step.isPreview ? 'is-preview' : ''} ${step.fill ? 'is-fill' : ''}`;
+        col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 ${isNotated ? '' : 'px-[1px] sm:px-1'} cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''} ${step.isPreview ? 'is-preview' : ''} ${step.fill ? 'is-fill' : ''} ${step.isHold ? 'is-hold' : ''}`;
 
         let connectorHTML = '';
         if (pattern.voices) {
@@ -5591,6 +5688,13 @@
           if (lane === 'tom') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
               ${step.tom ? `<div class="inst-wrap inst-tom w-full" data-inst="${idx}">${SVG_TOM}</div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
+            </div>`;
+          }
+          if (lane === 'kick' && pattern.isTech) {
+            return `<div class="lane-row w-full flex items-center justify-center relative z-10">
+              ${step.kick ? `<div class="inst-wrap tech-dot tech-dot-kick" data-inst="${idx}"><span>B</span></div>`
+                : step.kickRest ? `<div class="rest-wrap">${step.kickRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
+                : step.isHold ? '' : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'kick') {
@@ -6122,7 +6226,7 @@
         : `${st.label} · Elegí un ${st.isTech ? 'ejercicio' : 'ritmo'}${st.group ? '' : ` (1 al ${st.rhythms.length})`}`;
 
       const learnedCount = st.rhythms.filter(rId => state.learned.has(learnedKey(rId))).length;
-      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? 'en Palillos' : st.isStyle ? 'en este estilo' : 'en esta etapa';
+      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? `en ${st.label}` : st.isStyle ? 'en este estilo' : 'en esta etapa';
       document.getElementById('rhythms-progress-text').textContent = `${learnedCount} / ${st.rhythms.length} aprendidos ${where}`;
 
       const isEditing = state.seqEditingSlot !== null;
@@ -6899,7 +7003,7 @@
       return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest };
     }
 
-    // Técnica: una fila por mano. En blanco y negro, la derecha va llena y la izquierda vacía. Los pulsos miden lo mismo
+    // Técnica: una fila por mano, o una sola para el bombo. En blanco y negro, la derecha y el bombo van llenos y la izquierda, vacía. Los pulsos miden lo mismo
     // en todos los renglones: en las escaleras se ve cómo entran 1, 2, 3 o 4 golpes en el mismo lugar
     function buildTechSheet(bars) {
       const areaH = SHEET_H - SHEET_FOOTER;
@@ -6911,7 +7015,7 @@
       const xOf = (beat, place, perBeat) => 1 + cw * (0.55 + airy / 2) + beat * beatW + place * cw * most / perBeat;
       // El círculo crece hasta el vecino de su fila, sin pisar las líneas de la otra mano
       const gap = Math.min(...bars.flatMap(bar => {
-        const lines = bar.steps.map((s, i) => ({ hand: s.hand, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) }));
+        const lines = bar.steps.map((s, i) => ({ hand: s.hand, isHold: s.isHold, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) })).filter(s => !s.isHold);
         return lines.flatMap((a, i) => lines.slice(i + 1, i + 3).map((c, k) => (c.hand === a.hand ? 0.92 : k ? 9 : 1.4) * (c.x - a.x)));
       }));
       const hasPulse = most > 2;
@@ -6920,9 +7024,10 @@
       const count = Math.min(cw * 0.75, rowH * 0.13, 17);
       const headH = pulse + beam + count * 1.3;
       const free = rowH * (bars.length > 1 ? 0.9 : 0.96) - headH;
-      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / 2.2, 34);   // tampoco toca la raya del costado
-      const laneH = Math.min(free / 2, size * 1.35);
-      const total = headH + laneH * 2;
+      const rows = bars[0].lanes.length;
+      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / (rows * 1.1), 34);   // tampoco toca la raya del costado
+      const laneH = Math.min(free / rows, size * 1.35);
+      const total = headH + laneH * rows;
       const ink = Math.max(0.5, Math.min(1, size * 0.035));
       const line = (x1, y1, x2, y2, w = ink) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
       const text = (x, y, s, fill, t) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="${fill}" text-anchor="middle">${t}</text>`;
@@ -6934,14 +7039,28 @@
         const thick = beam / 5;
         const n = bar.perBeat;
         [1, SHEET_W - 1].forEach(x => { sheet += line(x, top, x, top + total, ink * 1.5); });
-        for (let beat = 0; beat < 4 && n > 1; beat++) {   // las barras de la figura: una en corcheas y tresillos, dos en semicorcheas
+        for (let beat = 0; beat < 4 && n > 1 && !bar.isFoot; beat++) {   // las barras de la figura: una en corcheas y tresillos, dos en semicorcheas
           const from = xOf(beat, 0, n) - ink / 2, to = xOf(beat, n - 1, n) + ink / 2;
           sheet += line(from, beamY + thick / 2, to, beamY + thick / 2, thick);
           if (n === 4) sheet += line(from, beamY + thick * 2.1, to, beamY + thick * 2.1, thick);
         }
         bar.steps.forEach((s, i) => {
           const x = xOf(Math.floor(i / n), i % n, n);
-          const y = top + headH + laneH * (s.right ? 0.5 : 1.5);
+          const y = top + headH + laneH * (s.left ? 1.5 : 0.5);
+          if (bar.isFoot) {
+            const reach = cw * most / n / 2 + 0.1;
+            s.beams.forEach(part => {   // en el bombo cada pulso tiene su figura
+              if (part === 'flag') { sheet += getPrintIcon(SVG_EIGHTH_FLAG, [0, 14], x + beam * 0.25, beamY + beam * 0.45, beam * 0.5); return; }
+              if (part === 'stem') { sheet += line(x, beamY, x, beamY + beam * 0.85); return; }
+              const by = beamY + thick * (part.startsWith('b2') ? 2.1 : 0.5);
+              sheet += part.includes('left') ? line(x - reach, by, x + ink / 2, by, thick) : line(x - ink / 2, by, x + reach, by, thick);
+            });
+            if (s.pulseMark) sheet += text(x, beamY - pulse * 0.28, pulse, '#000', s.pulseMark);
+            if (s.label) sheet += text(x, countY, count, s.kick || n < 4 ? '#000' : '#777', s.label);
+            if (s.kick) sheet += line(x, s.label ? countY + count * 0.25 : beamY + beam * 0.85, x, y) + `<circle cx="${x}" cy="${y}" r="${size / 2}" fill="#000"/>` + text(x, y + size * 0.235, size * 0.66, '#fff', 'B');
+            else if (s.kickRest) sheet += getPrintIcon(s.kickRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH, [0, 27], x, y, size * 0.5);
+            return;
+          }
           if (s.pulseMark) sheet += text(x, beamY - pulse * 0.28, pulse, '#000', s.pulseMark);
           sheet += line(x, beamY, x, beamY + beam * 0.85) + text(x, countY, count, '#000', s.label) + line(x, countY + count * 0.25, x, y);
           if (s.isTripletMid) {
