@@ -4,7 +4,7 @@ App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo,
 
 - **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
 - **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
-- **Estado:** completa y en uso, con 13 etapas, 43 fills y 16 en seisillos, seis estilos (reggae, jazz, cumbia, ritmos latinos, folklore y candombe), técnica (palillos, bombo, bombo y tambor, stickings y fraseos lineales) con cronómetro, un metrónomo, un creador de ritmos y hojas para imprimir (diciembre de 2026).
+- **Estado:** completa y en uso, con 13 etapas, 46 fills y 16 en seisillos, seis estilos (reggae, jazz, cumbia, ritmos latinos, folklore y candombe), técnica (palillos, bombo, bombo y tambor, stickings y fraseos lineales) con cronómetro, un metrónomo, un creador de ritmos y hojas para imprimir (diciembre de 2026).
 
 Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
 
@@ -226,7 +226,7 @@ Compases de 4 tiempos en semicorcheas alternadas, lo que en la batería se llama
 
 ### Fills
 
-Los rellenos (o breaks) que piden los alumnos: 43 fills en binario sobre la base de rock, en orden de dificultad. 35 salen de una investigación (ritmos 1101 a 1135): Imanol los aprobó en una guía dibujada con audio, en tres rondas, y después en la copia de prueba. Los otros 8 (ritmos 1152 a 1159) son frases que él usa en clase y no estaban: las trajo en una hoja suya, en diciembre de 2026, y se metieron por dificultad en el medio de los otros. Los números internos no cambian, así que los links y los «aprendidos» siguieron andando; lo que cambió es el número que se ve en pantalla.
+Los rellenos (o breaks) que piden los alumnos: 46 fills en binario sobre la base de rock, en orden de dificultad. 35 salen de una investigación (ritmos 1101 a 1135): Imanol los aprobó en una guía dibujada con audio, en tres rondas, y después en la copia de prueba. Otros 8 (ritmos 1152 a 1159) son frases que él usa en clase y no estaban: las trajo en una hoja suya, en diciembre de 2026, y se metieron por dificultad en el medio de los otros. Los números internos no cambian, así que los links y los «aprendidos» siguieron andando; lo que cambió es el número que se ve en pantalla. Los 3 últimos (ritmos 1160 a 1162) son fraseos lineales que salieron de la búsqueda para Técnica y lucen más repartidos por los toms: van al final, así que no corrieron ningún número.
 
 | Ritmos | Bloque | Qué son |
 |---|---|---|
@@ -237,13 +237,14 @@ Los rellenos (o breaks) que piden los alumnos: 43 fills en binario sobre la base
 | 26 a 31 | **Con silencios** | De Imanol (26 a 29), en el 4: semi, silencio y dos semis (D · D I, sin la apoyatura de su hoja) y dos semis, silencio y una (D I · I), en el tambor y terminando en los toms; después, todo en la «y», y cuatro y dos en la «y» |
 | 32 a 34 | **Dobles y paradiddle** | Dobles en el tambor y por los toms, y el paradiddle con los acentos a los toms |
 | 35 y 36 | **Grupos de 5 y 7** | Figuras que cruzan los pulsos |
-| 37 a 43 | **Fraseos lineales** | El bombo entre las manos: primero en medio compás, después en el compás entero. Antes el bloque se llamaba «Manos y bombo» |
+| 37 a 46 | **Fraseos lineales** | El bombo entre las manos: primero en medio compás, después en el compás entero. Los tres últimos, de compás entero, juntan grupos distintos: 3 5 3 5, Semis cortadas y 4 6 6. Antes el bloque se llamaba «Manos y bombo» |
 
 - **La base y el fill se ven juntos.** Si el fill empieza en el 3 o en el 4, es un solo compás. Si dura el compás entero, se ven dos compases uno al lado del otro: la base, en 8 columnas, y el fill. También en pantalla completa y en la hoja impresa. Lo pidió Imanol: ver el fill cortado no se entiende.
 - **La batería es la de Imanol:** tambor, tom 1 (el más agudo), tom 2, chancha, bombo, hi-hat y crash.
-- **Los 11 fills lineales dicen «Fraseo lineal»** al lado del nombre, y también 7 de los seisillos.
+- **Los 14 fills lineales dicen «Fraseo lineal»** al lado del nombre, y también 7 de los seisillos.
 - **Cada fill lleva solo su nombre,** sin referencia. Imanol lo prefiere así: el 13 no dice «Pat Boone, Debby Boone».
-- **Las fuentes** (en la guía, una por fill): Drumeo (Dave Atkinson, Brandon Toews, Jared Falk, Alex Rudinger), freedrumlessons.com, drumlessons.com, Drum Channel (Colin Bailey), MasterClass, Mixdown, MusicRadar, MusicGurus (Harry Pope), deviantnoise.net, icanplaydrums.com y Udemy (Ultimate Drumming). Los fills «Semis por los toms» y «Dobles desde el 3», y «Semis por 3 toms» y «Dobles por 3 toms», tienen los mismos golpes con distinta mano, a propósito. La última frase de la hoja de Imanol (dos corcheas, tres semicorcheas y un silencio) ya estaba: es el 13, y no se repitió.
+- **Las fuentes** (en la guía, una por fill): Drumeo (Dave Atkinson, Brandon Toews, Jared Falk, Alex Rudinger), freedrumlessons.com, drumlessons.com, Drum Channel (Colin Bailey), MasterClass, Mixdown, MusicRadar, MusicGurus (Harry Pope), deviantnoise.net, icanplaydrums.com y Udemy (Ultimate Drumming). Los fills «Semis por los toms» y «Dobles desde el 3», y «Semis por 3 toms» y «Dobles por 3 toms», tienen los mismos golpes con distinta mano, a propósito. La última frase de la hoja de Imanol (dos corcheas, tres semicorcheas y un silencio) ya estaba: es el 13, y no se repitió. Los tres del final: el 3 5 3 5, de Todd Bishop, sobre los grupos de Gary Chaffee; Semis cortadas, de Jared Falk (DrumLessons), y el 4 6 6, de DD Drums. El recorrido por los toms y las manos de Semis cortadas, que la hoja original no marca, son una propuesta que Imanol aprobó.
+- **Son para el que quiere una opción más.** El camino largo de los fraseos lineales es el de Técnica, paso a paso. Lo dijo Imanol.
 - **Cada fill trae su platillo y no hay secuencias,** como en los ritmos latinos. Las velocidades son las de siempre.
 - **El orden es por dificultad dentro de cada bloque.**
 - **Quedó afuera a propósito:** los fills en tresillos, los que tocan dos tambores juntos y los que llevan flam, que la app no tiene. Los seisillos van aparte, con su propio botón.
@@ -465,7 +466,7 @@ Doce ejercicios: ocho grupos y frases largas del material que trajo Imanol (1371
 - **Las cuatro últimas no llevan perillas:** la mano está escrita. Cada una dice su fuente: Dave Debono (DD Drums), Gary Chaffee («Patterns», vol. 3) y Jared Falk (DrumLessons).
 - **El de 5 es D I D B B,** como está en la hoja escrita a mano. En el texto que la pasó en limpio figuraba D I D I B, y estaba mal.
 - **De quién es el material no se dice en la app.** Lo decidió Imanol: se nombra un libro o un profesor solo cuando el ejercicio se puede comprobar ahí.
-- **Quedaron afuera, para más adelante,** ocho frases de la investigación que van mejor como fills con los toms.
+- **De las ocho frases de la investigación que no entraron acá,** tres están en Fills, repartidas por los toms. Las otras cinco quedaron afuera a propósito: una ya está en Seisillos (D I D I y dos bombos), tres terminan en dos bombos y con el del 1 quedan tres seguidos, y una arranca con dos golpes juntos y no es lineal del todo.
 
 ### El creador de ritmos
 
@@ -593,7 +594,7 @@ De ahí salen estas reglas:
 
 - **No cambiar ni reutilizar ids:** ni el número de un ritmo del catálogo, ni el id de un ostinato, ni los `id` de los pasos de la Etapa 1, ni el orden de las frases, finales, bloques o ritmos de las etapas 8 y 9.
 - **Se puede reordenar cómo se muestran** los ritmos de las etapas 2 a 6, porque el número del catálogo es distinto del «Ritmo 3 de 18» que ve el alumno.
-- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 al 200 para las etapas 2 a 6, del 225 al 300 para la 10, del 325 al 400 para la 11, del 425 al 500 para la 12, del 532 al 600 para la 13, del 629 al 700 para el reggae, del 721 al 800 para el jazz, del 814 al 900 para la cumbia, del 915 al 950 para los ritmos latinos, del 1018 al 1100 para el folklore, del 1160 al 1200 para más fills o seisillos, del 1210 al 1300 para más candombe, del 1313 al 1320 para más palillos, del 1336 al 1350 para más bombo, el 1359 y el 1360 para más bombo y tambor, el 1369 y el 1370 para más stickings, del 1383 al 1400 para más frases y lo que siga de técnica, y desde el 1401 para los estilos nuevos (del 951 al 999 quedaron sin usar). El link acepta hasta 4 cifras.
+- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 al 200 para las etapas 2 a 6, del 225 al 300 para la 10, del 325 al 400 para la 11, del 425 al 500 para la 12, del 532 al 600 para la 13, del 629 al 700 para el reggae, del 721 al 800 para el jazz, del 814 al 900 para la cumbia, del 915 al 950 para los ritmos latinos, del 1018 al 1100 para el folklore, del 1163 al 1200 para más fills o seisillos, del 1210 al 1300 para más candombe, del 1313 al 1320 para más palillos, del 1336 al 1350 para más bombo, el 1359 y el 1360 para más bombo y tambor, el 1369 y el 1370 para más stickings, del 1383 al 1400 para más frases y lo que siga de técnica, y desde el 1401 para los estilos nuevos (del 951 al 999 quedaron sin usar). El link acepta hasta 4 cifras.
 - **La dirección de la app tampoco cambia:** no renombrar el repositorio ni `index.html`.
 
 ## 8. Marcas de aprendido: no se pueden perder
@@ -646,7 +647,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Los 13 ritmos de cumbia, con sus referencias | `CUMBIA_BARS`, que también se suman a `RHYTHM_CATALOG` |
 | Columnas, renglones y volúmenes de la cumbia | `getCumbiaPattern()` y `getCumbiaSteps()` |
 | Qué golpes usa un grupo de compases (jazz y cumbia) | `getVoices()` |
-| Los fills y la base de rock | `FILL_BARS` (los 35 de la investigación), `FILL_IMANOL` (las 8 frases de Imanol) y `FILL_BASE`, que también se suman a `RHYTHM_CATALOG` |
+| Los fills y la base de rock | `FILL_BARS` (los 35 de la investigación), `FILL_IMANOL` (las 8 frases de Imanol), `FILL_LINEAR` (los 3 fraseos lineales del final) y `FILL_BASE`, que también se suman a `RHYTHM_CATALOG` |
 | El orden de los fills en pantalla | `FILL_ORDER`: la lista de números internos, bloque por bloque |
 | Columnas, compases, manos y duración de cada golpe de los fills | `getFillBar()`, `getFillPattern()` y `getFillSteps()` |
 | Dibujo del tom 2 | `SVG_MID_TOM` |
@@ -932,7 +933,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 **Agregar un estilo.** Igual que una etapa, con `isStyle: true`, `label` con el nombre y sin `num` ni `sub`: con eso aparece en el menú sin número y «Crear» arranca con el ritmo básico. `section: 'Estilos'` lo lleva solo el primero, que es Reggae. Si es solo de hi-hat lleva `onlyHiHat: true`, y si es solo de ride, `onlyRide: true`. Si sus ritmos son de aro o tienen crash, mirar `getReggaeSteps()` antes de escribir otra función; si llevan toms o hi-hat pisado, `getJazzSteps()` o `getCumbiaSteps()`. Cada ritmo lleva un `tag` con su nombre y puede llevar una `note`, la referencia: unas 50 letras como máximo, para que entre en un renglón, y solo con datos comprobados. En el candombe la `note` es la fuente completa y llega a unas 90 letras: dos renglones en el celular, a pedido de Imanol. Si cada ritmo trae su platillo, `ownCymbal: true`; si no lleva secuencias, `noSequence: true`. Para ritmos con campana del ride, tambor suave o velocidades propias, mirar `getLatinSteps()`; para ritmos en 6/8, con o sin semicorcheas, `getFolkSteps()`.
 
-**Agregar un fill.** Sumarlo al final de `FILL_IMANOL` (sección 9: cómo se escribe), con un número nuevo del 1160 al 1200; ponerlo en `FILL_ORDER` donde va por dificultad y correr los `startIdx` y `endIdx` de los `blocks` de la etapa `fills`. Los números que se ven en pantalla cambian, pero los links y los «aprendidos» no, porque van por el número interno. Si arranca en el 1, el código ya lo muestra al lado de un compás de base. Si usa un tambor nuevo, mirar la leyenda: más de 5 nombres no entran en el celular. Un seisillo nuevo va al final de `FILL_SEIS`, con `seis: true`, y en los `blocks` de la etapa `seisillos`.
+**Agregar un fill.** Sumarlo al final de `FILL_LINEAR` (sección 9: cómo se escribe), que sigue en el 1163 y llega hasta el 1200; ponerlo en `FILL_ORDER` donde va por dificultad y correr los `startIdx` y `endIdx` de los `blocks` de la etapa `fills`. Los números que se ven en pantalla cambian, pero los links y los «aprendidos» no, porque van por el número interno. Si arranca en el 1, el código ya lo muestra al lado de un compás de base. Si usa un tambor nuevo, mirar la leyenda: más de 5 nombres no entran en el celular. Un seisillo nuevo va al final de `FILL_SEIS`, con `seis: true`, y en los `blocks` de la etapa `seisillos`.
 
 **Agregar técnica.** Un ejercicio de palillos va al final de `TECH_STICKS` y uno de bombo, al final de `TECH_KICKS` (los números internos salen de ese orden: no intercalar ni reordenar una vez publicado) y hay que correr los `blocks` de la etapa `palillos` o `tecnica-bombo`. Uno de bombo y tambor va al final de `TECH_MIX` (hasta el 1360), un sticking, al final de `TECH_STICKINGS` (hasta el 1370) y una frase, al final de `TECH_PHRASES` (hasta el 1400). A `TECH_LINEARS` no se le puede sumar: el número que sigue ya es de una frase; un grupo lineal nuevo necesita su propia lista desde un número libre. Una parte nueva es otra entrada en `STAGES`, con `isTech: true` y sin `section`, para que quede en el mismo grupo del menú. Con `isTech` ya vienen el cronómetro y la palabra «Ejercicio», y con `withClick`, el metrónomo que arranca solo.
 
@@ -968,7 +969,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 2.014 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 2.017 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1004,9 +1005,9 @@ let p = await abrir(390, 664, '#c1');
 const datos = await p.evaluate(() => {
   const mal = [];
   const cantidad = STAGES.map(s => (s.rhythms || []).length).join();
-  if (cantidad !== '0,18,8,8,14,30,78,120,64,24,24,24,31,43,16,28,20,13,14,17,9,12,15,8,8,12') mal.push('cantidades ' + cantidad);
+  if (cantidad !== '0,18,8,8,14,30,78,120,64,24,24,24,31,46,16,28,20,13,14,17,9,12,15,8,8,12') mal.push('cantidades ' + cantidad);
   const catalogo = Object.values(RHYTHM_CATALOG).map(r => JSON.stringify([r.isShuffle, r.perBeat, r.o, r.k, r.s, r.h, r.r, r.x, r.t, r.two, r.rd, r.bl, r.g, r.c, r.f, r.stick, r.ladder, r.kicks, r.isFoot, r.golpes, r.acentos, r.partes]));
-  if (new Set(catalogo).size !== 394) mal.push('repetidos en el catálogo');   // dos pares de fills cambian solo la mano
+  if (new Set(catalogo).size !== 397) mal.push('repetidos en el catálogo');   // dos pares de fills cambian solo la mano
   const cortos = ['etapa8', 'etapa9'].flatMap(id => getStageConfig(id).rhythms);
   if (new Set(cortos.map(getShortBar)).size !== 184) mal.push('repetidos en las etapas 8 y 9');
   cortos.forEach(id => {
@@ -1049,6 +1050,7 @@ for (const [link, bpm, lugares, bombo, tambor, izquierda = [], aro = []] of [
   ['#r910-92bpm', 92, 16, [0, 3, 4, 7, 8, 11, 12, 15], [0, 2, 4, 6, 8, 10, 12, 14], [1, 3, 5, 7, 9, 11, 13, 15]], ['#r914-92bpm', 92, 16, [3, 6, 11, 14], [2, 5, 7, 9, 10, 13, 15]],
   ['#r1001-92bpm', 92, 6, [2, 4], [3]], ['#r1011-92bpm', 92, 12, [2, 4, 8, 10], [7, 11]], ['#r1014-60bpm', 60, 12, [0, 3, 4, 8], [6]],
   ['#r1101-92bpm', 92, 16, [0, 8], [4, 12], [14]], ['#r1115-92bpm', 92, 32, [0, 8, 16, 20, 24, 28], [4, 12, 16, 18, 20, 22, 24, 26, 28, 30], [17, 19, 21, 23, 25, 27, 29, 31]],   // un fill corto y uno de base + fill (sin tom 1: dura lo mismo que el bombo)
+  ['#r1160-92bpm', 92, 32, [0, 8, 16, 19, 20, 21, 22, 23, 24, 27], [4, 12, 17, 25], [18, 26]],   // un fraseo lineal por los toms (el tom 1 dura lo mismo que el bombo)
   ['#r1139-92bpm', 92, 24, [0], [6, 12, 14, 16, 18, 20, 22], [13, 15, 17, 19, 21, 23]],   // un seisillo: se cuenta de a 6 por pulso
   ['#r1201-92bpm', 92, 16, [0, 3, 11, 12], [], [], [0, 3, 6, 10, 12]], ['#r1206-92bpm', 92, 16, [0, 3, 8, 11, 12], [1, 5, 9, 13]],   // candombe: la madera en el aro, y el chico con el tambor
   ['#r1304-92bpm', 92, 16, [], [0, 1, 4, 5, 8, 9, 12, 13], [2, 3, 6, 7, 10, 11, 14, 15]],   // técnica: 2 y 2, cada mano con su sonido
@@ -1073,7 +1075,7 @@ for (const [link, bpm, lugares, bombo, tambor, izquierda = [], aro = []] of [
 
 // 3. Pantallas: sin scroll horizontal y con Reproducir siempre a la vista
 for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [1024, 700], [1366, 625], [1920, 945]]) {
-  for (const link of ['#c1', '#c4-4t', '#r107', '#r209', '#r313', '#r414', '#r518', '#r621', '#r624', '#r707', '#r719', '#r805', '#r813', '#r903', '#r907', '#r909', '#r912', '#r913', '#r1004', '#r1009', '#r1011', '#r1014', '#r1101', '#r1114', '#r1120', '#r1132', '#r1141', '#r1150', '#r1201', '#r1204', '#r1208', '#r1303', '#r1312', '#r1328', '#r1335', '#r1355', '#r1358', '#r1361', '#r1365-alternado', '#r1374', '#r1378-alternado', '#r1382', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
+  for (const link of ['#c1', '#c4-4t', '#r107', '#r209', '#r313', '#r414', '#r518', '#r621', '#r624', '#r707', '#r719', '#r805', '#r813', '#r903', '#r907', '#r909', '#r912', '#r913', '#r1004', '#r1009', '#r1011', '#r1014', '#r1101', '#r1114', '#r1120', '#r1132', '#r1141', '#r1150', '#r1160', '#r1161', '#r1162', '#r1201', '#r1204', '#r1208', '#r1303', '#r1312', '#r1328', '#r1335', '#r1355', '#r1358', '#r1361', '#r1365-alternado', '#r1374', '#r1378-alternado', '#r1382', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
     '#tambor-b8r8', '#tambor-seq=b8r8-b7r8',
     '#crear-semis-1200300010022021-3333333333333333']) {
     p = await abrir(ancho, alto, link);
@@ -1087,7 +1089,7 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [10
 }
 
 // 4. Hoja impresa: una sola página A4, con todos los golpes y sin nada afuera
-for (const [link, golpes] of [['#r44', 14], ['#r209', 15], ['#r313', 21], ['#r414', 25], ['#r518', 17], ['#r621', 23], ['#r714', 12], ['#r719', 25], ['#r805', 16], ['#r813', 32], ['#r909', 22], ['#r912', 22], ['#r1009', 10], ['#r1011', 13], ['#r1014', 7], ['#r1101', 11], ['#r1120', 28], ['#r1156', 12], ['#r1141', 18], ['#r1148', 36], ['#r1204', 19], ['#r1208', 21], ['#r1303', 16], ['#r1311', 24], ['#r1312', 40], ['#r1328', 4], ['#r1331', 10], ['#r1335', 32], ['#r1358', 15], ['#r1361', 15], ['#r1365-alternado', 79], ['#r1378-alternado', 79], ['#r1382', 15], ['#seq=1-44-7', 0], ['#semis-r44', 22], ['#bombo-seq=f15r8-f7r6', 0], ['#tambor-b8r8', 0],
+for (const [link, golpes] of [['#r44', 14], ['#r209', 15], ['#r313', 21], ['#r414', 25], ['#r518', 17], ['#r621', 23], ['#r714', 12], ['#r719', 25], ['#r805', 16], ['#r813', 32], ['#r909', 22], ['#r912', 22], ['#r1009', 10], ['#r1011', 13], ['#r1014', 7], ['#r1101', 11], ['#r1120', 28], ['#r1156', 12], ['#r1160', 26], ['#r1161', 23], ['#r1162', 26], ['#r1141', 18], ['#r1148', 36], ['#r1204', 19], ['#r1208', 21], ['#r1303', 16], ['#r1311', 24], ['#r1312', 40], ['#r1328', 4], ['#r1331', 10], ['#r1335', 32], ['#r1358', 15], ['#r1361', 15], ['#r1365-alternado', 79], ['#r1378-alternado', 79], ['#r1382', 15], ['#seq=1-44-7', 0], ['#semis-r44', 22], ['#bombo-seq=f15r8-f7r6', 0], ['#tambor-b8r8', 0],
   ['#crear-corcheas-1002200110102002-1000201000102110', 0]]) {
   p = await abrir(1280, 720, link);
   const r = await p.evaluate(() => {
@@ -1287,7 +1289,7 @@ const lineales = await p.evaluate(() => {
   }));
   return { mal, cuantos };
 });
-revisar('fraseo lineal', !lineales.mal.length && lineales.cuantos === 35, JSON.stringify(lineales));
+revisar('fraseo lineal', !lineales.mal.length && lineales.cuantos === 38, JSON.stringify(lineales));
 await p.context().close();
 
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
@@ -1440,10 +1442,9 @@ La app es de ritmos. El repertorio de canciones va aparte, no acá. La técnica 
 
 Lo que charlamos con Imanol, en este orden y **de a una cosa por vez**. Lo que sigue no está empezado, y no tiene que aparecer en el menú hasta que esté listo:
 
-El orden que eligió Imanol (el candombe, el metrónomo y la técnica de palillos, de bombo, de bombo y tambor, los stickings y los fraseos lineales, que iban antes, ya están):
+El orden que eligió Imanol (el candombe, el metrónomo y la técnica de palillos, de bombo, de bombo y tambor, los stickings y los fraseos lineales, también en los fills, que iban antes, ya están):
 
-1. **Fills con los toms** que usen las ocho frases lineales que quedaron afuera de Técnica.
-2. **Una búsqueda final en Técnica,** para ver si falta algo, y lo que se le ocurra a Imanol.
+1. **Una búsqueda final en Técnica,** para ver si falta algo, y lo que se le ocurra a Imanol.
 
 **Descartados por Imanol:** chamamé, cuarteto y funk (se parece mucho a lo que ya está), y las ideas de subir la velocidad sola y de dejar compases en silencio.
 
