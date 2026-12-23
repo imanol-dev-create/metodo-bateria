@@ -1043,6 +1043,8 @@
     .stairs .stair i { display: block; width: 100%; border-radius: 3px; background: #334155; transition: background .1s; }
     .stairs .stair:hover i { background: #64748b; }
     .stairs .stair.is-on i { background: #fff; }
+    .stairs .stair.is-next { background: none !important; }
+    .stairs .stair.is-next:not(.is-on) i { background: #38bdf8; }
 
     /* La aclaración «Fraseo lineal»: al lado del nombre, en pantalla completa y en los números del menú */
     .linear-tag {
@@ -6644,7 +6646,7 @@
     function highlightNextMeasure(isNearChange, measureIdx) {
       const nextIdx = (measureIdx + 1) % getBarCount();
       [getPairedBars() ? elPairRow : elSeqSlotsRow, elFsSeqPills].forEach(row => {
-        Array.from(row.children).forEach((el, i) => {
+        Array.from(row.children).filter(el => !el.classList.contains('bar-label')).forEach((el, i) => {   // la palabra «Compás» no cuenta
           el.classList.toggle('is-next', isNearChange && i === nextIdx);
         });
       });
