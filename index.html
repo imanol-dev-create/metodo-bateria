@@ -910,6 +910,110 @@
     .fullscreen-mode .tech-dot { position: relative; inset: auto; width: min(84%, 13dvh); }   /* en pantalla completa, sin el lugar de la hoja */
     .tech-dot.is-lit { transform: scale(1.2); box-shadow: 0 0 0 4px rgba(255, 255, 255, .55), 0 0 22px rgba(255, 255, 255, .55); }
 
+    /* Bombo y tambor: cada grupo de la frase en su recuadro, de corrido aunque pase de un pulso a otro */
+    .tech-group {
+      position: absolute; top: 0; bottom: 0; left: 0; right: 0; z-index: 0; pointer-events: none;
+      background: rgba(148, 163, 184, .17); border: 1px solid rgba(203, 213, 225, .38); border-width: 1px 0;
+    }
+    .tech-group.is-odd { background: rgba(148, 163, 184, .05); }
+    .pulse-start .tech-group:not(.is-start) { left: calc(var(--pulse-gap) * -1); }
+    .tech-group.is-start { left: 1px; border-left-width: 1px; border-radius: 12px 0 0 12px; }
+    .tech-group.is-end { right: 1px; border-right-width: 1px; border-radius: 0 12px 12px 0; }
+
+    .is-tech.is-mix .tech-dot { container-type: inline-size; width: min(88%, max(calc(var(--lane) * .66), min(calc(var(--lane) * .9), 46px))); }   /* si la fila es baja, el círculo la llena */
+    .fullscreen-mode .is-tech.is-mix .tech-dot { width: min(88%, 14dvh); }
+    .is-tech.is-mix .tech-dot span { font-size: clamp(10px, 46cqw, 40px); }
+    @media (min-width: 1024px) and (max-height: 700px) { body.is-tech:has(.is-mix) #btn-timer { height: 40px; } body.is-tech:has(.is-mix) #btn-timer .tm-digits { font-size: 23px; } }
+
+    .tech-group.has-part::before { content: ''; position: absolute; left: -1px; top: 12%; bottom: 12%; border-left: 2px dashed rgba(203, 213, 225, .5); }
+
+    /* Stickings: el acento va lleno y con su >; el golpe suave, vacío y más chico */
+    .tech-dot.is-soft { background: transparent; box-shadow: none; border: 2px solid; transform: scale(.8); }
+    .tech-dot-right.is-soft { color: var(--hand-d); }
+    .tech-dot-left.is-soft { color: var(--hand-i); }
+    .tech-dot.is-accent { overflow: visible; }
+    .tech-dot.is-accent b { position: absolute; left: 0; right: 0; bottom: 100%; padding-bottom: 3px; text-align: center; color: #fff; font-weight: 900; font-size: max(16px, 38cqw); line-height: .7; }
+    .has-accents .lane-row:has(.is-accent) { z-index: 11; }
+    #score-line.has-accents .lanes { margin-top: 10px; }
+
+    /* Stickings y Fraseos lineales: las dos perillas y los golpes del grupo en el nombre */
+    .group-ways:not(.hidden) { display: flex; justify-content: center; gap: 6px; }
+    .ways-set { display: inline-flex; padding: 3px; border-radius: 12px; background: #0b0e14; border: 1px solid rgba(255, 255, 255, .14); }
+    .ways-set button { height: 30px; padding: 0 6px; border-radius: 9px; font-size: 11.5px; font-weight: 800; color: #a3b1c6; white-space: nowrap; transition: background .15s, color .15s; }
+    .ways-set button:hover { color: #fff; }
+    .ways-set button[aria-pressed="true"] { background: #fff; color: #0b0e14; }
+    .ways-set button:disabled { opacity: .35; pointer-events: none; }
+    .way-short { display: none; }
+    #ways-row { display: contents; }
+    @media (min-width: 900px) {   /* con ancho, las perillas y los compases van en un renglón; en las compus, también el cronómetro */
+      body.has-group #ways-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 0 100px; }
+      body.has-group #ways-row #btn-timer { margin: 0; }
+      body.has-group #ways-row::before { content: ''; order: 1; flex: 0 0 100%; }
+      body.has-group #ways-row #btn-timer ~ * { order: 2; }
+      body.has-group #pair-row button { flex: none !important; width: 30px; }
+      body.has-group .fullscreen-mode #ways-row { display: none; }
+    }
+    @media (min-width: 1280px) { body.has-group #ways-row::before { display: none; } body.has-group #ways-row { gap: 8px 14px; } }
+    @media (max-width: 374px) { .group-ways .way-long { display: none; } .group-ways .way-short { display: inline; } .ways-set button { padding: 0 8px; } }
+    @media (min-width: 640px) { .group-ways:not(.hidden) { gap: 10px; } .ways-set button { padding: 0 13px; font-size: 13px; } }
+    .rt-hits .is-strong { color: #fff; font-weight: 900; }
+    .rt-hits .is-light { color: #94a3b8; }
+    .rt-turn { white-space: nowrap; }
+    @media (max-width: 379px) { .rt-hits { font-size: .82em; } }
+    .bar-label { font-size: 12px; font-weight: 800; color: #a3b1c6; }
+    body.is-tech #pair-row:has(.bar-label) { flex-wrap: nowrap; gap: 5px; }
+    body.is-tech #pair-row:has(.bar-label) button { flex: 0 1 30px; min-width: 0; padding: 0; }
+    /* Celulares bajos: todo más junto para que el dibujo entre arriba de Reproducir */
+    @media (max-width: 639px) and (max-height: 740px) {
+      body.has-group #score-card { gap: 5px; padding-top: 6px; padding-bottom: 6px; }
+      body.has-group #btn-timer { height: 36px; }
+      body.has-group #btn-timer .tm-digits { font-size: 20px; }
+      body.has-group .ways-set { padding: 2px; }
+      body.has-group .ways-set button { height: 28px; }
+      body.has-group #pair-row button { height: 24px; }
+    }
+    #rhythm-note .note-bar { display: none; }
+    @media (max-width: 639px) and (max-height: 600px) {   /* los más chicos: el compás se lee arriba, en lugar de los botones */
+      body.has-group #pair-row { display: none; }
+      body.has-group #rhythm-note .note-bar { display: inline; color: #fff; }
+      body.has-group #rhythm-note .note-bar ~ .note-long { display: none; }
+      .rt-turn + .rt-turn { display: none; }
+      body.has-group #rhythm-note { margin-top: -1px; }
+    }
+    .fullscreen-mode #group-ways, #stage-workspace:not(.fullscreen-mode) #fs-group-ways { display: none !important; }
+    #fs-sub .fs-bar { display: none; }
+    /* Pantalla completa: los compases y las perillas van en un segundo renglón. Con el celular acostado, todo en uno */
+    @media (min-width: 640px) and (min-height: 501px) {
+      body.has-group #fs-top-bar { flex-wrap: wrap; row-gap: 8px; justify-content: center; }
+      body.has-group #fs-top-bar > div:first-child { display: contents; }
+      body.has-group #fs-heading { flex: 1; }
+      body.has-group #fs-top-bar::after { content: ''; order: 5; flex: 0 0 100%; }
+      body.has-group #fs-seq-pills { order: 6; }
+      body.has-group #fs-group-ways { order: 7; }
+    }
+    @media (max-width: 639px) and (orientation: portrait) { body.has-group #fs-group-ways { order: 7; flex: 1 0 100%; } }
+    @media (max-height: 500px) and (orientation: landscape) {
+      body.has-group #fs-seq-pills { display: none !important; }
+      body.has-group #fs-sub .fs-bar { display: inline; color: #fff; }
+      body.has-group #fs-sub .fs-where { display: none; }
+      #fs-group-ways .way-long { display: none; }
+      #fs-group-ways .way-short { display: inline; }
+      #fs-group-ways .ways-set button { padding: 0 8px; font-size: 12px; }
+    }
+    @media (max-height: 500px) and (max-width: 739px) and (orientation: landscape) { #fs-group-ways .ways-set button { padding: 0 6px; font-size: 11px; } body.has-group #fs-top-bar { gap: 6px; } body.has-group #fs-title { font-size: 13px; } #fs-title .rt-turn + .rt-turn, .fs-word { display: none; } }
+
+    /* La aclaración «Fraseo lineal»: al lado del nombre, en pantalla completa y en los números del menú */
+    .linear-tag {
+      display: inline-block; vertical-align: middle; margin: 0 0 .12em .55em; padding: .3em .7em; border-radius: 999px; white-space: nowrap;
+      background: rgba(129, 140, 248, .16); border: 1px solid rgba(165, 180, 252, .6); color: #c7d2fe;
+      font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: 0;
+    }
+    @media (min-width: 640px) { .linear-tag { font-size: 14px; } }
+    #fs-sub .fs-linear { color: #c7d2fe; font-weight: 800; white-space: nowrap; }
+    button.has-linear { padding-block: 6px 5px; }   /* el botón queda del mismo alto que los demás */
+    .menu-linear { display: block; margin-top: 3px; font-size: 10px; font-weight: 800; line-height: 1; letter-spacing: -.01em; color: #c7d2fe; }
+    .bg-white > .menu-linear { color: #4338ca; }
+
     /* El cronómetro: solo en Técnica, grande, arriba del dibujo (en lugar de la leyenda) y en la barra de pantalla completa.
        Verde mientras anda */
     .timer-pill {
@@ -929,11 +1033,11 @@
     body.is-tech #btn-fs-timer { display: flex; height: 36px; padding: 0 12px 0 10px; }
     #btn-fs-timer .tm-digits { font-size: 19px; }
     #btn-fs-timer .tm-ico { width: 19px; height: 19px; }
-    @media (max-width: 1023px) {   /* arriba tienen que entrar las flechas, el nombre, las figuras, el cronómetro y Salir */
-      #btn-fs-timer .tm-label, body.is-tech #fs-note, body.is-tech #fs-seq-pills .bar-word { display: none !important; }
-      body.is-tech #fs-title { white-space: normal; line-height: 1.1; }
-      body.is-tech #fs-sub { white-space: nowrap; }
-    }
+    body.is-tech #fs-seq-pills .bar-word { display: none; }
+    body.is-tech #fs-title { white-space: normal; line-height: 1.1; }
+    body.is-tech #fs-sub { white-space: nowrap; }
+    @media (max-width: 1399px) { body.is-tech #fs-note { display: none; } }   /* arriba tienen que entrar las flechas, el nombre, las figuras, el cronómetro y Salir */
+    @media (max-width: 1023px) { #btn-fs-timer .tm-label { display: none !important; } }
     @media (max-width: 1023px) and (max-height: 480px) { body.is-tech #fs-title { font-size: 15px; } }
     @media (max-width: 639px) and (orientation: portrait) {   /* el nombre y las figuras, cada uno en su renglón */
       body.is-tech #fs-top-bar { flex-wrap: wrap; row-gap: 6px; }
@@ -950,7 +1054,7 @@
     @media (max-width: 400px) { body.is-tech #pair-row { gap: 4px; } body.is-tech #pair-row button { padding: 0 7px; font-size: 10.5px; } }
 
     /* Que no se corte la tilde de TÉCNICA arriba, en el botón del menú */
-    #stages-num { line-height: 1.2 !important; }
+    #stages-num { line-height: 1.2 !important; padding-top: 3px; margin-top: -3px; }
     .stages-text { gap: 2px !important; }
     /* El botón de las etapas es el menú de todo el método: más grande que lo demás y con el borde de los
        colores de la app (hi-hat, tambor, bombo). Arriba, chico, la etapa; abajo, grande, su nombre (hasta 2 renglones);
@@ -1252,6 +1356,7 @@
           </div>
           <div id="fs-seq-pills" class="hidden items-center gap-1.5"></div>
         </div>
+        <div id="fs-group-ways" class="group-ways hidden"></div>
         <p id="fs-note"></p>
         <button id="btn-fs-timer" type="button" class="timer-pill" aria-pressed="false" aria-label="Cronómetro, 0:00. Arrancar"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 13.5V9.5M9.5 2.8h5M12 2.8v3.2M18.2 6.6l1.4-1.4"></path></svg><span class="tm-digits">0:00</span><span class="tm-label">Cronómetro</span></button>
         <button id="btn-exit-fullscreen" type="button" class="h-9 px-3.5 rounded-xl bg-[#131924] border border-white/20 hover:border-white/50 text-slate-200 hover:text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all active:scale-95 shrink-0">
@@ -1282,6 +1387,7 @@
         <!-- Mode / Step Pills (Etapa 1 only) -->
         <div id="e1-mode-controls" class="flex flex-col sm:flex-row gap-1.5 pr-10 sm:pr-12"></div>
 
+        <div id="ways-row">
         <!-- Técnica: el cronómetro, en lugar de la leyenda -->
         <button id="btn-timer" type="button" class="timer-pill" aria-pressed="false" aria-label="Cronómetro, 0:00. Arrancar"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 13.5V9.5M9.5 2.8h5M12 2.8v3.2M18.2 6.6l1.4-1.4"></path></svg><span class="tm-digits">0:00</span><span class="tm-label">Cronómetro</span></button>
 
@@ -1294,8 +1400,12 @@
           <span>2ª mitad</span>
         </div>
 
-        <!-- Jazz: ejercicios de 2 compases, de a uno -->
+        <!-- Stickings y Fraseos lineales: la figura y la mano que lidera -->
+        <div id="group-ways" class="group-ways hidden"></div>
+
+        <!-- Los compases, de a uno: jazz y cumbia de 2 compases, escaleras y grupos -->
         <div id="pair-row" class="hidden items-center justify-center gap-1.5"></div>
+        </div>
 
         <!-- SINGLE-LINE CONTINUOUS VISUAL SCORE -->
         <div class="measure-frame">
@@ -1503,6 +1613,7 @@
         <div>
           <h2 id="rhythms-menu-title" class="text-base font-black text-white">Elegí un ritmo</h2>
           <p id="rhythms-progress-text" class="text-[11px] font-bold text-emerald-400 mt-0.5">0 aprendidos en esta etapa</p>
+          <p id="rhythms-source" class="hidden text-[11px] font-semibold text-slate-400 mt-0.5"></p>
         </div>
         <button type="button" data-close-modal="modal-rhythms" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
       </div>
@@ -2893,7 +3004,7 @@
     const TECH_FIGURES = ['Negras', 'Corcheas', 'Tresillos', 'Semicorcheas'];
     const TECH_BPM = 70;   // Técnica arranca en Lento: ni muy lento ni rápido (lo pidió Imanol)
 
-    // Va en su propio grupo del menú, al final. Bombo y Bombo y tambor se suman cuando estén listos
+    // Va en su propio grupo del menú, al final: Palillos, Bombo, Bombo y tambor, Stickings y Fraseos lineales
     STAGES.push({
       id: 'palillos',
       label: 'Palillos',
@@ -2957,6 +3068,126 @@
     });
 
     /**
+     * Técnica · Bombo y tambor: las manos y el pie. `perBeat` son los golpes por pulso y `golpes`, qué toca cada uno: D derecha,
+     * I izquierda, B bombo, d derecha con bombo, i izquierda con bombo. Se repiten hasta llenar el compás.
+     * `grupos` son los golpes de cada grupo de una frase: se ven en recuadros. Son los ejercicios 1351 en adelante.
+     */
+    const REED = 'Ted Reed, «Syncopation» (1958)';
+    const QUADS = 'DrumsTheWord: los «quads», grupos de cuatro';
+    const TECH_MIX = [
+      { tag: 'Mano y bombo a la vez · negras', perBeat: 1, golpes: 'di', note: REED },
+      { tag: 'Bombo en negras · manos en corcheas', perBeat: 2, golpes: 'dI', note: REED },
+      { tag: 'Bombo en negras · manos en semicorcheas', perBeat: 4, golpes: 'dIDI', note: REED },
+      { tag: 'Pie y mano · B I', perBeat: 2, golpes: 'BI', note: 'George Lawrence Stone, «Stick Control», con el bombo' },
+      { tag: 'B D I · tresillos', perBeat: 3, golpes: 'BDI', note: 'DrumsTheWord: las combinaciones de manos y bombo más comunes' },
+      { tag: 'D I D B · semicorcheas', perBeat: 4, golpes: 'DIDB', note: 'Mixdown: seis combinaciones de manos y pie' },
+      { tag: 'B B D I · semicorcheas', perBeat: 4, golpes: 'BBDI', note: QUADS },
+      { tag: 'D B B I · semicorcheas', perBeat: 4, golpes: 'DBBI', note: QUADS }
+    ];
+    TECH_MIX.forEach((ex, i) => { RHYTHM_CATALOG[1351 + i] = { ...ex, isTech: true, isMix: true }; });
+
+    /**
+     * Stickings (1361 en adelante) y Fraseos lineales (1371 en adelante): grupos de 2 a 9 golpes que se repiten sin parar contra la negra.
+     * Como casi ninguno entra justo en el compás, el arranque se va corriendo, y se escuchan los compases que tarda en volver al 1.
+     * Cada grupo es un ejercicio, con dos perillas: la figura (state.groupSub: 4 semicorcheas, 3 tresillos) y la mano que lidera
+     * (state.groupLead: D, I, o A, una vuelta con cada mano). `golpes` es liderando con derecha; con izquierda es el espejo.
+     * `acentos`: los golpes fuertes, contando desde 0. `partes`: los dos grupos que arman una frase larga.
+     */
+    const GROUP_TIP = 'No cuentes el grupo: contá las negras';
+    const TECH_STICKINGS = [
+      { tag: 'Grupo de 2', golpes: 'DI', acentos: [0], oneSide: true },   // alternado juntaría dos acentos: va de un lado y del otro
+      { tag: 'Grupo de 4', golpes: 'DIDD', acentos: [0] },
+      { tag: 'Grupo de 3', golpes: 'DII', acentos: [0] },
+      { tag: 'Grupo de 5', golpes: 'DIIDD', acentos: [0] },
+      { tag: 'Grupo de 5', golpes: 'DIDII', acentos: [0, 2] },
+      { tag: 'Grupo de 6', golpes: 'DIDIDD', acentos: [0, 2] },
+      { tag: 'Grupo de 7', golpes: 'DIIDDII', acentos: [0] },
+      { tag: 'Grupo de 7', golpes: 'DIDIIDD', acentos: [0, 2] }
+    ];
+    const TECH_LINEARS = [
+      { tag: 'Grupo de 2', golpes: 'DB' },
+      { tag: 'Grupo de 4', golpes: 'DIBB' },
+      { tag: 'Grupo de 3', golpes: 'DIB' },
+      { tag: 'Grupo de 5', golpes: 'DIDBB' },
+      { tag: 'Grupo de 6', golpes: 'DBDIBB', partes: [2, 4] },
+      { tag: 'Frase de 5', golpes: 'DBDIB', partes: [2, 3] },
+      { tag: 'Frase de 7', golpes: 'DIBDIBB', partes: [3, 4] },
+      { tag: 'Frase de 9', golpes: 'DIDBDIDBB', partes: [4, 5] }
+    ];
+    // Frases que cierran en un compás, para usar de fill. Van al final de Fraseos lineales y se dibujan como Bombo y tambor
+    const TECH_PHRASES = [
+      { tag: '3 3 3 3 4', perBeat: 4, golpes: 'DIBDIBDIBDIBDIDI', grupos: [3, 3, 3, 3, 4], note: 'Dave Debono (DD Drums): fills lineales' },
+      { tag: '5 3 5 3', perBeat: 4, golpes: 'DIDIBDIB', grupos: [5, 3, 5, 3], note: 'Gary Chaffee, «Patterns» vol. 3' },
+      { tag: '4 4 6 2', perBeat: 4, golpes: 'DIBBDIBBDIDIBBDI', grupos: [4, 4, 6, 2], note: 'Dave Debono (DD Drums): fills lineales' },
+      { tag: '6 6 4 · abre el bombo', perBeat: 4, golpes: 'BDIDIDBDIDIDBBDI', grupos: [6, 6, 4], note: 'Jared Falk (DrumLessons): fills lineales en semicorcheas' }
+    ];
+    TECH_STICKINGS.forEach((ex, i) => { RHYTHM_CATALOG[1361 + i] = { ...ex, note: GROUP_TIP, isTech: true, isGroup: true }; });
+    TECH_LINEARS.forEach((ex, i) => { RHYTHM_CATALOG[1371 + i] = { ...ex, note: GROUP_TIP, isTech: true, isGroup: true }; });
+    TECH_PHRASES.forEach((ex, i) => { RHYTHM_CATALOG[1379 + i] = { ...ex, isTech: true, isMix: true }; });
+
+    const TECH_STAGE = { chip: 'Técnica', isStyle: true, isTech: true, bpm: 60, ownCymbal: true, noSequence: true };
+    STAGES.push({
+      ...TECH_STAGE,
+      id: 'tecnica-bombo-tambor',
+      label: 'Bombo y tambor',
+      rhythms: TECH_MIX.map((_, i) => 1351 + i),
+      blocks: [
+        { id: 'bt-1', label: 'Juntos', startIdx: 0, endIdx: 2 },
+        { id: 'bt-2', label: 'De a dos y de a tres', startIdx: 3, endIdx: 4 },
+        { id: 'bt-3', label: 'De a cuatro', startIdx: 5, endIdx: 7 }
+      ]
+    }, {
+      ...TECH_STAGE,
+      id: 'tecnica-stickings',
+      label: 'Stickings',
+      withClick: true,   // el clic en negras arranca con Reproducir
+      source: 'Grupos de 3 a 7: Gary Chaffee, «Sticking Patterns»',
+      rhythms: TECH_STICKINGS.map((_, i) => 1361 + i),
+      blocks: [
+        { id: 'st-1', label: 'De 2, 4 y 3', startIdx: 0, endIdx: 2 },
+        { id: 'st-2', label: 'De 5 y 6', startIdx: 3, endIdx: 5 },
+        { id: 'st-3', label: 'De 7', startIdx: 6, endIdx: 7 }
+      ]
+    }, {
+      ...TECH_STAGE,
+      id: 'tecnica-lineales',
+      label: 'Fraseos lineales',
+      withClick: true,
+      rhythms: [...TECH_LINEARS, ...TECH_PHRASES].map((_, i) => 1371 + i),
+      blocks: [
+        { id: 'li-1', label: 'Grupos', startIdx: 0, endIdx: 4 },
+        { id: 'li-2', label: 'Frases largas', startIdx: 5, endIdx: 7 },
+        { id: 'li-3', label: 'Para fills', startIdx: 8, endIdx: 11 }
+      ]
+    });
+
+    const getMirror = golpes => golpes.replace(/[DI]/g, hand => (hand === 'D' ? 'I' : 'D'));
+    function getGroupLead(r) {
+      return r.oneSide && state.groupLead === 'A' ? 'D' : state.groupLead;
+    }
+    // Lo que se repite, y en cuántos compases vuelve a arrancar en el 1
+    function getGroupLoop(r) {
+      const turns = { D: [r.golpes], I: [getMirror(r.golpes)], A: [r.golpes, getMirror(r.golpes)] }[getGroupLead(r)];
+      const loop = turns.join('');
+      const perBar = 4 * state.groupSub;
+      let bars = 1;
+      while (bars * perBar % loop.length) bars += 1;
+      return { turns, loop, bars };
+    }
+
+    // Fraseo lineal: las manos y el bombo se combinan de a un golpe por vez, sin que suenen dos cosas juntas.
+    // Lleva siempre la aclaración, en todo el método (lo pidió Imanol): en el nombre, en pantalla completa, en el menú y en la hoja
+    const LINEAR_LABEL = 'Fraseo lineal';
+    function isLinear(rId) {
+      const r = RHYTHM_CATALOG[rId];
+      if (!r) return false;
+      if (r.isMix || r.isGroup) return r.golpes.includes('B') && !/[di]/.test(r.golpes);
+      if (!r.isFill || !r.k) return false;
+      const hands = [r.s, r.g, r.t, r.m, r.c].flatMap(places => places || []);
+      return hands.length > 0 && !hands.some(place => r.k.includes(place));
+    }
+
+    /**
      * Fills. Compás de 4 tiempos en semicorcheas, lugares 0 a 15, todo binario, sobre la base de rock: hi-hat en corcheas,
      * bombo en 1 y 3 y tambor en 2 y 4. Cada fill reemplaza la base desde `desde` y cae en el 1 con crash y bombo.
      * La base y el fill se ven a la vez (lo pidió Imanol): si el fill ocupa el compás entero, va al lado de un compás de la
@@ -3001,7 +3232,7 @@
       // Grupos de 5 y de 7
       { desde: 0, t: [0, 5, 10, 15], s: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14], manos: 'IDIDDIDIDDIDIDDI', tag: 'Grupos de 5' },
       { desde: 0, t: [0, 7, 14], s: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15], manos: 'IDIDIDDIDIDIDDII', tag: 'Grupos de 7' },
-      // Manos y bombo
+      // Fraseos lineales: manos y bombo
       { desde: 8, s: [8, 10], t: [12], c: [14], k: [9, 11, 13, 15], manos: '........D.I.D.I.', tag: 'Alternado con el bombo' },
       { desde: 8, s: [9, 10], t: [12, 13], c: [15], k: [8, 11, 14], manos: '.........DI.DI.D', tag: 'Grupos de 3 con bombo' },
       { desde: 0, s: [1, 2, 3], t: [5, 6, 7], m: [9, 10, 11], c: [13, 14, 15], k: [0, 4, 8, 12], manos: '.DID.IDI.DID.IDI', tag: 'Bombo en cada pulso' },
@@ -3061,7 +3292,7 @@
       1156, 1157, 1158, 1159, 1122, 1123,                       // Con silencios
       1124, 1125, 1126,                                         // Dobles y paradiddle
       1127, 1128,                                               // Grupos de 5 y 7
-      1129, 1130, 1131, 1132, 1133, 1134, 1135                  // Manos y bombo
+      1129, 1130, 1131, 1132, 1133, 1134, 1135                  // Fraseos lineales: manos y bombo
     ];
 
     // Va en su propio grupo del menú, antes de los estilos
@@ -3083,7 +3314,7 @@
         { id: 'fi-5', label: 'Con silencios', startIdx: 25, endIdx: 30 },
         { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 31, endIdx: 33 },
         { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 34, endIdx: 35 },
-        { id: 'fi-8', label: 'Manos y bombo', startIdx: 36, endIdx: 42 }
+        { id: 'fi-8', label: 'Fraseos lineales', startIdx: 36, endIdx: 42 }
       ]
     });
 
@@ -3734,8 +3965,96 @@
       return { subdivision: perBeat === 4 ? 'sixteenth' : perBeat === 2 ? 'eighth' : 'quarter', perBeat, loop: true, isLatin: true, isTech: true, isFoot: true, lanes: ['kick'], steps };
     }
 
+    // Bombo y tambor: tres filas, derecha, izquierda y bombo
+    function getTechMixPattern(rId) {
+      const { perBeat, golpes, grupos } = RHYTHM_CATALOG[rId];
+      const bar = golpes.repeat(4 * perBeat / golpes.length);
+      const starts = (grupos || []).map((_, g) => grupos.slice(0, g).reduce((a, b) => a + b, 0));
+      const steps = bar.match(new RegExp(`.{${perBeat}}`, 'g')).flatMap((pulse, beat) => {
+        const places = pulse.replace(/[^-]/g, 'x');
+        const beams = getBeamParts(places);
+        const rests = perBeat === 4 ? getPulseRests(places) : [];
+        return [...pulse].map((c, place) => {
+          const i = beat * perBeat + place;
+          const hand = c === 'B' || c === '-' ? '' : c.toUpperCase();
+          const group = starts.filter(start => start <= i).length - 1;
+          return {
+            label: perBeat === 1 ? String(beat + 1) : perBeat === 2 ? (place ? 'y' : String(beat + 1)) : String(place + 1),
+            pulse: place ? 0 : beat + 1,
+            pulseMark: perBeat === 4 ? (place === 0 ? String(beat + 1) : place === 2 ? 'y' : '') : perBeat === 3 && place === 0 ? String(beat + 1) : '',
+            dur: 4 / perBeat,
+            right: hand === 'D',
+            left: hand === 'I',
+            snare: !!hand,
+            hand,
+            kick: 'Bdi'.includes(c),
+            techRest: rests[place] || '',
+            group: group < 0 ? undefined : group,
+            startsGroup: starts.includes(i),
+            endsGroup: group >= 0 && (starts.includes(i + 1) || i === bar.length - 1),
+            isStrong: c !== '-',
+            beams: beams[place],
+            isTripletMid: perBeat === 3 && place === 1,
+            cymbal: false, foot: false, rest: '',
+            volume: { hat: 0, ride: 0, bell: 0, left: 0.63, kick: 0.77 }
+          };
+        });
+      });
+      return {
+        subdivision: ['quarter', 'eighth', 'triplet', 'sixteenth'][perBeat - 1],
+        perBeat, loop: true, isLatin: true, isTech: true, isMix: true, lanes: ['right', 'left', 'kick'], steps
+      };
+    }
+
+    // Stickings y Fraseos lineales: el grupo sigue de largo de un compás al otro
+    function getTechGroupPattern(rId, barIdx) {
+      const r = RHYTHM_CATALOG[rId];
+      const { loop } = getGroupLoop(r);
+      const perBeat = state.groupSub;
+      const size = r.golpes.length;
+      const beams = getBeamParts('x'.repeat(perBeat));
+      const steps = Array.from({ length: 4 * perBeat }, (_, i) => {
+        const at = barIdx * 4 * perBeat + i;
+        const inGroup = at % size;
+        const place = i % perBeat;
+        const beat = Math.floor(i / perBeat);
+        const hit = loop[at % loop.length];
+        const hand = hit === 'B' ? '' : hit;
+        const accent = !!r.acentos && r.acentos.includes(inGroup);
+        return {
+          label: String(place + 1),
+          pulse: place ? 0 : beat + 1,
+          pulseMark: place === 0 ? String(beat + 1) : perBeat === 4 && place === 2 ? 'y' : '',
+          dur: 4 / perBeat,
+          right: hand === 'D',
+          left: hand === 'I',
+          snare: !!hand,
+          hand,
+          kick: hit === 'B',
+          techRest: '',
+          accent,
+          soft: !!r.acentos && !accent,
+          group: Math.floor(at / size),
+          startsGroup: inGroup === 0,
+          endsGroup: inGroup === size - 1,
+          startsPart: !!r.partes && inGroup === r.partes[0],
+          isStrong: true,
+          beams: beams[place],
+          isTripletMid: perBeat === 3 && place === 1,
+          cymbal: false, foot: false, rest: '',
+          volume: { hat: 0, ride: 0, bell: 0, left: !r.acentos ? 0.63 : accent ? 0.74 : 0.2, kick: 0.77 }
+        };
+      });
+      return {
+        subdivision: perBeat === 4 ? 'sixteenth' : 'triplet', perBeat, loop: true, isLatin: true, isTech: true, isMix: true, isGroup: true,
+        lanes: r.golpes.includes('B') ? ['right', 'left', 'kick'] : ['right', 'left'], steps
+      };
+    }
+
     function getTechPattern(rId, barIdx = 0) {
       const r = RHYTHM_CATALOG[rId];
+      if (r.isGroup) return getTechGroupPattern(rId, barIdx);
+      if (r.isMix) return getTechMixPattern(rId);
       if (r.isFoot) return getTechKickPattern(rId, barIdx);
       const perBeat = r.ladder ? r.ladder[barIdx] || r.ladder[0] : 4;
       const beams = getBeamParts('x'.repeat(perBeat));
@@ -4101,6 +4420,10 @@
       schedulerTimer: null,
       // Metrónomo: suena solo o con el ritmo, siempre en el mismo pulso
       metroOn: false,
+      autoClick: false,      // Stickings y Fraseos lineales: el clic lo prendió Reproducir, y se apaga con la pausa
+      clickMuted: false,     // el alumno lo apagó: no vuelve a prenderse solo
+      groupSub: 4,           // figura de los grupos: 4 semicorcheas, 3 tresillos
+      groupLead: 'D',        // mano que lidera: D, I o A (alternado)
       metroNextBeat: 0,       // cuándo cae el próximo pulso
       metroBeat: 0,           // qué pulso del compás es (0 = el 1)
       metroBarIdx: 0,         // en qué compás del dibujo se ilumina
@@ -4131,7 +4454,11 @@
     // Jazz y cumbia: los ejercicios de 2 compases tienen 24 o 32 lugares. Se ven de a un compás, como en una secuencia
     function getPairedBars() {
       if (state.rhythmMode !== 'single') return null;
-      if (getStageConfig(state.stage).isTech) return RHYTHM_CATALOG[getCurrentStageRhythmId()].ladder || null;   // escaleras
+      if (getStageConfig(state.stage).isTech) {   // las escaleras, y los grupos que tardan más de un compás en volver al 1
+        const r = RHYTHM_CATALOG[getCurrentStageRhythmId()];
+        const bars = r.isGroup ? getGroupLoop(r).bars : 0;
+        return r.ladder || (bars > 1 ? Array.from({ length: bars }, (_, i) => i) : null);
+      }
       if (!['jazz', 'cumbia'].includes(state.stage)) return null;
       return RHYTHM_CATALOG[getCurrentStageRhythmId()].two || null;
     }
@@ -5024,6 +5351,10 @@
         return;
       }
       dropRhythmVisuals();
+      if (getStageConfig(state.stage).withClick && !state.metroOn && !state.clickMuted) {
+        state.metroOn = state.autoClick = true;
+        updateMetroUI();
+      }
       state.isPlaying = true;
       state.rhythmDone = false;
       state.stepPointer = 0;
@@ -5073,6 +5404,7 @@
 
     let metroRequest = 0;
     async function toggleMetronome() {
+      if (getStageConfig(state.stage).withClick) state.clickMuted = state.metroOn;
       if (state.metroOn) {
         stopMetronome();
         return;
@@ -5106,7 +5438,7 @@
 
     function stopMetronome() {
       metroRequest += 1;
-      state.metroOn = false;
+      state.metroOn = state.autoClick = false;
       if (audioCtx) cancelClicks();
       for (let i = visualQueue.length - 1; i >= 0; i--) {
         const ev = visualQueue[i];
@@ -5129,6 +5461,11 @@
 
     function stopPlayback() {
       startRequest += 1;
+      if (state.autoClick) {   // el clic que prendió Reproducir se va con la pausa
+        state.metroOn = state.autoClick = false;
+        if (audioCtx) cancelClicks();
+        updateMetroUI();
+      }
       state.isPlaying = false;
       state.rhythmWaiting = false;
       state.rhythmDone = false;
@@ -5353,7 +5690,7 @@
           renderSequenceSlots();
         }
         elRhythmNote.textContent = elFsNote.textContent = note;
-        renderRhythmTitle(title);
+        renderRhythmTitle(title, isSingle && !selector && isLinear(getCurrentStageRhythmId()), getCurrentGroup());
       }
       if (isE1) { elRhythmNote.textContent = elFsNote.textContent = ''; renderRhythmTitle(''); }
       elRhythmNote.classList.toggle('hidden', !elRhythmNote.textContent);
@@ -5372,6 +5709,7 @@
       elBtnNextClass.disabled = elBtnNextRhythm.disabled = !getMove(1);
 
       renderLegend(pattern);
+      renderGroupWays();
       renderPairRow();
       renderSingleLineScore(pattern);
       updateFullscreenHeader();
@@ -5379,7 +5717,11 @@
     }
 
     // El nombre del ritmo, grande: «Bossa nova» y, más suave, «· clave 2-3»
-    function renderRhythmTitle(tag) {
+    // En Stickings y Fraseos lineales van también los golpes del grupo, con los acentos marcados
+    function getGroupLetters(r) {
+      return getGroupLoop(r).turns.map(turn => [...turn].map((hit, i) => `<span${!r.acentos ? '' : r.acentos.includes(i) ? ' class="is-strong"' : ' class="is-light"'}>${hit}</span>`).join('\u00a0'));
+    }
+    function renderRhythmTitle(tag, linear = false, group = null) {
       const el = document.getElementById('rhythm-title');
       const [main, ...rest] = tag.split(' · ');
       el.replaceChildren(main);
@@ -5388,6 +5730,18 @@
         variant.className = 'rt-var';
         variant.textContent = ' · ' + rest.join(' · ');
         el.appendChild(variant);
+      }
+      if (group) {
+        const letters = document.createElement('span');
+        letters.className = 'rt-var rt-hits';
+        letters.innerHTML = getGroupLetters(group).map(turn => ` <span class="rt-turn">· ${turn}</span>`).join('');
+        el.appendChild(letters);
+      }
+      if (linear) {
+        const label = document.createElement('span');
+        label.className = 'linear-tag';
+        label.textContent = LINEAR_LABEL;
+        el.append(' ', label);
       }
       el.classList.toggle('hidden', !tag);
     }
@@ -5542,6 +5896,10 @@
         const s = slope(laneToday + 20);
         const colW = elScoreLine.querySelector('.step-col')?.getBoundingClientRect().width || 0;
         if (s > 0.5) lane = Math.max(laneToday, Math.min(laneToday + room / s, WIDE_LANE_MAX, colW * 1.2));
+      } else if (getCurrentGroup() && room < 0) {   // con las perillas y los compases: hasta que se vea Reproducir, sin tocarse los círculos
+        const s = slope(laneToday - 10);
+        const missing = window.innerHeight - (elStageWorkspace.getBoundingClientRect().bottom + window.scrollY + 8);
+        if (s > 0.5) lane = Math.max(Math.min(laneToday, laneToday + missing / s), 19);
       } else if (titleH && room < 0) {
         const s = slope(laneToday - 10);
         if (s > 0.5) lane = Math.max(laneToday + room / s, laneToday - titleH / s, 24);
@@ -5583,12 +5941,14 @@
       elScoreLine.classList.toggle('is-cumbia', !!pattern.isCumbia);
       elScoreLine.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk || pattern.isFill));   // el folklore y los fills se dibujan igual
       elScoreLine.classList.toggle('is-folk', !!pattern.isFolk);
-      elScoreLine.classList.toggle('has-accent', steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
+      elScoreLine.classList.toggle('has-accent', !pattern.isGroup && steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
       elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
       elScoreLine.classList.toggle('is-pair', !!getPairedBars());
       elScoreLine.classList.toggle('is-tech', !!pattern.isTech);
       elScoreLine.classList.toggle('is-foot', !!pattern.isFoot);
+      elScoreLine.classList.toggle('is-mix', !!pattern.isMix);
+      elScoreLine.classList.toggle('has-accents', !!pattern.isGroup && steps.some(s => s.soft));
 
       if (pattern.beamed) {
         const pairCount = Math.floor(steps.length / 2);
@@ -5614,7 +5974,7 @@
         col.dataset.idx = idx;
         if (!isEditable) {
           col.type = 'button';
-          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}`);
+          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}${pattern.isMix && step.kick ? (step.hand ? ' y bombo' : ', bombo') : ''}${pattern.isGroup && step.accent ? ', acento' : ''}`);
         }
 
         const centerSpacer = hasPulse
@@ -5633,6 +5993,9 @@
           const isSilent = !step.cymbal && !step.crash;
           const fromDrums = pattern.lanes[0] !== 'cymbal' && step[pattern.lanes[0]];   // samba: sin platillo, la línea sale de la cuenta
           if (last || fromDrums) connectorHTML = `<div class="sync-connector conn-notated conn-jazz" data-conn="${idx}" style="top: ${isSilent ? 0 : size * 0.93}%; bottom: ${(pattern.lanes.length - last - 0.5) * size}%; background: linear-gradient(180deg, ${isSilent ? '#94a3b8' : 'var(--cymbal)'}, ${color})"></div>`;
+        } else if (pattern.isMix) {
+          if (step.group !== undefined) connectorHTML = `<i class="tech-group${step.group % 2 ? ' is-odd' : ''}${step.startsGroup ? ' is-start' : ''}${step.endsGroup ? ' is-end' : ''}${step.startsPart ? ' has-part' : ''}" aria-hidden="true"></i>`;
+          if (step.kick && step.hand) connectorHTML += `<div class="sync-connector conn-notated" data-conn="${idx}" style="top: ${step.left ? 50 : 17}%; bottom: 17%; background: linear-gradient(180deg, var(--hand-${step.hand.toLowerCase()}), var(--kick))"></div>`;
         } else if (isNotated && !pattern.isTech && (step.kick || step.snare)) {
           const reach = step.kick ? 'sync-top-bottom' : 'sync-top-mid';
           const from = step.cymbal || step.crash ? '' : step.rest ? 'conn-silent' : 'conn-silent conn-open';
@@ -5666,7 +6029,9 @@
           }
           if (lane === 'right' || lane === 'left') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
-              ${step[lane] ? `<div class="inst-wrap tech-dot tech-dot-${lane}" data-inst="${idx}"><span>${step.hand}</span></div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
+              ${step[lane] ? `<div class="inst-wrap tech-dot tech-dot-${lane}${step.accent ? ' is-accent' : step.soft ? ' is-soft' : ''}" data-inst="${idx}"><span>${step.hand}</span>${step.accent ? '<b aria-hidden="true">&gt;</b>' : ''}</div>`
+                : step.techRest ? (lane === 'left' ? `<div class="rest-wrap">${step.techRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>` : '')
+                : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'crash') {
@@ -5694,7 +6059,7 @@
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
               ${step.kick ? `<div class="inst-wrap tech-dot tech-dot-kick" data-inst="${idx}"><span>B</span></div>`
                 : step.kickRest ? `<div class="rest-wrap">${step.kickRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
-                : step.isHold ? '' : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
+                : step.isHold || step.techRest ? '' : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'kick') {
@@ -5852,13 +6217,48 @@
       }
     }
 
+    // Stickings y Fraseos lineales: en qué figura y con qué mano se lidera. Si está sonando, vuelve a contar y sigue
+    const GROUP_WAYS = [
+      ['groupSub', 'Figura', [[4, 'Semis', 'Semis', 'Semicorcheas'], [3, 'Tresillos', 'Tresillos', 'Tresillos']]],
+      ['groupLead', 'Mano que lidera', [['D', 'Derecha', 'Der.', 'Derecha'], ['I', 'Izquierda', 'Izq.', 'Izquierda'], ['A', 'Alternado', 'Alt.', 'Alternado: una vuelta con cada mano']]]
+    ];
+    function getCurrentGroup() {
+      const r = state.rhythmMode === 'single' && getStageConfig(state.stage).isTech ? RHYTHM_CATALOG[getCurrentStageRhythmId()] : null;
+      return r && r.isGroup ? r : null;
+    }
+    function renderGroupWays() {
+      const r = getCurrentGroup();
+      document.body.classList.toggle('has-group', !!r);
+      document.querySelectorAll('.group-ways').forEach(el => {
+        el.classList.toggle('hidden', !r);
+        el.innerHTML = !r ? '' : GROUP_WAYS.map(([key, title, options]) => `<div class="ways-set" role="group" aria-label="${title}">${options.map(([value, label, short, name]) => {
+          const isOn = (key === 'groupLead' ? getGroupLead(r) : state[key]) === value;
+          return `<button type="button" data-way="${key}" data-value="${value}" aria-pressed="${isOn}" aria-label="${name}"${value === 'A' && r.oneSide ? ' disabled' : ''}><span class="way-long">${label}</span><span class="way-short">${short}</span></button>`;
+        }).join('')}</div>`).join('');
+      });
+    }
+    document.querySelectorAll('.group-ways').forEach(el => el.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
+      const wasPlaying = state.isPlaying;
+      stopPlayback();
+      state[btn.dataset.way] = btn.dataset.way === 'groupSub' ? Number(btn.dataset.value) : btn.dataset.value;
+      state.seqActiveMeasure = 0;
+      state.stepPointer = 0;
+      renderApp();
+      if (wasPlaying) startPlayback();
+    }));
+
     // Ejercicio de 2 compases: cuál se está viendo. En pausa, se toca para ver el otro
     function renderPairRow() {
       const bars = getPairedBars();
       elPairRow.classList.toggle('hidden', !bars);
       elPairRow.classList.toggle('flex', !!bars);
       elColorLegend.classList.toggle('is-pair', !!bars);
-      elPairRow.innerHTML = '';
+      if (getCurrentGroup()) {   // en los celulares más chicos no están los botones de los compases: se lee acá
+        elRhythmNote.innerHTML = (bars ? `<span class="note-bar">Compás ${state.seqActiveMeasure + 1} de ${bars.length} · </span>` : '') + GROUP_TIP.replace(/^(.*: )/, '<span class="note-long">$1</span>');
+      }
+      elPairRow.innerHTML = bars && getCurrentGroup() ? '<span class="bar-label">Compás</span>' : '';
       (bars || []).forEach((_, idx) => {
         const isActive = idx === state.seqActiveMeasure;
         const btn = document.createElement('button');
@@ -5868,7 +6268,8 @@
         }`;
         btn.setAttribute('aria-pressed', isActive);
         const ladder = getStageConfig(state.stage).isTech && RHYTHM_CATALOG[getCurrentStageRhythmId()].ladder;
-        btn.textContent = ladder ? TECH_FIGURES[ladder[idx] - 1] : `Compás ${idx + 1}`;   // escaleras: el nombre de la figura
+        btn.textContent = ladder ? TECH_FIGURES[ladder[idx] - 1] : getCurrentGroup() ? String(idx + 1) : `Compás ${idx + 1}`;   // escaleras: el nombre de la figura
+        btn.setAttribute('aria-label', ladder ? btn.textContent : `Compás ${idx + 1}`);
         btn.addEventListener('click', () => {
           state.stepPointer = 0;
           visualQueue.length = 0;
@@ -6226,6 +6627,9 @@
         : `${st.label} · Elegí un ${st.isTech ? 'ejercicio' : 'ritmo'}${st.group ? '' : ` (1 al ${st.rhythms.length})`}`;
 
       const learnedCount = st.rhythms.filter(rId => state.learned.has(learnedKey(rId))).length;
+      const elSource = document.getElementById('rhythms-source');   // Stickings: de qué libro salen
+      elSource.classList.toggle('hidden', !st.source);
+      elSource.textContent = st.source || '';
       const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? `en ${st.label}` : st.isStyle ? 'en este estilo' : 'en esta etapa';
       document.getElementById('rhythms-progress-text').textContent = `${learnedCount} / ${st.rhythms.length} aprendidos ${where}`;
 
@@ -6330,7 +6734,10 @@
           btn.classList.replace('py-3', 'py-1.5');
           btn.classList.add('px-3');
         }
-        btn.innerHTML = `${displayNum}${miniHTML}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
+        const isNamed = !!st.withClick;   // Stickings y Fraseos lineales: qué grupo es. Que son fraseos lineales ya lo dice el título del menú
+        const linear = !st.group && (isNamed || isLinear(rId));
+        btn.classList.toggle('has-linear', linear);
+        btn.innerHTML = `${displayNum}${linear ? `<span class="menu-linear">${isNamed ? RHYTHM_CATALOG[rId].tag.split(' · ')[0] : LINEAR_LABEL}</span>` : ''}${miniHTML}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
         btn.addEventListener('click', () => {
           setMenuRhythm(rId);
           closeModal('modal-rhythms');
@@ -6594,6 +7001,12 @@
           const tag = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           elFsTitle.textContent = tag || where;
           elFsSub.textContent = tag ? where : selector ? '' : st.sub;
+          const group = getCurrentGroup();
+          if (group) {   // con el celular acostado queda solo el compás; en el resto, dónde está (los compases se ven al lado)
+            elFsTitle.innerHTML = `${tag}<span class="rt-hits">${getGroupLetters(group).map(turn => ` <span class="rt-turn">·\u00a0${turn}</span>`).join('')}</span>`;
+            elFsSub.innerHTML = `<span class="fs-where">${where}${group.golpes.includes('B') ? ' · ' : ''}</span>` + (pair ? `<span class="fs-bar"><span class="fs-word">Compás </span>${state.seqActiveMeasure + 1} de ${pair.length}${group.golpes.includes('B') ? ' · ' : ''}</span>` : '');
+          }
+          if (!selector && isLinear(getCurrentStageRhythmId())) elFsSub.insertAdjacentHTML('beforeend', `${group ? '' : ' · '}<span class="fs-linear">${LINEAR_LABEL}</span>`);
           elFsSeqPills.classList.toggle('hidden', !pair);
           elFsSeqPills.classList.toggle('flex', !!pair);
           elFsSeqPills.innerHTML = (pair || []).map((_, i) => `<span class="px-2 py-1 rounded-lg text-xs sm:text-sm font-extrabold border ${
@@ -6715,6 +7128,8 @@
         hash = `crear-${getCreatorCode()}`;
       } else if (state.rhythmMode === 'single') {
         hash = `r${getCurrentStageRhythmId()}`;
+        const r = RHYTHM_CATALOG[getCurrentStageRhythmId()];
+        if (r && r.isGroup) hash += (state.groupSub === 3 ? '-tresillos' : '') + { D: '', I: '-izquierda', A: '-alternado' }[getGroupLead(r)];
       } else {
         hash = `seq=${getCurrentSequence().join('-')}`;
       }
@@ -6835,6 +7250,14 @@
       const locate = rId => (linkStage
         ? { stageId: linkStage, idx: getStageConfig(linkStage).rhythms.indexOf(rId) }
         : findStageForRhythmId(rId));
+
+      // Stickings y Fraseos lineales: la figura y la mano que lidera van al final
+      const groupWay = hash.match(/^(r(\d+))(-tresillos)?(-izquierda|-alternado)?$/);
+      if (groupWay) hash = groupWay[1];
+      if (groupWay && (RHYTHM_CATALOG[groupWay[2]] || {}).isGroup) {
+        state.groupSub = groupWay[3] ? 3 : 4;
+        state.groupLead = { '-izquierda': 'I', '-alternado': 'A' }[groupWay[4]] || 'D';
+      }
 
       // #r1 .. #r1015 (los links viejos siguen funcionando)
       const rMatch = hash.match(/^r(\d{1,4})$/);
@@ -7003,9 +7426,59 @@
       return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest };
     }
 
-    // Técnica: una fila por mano, o una sola para el bombo. En blanco y negro, la derecha y el bombo van llenos y la izquierda, vacía. Los pulsos miden lo mismo
+    // Técnica: una fila por mano, una sola para el bombo, o las tres. En blanco y negro, la derecha y el bombo van llenos y la izquierda, vacía. Los pulsos miden lo mismo
     // en todos los renglones: en las escaleras se ve cómo entran 1, 2, 3 o 4 golpes en el mismo lugar
+    // Grupos que tardan más de un compás en volver al 1: el recorrido entero, un renglón por compás. Cada vuelta en su recuadro.
+    // D círculo negro, I círculo blanco, B cuadrado negro. En los stickings, el golpe suave va más chico y el acento con su >
+    function buildGroupSheet(bars) {
+      const n = bars[0].perBeat;
+      const label = 27, pulseGap = 0.32;
+      const cw = (SHEET_W - 1 - label) / (4 * (n + pulseGap));
+      const head = 25;
+      const rowH = Math.min((SHEET_H - SHEET_FOOTER - head) / bars.length, 38);
+      const hasAccents = bars[0].steps.some(s => s.soft);
+      const size = Math.min(cw * 0.86, rowH * (hasAccents ? 0.6 : 0.7));
+      const boxH = Math.min(rowH * 0.9, size * (hasAccents ? 1.5 : 1.28));
+      const xOf = i => label + cw * (0.5 + pulseGap / 2 + i + Math.floor(i / n) * pulseGap);
+      const line = (x1, y1, x2, y2, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
+      const text = (x, y, s, fill, t, anchor = 'middle') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="${fill}" text-anchor="${anchor}">${t}</text>`;
+      let sheet = '';
+      bars[0].steps.forEach((s, i) => {   // arriba, una sola vez: el pulso, la figura y la cuenta
+        const x = xOf(i);
+        if (s.pulseMark) sheet += text(x, 8, 9.5, '#000', s.pulseMark);
+        sheet += line(x, 10.5, x, 16, 0.6) + text(x, 21.5, 5.6, '#000', s.label);
+        if (i % n === 0) [0, ...(n === 4 ? [1.7] : [])].forEach(dy => { sheet += line(x - 0.3, 11 + dy, xOf(i + n - 1) + 0.3, 11 + dy, 1); });
+        if (s.isTripletMid) sheet += `<rect x="${x - 2.6}" y="8.4" width="5.2" height="5.2" fill="#fff"/>` + text(x, 13.1, 6, '#000', '3');
+      });
+      bars.forEach((bar, r) => {
+        const y = head + rowH * (r + 0.5);
+        const top = y - boxH / 2 - (hasAccents ? size * 0.1 : 0), bottom = top + boxH;
+        sheet += text(1, y + 1.9, 5.4, '#000', `Compás ${r + 1}`, 'start');
+        const last = bar.steps.length - 1;
+        let from = 0;
+        bar.steps.forEach((s, i) => {   // el recuadro de cada vuelta: abierto en la punta del compás, si sigue en el otro
+          if (s.startsGroup) from = i;
+          if (!s.endsGroup && i !== last) return;
+          const x1 = xOf(from) - cw * 0.48, x2 = xOf(i) + cw * 0.48;
+          const isOpenLeft = !bar.steps[from].startsGroup, isOpenRight = !s.endsGroup;
+          const q = 2.6;
+          sheet += `<path d="M${isOpenLeft ? `${x1} ${top}` : `${x1} ${bottom - q} V${top + q} Q${x1} ${top} ${x1 + q} ${top}`} H${isOpenRight ? x2 : x2 - q}${isOpenRight ? ` M${x2} ${bottom}` : ` Q${x2} ${top} ${x2} ${top + q} V${bottom - q} Q${x2} ${bottom} ${x2 - q} ${bottom}`} H${isOpenLeft ? x1 : x1 + q}${isOpenLeft ? '' : ` Q${x1} ${bottom} ${x1} ${bottom - q}`}" fill="none" stroke="#000" stroke-width="0.55"/>`;
+          if (s.group % 2 === 0) sheet = `<rect x="${x1}" y="${top}" width="${x2 - x1}" height="${boxH}" rx="${q}" fill="#e6e6e6"/>` + sheet;
+        });
+        bar.steps.forEach((s, i) => {
+          const x = xOf(i), d = size * (s.soft ? 0.74 : 1), isBlack = !s.left;
+          if (s.startsPart && i) sheet += `<line x1="${x - cw / 2 - (i % n ? 0 : cw * pulseGap / 2)}" y1="${top + boxH * 0.12}" x2="${x - cw / 2 - (i % n ? 0 : cw * pulseGap / 2)}" y2="${bottom - boxH * 0.12}" stroke="#000" stroke-width="0.5" stroke-dasharray="1.6 1.4"/>`;
+          sheet += s.kick ? `<rect x="${x - d * 0.45}" y="${y - d * 0.45}" width="${d * 0.9}" height="${d * 0.9}" rx="1.3" fill="#000"/>`
+            : `<circle cx="${x}" cy="${y}" r="${d / 2 - 0.4}" fill="${isBlack ? '#000' : '#fff'}" stroke="#000" stroke-width="0.8"/>`;
+          sheet += text(x, y + d * 0.235, d * 0.66, isBlack ? '#fff' : '#000', s.kick ? 'B' : s.hand);
+          if (s.accent) sheet += text(x, y - d / 2 - size * 0.06, size * 0.46, '#000', '&gt;');
+        });
+      });
+      return wrapSheet(sheet);
+    }
+
     function buildTechSheet(bars) {
+      if (bars[0].isGroup && bars.length > 1) return buildGroupSheet(bars);
       const areaH = SHEET_H - SHEET_FOOTER;
       const rowH = areaH / bars.length;
       const most = Math.max(...bars.map(bar => bar.perBeat));
@@ -7015,7 +7488,7 @@
       const xOf = (beat, place, perBeat) => 1 + cw * (0.55 + airy / 2) + beat * beatW + place * cw * most / perBeat;
       // El círculo crece hasta el vecino de su fila, sin pisar las líneas de la otra mano
       const gap = Math.min(...bars.flatMap(bar => {
-        const lines = bar.steps.map((s, i) => ({ hand: s.hand, isHold: s.isHold, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) })).filter(s => !s.isHold);
+        const lines = bar.steps.map((s, i) => ({ hand: bar.isMix ? s.hand || 'B' : s.hand, isHold: s.isHold || s.techRest, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) })).filter(s => !s.isHold);
         return lines.flatMap((a, i) => lines.slice(i + 1, i + 3).map((c, k) => (c.hand === a.hand ? 0.92 : k ? 9 : 1.4) * (c.x - a.x)));
       }));
       const hasPulse = most > 2;
@@ -7025,8 +7498,9 @@
       const headH = pulse + beam + count * 1.3;
       const free = rowH * (bars.length > 1 ? 0.9 : 0.96) - headH;
       const rows = bars[0].lanes.length;
-      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / (rows * 1.1), 34);   // tampoco toca la raya del costado
-      const laneH = Math.min(free / rows, size * 1.35);
+      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / (rows * 1.1), bars[0].steps[0].group === undefined ? 34 : cw * 0.95);   // con recuadros, que entre en el suyo; tampoco toca la raya del costado
+      const hasAccents = bars[0].steps.some(s => s.soft);   // el acento necesita lugar arriba del círculo
+      const laneH = Math.min(free / rows, size * (hasAccents ? 1.65 : 1.35));
       const total = headH + laneH * rows;
       const ink = Math.max(0.5, Math.min(1, size * 0.035));
       const line = (x1, y1, x2, y2, w = ink) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
@@ -7039,22 +7513,53 @@
         const thick = beam / 5;
         const n = bar.perBeat;
         [1, SHEET_W - 1].forEach(x => { sheet += line(x, top, x, top + total, ink * 1.5); });
-        for (let beat = 0; beat < 4 && n > 1 && !bar.isFoot; beat++) {   // las barras de la figura: una en corcheas y tresillos, dos en semicorcheas
+        for (let beat = 0; beat < 4 && n > 1 && !bar.isFoot && !bar.isMix; beat++) {   // las barras de la figura: una en corcheas y tresillos, dos en semicorcheas
           const from = xOf(beat, 0, n) - ink / 2, to = xOf(beat, n - 1, n) + ink / 2;
           sheet += line(from, beamY + thick / 2, to, beamY + thick / 2, thick);
           if (n === 4) sheet += line(from, beamY + thick * 2.1, to, beamY + thick * 2.1, thick);
         }
+        const place = i => xOf(Math.floor(i / n), i % n, n);
+        const reach = cw * most / n / 2 + 0.1;
+        const drawBeams = (s, x) => s.beams.forEach(part => {   // con bombo cada pulso tiene su figura
+          if (part === 'flag') { sheet += getPrintIcon(SVG_EIGHTH_FLAG, [0, 14], x + beam * 0.25, beamY + beam * 0.45, beam * 0.5); return; }
+          if (part === 'stem') { sheet += line(x, beamY, x, beamY + beam * 0.85); return; }
+          const by = beamY + thick * (part.startsWith('b2') ? 2.1 : 0.5);
+          sheet += part.includes('left') ? line(x - reach, by, x + ink / 2, by, thick) : line(x - ink / 2, by, x + reach, by, thick);
+        });
+        if (bar.isMix) {   // los grupos de la frase, atrás de todo
+          let from = 0;
+          bar.steps.forEach((s, i) => {
+            if (s.startsGroup) from = i;
+            if (!s.endsGroup) return;
+            const left = place(from) - cw * 0.49, right = place(i) + cw * 0.49;
+            sheet += `<rect x="${left}" y="${top + headH - laneH * 0.02}" width="${right - left}" height="${laneH * rows * 1.02}" rx="3" fill="${s.group % 2 ? '#fff' : '#ececec'}" stroke="#777" stroke-width="0.35"/>`;
+          });
+        }
         bar.steps.forEach((s, i) => {
-          const x = xOf(Math.floor(i / n), i % n, n);
-          const y = top + headH + laneH * (s.left ? 1.5 : 0.5);
+          const x = place(i);
+          const y = top + headH + laneH * ((s.left ? 1.5 : 0.5) + (hasAccents ? 0.1 : 0));
+          if (bar.isMix) {
+            drawBeams(s, x);
+            if (s.pulseMark) sheet += text(x, beamY - pulse * 0.28, pulse, '#000', s.pulseMark);
+            sheet += text(x, countY, count, s.techRest ? '#777' : '#000', s.label);
+            if (s.isTripletMid) {
+              const three = beam * 1.1;
+              sheet += `<rect x="${x - three * 0.5}" y="${beamY - three * 0.45}" width="${three}" height="${three * 0.9}" fill="#fff"/>` + text(x, beamY + three * 0.4, three, '#000', '3');
+            }
+            if (s.techRest) { sheet += getPrintIcon(s.techRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH, [0, 27], x, top + headH + laneH * 1.5, size * 0.5); return; }
+            const kickY = top + headH + laneH * 2.5;
+            const stemEnd = s.kick ? kickY : s.accent ? y - size * 0.98 : y;   // la raya baja hasta el golpe; con acento, hasta el acento
+            if (stemEnd > countY + count * 0.6) sheet += line(x, countY + count * 0.25, x, stemEnd);
+            const big = s.soft ? size * 0.74 : size;
+            if (s.accent) sheet += text(x, y - size * 0.56, size * 0.46, '#000', '&gt;');
+            if (s.startsPart && i) sheet += `<line x1="${x - cw / 2 - (i % n ? 0 : airy * cw / 2)}" y1="${top + headH + laneH * 0.25}" x2="${x - cw / 2 - (i % n ? 0 : airy * cw / 2)}" y2="${top + headH + laneH * (rows - 0.25)}" stroke="#000" stroke-width="0.6" stroke-dasharray="2.4 2"/>`;
+            const dot = (cy, black, letter) => `<circle cx="${x}" cy="${cy}" r="${(big - ink * 1.6) / 2}" fill="${black ? '#000' : '#fff'}" stroke="#000" stroke-width="${ink * 1.6}"/>` + text(x, cy + big * 0.235, big * 0.66, black ? '#fff' : '#000', letter);
+            if (s.hand) sheet += dot(y, s.right, s.hand);
+            if (s.kick) sheet += dot(kickY, true, 'B');
+            return;
+          }
           if (bar.isFoot) {
-            const reach = cw * most / n / 2 + 0.1;
-            s.beams.forEach(part => {   // en el bombo cada pulso tiene su figura
-              if (part === 'flag') { sheet += getPrintIcon(SVG_EIGHTH_FLAG, [0, 14], x + beam * 0.25, beamY + beam * 0.45, beam * 0.5); return; }
-              if (part === 'stem') { sheet += line(x, beamY, x, beamY + beam * 0.85); return; }
-              const by = beamY + thick * (part.startsWith('b2') ? 2.1 : 0.5);
-              sheet += part.includes('left') ? line(x - reach, by, x + ink / 2, by, thick) : line(x - ink / 2, by, x + reach, by, thick);
-            });
+            drawBeams(s, x);
             if (s.pulseMark) sheet += text(x, beamY - pulse * 0.28, pulse, '#000', s.pulseMark);
             if (s.label) sheet += text(x, countY, count, s.kick || n < 4 ? '#000' : '#777', s.label);
             if (s.kick) sheet += line(x, s.label ? countY + count * 0.25 : beamY + beam * 0.85, x, y) + `<circle cx="${x}" cy="${y}" r="${size / 2}" fill="#000"/>` + text(x, y + size * 0.235, size * 0.66, '#fff', 'B');
@@ -7073,13 +7578,15 @@
       return wrapSheet(sheet);
     }
 
-    // La hoja entera: el dibujo y el logo, abajo a la derecha
+    // La hoja entera: el dibujo y el logo, abajo a la derecha. Si es un fraseo lineal, lo dice abajo a la izquierda
     function wrapSheet(sheet) {
       const logo = document.querySelector('#logo-home svg').outerHTML
         .replace(/#FFFFFF/g, '#000')
         .replace(/ (opacity|class)="[^"]*"/g, '')
         .replace('<svg', `<svg x="${SHEET_W - 28}" y="${SHEET_H - 8.7}" width="28" height="8.7"`);
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHEET_W} ${SHEET_H}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${sheet}${logo}</svg>`;
+      const isLinearSheet = state.stage !== 'crear' && state.rhythmMode === 'single' && isLinear(getCurrentStageRhythmId());
+      const linear = isLinearSheet ? `<text x="1" y="${SHEET_H - 2.2}" font-size="5" font-weight="800" fill="#000">${LINEAR_LABEL}</text>` : '';
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHEET_W} ${SHEET_H}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${sheet}${linear}${logo}</svg>`;
     }
 
     function buildPrintSheet() {
