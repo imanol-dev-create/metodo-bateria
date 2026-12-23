@@ -1002,6 +1002,50 @@
     }
     @media (max-height: 500px) and (max-width: 739px) and (orientation: landscape) { #fs-group-ways .ways-set button { padding: 0 6px; font-size: 11px; } body.has-group #fs-top-bar { gap: 6px; } body.has-group #fs-title { font-size: 13px; } #fs-title .rt-turn + .rt-turn, .fs-word { display: none; } }
 
+    /* Paradiddle: la mano arriba de cada golpe, con su color, y la escalera dibujada */
+    .hand-row.hand-D { color: var(--hand-d); }
+    .hand-row.hand-I { color: var(--hand-i); }
+    .is-para .hand-row { font-weight: 900; font-size: 12px; opacity: .72; }
+    .is-para .hand-row.is-accent, .is-para .is-active-col .hand-row { opacity: 1; }
+    .is-para .is-active-col .hand-row { color: #fff; }
+    @media (min-width: 640px) { .is-para .hand-row { font-size: 17px; margin-bottom: 6px; } }
+    .fullscreen-mode .is-para .hand-row { font-size: clamp(11px, min(3vw, 5dvh), 28px); }
+    #score-line.is-para-toms { --lane: clamp(70px, 13dvh, 120px); }
+    @media (max-width: 639px) and (orientation: portrait) {   /* seisillos en el tambor: 24 golpes en un renglón, que la letra se lea */
+      #score-line.is-para-six { --pulse-gap: 5px; }
+      .is-para-six .tech-dot { width: 104% !important; }
+      .is-para-six .tech-dot span { font-size: 11px !important; }
+      .is-para-six .tech-dot.is-soft { transform: none; border-width: 1.5px; }
+    }
+    /* Cuatro filas en pantallas bajas: la cuenta y los márgenes más chicos, para que los dibujos crezcan. La línea del pie sobra: ahí el pie está dibujado */
+    @media (max-width: 639px) and (max-height: 740px) {
+      .is-para.has-four-lanes .pulse-num { height: 17px; font-size: 16px; line-height: 17px; }
+      .is-para.has-four-lanes .count-wrap { height: 18px !important; margin-bottom: 1px; }
+      .is-para.has-four-lanes .hand-row { margin-bottom: 2px; }
+      .is-para.has-four-lanes .step-col { padding-top: 0; padding-bottom: 0; }
+      body:has(.is-para.has-four-lanes) #rhythm-note { display: none; }
+    }
+    @media (max-width: 639px) and (max-height: 600px) { body:has(.is-para.has-four-lanes) #rhythm-note:has(.note-bar) { display: block; } }
+    @media (min-width: 1024px) and (max-height: 700px) {
+      .is-para.has-four-lanes .pulse-num { height: 24px; font-size: 21px; line-height: 24px; }
+      .is-para.has-four-lanes .count-wrap { height: 25px !important; margin-bottom: 2px; }
+      .is-para.has-four-lanes .hand-row { margin-bottom: 3px; font-size: 15px; }
+      .is-para.has-four-lanes .step-col { padding-top: 0; padding-bottom: 0; }
+      body:has(.is-para) #btn-timer { height: 40px; }
+      body:has(.is-para) #btn-timer .tm-digits { font-size: 23px; }
+    }
+    .fullscreen-mode .measure-frame[style*=min-height] { min-height: 0 !important; }
+    #stage-workspace:not(.fullscreen-mode) .measure-frame[style*=min-height] { display: flex; flex-direction: column; justify-content: center; }
+    .ways-set button.is-now { color: #facc15; box-shadow: inset 0 0 0 1.5px rgba(250, 204, 21, .8); }
+    .stairs.flex { align-items: flex-end !important; flex-wrap: nowrap !important; gap: 2px !important; }
+    .stairs .stair, body.has-group #pair-row.stairs button { display: flex; align-items: flex-end; flex: none !important; width: 14px; height: 26px; padding: 0; background: none; border: 0; }
+    .stairs .stair.is-first:not(:first-child) { margin-left: 5px; }
+    .stairs .stair i { display: block; width: 100%; border-radius: 3px; background: #334155; transition: background .1s; }
+    .stairs .stair:hover i { background: #64748b; }
+    .stairs .stair.is-on i { background: #fff; }
+    .stairs .stair.is-next { background: none !important; }
+    .stairs .stair.is-next:not(.is-on) i { background: #38bdf8; }
+
     /* La aclaración «Fraseo lineal»: al lado del nombre, en pantalla completa y en los números del menú */
     .linear-tag {
       display: inline-block; vertical-align: middle; margin: 0 0 .12em .55em; padding: .3em .7em; border-radius: 999px; white-space: nowrap;
@@ -3125,6 +3169,28 @@
     TECH_LINEARS.forEach((ex, i) => { RHYTHM_CATALOG[1371 + i] = { ...ex, note: GROUP_TIP, isTech: true, isGroup: true }; });
     TECH_PHRASES.forEach((ex, i) => { RHYTHM_CATALOG[1379 + i] = { ...ex, isTech: true, isMix: true }; });
 
+    /**
+     * Paradiddle (1391 a 1393): una sola digitación, D I D D I D I I, con el acento en el primer golpe de cada cuatro, que pasa por las
+     * figuras sin cambiar las manos. Cambia qué se toca: 1, todo en el tambor; 2, los acentos a los toms y el resto suave en el tambor; 3, los
+     * acentos en ride y crash con bombo, los simples en el tambor y los dobles en los toms, con el pie izquierdo en el hi-hat. La derecha va
+     * siempre a la chancha o al ride, y la izquierda, al tom 1 o al crash. La perilla elige la figura (state.paraFig: 2, 3, 4 o 6 golpes por
+     * pulso) o la escalera ('E'), que sube y vuelve con dos compases de cada figura: en tresillos hacen falta justo dos para volver al 1 con la derecha.
+     */
+    const PARADIDDLE = 'DIDDIDII';
+    const PARA_LADDER = [2, 2, 3, 3, 4, 4, 6, 6, 4, 4, 3, 3, 2, 2];
+    const PARA_FIGURES = { 2: 'corcheas', 3: 'tresillos', 4: 'semis', 6: 'seisillos' };
+    const PARA_TIP = 'Pulso en el hi-hat con el pie izquierdo, y contalo en voz alta';
+    const TECH_PARADIDDLES = [
+      { tag: 'En el tambor', card: 'Tambor', nivel: 1, speeds: [50, 60, 75, 90] },
+      { tag: 'Acentos a los toms', card: 'Toms', nivel: 2, speeds: [50, 60, 75, 90] },
+      { tag: 'Platos, bombo y toms', card: 'Platos', nivel: 3, speeds: [40, 50, 60, 75] }   // los dos pies se cruzan: más lento
+    ];
+    TECH_PARADIDDLES.forEach((ex, i) => { RHYTHM_CATALOG[1391 + i] = { ...ex, acentos: [0], note: PARA_TIP, isTech: true, isPara: true }; });
+    // Los compases que se escuchan, con los golpes por pulso de cada uno
+    function getParaBars() {
+      return state.paraFig === 'E' ? PARA_LADDER : state.paraFig === 3 ? [3, 3] : [state.paraFig];
+    }
+
     const TECH_STAGE = { chip: 'Técnica', isStyle: true, isTech: true, bpm: 60, ownCymbal: true, noSequence: true };
     STAGES.push({
       ...TECH_STAGE,
@@ -3150,6 +3216,12 @@
       ]
     }, {
       ...TECH_STAGE,
+      id: 'tecnica-paradiddle',
+      label: 'Paradiddle',
+      withClick: true,
+      rhythms: TECH_PARADIDDLES.map((_, i) => 1391 + i)
+    }, {
+      ...TECH_STAGE,
       id: 'tecnica-lineales',
       label: 'Fraseos lineales',
       withClick: true,
@@ -3167,6 +3239,7 @@
     }
     // Lo que se repite, y en cuántos compases vuelve a arrancar en el 1
     function getGroupLoop(r) {
+      if (r.isPara) return { turns: ['DIDD', 'IDII'], loop: PARADIDDLE, bars: getParaBars().length };
       const turns = { D: [r.golpes], I: [getMirror(r.golpes)], A: [r.golpes, getMirror(r.golpes)] }[getGroupLead(r)];
       const loop = turns.join('');
       const perBar = 4 * state.groupSub;
@@ -4060,8 +4133,66 @@
       };
     }
 
+    // Paradiddle: la misma digitación en cualquier figura. En tresillos, el segundo compás arranca con la izquierda
+    function getParaPattern(rId, barIdx) {
+      const { nivel } = RHYTHM_CATALOG[rId];
+      const bars = getParaBars();
+      const perBeat = bars[barIdx] || bars[0];
+      const from = perBeat === 3 && barIdx % 2 ? 12 : 0;
+      const beams = perBeat === 6 ? getSixBeams('xxxxxx') : getBeamParts('x'.repeat(perBeat));
+      const steps = Array.from({ length: 4 * perBeat }, (_, i) => {
+        const at = from + i;
+        const hand = PARADIDDLE[at % 8];
+        const right = hand === 'D';
+        const accent = at % 4 === 0;
+        const isDouble = at % 4 > 1;
+        const place = i % perBeat;
+        const beat = Math.floor(i / perBeat);
+        const drum = (nivel === 2 && accent) || (nivel === 3 && isDouble) ? (right ? 'floor' : 'tom') : '';
+        const onCymbal = nivel === 3 && accent;
+        return {
+          label: perBeat === 2 ? (place ? 'y' : String(beat + 1)) : String(place + 1),
+          pulse: place ? 0 : beat + 1,
+          pulseMark: perBeat === 2 ? '' : place === 0 ? String(beat + 1) : perBeat === 4 && place === 2 ? 'y' : '',
+          dur: 4 / perBeat,
+          hand,
+          right: nivel === 1 && right,
+          left: nivel === 1 && !right,
+          accent,
+          soft: !accent,
+          group: Math.floor(at / 4),
+          startsGroup: at % 4 === 0,
+          endsGroup: at % 4 === 3,
+          snare: !onCymbal,
+          drum,
+          ghost: nivel === 2 && !accent,
+          cymbal: onCymbal && right,
+          cymbalKind: 'ride',
+          crash: onCymbal && !right,
+          kick: onCymbal,
+          foot: nivel === 3 && place === 0,
+          rest: '', techRest: '',
+          isStrong: true,
+          beams: beams[place],
+          isTripletMid: perBeat === 3 && place === 1,
+          sixMark: perBeat === 6 && place === 2,
+          kickSound: 'kick', rideSound: 'jazzRide',
+          volume: { hat: 0, ride: onCymbal && right ? 1.6 : 0, bell: 0, crash: 0.46, left: nivel === 3 ? (isDouble ? 0.34 : 0.28) : accent ? 0.74 : 0.2, kick: 0.77 }   // los acentos se tienen que notar también en un celular, que casi no da el bombo
+        };
+      });
+      const base = { subdivision: 'sixteenth', perBeat, loop: true, isPara: true, steps };
+      if (nivel === 1) return { ...base, isLatin: true, isTech: true, isMix: true, isGroup: true, lanes: ['right', 'left'] };
+      const isFull = nivel === 3;
+      return {
+        ...base, isLatin: true, hasHands: true, hasSnareRuns: true, paraLevel: nivel,
+        voices: { hihat: false, ride: isFull, bell: false, crash: isFull, snare: true, rim: false, tom: true, mid: false, floor: true, kick: isFull, foot: isFull, cymbal: isFull, cymbalLabels: ['Ride'], left: true, tomLabel: 'Tom 1' },
+        lanes: isFull ? ['cymbal', 'snare', 'kick', 'foot'] : ['snare']
+      };
+    }
+
     function getTechPattern(rId, barIdx = 0) {
       const r = RHYTHM_CATALOG[rId];
+      if (r.isPara) return getParaPattern(rId, barIdx);
       if (r.isGroup) return getTechGroupPattern(rId, barIdx);
       if (r.isMix) return getTechMixPattern(rId);
       if (r.isFoot) return getTechKickPattern(rId, barIdx);
@@ -4432,6 +4563,7 @@
       autoClick: false,      // Stickings y Fraseos lineales: el clic lo prendió Reproducir, y se apaga con la pausa
       clickMuted: false,     // el alumno lo apagó: no vuelve a prenderse solo
       groupSub: 4,           // figura de los grupos: 4 semicorcheas, 3 tresillos
+      paraFig: 2,            // Paradiddle: golpes por pulso (2, 3, 4 o 6), o 'E', la escalera
       groupLead: 'D',        // mano que lidera: D, I o A (alternado)
       metroNextBeat: 0,       // cuándo cae el próximo pulso
       metroBeat: 0,           // qué pulso del compás es (0 = el 1)
@@ -4465,6 +4597,7 @@
       if (state.rhythmMode !== 'single') return null;
       if (getStageConfig(state.stage).isTech) {   // las escaleras, y los grupos que tardan más de un compás en volver al 1
         const r = RHYTHM_CATALOG[getCurrentStageRhythmId()];
+        if (r.isPara) return getParaBars().length > 1 ? getParaBars() : null;
         const bars = r.isGroup ? getGroupLoop(r).bars : 0;
         return r.ladder || (bars > 1 ? Array.from({ length: bars }, (_, i) => i) : null);
       }
@@ -5610,7 +5743,11 @@
     function selectStage(st) {
       if (state.stage === st.id) return;
       stopPlayback();
-      if (st.isTech && !state.metroOn) state.bpm = st.bpm || TECH_BPM;
+      if (st.isTech && !state.metroOn) {
+        const { speeds } = RHYTHM_CATALOG[st.rhythms[state.stageRhythmIdx[st.id] || 0]];
+        state.bpm = speeds ? speeds[1] : st.bpm || TECH_BPM;
+        state.speedSet = speeds || DEFAULT_SPEEDS;   // viniendo de un ritmo con velocidades propias, que no la convierta
+      }
       state.stage = st.id;
       state.seqActiveMeasure = 0;
       state.stepPointer = 0;
@@ -5699,7 +5836,7 @@
           renderSequenceSlots();
         }
         elRhythmNote.textContent = elFsNote.textContent = note;
-        renderRhythmTitle(title, isSingle && !selector && isLinear(getCurrentStageRhythmId()), getCurrentGroup());
+        renderRhythmTitle(title, isSingle && !selector && isLinear(getCurrentStageRhythmId()), getLetterGroup());
       }
       if (isE1) { elRhythmNote.textContent = elFsNote.textContent = ''; renderRhythmTitle(''); }
       elRhythmNote.classList.toggle('hidden', !elRhythmNote.textContent);
@@ -5729,6 +5866,11 @@
     // En Stickings y Fraseos lineales van también los golpes del grupo, con los acentos marcados
     function getGroupLetters(r) {
       return getGroupLoop(r).turns.map(turn => [...turn].map((hit, i) => `<span${!r.acentos ? '' : r.acentos.includes(i) ? ' class="is-strong"' : ' class="is-light"'}>${hit}</span>`).join('\u00a0'));
+    }
+    // De quién van los golpes al lado del nombre: en Paradiddle, solo en el tambor (en los otros, la mano va arriba de cada golpe)
+    function getLetterGroup() {
+      const group = getCurrentGroup();
+      return group && group.nivel > 1 ? null : group;
     }
     function renderRhythmTitle(tag, linear = false, group = null) {
       const el = document.getElementById('rhythm-title');
@@ -5816,7 +5958,7 @@
 
     function renderLegend(pattern) {
       const items = [];
-      if (pattern.isTech) {   // en Técnica la leyenda no se ve: en su lugar va el cronómetro, y los colores y las letras ya dicen qué mano es
+      if (pattern.isTech || pattern.isPara) {   // en Técnica la leyenda no se ve: en su lugar va el cronómetro, y los colores y las letras ya dicen qué mano es
         elColorLegend.classList.remove('is-latin', 'is-long', 'is-fill', 'has-chip');
         elColorLegend.innerHTML = '';
         return;
@@ -5876,7 +6018,36 @@
     // Sin nombre y fuera de la pantalla grande, el dibujo queda como lo dicen las reglas de --lane.
     const wideScreen = window.matchMedia('(min-width: 1280px) and (hover: hover) and (pointer: fine)');
     const WIDE_LANE_MAX = 170;
+    // Escalera de Paradiddle: cada figura pide otro alto. El recuadro queda siempre del alto de la más grande, para que Reproducir no salte al cambiar
+    const elMeasureFrame = document.querySelector('.measure-frame');
+    const ladderHeights = {};
+    let isMeasuringLadder = false;
+    function holdLadderHeight() {
+      const group = getCurrentGroup();
+      if (isMeasuringLadder || state.isFullscreen || !group || !group.isPara || state.paraFig !== 'E') return;
+      const key = [group.nivel, window.innerWidth, window.innerHeight].join();
+      if (!ladderHeights[key]) {
+        isMeasuringLadder = true;
+        const at = state.seqActiveMeasure;
+        ladderHeights[key] = Math.max(...[0, 2, 4, 6].map(i => {
+          state.seqActiveMeasure = i;
+          renderSingleLineScore(getVisiblePattern());
+          return elMeasureFrame.offsetHeight;
+        }));
+        state.seqActiveMeasure = at;
+        renderSingleLineScore(getVisiblePattern());
+        isMeasuringLadder = false;
+      }
+      elMeasureFrame.style.minHeight = ladderHeights[key] + 'px';
+    }
+
     function fitScore() {
+      elMeasureFrame.style.minHeight = '';
+      fitLanes();
+      holdLadderHeight();
+    }
+
+    function fitLanes() {
       elScoreLine.style.removeProperty('--lane');
       if (state.isFullscreen || !elScoreLine.querySelector('.lane-row')) return;
       const wide = wideScreen.matches;
@@ -5912,6 +6083,16 @@
       } else if (titleH && room < 0) {
         const s = slope(laneToday - 10);
         if (s > 0.5) lane = Math.max(laneToday + room / s, laneToday - titleH / s, 24);
+      }
+      if (!wide && getCurrentGroup()?.isPara) {   // con la cuenta de arriba más corta queda lugar: se mide de nuevo, y las cuatro filas pueden crecer
+        const rows = elScoreLine.querySelectorAll('.step-col:first-child .lane-row').length;
+        const most = rows > 3 ? Math.max(laneToday, 46) : laneToday;
+        for (let pass = 0; pass < 3; pass++) {
+          elScoreLine.style.setProperty('--lane', lane + 'px');
+          const spare = window.innerHeight - 8 - (elStageWorkspace.getBoundingClientRect().bottom + window.scrollY);
+          lane = Math.max(17, Math.min(most, lane + spare / rows));
+        }
+        elScoreLine.style.removeProperty('--lane');
       }
       lane = Math.floor(lane);
       if (Math.abs(lane - laneToday) >= 1.5) elScoreLine.style.setProperty('--lane', lane + 'px');
@@ -5950,13 +6131,16 @@
       elScoreLine.classList.toggle('is-cumbia', !!pattern.isCumbia);
       elScoreLine.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk || pattern.isFill));   // el folklore y los fills se dibujan igual
       elScoreLine.classList.toggle('is-folk', !!pattern.isFolk);
-      elScoreLine.classList.toggle('has-accent', !pattern.isGroup && steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
+      elScoreLine.classList.toggle('has-accent', !pattern.isGroup && !pattern.isPara && steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
       elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
       elScoreLine.classList.toggle('is-pair', !!getPairedBars());
       elScoreLine.classList.toggle('is-tech', !!pattern.isTech);
       elScoreLine.classList.toggle('is-foot', !!pattern.isFoot);
       elScoreLine.classList.toggle('is-mix', !!pattern.isMix);
+      elScoreLine.classList.toggle('is-para', !!pattern.paraLevel);
+      elScoreLine.classList.toggle('is-para-toms', pattern.paraLevel === 2);
+      elScoreLine.classList.toggle('is-para-six', !!pattern.isPara && pattern.perBeat === 6);
       elScoreLine.classList.toggle('has-accents', !!pattern.isGroup && steps.some(s => s.soft));
 
       if (pattern.beamed) {
@@ -5983,7 +6167,7 @@
         col.dataset.idx = idx;
         if (!isEditable) {
           col.type = 'button';
-          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}${pattern.isMix && step.kick ? (step.hand ? ' y bombo' : ', bombo') : ''}${pattern.isGroup && step.accent ? ', acento' : ''}`);
+          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}${pattern.isMix && step.kick ? (step.hand ? ' y bombo' : ', bombo') : ''}${(pattern.isGroup || pattern.isPara) && step.accent ? ', acento' : ''}`);
         }
 
         const centerSpacer = hasPulse
@@ -6000,8 +6184,10 @@
           const drumColor = { tom: 'var(--high-tom)', mid: 'var(--mid-tom)', floor: 'var(--tom)', kick: 'var(--kick)' }[step.drum] || 'var(--snare)';
           const color = { snare: drumColor, kick: 'var(--kick)', foot: 'var(--foot)' }[pattern.lanes[last]];
           const isSilent = !step.cymbal && !step.crash;
+          const boxHTML = pattern.isPara ? `<i class="tech-group${step.group % 2 ? ' is-odd' : ''}${step.startsGroup ? ' is-start' : ''}${step.endsGroup ? ' is-end' : ''}" aria-hidden="true"></i>` : '';
           const fromDrums = pattern.lanes[0] !== 'cymbal' && step[pattern.lanes[0]];   // samba: sin platillo, la línea sale de la cuenta
           if (last || fromDrums) connectorHTML = `<div class="sync-connector conn-notated conn-jazz" data-conn="${idx}" style="top: ${isSilent ? 0 : size * 0.93}%; bottom: ${(pattern.lanes.length - last - 0.5) * size}%; background: linear-gradient(180deg, ${isSilent ? '#94a3b8' : 'var(--cymbal)'}, ${color})"></div>`;
+          connectorHTML = boxHTML + connectorHTML;
         } else if (pattern.isMix) {
           if (step.group !== undefined) connectorHTML = `<i class="tech-group${step.group % 2 ? ' is-odd' : ''}${step.startsGroup ? ' is-start' : ''}${step.endsGroup ? ' is-end' : ''}${step.startsPart ? ' has-part' : ''}" aria-hidden="true"></i>`;
           if (step.kick && step.hand) connectorHTML += `<div class="sync-connector conn-notated" data-conn="${idx}" style="top: ${step.left ? 50 : 17}%; bottom: 17%; background: linear-gradient(180deg, var(--hand-${step.hand.toLowerCase()}), var(--kick))"></div>`;
@@ -6074,7 +6260,7 @@
           if (lane === 'kick') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
               ${step.kick
-                ? `<div class="inst-wrap inst-kick w-full" data-inst="${idx}">${SVG_KICK}</div>${step.accent ? '<span class="accent-mark" aria-label="Acento">&gt;</span>' : ''}`
+                ? `<div class="inst-wrap inst-kick w-full" data-inst="${idx}">${SVG_KICK}</div>${step.accent && !pattern.isPara ? '<span class="accent-mark" aria-label="Acento">&gt;</span>' : ''}`
                 : step.kickRest
                   ? `<div class="rest-wrap">${step.kickRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
                   : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
@@ -6114,7 +6300,7 @@
               ${step.label}
             </span>
           </div>
-          ${pattern.hasHands ? `<div class="hand-row ${step.isStrong ? 'is-strong' : ''}">${step.hand || '&nbsp;'}</div>` : ''}
+          ${pattern.hasHands ? `<div class="hand-row ${step.isStrong ? 'is-strong' : ''}${pattern.isPara ? ` hand-${step.hand}${step.accent ? ' is-accent' : ''}` : ''}">${step.hand || '&nbsp;'}</div>` : ''}
           ${pattern.hasOpen ? `<div class="open-row ${step.open ? 'is-open' : ''} ${step.opensToClose ? 'has-arc' : ''} ${step.closes ? 'is-closing' : ''}"${step.closesIn > 1 && step.open ? ` style="--arc: ${idx + step.closesIn < steps.length ? step.closesIn : step.closesIn - 0.5}"` : ''}>${step.open ? 'O' : step.closes ? 'C' : ''}</div>` : ''}
           <div class="lanes relative w-full flex flex-col items-center">
             ${connectorHTML}
@@ -6231,16 +6417,23 @@
       ['groupSub', 'Figura', [[4, 'Semis', 'Semis', 'Semicorcheas'], [3, 'Tresillos', 'Tresillos', 'Tresillos']]],
       ['groupLead', 'Mano que lidera', [['D', 'Derecha', 'Der.', 'Derecha'], ['I', 'Izquierda', 'Izq.', 'Izquierda'], ['A', 'Alternado', 'Alt.', 'Alternado: una vuelta con cada mano']]]
     ];
+    const PARA_WAYS = [
+      ['paraFig', 'Figura', [[2, 'Corcheas', 'Corch.', 'Corcheas'], [3, 'Tresillos', 'Tres.', 'Tresillos'], [4, 'Semis', 'Semis', 'Semicorcheas'], [6, 'Seisillos', 'Seis.', 'Seisillos'], ['E', 'Escalera', 'Escalera', 'Escalera: pasa por todas las figuras y vuelve']]]
+    ];
+    // La escalera de Paradiddle, dibujada: un escalón por compás, más alto cuantos más golpes por pulso
+    function getStairsHTML(tag) {
+      return PARA_LADDER.map((n, i) => `<${tag}${tag === 'button' ? ` type="button" aria-pressed="${i === state.seqActiveMeasure}" aria-label="Compás ${i + 1}: ${PARA_FIGURES[n]}"` : ''} class="stair${i === state.seqActiveMeasure ? ' is-on' : ''}${i % 2 ? '' : ' is-first'}"><i style="height:${{ 2: 25, 3: 50, 4: 75, 6: 100 }[n]}%"></i></${tag}>`).join('');
+    }
     function getCurrentGroup() {
       const r = state.rhythmMode === 'single' && getStageConfig(state.stage).isTech ? RHYTHM_CATALOG[getCurrentStageRhythmId()] : null;
-      return r && r.isGroup ? r : null;
+      return r && (r.isGroup || r.isPara) ? r : null;
     }
     function renderGroupWays() {
       const r = getCurrentGroup();
       document.body.classList.toggle('has-group', !!r);
       document.querySelectorAll('.group-ways').forEach(el => {
         el.classList.toggle('hidden', !r);
-        el.innerHTML = !r ? '' : GROUP_WAYS.map(([key, title, options]) => `<div class="ways-set" role="group" aria-label="${title}">${options.map(([value, label, short, name]) => {
+        el.innerHTML = !r ? '' : (r.isPara ? PARA_WAYS : GROUP_WAYS).map(([key, title, options]) => `<div class="ways-set" role="group" aria-label="${title}">${options.map(([value, label, short, name]) => {
           const isOn = (key === 'groupLead' ? getGroupLead(r) : state[key]) === value;
           return `<button type="button" data-way="${key}" data-value="${value}" aria-pressed="${isOn}" aria-label="${name}"${value === 'A' && r.oneSide ? ' disabled' : ''}><span class="way-long">${label}</span><span class="way-short">${short}</span></button>`;
         }).join('')}</div>`).join('');
@@ -6251,7 +6444,7 @@
       if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
       const wasPlaying = state.isPlaying;
       stopPlayback();
-      state[btn.dataset.way] = btn.dataset.way === 'groupSub' ? Number(btn.dataset.value) : btn.dataset.value;
+      state[btn.dataset.way] = isNaN(btn.dataset.value) ? btn.dataset.value : Number(btn.dataset.value);
       state.seqActiveMeasure = 0;
       state.stepPointer = 0;
       renderApp();
@@ -6264,8 +6457,21 @@
       elPairRow.classList.toggle('hidden', !bars);
       elPairRow.classList.toggle('flex', !!bars);
       elColorLegend.classList.toggle('is-pair', !!bars);
-      if (getCurrentGroup()) {   // en los celulares más chicos no están los botones de los compases: se lee acá
-        elRhythmNote.innerHTML = (bars ? `<span class="note-bar">Compás ${state.seqActiveMeasure + 1} de ${bars.length} · </span>` : '') + GROUP_TIP.replace(/^(.*: )/, '<span class="note-long">$1</span>');
+      const group = getCurrentGroup();
+      const isStairs = !!group && !!group.isPara && state.paraFig === 'E';
+      document.querySelectorAll('.group-ways [data-way="paraFig"]').forEach(btn => btn.classList.toggle('is-now', isStairs && Number(btn.dataset.value) === bars[state.seqActiveMeasure]));   // en la escalera, qué figura va
+      if (group) {   // en los celulares más chicos no están los botones de los compases: se lee acá
+        elRhythmNote.innerHTML = (bars ? `<span class="note-bar">Compás ${state.seqActiveMeasure + 1} de ${bars.length} · </span>` : '') + (group.isPara ? (bars ? '<span class="note-long">Pulso en el hi-hat con el pie izquierdo, y contalo </span><span class="note-bar">contá </span>en voz alta' : PARA_TIP) : GROUP_TIP.replace(/^(.*: )/, '<span class="note-long">$1</span>'));
+      }
+      elPairRow.classList.toggle('stairs', isStairs);
+      if (isStairs) {
+        elPairRow.innerHTML = getStairsHTML('button');
+        elPairRow.querySelectorAll('button').forEach((btn, idx) => btn.addEventListener('click', () => {
+          state.stepPointer = 0;
+          visualQueue.length = 0;
+          renderSequenceMeasureUI(idx);
+        }));
+        return;
       }
       elPairRow.innerHTML = bars && getCurrentGroup() ? '<span class="bar-label">Compás</span>' : '';
       (bars || []).forEach((_, idx) => {
@@ -6440,7 +6646,7 @@
     function highlightNextMeasure(isNearChange, measureIdx) {
       const nextIdx = (measureIdx + 1) % getBarCount();
       [getPairedBars() ? elPairRow : elSeqSlotsRow, elFsSeqPills].forEach(row => {
-        Array.from(row.children).forEach((el, i) => {
+        Array.from(row.children).filter(el => !el.classList.contains('bar-label')).forEach((el, i) => {   // la palabra «Compás» no cuenta
           el.classList.toggle('is-next', isNearChange && i === nextIdx);
         });
       });
@@ -6746,7 +6952,7 @@
         const isNamed = !!st.withClick;   // Stickings y Fraseos lineales: qué grupo es. Que son fraseos lineales ya lo dice el título del menú
         const linear = !st.group && (isNamed || isLinear(rId));
         btn.classList.toggle('has-linear', linear);
-        btn.innerHTML = `${displayNum}${linear ? `<span class="menu-linear">${isNamed ? RHYTHM_CATALOG[rId].tag.split(' · ')[0] : LINEAR_LABEL}</span>` : ''}${miniHTML}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
+        btn.innerHTML = `${displayNum}${linear ? `<span class="menu-linear">${isNamed ? RHYTHM_CATALOG[rId].card || RHYTHM_CATALOG[rId].tag.split(' · ')[0] : LINEAR_LABEL}</span>` : ''}${miniHTML}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
         btn.addEventListener('click', () => {
           setMenuRhythm(rId);
           closeModal('modal-rhythms');
@@ -7012,15 +7218,17 @@
           elFsSub.textContent = tag ? where : selector ? '' : st.sub;
           const group = getCurrentGroup();
           if (group) {   // con el celular acostado queda solo el compás; en el resto, dónde está (los compases se ven al lado)
-            elFsTitle.innerHTML = `${tag}<span class="rt-hits">${getGroupLetters(group).map(turn => ` <span class="rt-turn">·\u00a0${turn}</span>`).join('')}</span>`;
-            elFsSub.innerHTML = `<span class="fs-where">${where}${group.golpes.includes('B') ? ' · ' : ''}</span>` + (pair ? `<span class="fs-bar"><span class="fs-word">Compás </span>${state.seqActiveMeasure + 1} de ${pair.length}${group.golpes.includes('B') ? ' · ' : ''}</span>` : '');
+            elFsTitle.innerHTML = `${tag}<span class="rt-hits">${(getLetterGroup() ? getGroupLetters(group) : []).map(turn => ` <span class="rt-turn">·\u00a0${turn}</span>`).join('')}</span>`;
+            elFsSub.innerHTML = `<span class="fs-where">${where}${group.golpes?.includes('B') ? ' · ' : ''}</span>` + (pair ? `<span class="fs-bar"><span class="fs-word">Compás </span>${state.seqActiveMeasure + 1} de ${pair.length}${group.golpes?.includes('B') ? ' · ' : ''}</span>` : '');
           }
           if (!selector && isLinear(getCurrentStageRhythmId())) elFsSub.insertAdjacentHTML('beforeend', `${group ? '' : ' · '}<span class="fs-linear">${LINEAR_LABEL}</span>`);
           elFsSeqPills.classList.toggle('hidden', !pair);
           elFsSeqPills.classList.toggle('flex', !!pair);
+          elFsSeqPills.classList.toggle('stairs', !!group && !!group.isPara && state.paraFig === 'E');
           elFsSeqPills.innerHTML = (pair || []).map((_, i) => `<span class="px-2 py-1 rounded-lg text-xs sm:text-sm font-extrabold border ${
             i === state.seqActiveMeasure ? 'bg-white text-slate-950 border-white' : 'bg-[#131924] text-slate-400 border-white/10'
           }"><span class="bar-word">Compás </span>${i + 1}</span>`).join('');
+          if (elFsSeqPills.classList.contains('stairs')) elFsSeqPills.innerHTML = getStairsHTML('span');
         } else {
           const seq = getCurrentSequence();
           elFsTitle.textContent = st.label;
@@ -7138,6 +7346,7 @@
       } else if (state.rhythmMode === 'single') {
         hash = `r${getCurrentStageRhythmId()}`;
         const r = RHYTHM_CATALOG[getCurrentStageRhythmId()];
+        if (r && r.isPara) hash += state.paraFig === 'E' ? '-escalera' : state.paraFig === 2 ? '' : '-' + PARA_FIGURES[state.paraFig];
         if (r && r.isGroup) hash += (state.groupSub === 3 ? '-tresillos' : '') + { D: '', I: '-izquierda', A: '-alternado' }[getGroupLead(r)];
       } else {
         hash = `seq=${getCurrentSequence().join('-')}`;
@@ -7260,12 +7469,16 @@
         ? { stageId: linkStage, idx: getStageConfig(linkStage).rhythms.indexOf(rId) }
         : findStageForRhythmId(rId));
 
-      // Stickings y Fraseos lineales: la figura y la mano que lidera van al final
-      const groupWay = hash.match(/^(r(\d+))(-tresillos)?(-izquierda|-alternado)?$/);
+      // Stickings, Fraseos lineales y Paradiddle: la figura y la mano que lidera van al final
+      const groupWay = hash.match(/^(r(\d+))(?:-(corcheas|tresillos|semis|seisillos|escalera))?(-izquierda|-alternado)?$/);
       if (groupWay) hash = groupWay[1];
       if (groupWay && (RHYTHM_CATALOG[groupWay[2]] || {}).isGroup) {
-        state.groupSub = groupWay[3] ? 3 : 4;
+        state.groupSub = groupWay[3] === 'tresillos' ? 3 : 4;
         state.groupLead = { '-izquierda': 'I', '-alternado': 'A' }[groupWay[4]] || 'D';
+      }
+
+      if (groupWay && (RHYTHM_CATALOG[groupWay[2]] || {}).isPara) {   // y en Paradiddle, la figura o la escalera
+        state.paraFig = groupWay[3] === 'escalera' ? 'E' : Number(Object.keys(PARA_FIGURES).find(n => PARA_FIGURES[n] === groupWay[3]) || 2);
       }
 
       // #r1 .. #r1015 (los links viejos siguen funcionando)
@@ -7319,6 +7532,7 @@
       const ids = state.rhythmMode === 'single' ? [getCurrentStageRhythmId()] : getCurrentSequence();
       if (state.stage === 'etapa7') return ids.map(id => getOstinatoPattern(id, getOstinato()));
       const pair = getPairedBars();
+      if (pair && pair === PARA_LADDER) return [0, 2, 3, 4, 6].map(i => getRhythmPattern(ids[0], i));   // la subida, sin repetir compases iguales
       if (pair) return pair.map((_, i) => getRhythmPattern(ids[0], i));
       return ids.map(getStageConfig(state.stage).group ? getShortBarPattern : getRhythmPattern).flatMap(pattern => {
         const second = pattern.steps.findIndex(s => s.startsBar);   // ejercicio de 2 compases: cada uno entero
@@ -7361,7 +7575,11 @@
       const kickAt = lanes.findIndex(lane => lane.hit === 'kick');
       const rows = [];
       for (let i = 0; i < bars.length; i += barsPerRow) rows.push(bars.slice(i, i + barsPerRow));
-      const perBeat = bars[0].perBeat || 2;
+      const isLadder = !!bars[0].isPara && bars.length > 2;
+      if (isLadder && lanes.length > 3) rows.splice(1, 2, [bars[1], bars[2]]);   // con cuatro filas, los dos compases de tresillos van en un renglón
+      const nameRow = isLadder ? 4.4 : 0;   // en la escalera, los nombres de los tambores van solo en el primer renglón
+      const { isPara } = bars[0];
+      const perBeat = isPara ? Math.max(...bars.map(bar => bar.perBeat)) : bars[0].perBeat || 2;
       const hasPulse = perBeat > 2;
       const pulseGap = hasPulse ? 0.3 : 0.12;
 
@@ -7372,7 +7590,8 @@
         const cols = row.flatMap((bar, b) => bar.steps.map((step, i) => {
           if (i > 0) at += 1 + ((step.pulseMark !== undefined ? step.pulse > 0 : i % perBeat === 0) ? pulseGap : 0);
           else if (b > 0) { edges.push(at + 1); at += 2; }
-          return { ...step, at, beatPlace: i % perBeat, hasY: step.pulseMark !== undefined ? step.pulseMark === 'y' : perBeat === 4 && i % 4 === 2, isBeamed: bar.beamed };
+          if (isPara && row.length === 1) at = Math.floor(i / bar.perBeat) * (perBeat + pulseGap) + (i % bar.perBeat + 0.5) * perBeat / bar.perBeat - 0.5;   // cada pulso mide lo mismo en todos los renglones
+          return { ...step, at, wide: isPara ? perBeat / bar.perBeat : 1, beatPlace: i % perBeat, hasY: step.pulseMark !== undefined ? step.pulseMark === 'y' : perBeat === 4 && i % 4 === 2, isBeamed: bar.beamed };
         }));
         return { cols, edges, span: at };
       };
@@ -7396,8 +7615,20 @@
       });
       // Crecen todos juntos, con el bombo como el más grande, hasta donde dé el papel
       const maxScale = Math.min(...limits.map((limit, i) => limit / lanes[i].ratio));
+      if (isPara) {   // todos los renglones, del mismo ancho: los dos compases de tresillos juntos se achican hasta entrar
+        const full = 4 * (perBeat + pulseGap) - pulseGap - 1;
+        laid.forEach((r, i) => {
+          if (rows[i].length > 1) {
+            const k = full / r.span;
+            r.cols.forEach(c => { c.at *= k; c.wide = k; });
+            r.edges = r.edges.map(at => at * k);
+          }
+          r.span = full;
+        });
+      }
       const span = Math.max(...laid.map(r => r.span));
-      const rowH = (SHEET_H - SHEET_FOOTER) / rows.length;
+      const rowH = (SHEET_H - SHEET_FOOTER - nameRow) / rows.length;
+      const small = isPara && lanes.length > 3 ? 0.72 : 1;   // cuatro filas: la cuenta más chica, para que los dibujos crezcan
       const heightOf = sizes => lanes.reduce((sum, lane, i) => sum + sizes[i] * lane.tall, 0);
       let sizes = lanes.map(lane => lane.ratio * maxScale);
       let edge, cw, head, headH, usable;
@@ -7405,16 +7636,16 @@
         edge = Math.max(...sizes) / 2 + 0.2;
         cw = (SHEET_W - 2) / (span + edge * 2);
         head = {
-          pulse: hasPulse ? Math.min(cw * 0.95, rowH * 0.13, 17) : 0,
-          beam: Math.min(cw * 0.45, rowH * 0.075, 10),
-          count: Math.min(cw * 0.72, rowH * 0.12, 16),
-          hand: bars[0].hasHands ? Math.min(cw * 0.55, rowH * 0.09, 11) : 0,
+          pulse: hasPulse ? Math.min(cw * 0.95, rowH * 0.13 * small, 17) : 0,
+          beam: Math.min(cw * 0.45, rowH * 0.075 * small, 10),
+          count: Math.min(cw * 0.72, rowH * 0.12 * small, 16),
+          hand: bars[0].hasHands ? Math.min(cw * 0.55, rowH * 0.09 * small, 11) : 0,
           open: bars.some(bar => bar.steps.some(s => s.open || s.closes)) ? Math.min(cw * 0.55, rowH * 0.1, 12) : 0,
           word: bars[0].hasWords ? Math.min(cw * 0.62, rowH * 0.1, 12) : 0,   // va abajo de todo
-          name: bars[0].isFill ? Math.min(cw * 0.5, rowH * 0.06, 10) : 0   // fills: tambor, tom 1, tom 2 o chancha, en dos renglones
+          name: nameRow ? 3.4 : bars[0].isFill || isPara ? Math.min(cw * 0.5, rowH * 0.06, 10) : 0   // fills: tambor, tom 1, tom 2 o chancha, en dos renglones
         };
         headH = head.pulse + head.beam + head.count * 1.15 + head.hand * 1.15 + head.open * 1.15;
-        usable = rowH * (rows.length > 1 ? 0.92 : 0.96) - headH - head.word * 1.5 - head.name * 2.6;
+        usable = rowH * (rows.length > 1 ? 0.92 : 0.96) - headH - head.word * 1.5 - (nameRow ? 0 : head.name * 2.6);
         const scale = Math.min(maxScale, usable / cw / heightOf(lanes.map(lane => lane.ratio)));
         sizes = lanes.map(lane => lane.ratio * scale);
         // Si todavía sobra alto, crece un poco más el que tenga lugar a los costados
@@ -7432,7 +7663,7 @@
       const last = kickAt < 0 ? lanes.length - 1 : kickAt;
       const laneH = Math.min(widths[0] * lanes[0].tall, widths[last] * lanes[last].tall) * spread;
       const rest = Math.min(REST * cw, laneH * 0.48);
-      return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest };
+      return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest, nameRow };
     }
 
     // Técnica: una fila por mano, una sola para el bombo, o las tres. En blanco y negro, la derecha y el bombo van llenos y la izquierda, vacía. Los pulsos miden lo mismo
@@ -7487,7 +7718,7 @@
     }
 
     function buildTechSheet(bars) {
-      if (bars[0].isGroup && bars.length > 1) return buildGroupSheet(bars);
+      if (bars[0].isGroup && bars.length > 1 && bars.every(bar => bar.perBeat === bars[0].perBeat)) return buildGroupSheet(bars);
       const areaH = SHEET_H - SHEET_FOOTER;
       const rowH = areaH / bars.length;
       const most = Math.max(...bars.map(bar => bar.perBeat));
@@ -7507,7 +7738,7 @@
       const headH = pulse + beam + count * 1.3;
       const free = rowH * (bars.length > 1 ? 0.9 : 0.96) - headH;
       const rows = bars[0].lanes.length;
-      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / (rows * 1.1), bars[0].steps[0].group === undefined ? 34 : cw * 0.95);   // con recuadros, que entre en el suyo; tampoco toca la raya del costado
+      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / (rows * (bars[0].isPara && bars.length > 1 ? 1.5 : 1.1)), bars[0].steps[0].group === undefined ? 34 : cw * 0.95);   // con recuadros, que entre en el suyo; tampoco toca la raya del costado
       const hasAccents = bars[0].steps.some(s => s.soft);   // el acento necesita lugar arriba del círculo
       const laneH = Math.min(free / rows, size * (hasAccents ? 1.65 : 1.35));
       const total = headH + laneH * rows;
@@ -7540,7 +7771,8 @@
           bar.steps.forEach((s, i) => {
             if (s.startsGroup) from = i;
             if (!s.endsGroup) return;
-            const left = place(from) - cw * 0.49, right = place(i) + cw * 0.49;
+            const half = cw * 0.49 * (bar.isPara ? most / n : 1);
+            const left = Math.max(place(from) - half, 2), right = Math.min(place(i) + half, SHEET_W - 2);
             sheet += `<rect x="${left}" y="${top + headH - laneH * 0.02}" width="${right - left}" height="${laneH * rows * 1.02}" rx="3" fill="${s.group % 2 ? '#fff' : '#ececec'}" stroke="#777" stroke-width="0.35"/>`;
           });
         }
@@ -7555,6 +7787,7 @@
               const three = beam * 1.1;
               sheet += `<rect x="${x - three * 0.5}" y="${beamY - three * 0.45}" width="${three}" height="${three * 0.9}" fill="#fff"/>` + text(x, beamY + three * 0.4, three, '#000', '3');
             }
+            if (s.sixMark) sheet += text((x + place(i + 1)) / 2, beamY - beam * 0.2, beam * 0.8, '#000', '6');
             if (s.techRest) { sheet += getPrintIcon(s.techRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH, [0, 27], x, top + headH + laneH * 1.5, size * 0.5); return; }
             const kickY = top + headH + laneH * 2.5;
             const stemEnd = s.kick ? kickY : s.accent ? y - size * 0.98 : y;   // la raya baja hasta el golpe; con acento, hasta el acento
@@ -7604,10 +7837,10 @@
       // Dos compases: uno debajo del otro. Con 3 o 4, de a dos por renglón si no pierden tamaño
       const gain = bars.length > 2 ? 0.95 : 1.3;
       const options = [1, 2]
-        .filter(n => n <= bars.length && n * bars[0].steps.length <= 16)
-        .filter(n => n === 2 || !(bars[0].isLatin || bars[0].isFolk || bars[0].isFill) || bars.length !== 2)   // latinos y folklore de 2 compases: enteros, en un renglón
+        .filter(n => (bars[0].isPara ? n === 1 : n <= bars.length && n * bars[0].steps.length <= 16))
+        .filter(n => n === 2 || !(bars[0].isLatin || bars[0].isFolk || bars[0].isFill) || bars.length !== 2 || bars[0].isPara)   // latinos y folklore de 2 compases: enteros, en un renglón
         .map(n => getSheetLayout(bars, n));
-      const { rows, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest } = options
+      const { rows, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest, nameRow } = options
         .reduce((best, o) => (o.widths[1] > best.widths[1] * gain ? o : best));
       const ink = Math.max(0.5, Math.min(1, cw * 0.035));
       const line = (x1, y1, x2, y2, w = ink) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
@@ -7616,10 +7849,10 @@
 
       rows.forEach(({ cols, edges, span }, r) => {
         const heights = lanes.map((lane, i) => widths[i] * lane.tall * spread);
-        const nameAt = head.name ? lanes.findIndex(lane => lane.hit === 'snare') : -1;   // los nombres van debajo de los tambores
-        const nameH = nameAt < 0 ? 0 : head.name * 2.6;
+        const nameAt = head.name && !(nameRow && r) ? lanes.findIndex(lane => lane.hit === 'snare') : -1;   // los nombres van debajo de los tambores
+        const nameH = nameAt < 0 ? 0 : nameRow || head.name * 2.6;
         const total = headH + heights.reduce((a, b) => a + b, 0) + head.word * 1.5 + nameH;
-        const top = r * rowH + Math.max((rowH - total) / 2, bars[0].isFolk ? head.pulse * 0.25 : 0);   // folklore: el número del pulso, muy grande, sobresale un poco hacia arriba
+        const top = r * rowH + (r ? nameRow : 0) + Math.max((rowH + (r ? 0 : nameRow) - total) / 2, bars[0].isFolk ? head.pulse * 0.25 : 0);   // folklore: el número del pulso, muy grande, sobresale un poco hacia arriba
         const beamY = top + head.pulse;
         const countY = beamY + head.beam + head.count * 0.92;
         const laneY = heights.map((h, i) => top + headH + heights.slice(0, i).reduce((a, b) => a + b, 0) + h / 2 + (nameAt >= 0 && i > nameAt ? nameH : 0));
@@ -7629,6 +7862,16 @@
 
         let lines = '';
         let marks = '';
+        if (bars[0].isPara) {   // el recuadro de cada paradiddle, atrás de todo
+          let from = 0;
+          cols.forEach((c, i) => {
+            if (c.startsGroup) from = i;
+            if (!c.endsGroup) return;
+            const half = cw * c.wide * 0.49, y = top + headH - head.hand * 0.1;
+            const left = Math.max(x(cols[from].at) - half, 2), right = Math.min(x(c.at) + half, SHEET_W - 2);
+            sheet += `<rect x="${left}" y="${y}" width="${right - left}" height="${top + total - y}" rx="3" fill="${c.group % 2 ? '#fff' : '#ececec'}" stroke="#777" stroke-width="0.35"/>`;
+          });
+        }
         let over = '';   // lo que va encima de las barras
         const beamLines = [];
         // De derecha a izquierda, para que en dos bombos seguidos quede adelante el primero
@@ -7650,7 +7893,7 @@
             else if (part === 'flag') marks += getPrintIcon(SVG_EIGHTH_FLAG, [0, 14], cx + head.beam * 0.25, beamY + head.beam * 0.45, head.beam * 0.5);
             else {
               const y = beamY + (part.startsWith('b2') ? thick * 2.1 : thick / 2);
-              const reach = part.includes('stub') ? cw * 0.35 : cw / 2 + 0.1;
+              const reach = part.includes('stub') ? cw * 0.35 : cw * c.wide / 2 + 0.1;
               beamLines.push(part.includes('left') ? { from: cx - reach, to: cx + ink / 2, y, thick } : { from: cx - ink / 2, to: cx + reach, y, thick });
             }
           });
@@ -7677,7 +7920,7 @@
           if (lowest || (lanes[0].hit !== 'cymbal' && c[lanes[0].hit])) lines += line(cx, c.cymbal || c.crash || c.rest ? laneY[0] : c.hand ? handY + head.hand * 0.25 : countY + head.count * 0.25, cx, laneY[lowest]);
           if (c.word) marks += text(cx, top + total - head.word * 0.15, head.word, 900, '#000', c.word);
           lanes.forEach((lane, i) => {
-            if (c.accent && lane.hit === 'kick') marks += text(cx, laneY[i] + heights[i] * 0.5 + head.count * 0.75, head.count, 900, '#000', '&gt;');   // el acento de la zamba
+            if (c.accent && lane.hit === 'kick' && !bars[0].isPara) marks += text(cx, laneY[i] + heights[i] * 0.5 + head.count * 0.75, head.count, 900, '#000', '&gt;');   // el acento de la zamba
             if (c.crash && lane.hit === 'cymbal') marks += getPrintIcon(SVG_CRASH, [8, 76], cx, laneY[i], widths[i] * 1.08);
             else if (c[lane.hit] && lane.hit === 'cymbal' && c.cymbalKind) marks += getPrintIcon(LATIN_CYMBALS[c.cymbalKind], c.cymbalKind === 'hihat' ? [12, 68] : [6, 78], cx, laneY[i], widths[i]);
             else if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? SVG_HIHAT_OPEN : lane.hit !== 'snare' ? lane.svg : JAZZ_DRUMS[c.drum] || (c.rim ? SVG_RIM : c.ghost ? SVG_GHOST : lane.svg), c.drum === 'kick' && lane.hit === 'snare' ? [9, 80] : lane.visible, cx, laneY[i], widths[i]);
@@ -7697,9 +7940,11 @@
         if (nameAt >= 0) {   // el nombre va la primera vez que suena cada tambor en el fill; si no entra, en el renglón de abajo
           const DRUM_NAMES = { tom: 'tom 1', mid: 'tom 2', floor: 'chancha' };
           const ends = [-Infinity, -Infinity];
+          const named = new Set();
           cols.forEach((c, k) => {
-            if (!c.fill || !c.snare) return;
+            if (!(c.fill || bars[0].isPara) || !c.snare) return;
             const drum = c.drum || '';
+            if (bars[0].isPara && (named.has(drum) || !named.add(drum))) return;   // en Paradiddle, una vez por renglón alcanza
             if (cols.slice(Math.max(0, k - 2), k).some(p => p.fill && p.snare && (p.drum || '') === drum)) return;
             const name = DRUM_NAMES[drum] || 'tambor';
             const long = name.length * head.name * 0.62;
