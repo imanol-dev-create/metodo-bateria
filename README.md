@@ -397,6 +397,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 ## 6. Qué hace la app
 
 - **Menú de etapas:** el botón de arriba es el menú de todo el método. Dice dónde se está (arriba, chico, «ETAPA 2»; abajo, grande, «Bombo en 1 y 3») y tiene a la derecha un botón blanco que dice «Menú». Tocándolo en cualquier parte se abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
+- **El nombre del ritmo, grande:** si el ritmo tiene nombre («Bossa nova · clave 2-3»), va como título justo arriba del dibujo; la segunda parte, después del «·», en un blanco más suave. Debajo, chica y gris, la referencia de dónde sale, si tiene. La barra de arriba queda solo con «Ritmo 4 de 14», para pasar de un ritmo a otro. En pantalla completa el nombre también va arriba, grande, y debajo, chico, «Ritmos latinos · Ritmo 4». Donde los ritmos no tienen nombre (etapas 1 a 4, 6 y 8 a 13, y «Crear»), no hay título.
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada (en el folklore dice 1 2 1 2) y después el ritmo en loop. El golpe que suena se ilumina.
 - **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116. La salsa y la zamba tienen las suyas (sección 5).
 - **Metrónomo:** el botón de al lado de Reproducir, del mismo tamaño. Marca el pulso con un bip, más agudo en el 1. Hay una sola velocidad para el ritmo y el metrónomo. Se explica en la sección «El metrónomo», más abajo.
@@ -553,7 +554,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Dónde abre y dónde cierra el hi-hat | `getRhythmPattern()` |
 | Grabaciones del hi-hat abierto, el aro, el ride de jazz, el hi-hat pisado y la campana del ride | `OPEN_HIHAT_MP3`, `RIM_MP3`, `JAZZ_RIDE_MP3`, `JAZZ_RIDE_2_MP3`, `HIHAT_FOOT_MP3`, `BELL_MP3` y `loadRecording()` |
 | Las 13 etapas y los estilos: nombre, grupo, ritmos y bloques | `STAGES` |
-| Pantalla grande de computadora: todo el ancho y el dibujo que llena el alto | `#app-shell` (el contenedor, con su `max-width`), `wideScreen`, `fitWideScore()` y `refitWideScore()` |
+| El alto de las filas según la pantalla: crece en la pantalla grande y devuelve el lugar del nombre del ritmo | `#app-shell` (el contenedor, con su `max-width`), `wideScreen`, `fitScore()` y `refitScore()` |
 | Menú de etapas | `renderStageButton()`, `openStagesModal()` y `selectStage()`. El botón es `#btn-stages`, con `#stages-num` (la etapa, chica) y `#stages-name` (el nombre, grande, hasta 2 renglones) dentro de `.stages-text`, y `.stages-menu` (el «Menú» blanco) |
 | Ostinatos | `OSTINATOS` (los 7 de la Etapa 7) y `ALL_OSTINATOS` (más corcheas: Etapa 8 y creador) |
 | Un pulso del platillo, con silencios y barras | `getCymbalPulse()` |
@@ -563,6 +564,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Estado de la app | `state` |
 | Ritmo que suena y ritmo que se ve | `getActivePattern()` y `getVisiblePattern()` |
 | Redibujar todo | `renderApp()` |
+| El nombre del ritmo, como título | `renderRhythmTitle()`, en `#rhythm-title` (con `.rt-var` para lo que va después del «·»). Sale de `tag`; la barra (`#nav-rhythm-sub`) ya no lo muestra |
 | Dibujar la partitura | `renderSingleLineScore()` |
 | Qué silencios se escriben (etapas 8 y 9) | `getPulseRests()` |
 | Plicas y barras | `getBeamParts()` |
@@ -691,7 +693,12 @@ En los fills, cada columna del fill lleva `is-fill` (el fondo más claro), y la 
 
 El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en alguna pantalla, se ajusta ahí y no en cada ritmo.
 
-**En la computadora con pantalla grande**, `fitWideScore()` corre al final de `renderSingleLineScore()`, al cambiar el tamaño de la ventana y al salir de la pantalla completa. Mide cuánto baja la página por cada píxel de fila y le pone a `#score-line` el `--lane` que hace que el pie de la página llegue justo abajo. Tiene tres topes: nunca más chico que el de las reglas de arriba, nunca más de 170 px y nunca más de 1,2 veces el ancho de una columna (más alto que eso el dibujo ya no crece: solo deja aire). Solo funciona con `(min-width: 1280px) and (hover: hover) and (pointer: fine)`, así los celulares y las tablets no cambian. Si las columnas son muy anchas (las primeras clases, con 2 columnas), el aire a los costados de cada dibujo se limita a 48 px para que no se salga de la pantalla.
+**El alto justo de las filas.** `fitScore()` corre al final de `renderSingleLineScore()`, al cambiar el ancho de la ventana y al salir de la pantalla completa. Lee el `--lane` de hoy en píxeles, prueba otro alto para ver cuánto baja la página por cada píxel de fila y le pone a `#score-line` el `--lane` justo. Hace dos cosas, nada más:
+
+- **En la computadora con pantalla grande** (`(min-width: 1280px) and (hover: hover) and (pointer: fine)`), las filas crecen hasta que el pie de la página llega justo abajo. Tres topes: nunca más chico que hoy, nunca más de 170 px y nunca más de 1,2 veces el ancho de una columna (más alto el dibujo ya no crece: solo deja aire). Si las columnas son muy anchas (las primeras clases, con 2 columnas), el aire a los costados de cada dibujo se limita a 48 px para que no se salga de la pantalla.
+- **Con el nombre del ritmo arriba del dibujo**, si la página no entra, las filas se achican lo justo para devolver el lugar que ocupa el nombre: el dibujo no queda más tapado por Reproducir que sin él. Nunca se achican más que eso, ni a menos de 24 px.
+
+Sin nombre y fuera de la pantalla grande, no hace nada: el dibujo queda como lo dicen las reglas de `--lane`. En el celular solo vuelve a medir si cambia el ancho, porque la barra del navegador cambia el alto al deslizar.
 
 En el creador, cada lugar de tambor y de bombo es un botón (`tap-cell`) y los vacíos muestran un punto (`tap-dot`).
 
@@ -740,6 +747,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
 - **Las etapas van en un menú,** no en una fila de botones: un solo botón, igual en el celular y en la computadora. **Es lo más grande de arriba,** porque es el índice de todo: 74 px de alto (60 con el celular acostado), con el borde de colores y un brillo suave. Arriba, chica, la etapa; abajo, grande, su nombre, que si es largo pasa a un segundo renglón en vez de cortarse; a la derecha, «Menú» en blanco. Debajo, la barra de los ritmos va sin fondo, más liviana, para que el menú se note primero. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
 - **En la computadora con pantalla grande, la app ocupa todo el ancho** (hasta 1800 px, para que en un monitor enorme no quede estirada) y el dibujo llena el alto. Lo pidió Imanol, que usa la notebook con un monitor al lado: antes quedaba como un recuadro en el medio.
+- **Lo que se está tocando es lo más grande después del menú:** el nombre del ritmo, como título arriba del dibujo (20 px en el celular, 27 en la computadora; 17 o 18 cuando hay poco alto). «Ritmo 4 de 14» y la referencia van chicos: son datos de apoyo. Lo pidió Imanol: antes el nombre era lo más chico de la pantalla.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
 - **El verde de aprendido (`#10b981`) se usa solo para lo que ya está aprendido.** Un botón sin apretar no lleva verde.
 - **La campana del ride** es el ride con la campana pintada entera, del color del platillo. **El tambor suave** es el tambor más chico y entre paréntesis. En celulares muy angostos, si la leyenda tiene muchos nombres, los ritmos latinos y el folklore la muestran sin el puntito de color: los nombres ya van en su color. **El acento de la zamba** es un «>» blanco debajo del bombo, con su propio lugar para que no toque el marco. **En los fills,** la parte del fill va con el fondo de la columna más claro, y el tom 2 es un tom colgado, un poco más grande que el tom 1. **El 6 del seisillo** va chico, arriba de la barra.
@@ -790,7 +798,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 1.949 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 1.949 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1002,6 +1010,18 @@ for (const [ancho, alto] of [[1736, 909], [1920, 969], [1100, 800]]) {
   await p.context().close();
 }
 
+// 10. El nombre del ritmo: grande arriba del dibujo, no en la barra; sin nombre, sin título; Reproducir a la vista
+for (const [link, nombre] of [['#r904', 'Bossa nova · clave 2-3'], ['#r1201', 'Madera y bombo'], ['#r44', '']]) {
+  p = await abrir(390, 664, link);
+  const g = await p.evaluate(() => {
+    const t = document.getElementById('rhythm-title');
+    return { titulo: t.classList.contains('hidden') ? '' : t.textContent, barra: document.getElementById('nav-rhythm-sub').textContent,
+      grande: parseFloat(getComputedStyle(t).fontSize), play: document.getElementById('btn-play').getBoundingClientRect().bottom, alto: innerHeight };
+  });
+  revisar('nombre del ritmo ' + link, g.titulo === nombre && g.barra === '' && (!nombre || g.grande >= 17) && g.play <= g.alto, JSON.stringify(g));
+  await p.context().close();
+}
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -1105,6 +1125,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Dice «Menú» y no «Índice», y sigue mostrando la etapa | El botón tiene que decir dónde se está. El «Menú» en blanco alcanza para saber qué abre |
 | En la computadora con pantalla grande, todo el ancho y el dibujo que llena el alto | Lo pidió Imanol: en el monitor sobraba lugar a los costados y abajo. Solo con mouse o touchpad y 1280 px o más, para no tocar los celulares ni las tablets, que ya andaban bien |
 | Tope de 1800 px de ancho y de 170 px por fila | Para que en un monitor enorme el dibujo no quede estirado ni con aire de más |
+| El nombre del ritmo, grande, como título arriba del dibujo | Lo pidió Imanol: lo más importante es saber qué se está tocando, y era lo más chico. Eligió entre dos versiones (el nombre grande en la barra o como título) el título, que entra mejor en el celular |
+| «Ritmo 4 de 14» y la referencia, chicos | Son datos de apoyo: la posición sirve para moverse y la referencia dice de dónde sale |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
@@ -1115,6 +1137,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - El sonido con el iPhone en silencio se comprobó en un iPhone real antes de la Etapa 7. Lo posterior se revisó con el motor de Safari, pero sin un iPhone en la mano.
 - La hoja impresa se revisó en PDF, en A4 y en carta, y con el motor de Safari. Falta verla salir de una impresora y desde un iPhone de verdad.
 - En la pantalla grande, los ritmos con muchas columnas (semicorcheas, seisillos, candombe) ganan ancho pero crecen poco de alto: el ancho de cada columna no da para dibujarlos más grandes, y abajo queda algo de lugar.
+- En los celulares de 4 pulgadas (320 × 568), seis ritmos con nombre (jazz 7 y 14, cumbia 2 a 5) quedan unos píxeles más tapados abajo que antes del título: las filas ya no se pueden achicar más. En pantalla completa entran enteros.
 - Las marcas de aprendido no pasan de un aparato a otro.
 - En celulares angostos, los ritmos latinos de 2 compases, las zambas y los fills de compás entero se ven chicos. En la computadora y en pantalla completa se ven bien.
 - En los fills no pueden sonar dos tambores juntos, ni hay flam.
