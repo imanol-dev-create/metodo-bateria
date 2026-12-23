@@ -1458,8 +1458,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Las figuras del paradiddle, en una perilla | Serían 15 ejercicios casi iguales. Así se elige la figura y las manos no cambian |
 | Se llama «Escalera» y no «modulación» | Es la palabra que ya usan Palillos y Bombo, y se entiende sola |
 | La escalera del paradiddle va y vuelve, de a dos compases | Con uno solo de tresillos, la figura que sigue arrancaría con la izquierda |
-| El pie del hi-hat se dibuja solo en el 3 | En los otros alcanza con decirlo: dibujado, tapaba lo que hay que mirar |
-| Sin fusas | No se leen en un celular, y a la velocidad de los alumnos no hacen falta |
+| El pie del hi-hat se dibuja solo en el 3 | En los otros alcanza con decirlo. En el 3 hay que ver cómo se cruza con el bombo |
+| Sin fusas | Son 32 golpes en un compás: no se leen en un celular |
 | «Fraseo lineal» escrito en todo lo lineal | Lo pidió Imanol, para todo el método: el alumno tiene que saber qué está tocando |
 | La fuente, solo si se puede comprobar | Imanol no quiere leyendas sin fundamento. Si no hay libro o profesor donde verlo, va solo el nombre del ejercicio |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
