@@ -882,6 +882,51 @@
       #app-shell { max-width: 1800px; }
       #stage-workspace:not(.fullscreen-mode) .inst-wrap svg { max-width: calc(100% + 48px); }   /* con columnas muy anchas, el aire a los costados no se sale de la pantalla */
     }
+    /* TÉCNICA. La mano derecha en naranja y la izquierda en celeste. Cada golpe es un círculo con su letra, en la fila
+       de su mano: la digitación se ve como una forma (2 y 2 sube y baja de a dos, 1 y 1 es un zigzag) */
+    :root { --hand-d: #fb923c; --hand-i: #38bdf8; }
+    .tech-dot {
+      position: relative; display: flex; align-items: center; justify-content: center; flex: none;
+      width: min(88%, calc(var(--lane) * .66)); height: auto !important; aspect-ratio: 1; min-height: 0;
+      border-radius: 50%; overflow: hidden; line-height: 1; padding-top: .1em;
+      font-weight: 900; font-size: clamp(10px, min(3.3vw, calc(var(--lane) * .3)), 24px); color: #0b0e14;
+      transition: transform .08s ease, box-shadow .08s ease;
+    }
+    .tech-dot-right { background: var(--hand-d); box-shadow: 0 0 0 2px rgba(251, 146, 60, .25); }
+    .tech-dot-left { background: var(--hand-i); box-shadow: 0 0 0 2px rgba(56, 189, 248, .25); }
+    .fullscreen-mode .tech-dot { position: relative; inset: auto; width: min(84%, 13dvh); }   /* en pantalla completa, sin el lugar de la hoja */
+    .tech-dot.is-lit { transform: scale(1.2); box-shadow: 0 0 0 4px rgba(255, 255, 255, .55), 0 0 22px rgba(255, 255, 255, .55); }
+
+    /* El cronómetro: solo en Técnica, grande, arriba del dibujo (en lugar de la leyenda) y en la barra de pantalla completa.
+       Verde mientras anda */
+    .timer-pill {
+      display: none; flex: none; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+      background: #0b0e14; border: 1px solid rgba(255, 255, 255, .22); color: #fff; font-weight: 900; transition: background .15s, border-color .15s;
+    }
+    .timer-pill:hover { border-color: rgba(255, 255, 255, .5); }
+    .timer-pill:active { transform: scale(.97); }
+    .timer-pill .tm-ico { width: 22px; height: 22px; flex: none; }
+    .timer-pill .tm-digits { font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .timer-pill .tm-label { font-size: 11px; font-weight: 800; color: #cbd5e1; }
+    .timer-pill.is-on { background: #047857; border-color: #6ee7b7; box-shadow: 0 0 0 3px rgba(16, 185, 129, .22), 0 10px 26px -10px rgba(16, 185, 129, .8); }
+    .timer-pill.is-on .tm-label { color: #d1fae5; }
+    body.is-tech #btn-timer { display: flex; margin: 0 auto; }
+    body.is-tech #color-legend { display: none; }
+    .fullscreen-mode #btn-timer { display: none !important; }   /* en pantalla completa va arriba, en la barra */
+    body.is-tech #btn-fs-timer { display: flex; height: 36px; padding: 0 12px 0 10px; }
+    #btn-fs-timer .tm-digits { font-size: 19px; }
+    #btn-fs-timer .tm-ico { width: 19px; height: 19px; }
+    @media (max-width: 639px) { #btn-fs-timer .tm-label { display: none; } }
+    @media (min-width: 1024px) { #btn-timer { height: 52px; } #btn-timer .tm-digits { font-size: 30px; } }
+    @media (max-width: 639px) and (max-height: 600px) { #btn-timer { height: 38px; } #btn-timer .tm-digits { font-size: 21px; } }
+
+    /* Escaleras: las figuras arriba del dibujo, que entren en el celular más angosto */
+    body.is-tech #pair-row { flex-wrap: wrap; }
+    @media (max-width: 400px) { body.is-tech #pair-row { gap: 4px; } body.is-tech #pair-row button { padding: 0 7px; font-size: 10.5px; } }
+
+    /* Que no se corte la tilde de TÉCNICA arriba, en el botón del menú */
+    #stages-num { line-height: 1.2 !important; }
+    .stages-text { gap: 2px !important; }
     /* El botón de las etapas es el menú de todo el método: más grande que lo demás y con el borde de los
        colores de la app (hi-hat, tambor, bombo). Arriba, chico, la etapa; abajo, grande, su nombre (hasta 2 renglones);
        a la derecha, «Menú» en blanco. Reproducir sigue siendo el único botón amarillo */
@@ -1183,6 +1228,7 @@
           <div id="fs-seq-pills" class="hidden items-center gap-1.5"></div>
         </div>
         <p id="fs-note"></p>
+        <button id="btn-fs-timer" type="button" class="timer-pill" aria-pressed="false" aria-label="Cronómetro, 0:00. Arrancar"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 13.5V9.5M9.5 2.8h5M12 2.8v3.2M18.2 6.6l1.4-1.4"></path></svg><span class="tm-digits">0:00</span><span class="tm-label">Cronómetro</span></button>
         <button id="btn-exit-fullscreen" type="button" class="h-9 px-3.5 rounded-xl bg-[#131924] border border-white/20 hover:border-white/50 text-slate-200 hover:text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all active:scale-95 shrink-0">
           <span>Salir</span>
           <span>✕</span>
@@ -1210,6 +1256,9 @@
 
         <!-- Mode / Step Pills (Etapa 1 only) -->
         <div id="e1-mode-controls" class="flex flex-col sm:flex-row gap-1.5 pr-10 sm:pr-12"></div>
+
+        <!-- Técnica: el cronómetro, en lugar de la leyenda -->
+        <button id="btn-timer" type="button" class="timer-pill" aria-pressed="false" aria-label="Cronómetro, 0:00. Arrancar"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 13.5V9.5M9.5 2.8h5M12 2.8v3.2M18.2 6.6l1.4-1.4"></path></svg><span class="tm-digits">0:00</span><span class="tm-label">Cronómetro</span></button>
 
         <!-- Compact Dynamic Color Legend -->
         <div id="color-legend" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 min-h-[24px] text-xs font-semibold"></div>
@@ -2792,6 +2841,52 @@
     });
 
     /**
+     * TÉCNICA · PALILLOS. Un compás en semicorcheas que se repite: `stick` es la digitación (D derecha, I izquierda) de un
+     * pulso o dos, y se repite hasta llenar el compás. Las escaleras cambian de figura en cada compás (`ladder`: 1 negras,
+     * 2 corcheas, 3 tresillos, 4 semicorcheas) con un golpe por mano, y se ven de a un compás. En orden de dificultad,
+     * como lo pidió Imanol (4 y 4 antes que 2 y 2). Son los ejercicios 1301 a 1312. Fuentes, en el README
+     */
+    const STICK_CONTROL = 'George Lawrence Stone, «Stick Control» (1935)';
+    const TECH_STICKS = [
+      // Con una mano
+      { tag: 'Todo derecha · D D D D', stick: 'D' },
+      { tag: 'Todo izquierda · I I I I', stick: 'I' },
+      // Cambiando de mano
+      { tag: '4 y 4 · D D D D I I I I', stick: 'DDDDIIII' },
+      { tag: '2 y 2 · D D I I', stick: 'DDII', note: STICK_CONTROL },
+      { tag: '2 y 2, empieza la izquierda · I I D D', stick: 'IIDD', note: STICK_CONTROL },
+      { tag: '1 y 1 · D I D I', stick: 'DI', note: STICK_CONTROL },
+      { tag: '1 y 1, empieza la izquierda · I D I D', stick: 'ID', note: STICK_CONTROL },
+      { tag: '3 y 1 · D D D I', stick: 'DDDI' },
+      { tag: '3 y 1 con la izquierda · I I I D', stick: 'IIID' },
+      // Escaleras de figuras
+      { tag: 'Escalera · negras y corcheas', ladder: [1, 2], note: 'Pat Petrillo (Drumeo): las figuras con un golpe por mano' },
+      { tag: 'Escalera · corcheas y semicorcheas', ladder: [2, 4], note: 'Pat Petrillo (Drumeo): las figuras con un golpe por mano' },
+      { tag: 'Escalera · de negras a semicorcheas', ladder: [1, 2, 3, 4], note: 'Freedrumlessons: el ejercicio de las figuras' }
+    ];
+    TECH_STICKS.forEach((ex, i) => { RHYTHM_CATALOG[1301 + i] = { perBeat: 4, ...ex, isTech: true }; });
+    const TECH_FIGURES = ['Negras', 'Corcheas', 'Tresillos', 'Semicorcheas'];
+    const TECH_BPM = 70;   // Técnica arranca en Lento: ni muy lento ni rápido (lo pidió Imanol)
+
+    // Va en su propio grupo del menú, al final. Bombo y Bombo y tambor se suman cuando estén listos
+    STAGES.push({
+      id: 'palillos',
+      label: 'Palillos',
+      chip: 'Técnica',
+      section: 'Técnica',
+      isStyle: true,
+      isTech: true,
+      ownCymbal: true,   // sin platillo
+      noSequence: true,  // cada ejercicio se toca solo
+      rhythms: TECH_STICKS.map((_, i) => 1301 + i),
+      blocks: [
+        { id: 'pa-1', label: 'Con una mano', startIdx: 0, endIdx: 1 },
+        { id: 'pa-2', label: 'Cambiando de mano', startIdx: 2, endIdx: 8 },
+        { id: 'pa-3', label: 'Escaleras de figuras', startIdx: 9, endIdx: 11 }
+      ]
+    });
+
+    /**
      * Fills. Compás de 4 tiempos en semicorcheas, lugares 0 a 15, todo binario, sobre la base de rock: hi-hat en corcheas,
      * bombo en 1 y 3 y tambor en 2 y 4. Cada fill reemplaza la base desde `desde` y cae en el 1 con crash y bombo.
      * La base y el fill se ven a la vez (lo pidió Imanol): si el fill ocupa el compás entero, va al lado de un compás de la
@@ -3165,7 +3260,7 @@
       }
       if (st.rhythms) {
         const idx = st.rhythms.indexOf(rId);
-        if (idx !== -1) return `Ritmo ${idx + 1}`;
+        if (idx !== -1) return `${st.isTech ? 'Ejercicio' : 'Ritmo'} ${idx + 1}`;
       }
       return `Ritmo #${rId}`;
     }
@@ -3542,6 +3637,39 @@
       });
     }
 
+    // Técnica: una fila por mano (arriba la derecha, abajo la izquierda). Cada golpe es un círculo con su letra.
+    // Suena el tambor con la mano que toca (la izquierda, un poco distinta). Las escaleras: el compás `barIdx`
+    function getTechPattern(rId, barIdx = 0) {
+      const r = RHYTHM_CATALOG[rId];
+      const perBeat = r.ladder ? r.ladder[barIdx] || r.ladder[0] : 4;
+      const beams = getBeamParts('x'.repeat(perBeat));
+      const steps = Array.from({ length: 4 * perBeat }, (_, j) => {
+        const place = j % perBeat;
+        const beat = Math.floor(j / perBeat) + 1;
+        const hand = r.stick ? r.stick[j % r.stick.length] : (j % 2 ? 'I' : 'D');   // escaleras: un golpe por mano
+        return {
+          label: perBeat === 1 ? String(beat) : perBeat === 2 ? (place ? 'y' : String(beat)) : String(place + 1),
+          pulse: place ? 0 : beat,
+          // arriba, en amarillo, el pulso (y la «y» en semicorcheas); en negras y corcheas ya lo dice la cuenta
+          pulseMark: perBeat === 4 ? (place === 0 ? String(beat) : place === 2 ? 'y' : '') : perBeat === 3 && place === 0 ? String(beat) : '',
+          dur: 4 / perBeat,
+          right: hand === 'D',
+          left: hand === 'I',
+          snare: true,
+          hand,
+          isStrong: true,
+          beams: beams[place],
+          isTripletMid: perBeat === 3 && place === 1,
+          cymbal: false, kick: false, foot: false, rest: '',
+          volume: { hat: 0, ride: 0, bell: 0, left: 0.63, kick: 0 }
+        };
+      });
+      return {
+        subdivision: ['quarter', 'eighth', 'triplet', 'sixteenth'][perBeat - 1],
+        perBeat, loop: true, isLatin: true, isTech: true, lanes: ['right', 'left'], steps
+      };
+    }
+
     // Los volúmenes son los del audio de la propuesta que aprobó Imanol, con el bombo tan fuerte como en la cumbia
     function getLatinVolume(bar, i) {
       const { h = [], rd = [], bl = [], g = [], r = [], t = [], c = [], softAnd } = bar;
@@ -3781,6 +3909,7 @@
       if (r.isLatin) return getLatinPattern(rId);
       if (r.isFolk) return getFolkPattern(rId);
       if (r.isFill) return getFillPattern(rId);
+      if (r.isTech) return getTechPattern(rId, idx);
       if (r.perBeat === 3) return getTripletPattern(r);
       if (r.isTwoHands) return getTwoHandsPattern(r);
       const steps = buildEighthMeasure(r.k, r.s);
@@ -3905,7 +4034,9 @@
 
     // Jazz y cumbia: los ejercicios de 2 compases tienen 24 o 32 lugares. Se ven de a un compás, como en una secuencia
     function getPairedBars() {
-      if (state.rhythmMode !== 'single' || !['jazz', 'cumbia'].includes(state.stage)) return null;
+      if (state.rhythmMode !== 'single') return null;
+      if (getStageConfig(state.stage).isTech) return RHYTHM_CATALOG[getCurrentStageRhythmId()].ladder || null;   // escaleras
+      if (!['jazz', 'cumbia'].includes(state.stage)) return null;
       return RHYTHM_CATALOG[getCurrentStageRhythmId()].two || null;
     }
 
@@ -4106,9 +4237,42 @@
     // Pantalla encendida mientras suena el ritmo o está abierta la pantalla completa
     let wakeLock = null;
     let wakeLockPending = false;
+    // CRONÓMETRO (solo en Técnica). Arranca de cero y sigue hasta que se para, aparte del ejercicio y del metrónomo:
+    // se puede parar el sonido y el tiempo sigue. Al pararlo queda a la vista el tiempo hecho; al volver a apretarlo
+    // arranca de cero. Cambiar de ejercicio no lo para. Mientras anda, la pantalla no se apaga
+    const timer = { on: false, start: 0, shown: 0, tick: null };
+    function formatTimer(ms) {
+      const s = Math.floor(ms / 1000);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+    function toggleTimer() {
+      if (timer.on) {
+        timer.shown = performance.now() - timer.start;
+        timer.on = false;
+        clearInterval(timer.tick);
+      } else {
+        timer.start = performance.now();
+        timer.shown = 0;
+        timer.on = true;
+        timer.tick = setInterval(updateTimerUI, 200);
+      }
+      updateTimerUI();
+      syncWakeLock();
+    }
+    function updateTimerUI() {
+      const text = formatTimer(timer.on ? performance.now() - timer.start : timer.shown);
+      document.querySelectorAll('.timer-pill').forEach(btn => {
+        btn.classList.toggle('is-on', timer.on);
+        btn.querySelector('.tm-digits').textContent = text;
+        btn.setAttribute('aria-pressed', timer.on);
+        btn.setAttribute('aria-label', `Cronómetro, ${text}. ${timer.on ? 'Parar' : 'Arrancar'}`);
+      });
+    }
+    document.querySelectorAll('.timer-pill').forEach(btn => btn.addEventListener('click', toggleTimer));
+
     async function syncWakeLock() {
       if (!navigator.wakeLock || wakeLockPending) return;
-      const needed = () => (state.isPlaying || state.metroOn || state.isFullscreen) && !document.hidden;
+      const needed = () => (state.isPlaying || state.metroOn || timer.on || state.isFullscreen) && !document.hidden;
       if (needed() && !wakeLock) {
         wakeLockPending = true;
         try {
@@ -5004,6 +5168,7 @@
     function selectStage(st) {
       if (state.stage === st.id) return;
       stopPlayback();
+      if (st.isTech && !state.metroOn) state.bpm = TECH_BPM;
       state.stage = st.id;
       state.seqActiveMeasure = 0;
       state.stepPointer = 0;
@@ -5084,7 +5249,7 @@
           const tag = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           elNavRhythmLabel.textContent = st.group
             ? `Ritmo ${idx % 8 + 1} de 8`
-            : `Ritmo ${idx + 1} de ${st.rhythms.length}`;
+            : `${st.isTech ? 'Ejercicio' : 'Ritmo'} ${idx + 1} de ${st.rhythms.length}`;
           elNavRhythmSub.textContent = '';   // el nombre va grande, como título, arriba del dibujo
           title = tag || '';
           note = (selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].note) || '';
@@ -5101,6 +5266,7 @@
 
       elBtnPrint.classList.toggle('hidden', isE1);
       elBtnPrint.classList.toggle('flex', !isE1);
+      document.body.classList.toggle('is-tech', !!getStageConfig(state.stage).isTech);
 
       const pattern = getVisiblePattern();
       const isFirstClass = isE1 && state.classIndex === 0;
@@ -5191,6 +5357,11 @@
 
     function renderLegend(pattern) {
       const items = [];
+      if (pattern.isTech) {   // en Técnica la leyenda no se ve: en su lugar va el cronómetro, y los colores y las letras ya dicen qué mano es
+        elColorLegend.classList.remove('is-latin', 'is-long', 'is-fill', 'has-chip');
+        elColorLegend.innerHTML = '';
+        return;
+      }
       elColorLegend.classList.toggle('is-latin', !!(pattern.isLatin || pattern.isFolk || pattern.isFill));
       if (pattern.voices ? pattern.voices.cymbal : pattern.lanes.includes('cymbal')) {
         const labels = pattern.voices && pattern.voices.cymbalLabels || [getCymbalType() === 'hihat' ? 'Hi-Hat' : 'Ride'];
@@ -5320,6 +5491,7 @@
       elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
       elScoreLine.classList.toggle('is-pair', !!getPairedBars());
+      elScoreLine.classList.toggle('is-tech', !!pattern.isTech);
 
       if (pattern.beamed) {
         const pairCount = Math.floor(steps.length / 2);
@@ -5364,7 +5536,7 @@
           const isSilent = !step.cymbal && !step.crash;
           const fromDrums = pattern.lanes[0] !== 'cymbal' && step[pattern.lanes[0]];   // samba: sin platillo, la línea sale de la cuenta
           if (last || fromDrums) connectorHTML = `<div class="sync-connector conn-notated conn-jazz" data-conn="${idx}" style="top: ${isSilent ? 0 : size * 0.93}%; bottom: ${(pattern.lanes.length - last - 0.5) * size}%; background: linear-gradient(180deg, ${isSilent ? '#94a3b8' : 'var(--cymbal)'}, ${color})"></div>`;
-        } else if (isNotated && (step.kick || step.snare)) {
+        } else if (isNotated && !pattern.isTech && (step.kick || step.snare)) {
           const reach = step.kick ? 'sync-top-bottom' : 'sync-top-mid';
           const from = step.cymbal || step.crash ? '' : step.rest ? 'conn-silent' : 'conn-silent conn-open';
           connectorHTML = `<div class="sync-connector conn-notated ${reach} ${from}" data-conn="${idx}"></div>`;
@@ -5393,6 +5565,11 @@
                 : step.rest
                   ? `<div class="rest-wrap">${getRestSVG(step.rest, hasPulse)}</div>`
                   : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
+            </div>`;
+          }
+          if (lane === 'right' || lane === 'left') {
+            return `<div class="lane-row w-full flex items-center justify-center relative z-10">
+              ${step[lane] ? `<div class="inst-wrap tech-dot tech-dot-${lane}" data-inst="${idx}"><span>${step.hand}</span></div>` : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
           }
           if (lane === 'crash') {
@@ -5586,7 +5763,8 @@
           isActive ? 'bg-white/15 border-white/50 text-white' : 'bg-[#0b0e14] border-white/10 text-slate-400 hover:text-white'
         }`;
         btn.setAttribute('aria-pressed', isActive);
-        btn.textContent = `Compás ${idx + 1}`;
+        const ladder = getStageConfig(state.stage).isTech && RHYTHM_CATALOG[getCurrentStageRhythmId()].ladder;
+        btn.textContent = ladder ? TECH_FIGURES[ladder[idx] - 1] : `Compás ${idx + 1}`;   // escaleras: el nombre de la figura
         btn.addEventListener('click', () => {
           state.stepPointer = 0;
           visualQueue.length = 0;
@@ -5941,10 +6119,10 @@
       const titleEl = document.getElementById('rhythms-menu-title');
       titleEl.textContent = state.seqEditingSlot !== null
         ? `${st.label} · ${st.group ? '' : 'Elegí ritmo para '}Compás ${state.seqEditingSlot + 1}`
-        : `${st.label} · Elegí un ritmo${st.group ? '' : ` (1 al ${st.rhythms.length})`}`;
+        : `${st.label} · Elegí un ${st.isTech ? 'ejercicio' : 'ritmo'}${st.group ? '' : ` (1 al ${st.rhythms.length})`}`;
 
       const learnedCount = st.rhythms.filter(rId => state.learned.has(learnedKey(rId))).length;
-      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isStyle ? 'en este estilo' : 'en esta etapa';
+      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? 'en Palillos' : st.isStyle ? 'en este estilo' : 'en esta etapa';
       document.getElementById('rhythms-progress-text').textContent = `${learnedCount} / ${st.rhythms.length} aprendidos ${where}`;
 
       const isEditing = state.seqEditingSlot !== null;
@@ -6308,7 +6486,7 @@
         const st = getStageConfig(state.stage);
         if (state.rhythmMode === 'single') {
           const idx = state.stageRhythmIdx[state.stage] || 0;
-          const where = `${st.label} · Ritmo ${st.group ? idx % 8 + 1 : idx + 1}`;
+          const where = `${st.label} · ${st.isTech ? 'Ejercicio' : 'Ritmo'} ${st.group ? idx % 8 + 1 : idx + 1}`;
           const tag = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           elFsTitle.textContent = tag || where;
           elFsSub.textContent = tag ? where : selector ? '' : st.sub;
@@ -6721,8 +6899,73 @@
       return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest };
     }
 
+    // Técnica: una fila por mano. En blanco y negro, la derecha va llena y la izquierda vacía. Los pulsos miden lo mismo
+    // en todos los renglones: en las escaleras se ve cómo entran 1, 2, 3 o 4 golpes en el mismo lugar
+    function buildTechSheet(bars) {
+      const areaH = SHEET_H - SHEET_FOOTER;
+      const rowH = areaH / bars.length;
+      const most = Math.max(...bars.map(bar => bar.perBeat));
+      const airy = most > 2 ? 0.3 : 0.12;                      // aire entre pulsos, en columnas
+      const cw = (SHEET_W - 2) / (4 * (most + airy) + 0.1);    // la columna de la figura más rápida
+      const beatW = cw * (most + airy);
+      const xOf = (beat, place, perBeat) => 1 + cw * (0.55 + airy / 2) + beat * beatW + place * cw * most / perBeat;
+      // El círculo crece hasta el vecino de su fila, sin pisar las líneas de la otra mano
+      const gap = Math.min(...bars.flatMap(bar => {
+        const lines = bar.steps.map((s, i) => ({ hand: s.hand, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) }));
+        return lines.flatMap((a, i) => lines.slice(i + 1, i + 3).map((c, k) => (c.hand === a.hand ? 0.92 : k ? 9 : 1.4) * (c.x - a.x)));
+      }));
+      const hasPulse = most > 2;
+      const pulse = hasPulse ? Math.min(cw * 0.95, rowH * 0.15, 17) : 0;
+      const beam = Math.min(cw * 0.5, rowH * 0.085, 10);
+      const count = Math.min(cw * 0.75, rowH * 0.13, 17);
+      const headH = pulse + beam + count * 1.3;
+      const free = rowH * (bars.length > 1 ? 0.9 : 0.96) - headH;
+      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / 2.2, 34);   // tampoco toca la raya del costado
+      const laneH = Math.min(free / 2, size * 1.35);
+      const total = headH + laneH * 2;
+      const ink = Math.max(0.5, Math.min(1, size * 0.035));
+      const line = (x1, y1, x2, y2, w = ink) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
+      const text = (x, y, s, fill, t) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="${fill}" text-anchor="middle">${t}</text>`;
+      let sheet = '';
+      bars.forEach((bar, r) => {
+        const top = r * rowH + (rowH - total) / 2;
+        const beamY = top + pulse;
+        const countY = beamY + beam + count * 0.92;
+        const thick = beam / 5;
+        const n = bar.perBeat;
+        [1, SHEET_W - 1].forEach(x => { sheet += line(x, top, x, top + total, ink * 1.5); });
+        for (let beat = 0; beat < 4 && n > 1; beat++) {   // las barras de la figura: una en corcheas y tresillos, dos en semicorcheas
+          const from = xOf(beat, 0, n) - ink / 2, to = xOf(beat, n - 1, n) + ink / 2;
+          sheet += line(from, beamY + thick / 2, to, beamY + thick / 2, thick);
+          if (n === 4) sheet += line(from, beamY + thick * 2.1, to, beamY + thick * 2.1, thick);
+        }
+        bar.steps.forEach((s, i) => {
+          const x = xOf(Math.floor(i / n), i % n, n);
+          const y = top + headH + laneH * (s.right ? 0.5 : 1.5);
+          if (s.pulseMark) sheet += text(x, beamY - pulse * 0.28, pulse, '#000', s.pulseMark);
+          sheet += line(x, beamY, x, beamY + beam * 0.85) + text(x, countY, count, '#000', s.label) + line(x, countY + count * 0.25, x, y);
+          if (s.isTripletMid) {
+            const three = beam * 1.1;
+            sheet += `<rect x="${x - three * 0.5}" y="${beamY - three * 0.45}" width="${three}" height="${three * 0.9}" fill="#fff"/>` + text(x, beamY + three * 0.4, three, '#000', '3');
+          }
+          sheet += `<circle cx="${x}" cy="${y}" r="${(size - ink * 1.6) / 2}" fill="${s.right ? '#000' : '#fff'}" stroke="#000" stroke-width="${ink * 1.6}"/>` + text(x, y + size * 0.235, size * 0.66, s.right ? '#fff' : '#000', s.hand);
+        });
+      });
+      return wrapSheet(sheet);
+    }
+
+    // La hoja entera: el dibujo y el logo, abajo a la derecha
+    function wrapSheet(sheet) {
+      const logo = document.querySelector('#logo-home svg').outerHTML
+        .replace(/#FFFFFF/g, '#000')
+        .replace(/ (opacity|class)="[^"]*"/g, '')
+        .replace('<svg', `<svg x="${SHEET_W - 28}" y="${SHEET_H - 8.7}" width="28" height="8.7"`);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHEET_W} ${SHEET_H}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${sheet}${logo}</svg>`;
+    }
+
     function buildPrintSheet() {
       const bars = getPrintBars();
+      if (bars[0].isTech) return buildTechSheet(bars);
       // Dos compases: uno debajo del otro. Con 3 o 4, de a dos por renglón si no pierden tamaño
       const gain = bars.length > 2 ? 0.95 : 1.3;
       const options = [1, 2]
@@ -6835,12 +7078,7 @@
         }
         sheet += lines + marks + over;
       });
-
-      const logo = document.querySelector('#logo-home svg').outerHTML
-        .replace(/#FFFFFF/g, '#000')
-        .replace(/ (opacity|class)="[^"]*"/g, '')
-        .replace('<svg', `<svg x="${SHEET_W - 28}" y="${SHEET_H - 8.7}" width="28" height="8.7"`);
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHEET_W} ${SHEET_H}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${sheet}${logo}</svg>`;
+      return wrapSheet(sheet);
     }
 
     // También sirve para quien imprime con el teclado (Ctrl + P)
