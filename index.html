@@ -3283,6 +3283,15 @@
     FILL_IMANOL.forEach((bar, i) => {
       RHYTHM_CATALOG[1152 + i] = { perBeat: 4, ...bar, isFill: true };
     });
+    // Fraseos lineales de compás entero que salieron de la búsqueda para Técnica (1160 en adelante): lucen más por los toms
+    const FILL_LINEAR = [
+      { desde: 0, s: [1, 2, 9, 10], t: [4, 5, 6, 7], c: [12, 13, 14, 15], k: [0, 3, 8, 11], manos: '.DI.DIDI.DI.DIDI', tag: '3 5 3 5' },
+      { desde: 0, s: [0, 3, 8, 9, 12], t: [4, 10], c: [14, 15], k: [1, 2, 5, 6], manos: 'D..ID...DID.D.DI', tag: 'Semis cortadas' },
+      { desde: 0, s: [0, 1], t: [4, 5, 6, 7], c: [10, 11, 12, 13, 14], k: [2, 3, 8, 9, 15], manos: 'DI..DIDI..DIDID.', tag: '4 6 6' }
+    ];
+    FILL_LINEAR.forEach((bar, i) => {
+      RHYTHM_CATALOG[1160 + i] = { perBeat: 4, ...bar, isFill: true };
+    });
     // El orden de los fills en pantalla: los números internos no cambian, así los links y los «aprendidos» siguen andando
     const FILL_ORDER = [
       1101, 1102, 1103, 1104,                                   // En el 4
@@ -3292,7 +3301,7 @@
       1156, 1157, 1158, 1159, 1122, 1123,                       // Con silencios
       1124, 1125, 1126,                                         // Dobles y paradiddle
       1127, 1128,                                               // Grupos de 5 y 7
-      1129, 1130, 1131, 1132, 1133, 1134, 1135                  // Fraseos lineales: manos y bombo
+      1129, 1130, 1131, 1132, 1133, 1134, 1135, 1160, 1161, 1162   // Fraseos lineales: manos y bombo
     ];
 
     // Va en su propio grupo del menú, antes de los estilos
@@ -3314,7 +3323,7 @@
         { id: 'fi-5', label: 'Con silencios', startIdx: 25, endIdx: 30 },
         { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 31, endIdx: 33 },
         { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 34, endIdx: 35 },
-        { id: 'fi-8', label: 'Fraseos lineales', startIdx: 36, endIdx: 42 }
+        { id: 'fi-8', label: 'Fraseos lineales', startIdx: 36, endIdx: 45 }
       ]
     });
 
