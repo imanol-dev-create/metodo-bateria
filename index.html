@@ -1125,9 +1125,24 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Pasar de un ritmo al otro: blanco, como «Menú», porque es para moverse. Donde no hay más, queda el contorno.
+       En la computadora dicen «Anterior» y «Siguiente» y van pegados al número del ritmo, en el centro; ✓ y Compartir, aparte, a la derecha */
+    .step-btn {
+      flex: none; width: 38px; height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px;
+      background: #fff; border: 1.5px solid #fff; color: #0b0e14; font-size: 13.5px; font-weight: 800; white-space: nowrap; transition: background .15s, border-color .15s, color .15s, transform .15s;
+    }
+    .step-btn svg { width: 20px; height: 20px; flex: none; }
+    .step-btn:hover { background: #dbeafe; border-color: #dbeafe; }
+    .step-btn:active { transform: scale(.95); }
+    .step-btn:disabled { background: transparent; border-color: rgba(255, 255, 255, .2); color: #64748b; pointer-events: none; }
+    .step-word { display: none; }
+    @media (max-width: 359px) { .step-btn { width: 36px; } }
+    .nav-extras { display: flex; align-items: center; gap: 6px; flex: none; }
+    @media (min-width: 380px) and (max-width: 1023px) { .nav-extras { margin-left: 4px; } }
+
     /* Aprendido. Sin apretar no lleva nada de verde: no tiene que parecer marcado.
        Al apretarlo se pinta entero y el recuadro de la partitura se pone verde.
-       La palabra va solo en la computadora y sin selectores al lado. En el celular, la tablet y las etapas 7 a 9 va solo el ✓,
+       La palabra va en la computadora, en todas las etapas. En el celular y la tablet va solo el ✓,
        del mismo ancho de siempre: con la palabra, el nombre del ritmo se parte en dos renglones */
     #btn-toggle-learned {
       flex-shrink: 0;
@@ -1161,10 +1176,31 @@
     }
     #btn-toggle-learned .learned-text { display: none; }
     @media (min-width: 1024px) {
-      #nav-rhythms:not(.has-selector) #btn-toggle-learned { min-width: 112px; padding: 0 9px; background: #0b0e14; border-color: rgba(255, 255, 255, 0.32); color: #e2e8f0; }
-      #nav-rhythms:not(.has-selector) #btn-toggle-learned:not(.is-on):hover { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
-      #nav-rhythms:not(.has-selector) #btn-toggle-learned .learned-icon { width: 19px; height: 19px; border-width: 1.5px; color: rgba(255, 255, 255, 0.6); }
-      #nav-rhythms:not(.has-selector) #btn-toggle-learned .learned-text { display: inline; }
+      #nav-rhythms #btn-toggle-learned { min-width: 112px; padding: 0 9px; background: #0b0e14; border-color: rgba(255, 255, 255, 0.32); color: #e2e8f0; }
+      #nav-rhythms #btn-toggle-learned:not(.is-on):hover { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
+      #nav-rhythms #btn-toggle-learned .learned-icon { width: 19px; height: 19px; border-width: 1.5px; color: rgba(255, 255, 255, 0.6); }
+      #nav-rhythms #btn-toggle-learned .learned-text { display: inline; }
+    }
+    @media (min-width: 1024px) {
+      .nav-steps { container-type: inline-size; }
+      .nav-steps::before { content: ''; flex: 1 1 0; }   /* del mismo ancho que lo de la derecha: el número queda en el centro */
+      .nav-extras { flex: 1 1 0; min-width: max-content; justify-content: flex-end; }
+      #bar-r-single .step-btn { height: 40px; }
+      #bar-r-single .step-btn ~ #btn-open-rhythm-menu { flex: 0 1 auto; min-width: 170px; }   /* fijo: las flechas no se corren al pasar del 9 al 10 */
+      #nav-etapa1 .step-btn ~ #btn-open-class-menu { flex: 0 1 auto; min-width: 270px; }
+    }
+    /* Según el lugar que dejan los selectores de al lado (etapas 7 a 9): las flechas con palabra, Compartir con palabra y ¿Te sale? */
+    @container (min-width: 440px) { .step-btn { width: 42px; } .nav-extras { margin-left: 8px; } }
+    @container (min-width: 556px) { .step-btn { width: auto; min-width: 104px; padding: 0 10px; } .step-word { display: inline; } }
+    @container (min-width: 660px) { .step-btn { min-width: 118px; padding: 0 14px; } }
+    @container (max-width: 659px) {
+      #btn-share-rhythm span { display: none; }
+      #bar-r-single .step-btn ~ #btn-open-rhythm-menu { min-width: 122px; }
+      #nav-rhythms #btn-toggle-learned { min-width: 0; }
+    }
+    @container (max-width: 378px) {
+      #nav-rhythms #btn-toggle-learned { min-width: 33px; padding: 0 5px; }
+      #nav-rhythms #btn-toggle-learned .learned-text { display: none; }
     }
     /* Con #nav-rhythms adelante, para que gane también en la computadora */
     #nav-rhythms #btn-toggle-learned.is-on { background: #10b981; border-color: #34d399; color: #04251a; font-weight: 900; box-shadow: 0 0 14px rgba(16, 185, 129, 0.5); }
@@ -1269,9 +1305,9 @@
          3. NAVIGATION BAR (ETAPA 1 OR ETAPAS 2–13)
          ======================================================================= -->
     <!-- Etapa 1 Nav -->
-    <div id="nav-etapa1" class="flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
-      <button id="btn-prev-class" type="button" aria-label="Clase anterior" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    <div id="nav-etapa1" class="nav-steps flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
+      <button id="btn-prev-class" type="button" aria-label="Clase anterior" class="step-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="step-word">Clase anterior</span>
       </button>
 
       <button id="btn-open-class-menu" type="button" class="flex-1 min-w-0 h-9 px-2 rounded-xl flex items-center justify-center gap-1.5 hover:bg-white/5 transition-all">
@@ -1279,17 +1315,17 @@
         <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
 
-      <button id="btn-next-class" type="button" aria-label="Clase siguiente" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      <button id="btn-next-class" type="button" aria-label="Clase siguiente" class="step-btn">
+        <span class="step-word">Clase siguiente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
 
-      <button id="btn-share-e1" type="button" class="h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 hover:border-white/35 text-slate-300 hover:text-white text-[11px] font-bold flex items-center gap-1 transition-all active:scale-95 shrink-0" title="Copiar link de esta clase">
+      <div class="nav-extras"><button id="btn-share-e1" type="button" class="h-9 px-2.5 rounded-xl bg-[#0b0e14] border border-white/10 hover:border-white/35 text-slate-300 hover:text-white text-[11px] font-bold flex items-center gap-1 transition-all active:scale-95 shrink-0" title="Copiar link de esta clase">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
           <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
         </svg>
         <span class="hidden sm:inline">Compartir</span>
-      </button>
+      </button></div>
     </div>
 
     <!-- Etapas 2–13 Nav: selector de ostinato (7), de frase (8) o de bloque (9) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
@@ -1329,9 +1365,9 @@
       </div>
 
       <!-- Single Rhythm Bar -->
-      <div id="bar-r-single" class="flex-1 flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
-        <button id="btn-prev-rhythm" type="button" aria-label="Ritmo anterior" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <div id="bar-r-single" class="nav-steps flex-1 flex items-center gap-1.5 bg-[#131924] border border-white/10 rounded-2xl p-1.5">
+        <button id="btn-prev-rhythm" type="button" aria-label="Ritmo anterior" class="step-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="step-word">Anterior</span>
         </button>
 
         <button id="btn-open-rhythm-menu" type="button" class="flex-1 min-w-0 min-h-[40px] px-1 rounded-xl flex items-center justify-center gap-1.5 hover:bg-white/5 transition-all">
@@ -1342,10 +1378,11 @@
           <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
 
-        <button id="btn-next-rhythm" type="button" aria-label="Ritmo siguiente" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0b0e14] border border-white/10 text-slate-200 hover:border-white/35 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <button id="btn-next-rhythm" type="button" aria-label="Ritmo siguiente" class="step-btn">
+          <span class="step-word">Siguiente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </button>
 
+        <div class="nav-extras">
         <button id="btn-toggle-learned" type="button" aria-label="Ritmo aprendido" aria-pressed="false" title="Marcar como aprendido">
           <span class="learned-icon" aria-hidden="true">✓</span><span class="learned-text">¿Te sale?</span>
         </button>
@@ -1357,6 +1394,7 @@
           </svg>
           <span class="hidden sm:inline">Compartir</span>
         </button>
+        </div>
       </div>
 
       <!-- Sequence Builder Bar (2-4 measures) -->
@@ -1385,11 +1423,11 @@
       <div id="fs-top-bar" class="hidden items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <div id="fs-arrows" class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-fs-prev" type="button" aria-label="Anterior" class="w-10 h-9 rounded-xl flex items-center justify-center bg-[#131924] border border-white/15 text-slate-200 hover:border-white/45 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <button id="btn-fs-prev" type="button" aria-label="Anterior" class="step-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
-            <button id="btn-fs-next" type="button" aria-label="Siguiente" class="w-10 h-9 rounded-xl flex items-center justify-center bg-[#131924] border border-white/15 text-slate-200 hover:border-white/45 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all active:scale-95">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <button id="btn-fs-next" type="button" aria-label="Siguiente" class="step-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
           </div>
           <div id="fs-heading" class="min-w-0">
