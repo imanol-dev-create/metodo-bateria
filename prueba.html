@@ -3117,12 +3117,13 @@
     const TECH_BPM = 70;   // Técnica arranca en Lento: ni muy lento ni rápido (lo pidió Imanol)
 
     /**
-     * Acentos (1341 a 1348): siempre semicorcheas D I D I. Lo que cambia es dónde cae el acento y dónde se toca.
-     * `lugares`: qué semicorcheas de cada pulso llevan acento, una opción por botón; la escalera (state.accPos 'E') pasa por todas, dos
-     * compases de cada una. `compases`: los acentos de cada compás, lugares 0 a 15. `frase`: el recuadro va de un acento al otro.
+     * Acentos (1341 a 1350 y 1394 a 1399): siempre D I D I, en semicorcheas o en tresillos (`perBeat: 3`). Lo que cambia es dónde cae
+     * el acento y dónde se toca. `lugares`: qué golpes de cada pulso llevan acento, una opción por botón; la escalera (state.accPos 'E') pasa por todas, dos
+     * compases de cada una. `compases`: los acentos de cada compás, del 0 al 15 (0 al 11 en tresillos). `frase`: el recuadro va de un acento al otro.
      * state.accWhere: 1, todo en el tambor; 2, el acento a los toms; 3, a los platos, con el bombo. La derecha va siempre a la chancha o
      * al ride, y la izquierda, al tom 1 o al crash, como en Paradiddle.
-     * Los cuatro primeros salen de las hojas de Imanol. Wipe Out, de la transcripción de Pete Neville; Bo Diddley, de Dann Sherrill.
+     * Los cuatro primeros salen de las hojas de Imanol; los demás dicen de dónde salen en `fuente`, que se ve abajo del nombre. El
+     * candombeado y el telecoteco, en su libro, van con otra digitación: acá son los mismos acentos, siempre con D I D I.
      */
     const ACCENT_TIP = 'Acento alto; lo demás, suave y cerca del parche';
     const TECH_ACCENTS = [
@@ -3130,12 +3131,21 @@
       { tag: 'Con la izquierda', card: 'Izquierda', lugares: [[2], [4], [2, 4]] },
       { tag: 'El acento se corre', card: 'Se corre', compases: [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]], seCorre: true },
       { tag: 'De a dos', card: 'De a dos', lugares: [[1, 2], [2, 3], [3, 4], [1, 4]] },
-      { tag: 'Wipe Out · The Surfaris', card: 'Wipe Out', compases: [[0, 4, 8, 12], [0, 2, 4, 6, 12]] },
-      { tag: '3 3 2', compases: [[0, 3, 6, 8, 11, 14]], frase: true },
-      { tag: 'Bo Diddley · clave de son', card: 'Bo Diddley', compases: [[0, 3, 6, 10, 12]], frase: true },
-      { tag: '3 3 3 3 4', compases: [[0, 3, 6, 9, 12]], frase: true }
+      { tag: 'Wipe Out · The Surfaris', card: 'Wipe Out', compases: [[0, 4, 8, 12], [0, 2, 4, 6, 12]], fuente: 'Transcripción de Pete Neville, OnlineDrummer' },
+      { tag: '3 3 2', compases: [[0, 3, 6, 8, 11, 14]], frase: true, fuente: 'La caja del coco: Monobloco, Río 2007' },
+      { tag: 'Bo Diddley · clave de son', card: 'Bo Diddley', compases: [[0, 3, 6, 10, 12]], frase: true, fuente: 'Dann Sherrill, «Learn & Master Drums»' },
+      { tag: '3 3 3 3 4', compases: [[0, 3, 6, 9, 12]], frase: true, fuente: 'DrumsTheWord' },
+      { tag: 'El tren · country', card: 'El tren', compases: [[2, 6, 10, 14], [2, 6, 7, 10, 14, 15]], fuente: 'Alex Ribchester, OnlineDrummer' },
+      { tag: 'Murga y samba', compases: [[0, 3, 6, 10, 13]], frase: true, fuente: 'Murga: Imanol García · Samba: escuela Mocidade, Río' },
+      { tag: 'Clave de rumba', card: 'Rumba', compases: [[0, 3, 7, 10, 12]], frase: true, fuente: 'Tweety Capmany, Batacas' },
+      { tag: 'Candombeado · murga uruguaya', card: 'Candom\u00ADbeado', compases: [[0, 3, 5, 8, 12]], frase: true, fuente: 'Los acentos, de «Sin Disfraz» (Lamolle y Lombardo)' },
+      { tag: 'Second line · Nueva Orleans', card: 'Second line', compases: [[2, 5, 8, 11, 14]], frase: true, fuente: 'Stanton Moore, «Second Line Worksheet»' },
+      { tag: 'Samba · telecoteco', card: 'Telecoteco', compases: [[0, 2, 4, 5, 7, 9, 11, 13, 14]], fuente: 'Sergio Gomes, «New Ways of Brazilian Drumming»' },
+      { tag: 'El acento en el tresillo', card: 'Tresillos', perBeat: 3, lugares: [[1], [3]], fuente: 'Virtual Drumming, «Accents 2»' },
+      { tag: 'Bulería · flamenco', card: 'Bulería', perBeat: 3, compases: [[0, 3, 6, 8, 10]], frase: true, fuente: 'Oscar Herrero, «Los compases flamencos»' }
     ];
-    TECH_ACCENTS.forEach((ex, i) => { RHYTHM_CATALOG[1341 + i] = { ...ex, speeds: [50, 60, 75, 90], note: ACCENT_TIP, isTech: true, isAccent: true }; });
+    const ACCENT_IDS = [1341, 1342, 1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1394, 1395, 1396, 1397, 1398, 1399];
+    TECH_ACCENTS.forEach((ex, i) => { RHYTHM_CATALOG[ACCENT_IDS[i]] = { perBeat: 4, ...ex, speeds: [50, 60, 75, 90], note: ex.fuente || ACCENT_TIP, isTech: true, isAccent: true }; });
     function getAccentPos(r) {   // al pasar de ejercicio, el mismo botón; si ahí no está, el primero
       return !r.lugares ? null : state.accPos === 'E' || r.lugares[state.accPos] ? state.accPos : 0;
     }
@@ -3143,7 +3153,7 @@
     function getAccentBars(r) {
       if (!r.lugares) return r.compases.map((acc, i) => ({ acc, name: r.seCorre ? `En el ${i + 1}` : '' }));
       const pos = getAccentPos(r);
-      const toBar = (lugar, i) => ({ acc: [0, 4, 8, 12].flatMap(beat => lugar.map(place => beat + place - 1)), name: lugar.join(' y '), place: i });
+      const toBar = (lugar, i) => ({ acc: [0, 1, 2, 3].flatMap(beat => lugar.map(place => beat * r.perBeat + place - 1)), name: lugar.join(' y '), place: i });
       return pos === 'E' ? r.lugares.flatMap((lugar, i) => [toBar(lugar, i), toBar(lugar, i)]) : [toBar(r.lugares[pos], pos)];
     }
 
@@ -3173,11 +3183,12 @@
       ownCymbal: true,
       noSequence: true,
       withClick: true,   // el clic en negras arranca con Reproducir
-      source: 'Wipe Out: OnlineDrummer · Bo Diddley: Dann Sherrill · 3 3 3 3 4: DrumsTheWord',
-      rhythms: TECH_ACCENTS.map((_, i) => 1341 + i),
+      rhythms: ACCENT_IDS,
       blocks: [
         { id: 'ac-1', label: 'Dónde cae', startIdx: 0, endIdx: 3 },
-        { id: 'ac-2', label: 'Acentos que suenan a ritmo', startIdx: 4, endIdx: 7 }
+        { id: 'ac-2', label: 'Acentos que suenan a ritmo', startIdx: 4, endIdx: 7 },
+        { id: 'ac-3', label: 'Frases de estilos', startIdx: 8, endIdx: 13 },
+        { id: 'ac-4', label: 'En tresillos', startIdx: 14, endIdx: 15 }
       ]
     });
 
@@ -4305,23 +4316,25 @@
       };
     }
 
-    // Acentos: 16 semicorcheas D I D I. Se dibuja como Paradiddle: círculos en el tambor, y los instrumentos en los toms y los platos
+    // Acentos: semicorcheas o tresillos, siempre D I D I. Se dibuja como Paradiddle: círculos en el tambor, y los instrumentos en los toms y los platos
     function getAccentPattern(r, barIdx) {
       const bars = getAccentBars(r);
       const { acc, name } = bars[barIdx] || bars[0];
       const nivel = state.accWhere;
-      const starts = r.frase ? acc : [0, 4, 8, 12];
-      const beams = getBeamParts('xxxx');
-      const steps = Array.from({ length: 16 }, (_, i) => {
+      const { perBeat } = r;
+      const count = 4 * perBeat;
+      const starts = r.frase ? [...new Set([0, ...acc])] : [0, 1, 2, 3].map(beat => beat * perBeat);
+      const beams = getBeamParts('x'.repeat(perBeat));
+      const steps = Array.from({ length: count }, (_, i) => {
         const right = i % 2 === 0;
         const accent = acc.includes(i);
         const onCymbal = nivel === 3 && accent;
-        const place = i % 4;
+        const place = i % perBeat;
         return {
           label: String(place + 1),
-          pulse: place ? 0 : i / 4 + 1,
-          pulseMark: place === 0 ? String(i / 4 + 1) : place === 2 ? 'y' : '',
-          dur: 1,
+          pulse: place ? 0 : i / perBeat + 1,
+          pulseMark: place === 0 ? String(i / perBeat + 1) : perBeat === 4 && place === 2 ? 'y' : '',
+          dur: 4 / perBeat,
           hand: right ? 'D' : 'I',
           right: nivel === 1 && right,
           left: nivel === 1 && !right,
@@ -4329,7 +4342,7 @@
           soft: !accent,
           group: starts.filter(at => at <= i).length - 1,
           startsGroup: starts.includes(i),
-          endsGroup: i === 15 || starts.includes(i + 1),
+          endsGroup: i === count - 1 || starts.includes(i + 1),
           snare: !onCymbal,
           drum: nivel === 2 && accent ? (right ? 'floor' : 'tom') : '',
           ghost: nivel > 1 && !accent,
@@ -4340,11 +4353,12 @@
           rest: '', techRest: '',
           isStrong: true,
           beams: beams[place],
+          isTripletMid: perBeat === 3 && place === 1,
           kickSound: 'kick', rideSound: 'jazzRide',
           volume: { hat: 0, ride: onCymbal && right ? 1.6 : 0, bell: 0, crash: 0.46, left: accent ? 0.74 : 0.2, kick: 0.77 }
         };
       });
-      const base = { subdivision: 'sixteenth', perBeat: 4, loop: true, isPara: true, isAccent: true, rowName: name, steps };
+      const base = { subdivision: 'sixteenth', perBeat, loop: true, isPara: true, isAccent: true, rowName: name, steps };
       if (nivel === 1) return { ...base, isLatin: true, isTech: true, isMix: true, isGroup: true, lanes: ['right', 'left'] };
       const isFull = nivel === 3;
       return {
@@ -6643,7 +6657,7 @@
       document.querySelectorAll('.group-ways [data-way="paraFig"]').forEach(btn => btn.classList.toggle('is-now', isStairs && Number(btn.dataset.value) === bars[state.seqActiveMeasure]));   // en la escalera, qué figura va
       document.querySelectorAll('.group-ways [data-way="accPos"]').forEach(btn => btn.classList.toggle('is-now', isStairs && btn.dataset.value === String(bars[state.seqActiveMeasure].place)));   // o qué acento
       if (group) {   // en los celulares más chicos no están los botones de los compases: se lee acá
-        elRhythmNote.innerHTML = (bars ? `<span class="note-bar">Compás ${state.seqActiveMeasure + 1} de ${bars.length} · </span>` : '') + (group.isAccent ? `<span class="note-long">${ACCENT_TIP}</span><span class="note-bar">lo demás, suave</span>` : group.isPara ? (bars ? '<span class="note-long">Pulso en el hi-hat con el pie izquierdo, y contalo </span><span class="note-bar">contá </span>en voz alta' : PARA_TIP) : GROUP_TIP.replace(/^(.*: )/, '<span class="note-long">$1</span>'));
+        elRhythmNote.innerHTML = (bars ? `<span class="note-bar">Compás ${state.seqActiveMeasure + 1} de ${bars.length} · </span>` : '') + (group.isAccent ? `<span class="note-long">${group.note}</span>${bars ? '<span class="note-bar">lo demás, suave</span>' : ''}` : group.isPara ? (bars ? '<span class="note-long">Pulso en el hi-hat con el pie izquierdo, y contalo </span><span class="note-bar">contá </span>en voz alta' : PARA_TIP) : GROUP_TIP.replace(/^(.*: )/, '<span class="note-long">$1</span>'));
       }
       elPairRow.classList.toggle('stairs', isStairs);
       if (isStairs) {
