@@ -3117,7 +3117,7 @@
     const TECH_BPM = 70;   // Técnica arranca en Lento: ni muy lento ni rápido (lo pidió Imanol)
 
     /**
-     * Acentos (1341 a 1350, 1394 a 1400 y 1336): siempre D I D I, en semicorcheas o en tresillos (`perBeat: 3`). Lo que cambia es dónde cae
+     * Acentos (1341 a 1350 y 1394 a 1398): siempre D I D I, en semicorcheas o en tresillos (`perBeat: 3`). Lo que cambia es dónde cae
      * el acento y dónde se toca. `lugares`: qué golpes de cada pulso llevan acento, una opción por botón; la escalera (state.accPos 'E') pasa por todas, dos
      * compases de cada una. `compases`: los acentos de cada compás, del 0 al 15 (0 al 11 en tresillos). `frase`: el recuadro va de un acento al otro.
      * state.accWhere: 1, todo en el tambor; 2, el acento a los toms; 3, a los platos, con el bombo. La derecha va siempre a la chancha o
@@ -3126,13 +3126,6 @@
      * candombeado y el telecoteco, en su libro, van con otra digitación: acá son los mismos acentos, siempre con D I D I.
      */
     const ACCENT_TIP = 'Acento alto; lo demás, suave y cerca del parche';
-    /**
-     * Bulería: el compás flamenco de 12 se cuenta desde el 12 (12, 1, 2… 11). Son 24 semicorcheas D I D I: la derecha lleva la cuenta y la
-     * izquierda rellena (Pancho Brañas). Se ve en dos mitades de seis, como se acompaña con palmas, y el clic va donde Utrilla marca el
-     * pie: 12, 2, 4 | 6, 8, 10. Recibe los tiempos con acento y devuelve los acentos de cada mitad.
-     */
-    const DOCE = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-    const buleria = (...tiempos) => [0, 1].map(half => DOCE.slice(half * 6, half * 6 + 6).flatMap((n, i) => (tiempos.includes(n) ? [i * 2] : [])));
     const TECH_ACCENTS = [
       { tag: 'Con la derecha', card: 'Derecha', lugares: [[1], [3], [1, 3]] },
       { tag: 'Con la izquierda', card: 'Izquierda', lugares: [[2], [4], [2, 4]] },
@@ -3148,12 +3141,9 @@
       { tag: 'Candombeado · murga uruguaya', card: 'Candom\u00ADbeado', compases: [[0, 3, 5, 8, 12]], frase: true, fuente: 'Los acentos, de «Sin Disfraz» (Lamolle y Lombardo)' },
       { tag: 'Second line · Nueva Orleans', card: 'Second line', compases: [[2, 5, 8, 11, 14]], frase: true, fuente: 'Stanton Moore, «Second Line Worksheet»' },
       { tag: 'Samba · telecoteco', card: 'Telecoteco', compases: [[0, 2, 4, 5, 7, 9, 11, 13, 14]], fuente: 'Sergio Gomes, «New Ways of Brazilian Drumming»' },
-      { tag: 'El acento en el tresillo', card: 'Tresillos', perBeat: 3, lugares: [[1], [3]], fuente: 'Virtual Drumming, «Accents 2»' },
-      { tag: 'Bulería tradicional', card: 'Bulería tradicional', compases: buleria(12, 3, 6, 8, 10), doce: true, frase: true, fuente: 'Jerónimo Utrilla, La Madrugá (Univ. de Murcia)' },
-      { tag: 'Bulería moderna', card: 'Bulería moderna', compases: buleria(12, 3, 7, 8, 10), doce: true, frase: true, fuente: 'En la batería: Pancho Brañas, Batacas' },
-      { tag: 'Palmas por bulería', card: 'Palmas', compases: buleria(1, 3, 7, 9), doce: true, frase: true, fuente: 'Jerónimo Utrilla, La Madrugá (Univ. de Murcia)' }
+      { tag: 'El acento en el tresillo', card: 'Tresillos', perBeat: 3, lugares: [[1], [3]], fuente: 'Virtual Drumming, «Accents 2»' }
     ];
-    const ACCENT_IDS = [1341, 1342, 1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1394, 1395, 1396, 1397, 1398, 1399, 1400, 1336];
+    const ACCENT_IDS = [1341, 1342, 1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1394, 1395, 1396, 1397, 1398];
     TECH_ACCENTS.forEach((ex, i) => { RHYTHM_CATALOG[ACCENT_IDS[i]] = { perBeat: 4, ...ex, speeds: [50, 60, 75, 90], note: ex.fuente || ACCENT_TIP, isTech: true, isAccent: true }; });
     function getAccentPos(r) {   // al pasar de ejercicio, el mismo botón; si ahí no está, el primero
       return !r.lugares ? null : state.accPos === 'E' || r.lugares[state.accPos] ? state.accPos : 0;
@@ -3197,7 +3187,7 @@
         { id: 'ac-1', label: 'Dónde cae', startIdx: 0, endIdx: 3 },
         { id: 'ac-2', label: 'Acentos que suenan a ritmo', startIdx: 4, endIdx: 7 },
         { id: 'ac-3', label: 'Frases de estilos', startIdx: 8, endIdx: 13 },
-        { id: 'ac-4', label: 'Tresillos y bulería', startIdx: 14, endIdx: 17 }
+        { id: 'ac-4', label: 'En tresillos', startIdx: 14, endIdx: 14 }
       ]
     });
 
@@ -4331,7 +4321,7 @@
       const { acc, name } = bars[barIdx] || bars[0];
       const nivel = state.accWhere;
       const { perBeat } = r;
-      const count = (r.doce ? 3 : 4) * perBeat;
+      const count = 4 * perBeat;
       const starts = r.frase ? [...new Set([0, ...acc])] : [0, 1, 2, 3].map(beat => beat * perBeat);
       const beams = getBeamParts('x'.repeat(perBeat));
       const steps = Array.from({ length: count }, (_, i) => {
@@ -4340,9 +4330,9 @@
         const onCymbal = nivel === 3 && accent;
         const place = i % perBeat;
         return {
-          label: r.doce ? (right ? String(DOCE[barIdx * 6 + i / 2]) : 'y') : String(place + 1),
+          label: String(place + 1),
           pulse: place ? 0 : i / perBeat + 1,
-          pulseMark: r.doce ? '' : place === 0 ? String(i / perBeat + 1) : perBeat === 4 && place === 2 ? 'y' : '',
+          pulseMark: place === 0 ? String(i / perBeat + 1) : perBeat === 4 && place === 2 ? 'y' : '',
           dur: 4 / perBeat,
           hand: right ? 'D' : 'I',
           right: nivel === 1 && right,
@@ -4367,7 +4357,7 @@
           volume: { hat: 0, ride: onCymbal && right ? 1.6 : 0, bell: 0, crash: 0.46, left: accent ? 0.74 : 0.2, kick: 0.77 }
         };
       });
-      const base = { subdivision: 'sixteenth', perBeat, loop: true, isPara: true, isAccent: true, isDoce: !!r.doce, rowName: name, steps };
+      const base = { subdivision: 'sixteenth', perBeat, loop: true, isPara: true, isAccent: true, rowName: name, steps };
       if (nivel === 1) return { ...base, isLatin: true, isTech: true, isMix: true, isGroup: true, lanes: ['right', 'left'] };
       const isFull = nivel === 3;
       return {
@@ -5417,7 +5407,6 @@
     const LOOKAHEAD_MS = 25;
     const SCHEDULE_AHEAD_SEC = 0.16;
     const COUNT_IN_BEATS = 4;
-    const getCountIn = () => (getActivePattern().isDoce ? 3 : COUNT_IN_BEATS);   // bulería: tres pulsos por mitad
     const visualQueue = [];
     let rafId = null;
 
@@ -5530,7 +5519,7 @@
       while (state.nextNoteTime < horizon) {
         if (state.countInLeft > 0) {
           playBuffer('sticks', state.nextNoteTime);
-          const beat = getCountIn() + 1 - state.countInLeft;
+          const beat = COUNT_IN_BEATS + 1 - state.countInLeft;
           const per = getActivePattern().pulsesPerBar;   // en 6/8, dos pulsos por compás: 1 2 1 2
           visualQueue.push({ time: state.nextNoteTime, countIn: per ? (beat - 1) % per + 1 : beat });
           const bpb = getBeatsPerBar(getActivePattern());
@@ -5702,7 +5691,7 @@
         state.countInLeft = 0;
         state.rhythmWaiting = true;
       } else {
-        state.countInLeft = getCountIn();
+        state.countInLeft = COUNT_IN_BEATS;
         state.rhythmWaiting = false;
         state.nextNoteTime = audioCtx.currentTime + 0.04;
       }
@@ -6305,7 +6294,7 @@
       const steps = pattern.steps;
       const isEight = steps.length === 8;
       const isNotated = !!pattern.perBeat;        // Etapas 7, 8, 9, 11, 12 y 13, y estilos: plicas, barras y silencios escritos
-      const hasPulse = pattern.perBeat > 2 && !pattern.isDoce;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
+      const hasPulse = pattern.perBeat > 2;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
       const isTriplet = pattern.perBeat === 3;
       const isDense = isNotated && steps.length > 8;
       const { isEditable } = pattern;             // Creador: los lugares de tambor y bombo se tocan
@@ -6667,7 +6656,7 @@
       document.querySelectorAll('.group-ways [data-way="paraFig"]').forEach(btn => btn.classList.toggle('is-now', isStairs && Number(btn.dataset.value) === bars[state.seqActiveMeasure]));   // en la escalera, qué figura va
       document.querySelectorAll('.group-ways [data-way="accPos"]').forEach(btn => btn.classList.toggle('is-now', isStairs && btn.dataset.value === String(bars[state.seqActiveMeasure].place)));   // o qué acento
       if (group) {   // en los celulares más chicos no están los botones de los compases: se lee acá
-        elRhythmNote.innerHTML = (bars ? `<span class="note-bar">${group.doce ? 'Mitad' : 'Compás'} ${state.seqActiveMeasure + 1} de ${bars.length} · </span>` : '') + (group.isAccent ? `<span class="note-long">${group.note}</span>${bars ? '<span class="note-bar">lo demás, suave</span>' : ''}` : group.isPara ? (bars ? '<span class="note-long">Pulso en el hi-hat con el pie izquierdo, y contalo </span><span class="note-bar">contá </span>en voz alta' : PARA_TIP) : GROUP_TIP.replace(/^(.*: )/, '<span class="note-long">$1</span>'));
+        elRhythmNote.innerHTML = (bars ? `<span class="note-bar">Compás ${state.seqActiveMeasure + 1} de ${bars.length} · </span>` : '') + (group.isAccent ? `<span class="note-long">${group.note}</span>${bars ? '<span class="note-bar">lo demás, suave</span>' : ''}` : group.isPara ? (bars ? '<span class="note-long">Pulso en el hi-hat con el pie izquierdo, y contalo </span><span class="note-bar">contá </span>en voz alta' : PARA_TIP) : GROUP_TIP.replace(/^(.*: )/, '<span class="note-long">$1</span>'));
       }
       elPairRow.classList.toggle('stairs', isStairs);
       if (isStairs) {
@@ -6679,7 +6668,7 @@
         }));
         return;
       }
-      elPairRow.innerHTML = bars && getCurrentGroup() ? `<span class="bar-label">${group.seCorre ? '<span class="lb-extra">Acento </span>en el' : group.doce ? 'Mitad' : 'Compás'}</span>` : '';
+      elPairRow.innerHTML = bars && getCurrentGroup() ? `<span class="bar-label">${group.seCorre ? '<span class="lb-extra">Acento </span>en el' : 'Compás'}</span>` : '';
       (bars || []).forEach((_, idx) => {
         const isActive = idx === state.seqActiveMeasure;
         const btn = document.createElement('button');
@@ -6690,7 +6679,7 @@
         btn.setAttribute('aria-pressed', isActive);
         const ladder = getStageConfig(state.stage).isTech && RHYTHM_CATALOG[getCurrentStageRhythmId()].ladder;
         btn.textContent = ladder ? TECH_FIGURES[ladder[idx] - 1] : getCurrentGroup() ? String(idx + 1) : `Compás ${idx + 1}`;   // escaleras: el nombre de la figura
-        btn.setAttribute('aria-label', ladder ? btn.textContent : `${getCurrentGroup()?.doce ? 'Mitad' : 'Compás'} ${idx + 1}`);
+        btn.setAttribute('aria-label', ladder ? btn.textContent : `Compás ${idx + 1}`);
         btn.addEventListener('click', () => {
           state.stepPointer = 0;
           visualQueue.length = 0;
@@ -7425,7 +7414,7 @@
           const group = getCurrentGroup();
           if (group) {   // con el celular acostado queda solo el compás; en el resto, dónde está (los compases se ven al lado)
             elFsTitle.innerHTML = `${tag}<span class="rt-hits">${(getLetterGroup() ? getGroupLetters(group) : []).map(turn => ` <span class="rt-turn">·\u00a0${turn}</span>`).join('')}</span>`;
-            elFsSub.innerHTML = `<span class="fs-where">${where}${group.golpes?.includes('B') ? ' · ' : ''}</span>` + (pair ? `<span class="fs-bar"><span class="fs-word">${group.doce ? 'Mitad' : 'Compás'} </span>${state.seqActiveMeasure + 1} de ${pair.length}${group.golpes?.includes('B') ? ' · ' : ''}</span>` : '');
+            elFsSub.innerHTML = `<span class="fs-where">${where}${group.golpes?.includes('B') ? ' · ' : ''}</span>` + (pair ? `<span class="fs-bar"><span class="fs-word">Compás </span>${state.seqActiveMeasure + 1} de ${pair.length}${group.golpes?.includes('B') ? ' · ' : ''}</span>` : '');
           }
           if (!selector && isLinear(getCurrentStageRhythmId())) elFsSub.insertAdjacentHTML('beforeend', `${group ? '' : ' · '}<span class="fs-linear">${LINEAR_LABEL}</span>`);
           elFsSeqPills.classList.toggle('hidden', !pair);
@@ -7797,8 +7786,8 @@
       const nameRow = isLadder ? 4.4 : 0;   // en la escalera, los nombres de los tambores van solo en el primer renglón
       const { isPara } = bars[0];
       const perBeat = isPara ? Math.max(...bars.map(bar => bar.perBeat)) : bars[0].perBeat || 2;
-      const hasPulse = perBeat > 2 && !bars[0].isDoce;
-      const pulseGap = perBeat > 2 ? 0.3 : 0.12;
+      const hasPulse = perBeat > 2;
+      const pulseGap = hasPulse ? 0.3 : 0.12;
 
       // Posición de cada lugar, medida en columnas
       const layoutRow = row => {
@@ -7833,7 +7822,7 @@
       // Crecen todos juntos, con el bombo como el más grande, hasta donde dé el papel
       const maxScale = Math.min(...limits.map((limit, i) => limit / lanes[i].ratio));
       if (isPara) {   // todos los renglones, del mismo ancho: los dos compases de tresillos juntos se achican hasta entrar
-        const full = bars[0].steps.length / bars[0].perBeat * (perBeat + pulseGap) - pulseGap - 1;
+        const full = 4 * (perBeat + pulseGap) - pulseGap - 1;
         laid.forEach((r, i) => {
           if (rows[i].length > 1) {
             const k = full / r.span;
@@ -7935,12 +7924,12 @@
     }
 
     function buildTechSheet(bars) {
-      if (bars[0].isGroup && !bars[0].isDoce && bars.length > 1 && bars.every(bar => bar.perBeat === bars[0].perBeat)) return buildGroupSheet(bars);   // bulería: cada mitad con su cuenta
+      if (bars[0].isGroup && bars.length > 1 && bars.every(bar => bar.perBeat === bars[0].perBeat)) return buildGroupSheet(bars);
       const areaH = SHEET_H - SHEET_FOOTER;
       const rowH = areaH / bars.length;
       const most = Math.max(...bars.map(bar => bar.perBeat));
       const airy = most > 2 ? 0.3 : 0.12;                      // aire entre pulsos, en columnas
-      const cw = (SHEET_W - 2) / ((bars[0].isDoce ? 3 : 4) * (most + airy) + 0.1);    // la columna de la figura más rápida
+      const cw = (SHEET_W - 2) / (4 * (most + airy) + 0.1);    // la columna de la figura más rápida
       const beatW = cw * (most + airy);
       const xOf = (beat, place, perBeat) => 1 + cw * (0.55 + airy / 2) + beat * beatW + place * cw * most / perBeat;
       // El círculo crece hasta el vecino de su fila, sin pisar las líneas de la otra mano
@@ -7948,7 +7937,7 @@
         const lines = bar.steps.map((s, i) => ({ hand: bar.isMix ? s.hand || 'B' : s.hand, isHold: s.isHold || s.techRest, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) })).filter(s => !s.isHold);
         return lines.flatMap((a, i) => lines.slice(i + 1, i + 3).map((c, k) => (c.hand === a.hand ? 0.92 : k ? 9 : 1.4) * (c.x - a.x)));
       }));
-      const hasPulse = most > 2 && !bars[0].isDoce;
+      const hasPulse = most > 2;
       const pulse = hasPulse ? Math.min(cw * 0.95, rowH * 0.15, 17) : 0;
       const beam = Math.min(cw * 0.5, rowH * 0.085, 10);
       const count = Math.min(cw * 0.75, rowH * 0.13, 17);
