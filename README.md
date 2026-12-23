@@ -453,7 +453,7 @@ Ocho grupos de manos con acentos (1361 a 1368), de 2 a 7 golpes, que se repiten 
 
 ### Técnica · Fraseos lineales
 
-Doce ejercicios: ocho grupos y frases largas del material de Imanol (1371 a 1378) y cuatro frases para fills (1379 a 1382), que salen de la investigación.
+Doce ejercicios: ocho grupos y frases largas del material que trajo Imanol (1371 a 1378) y cuatro frases para fills (1379 a 1382), que salen de la investigación.
 
 | Ejercicios | Bloque | Qué son |
 |---|---|---|
@@ -461,9 +461,9 @@ Doce ejercicios: ocho grupos y frases largas del material de Imanol (1371 a 1378
 | 6 a 8 | **Frases largas** | De 5 (D B, D I B), de 7 (D I B, D I B B) y de 9 (D I D B, D I D B B) |
 | 9 a 12 | **Para fills** | 3 3 3 3 4, 5 3 5 3, 4 4 6 2 y 6 6 4: cierran justo en un compás |
 
-- **Los ocho primeros funcionan igual que Stickings:** las mismas perillas, los recuadros, los compases y el metrónomo que arranca solo. No llevan acentos. En el de 6 y en las frases largas, una raya cortada separa las dos partes. En la de 6 y en la frase de 5, cada parte vuelve a arrancar con la mano que lidera: el material daba dos opciones y quedó esta.
+- **Los ocho primeros funcionan igual que Stickings:** las mismas perillas, los recuadros, los compases y el metrónomo que arranca solo. No llevan acentos. En el de 6 y en las frases largas, una raya cortada separa las dos partes. En el de 6 y en la frase de 5, cada parte vuelve a arrancar con la mano que lidera: el material daba dos opciones y quedó esta.
 - **Las cuatro últimas no llevan perillas:** la mano está escrita. Cada una dice su fuente: Dave Debono (DD Drums), Gary Chaffee («Patterns», vol. 3) y Jared Falk (DrumLessons).
-- **El de 5 es D I D B B,** como está en la hoja a mano de Imanol. En el texto que la pasó en limpio figuraba D I D I B, y estaba mal.
+- **El de 5 es D I D B B,** como está en la hoja escrita a mano. En el texto que la pasó en limpio figuraba D I D I B, y estaba mal.
 - **De quién es el material no se dice en la app.** Lo decidió Imanol: se nombra un libro o un profesor solo cuando el ejercicio se puede comprobar ahí.
 - **Quedaron afuera, para más adelante,** ocho frases de la investigación que van mejor como fills con los toms.
 
