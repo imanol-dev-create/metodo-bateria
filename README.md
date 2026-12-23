@@ -513,7 +513,8 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 - **Hi-Hat o Ride** en todo, salvo en la Clase 1, en las etapas 10 y 13, en los fills, en los seisillos, en los estilos y en Técnica. Se cambia arriba del dibujo, en la leyenda: el nombre del platillo es un botón amarillo, «Hi-Hat ⇄», que pasa a Ride y vuelve. En pantalla completa no está: el platillo se elige antes de entrar.
 - **Tocar una columna** del dibujo hace sonar ese golpe suelto.
 - **Secuencia (etapas 2 a 13, reggae, jazz y cumbia):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 8 y 9 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
-- **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús. Sin apretar es gris, sin nada de verde, para que no parezca marcado; en la computadora dice «¿Te sale?». Al apretarlo se pinta entero de verde, dice «Aprendido» y el recuadro de la partitura se pone verde y más grueso. Así, al volver a un ritmo, se ve enseguida si ya está aprendido. En el celular, en la tablet y en las etapas 7 a 9 va solo el ✓, del mismo ancho de siempre: con la palabra, el nombre del ritmo se parte en dos renglones.
+- **Anterior y Siguiente:** dos botones blancos, a los costados de «Ritmo 4 de 78». En la computadora llevan la palabra; en el celular, la tablet y la pantalla completa, solo la flecha. En la Etapa 1 dicen «Clase anterior» y «Clase siguiente». Donde no hay más ritmos queda el contorno, apagado. En las secuencias y en «Crear» no están.
+- **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús. Sin apretar es gris, sin nada de verde, para que no parezca marcado; en la computadora dice «¿Te sale?». Al apretarlo se pinta entero de verde, dice «Aprendido» y el recuadro de la partitura se pone verde y más grueso. Así, al volver a un ritmo, se ve enseguida si ya está aprendido. En la computadora la palabra está en todas las etapas. En el celular y en la tablet va solo el ✓, del mismo ancho de siempre: con la palabra, el nombre del ritmo se parte en dos renglones.
 - **Referencia del ritmo:** en la cumbia, en los ritmos latinos y en el folklore, algunos ritmos llevan un renglón arriba del dibujo que dice qué son. En el candombe la llevan todos: es la fuente. En pantalla completa se ve si hay lugar; en la hoja impresa no va.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
 - **Perillas de los grupos** (solo en Stickings y en los grupos de Fraseos lineales): la figura y la mano que lidera, arriba del dibujo; en pantalla completa, en la barra. Si se cambian mientras suena, arranca de nuevo con la cuenta. En Paradiddle hay una sola: la figura, con la escalera.
@@ -733,6 +734,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Hoja impresa de Técnica | `buildTechSheet()` y, para los grupos de más de un compás, `buildGroupSheet()`. El logo lo ponen las dos con `wrapSheet()` |
 | Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
 | Clave de cada marca | `learnedKey()` |
+| Flechas de anterior y siguiente | `.step-btn`, con `.step-word` para la palabra; qué ritmo sigue lo dice `getMove()`. En la computadora, `.nav-steps` centra el número con las flechas y `.nav-extras` deja ✓ y Compartir a la derecha. Qué lleva palabra depende del ancho que queda en la barra, no de la pantalla (`@container`): al lado puede haber uno o dos selectores |
 | Botón de aprendido y recuadro verde | `updateLearnedButtonUI()`, y en los estilos `#btn-toggle-learned` y `#score-card.is-learned` |
 | Sonidos | `preRenderDrumBuffers()`, `makeLeftHand()` para la mano izquierda, `addKnock()` para el bombo del jazz y los toms de los estilos y de los fills (también el tom 2, `drumBuffers.midTom`), y `makeShort()` para el crash corto de la cumbia |
 | Qué suena en cada columna | `triggerStepSound()`, y `triggerStyleSound()` en el jazz, la cumbia, los ritmos latinos, el folklore y los fills |
@@ -950,8 +952,9 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 | Borde del botón de las etapas | De `#facc15` a `#38bdf8` y `#fb7185`: los colores del hi-hat, el tambor y el bombo |
 
 - **El único botón amarillo es Reproducir**, y siempre tiene que quedar a la vista sin deslizar. **El Metrónomo va al lado, del mismo alto:** oscuro cuando está apagado y violeta cuando suena (no blanco: Reproducir se pone blanco cuando dice «Pausar»).
+- **Lo blanco es para moverse:** «Menú» y las flechas de anterior y siguiente. Las flechas van pegadas al número del ritmo, lejos de ✓ y Compartir, para que se entienda qué cambian.
 - Cada instrumento tiene su color y su dibujo, iguales en toda la app.
-- **Las etapas van en un menú,** no en una fila de botones: un solo botón, igual en el celular y en la computadora. **Es lo más grande de arriba,** porque es el índice de todo: 74 px de alto (60 con el celular acostado), con el borde de colores y un brillo suave. Arriba, chica, la etapa; abajo, grande, su nombre, que si es largo pasa a un segundo renglón en vez de cortarse; a la derecha, «Menú» en blanco. Debajo, la barra de los ritmos va sin fondo, más liviana, para que el menú se note primero. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
+- **Las etapas van en un menú,** no en una fila de botones: un solo botón, igual en el celular y en la computadora. **Es lo más grande de arriba,** porque es el índice de todo: 74 px de alto (60 con el celular acostado), con el borde de colores y un brillo suave. Arriba, chica, la etapa; abajo, grande, su nombre, que si es largo pasa a un segundo renglón en vez de cortarse; a la derecha, «Menú» en blanco. Debajo, la barra de los ritmos va sin fondo, más liviana, para que el menú se note primero; ahí lo único que resalta son las dos flechas. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
 - **En la computadora con pantalla grande, la app ocupa todo el ancho** (hasta 1800 px, para que en un monitor enorme no quede estirada) y el dibujo llena el alto. Lo pidió Imanol, que usa la notebook con un monitor al lado: antes quedaba como un recuadro en el medio.
 - **Lo que se está tocando es lo más grande después del menú:** el nombre del ritmo, como título arriba del dibujo (20 px en el celular, 27 en la computadora; 17 o 18 cuando hay poco alto). «Ritmo 4 de 14» y la referencia van chicos: son datos de apoyo. Lo pidió Imanol: antes el nombre era lo más chico de la pantalla.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
@@ -995,6 +998,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Marcas de aprendido que ya existían.
 - Pantallas de 320, 360, 390, 768, 1024, 1366 y 1920 px de ancho, más el celular acostado y la pantalla completa. Nada desborda y Reproducir queda a la vista.
 - En la computadora con pantalla grande (1440, 1920 y un monitor con el navegador al 110 %), que el dibujo llene el alto sin que la página se pase. En las tablets de 1280 px o más (con pantalla táctil) tiene que verse igual que antes.
+- La barra de los ritmos en las etapas 7, 8 y 9, que tienen selectores al lado: que entren las flechas, el número, «¿Te sale?» y Compartir, también cuando dice «Aprendido».
 - Secuencias de 2, 3 y 4 compases, **armadas desde los menús** y no solo abriendo un link.
 - Que nada importante quede escondido a un costado: en computadora no se ve que una fila se desliza.
 - Velocidades extremas: 40 y 160 (220 en la salsa).
@@ -1011,7 +1015,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 2.025 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía y que el botón de aprendido marque y guarde. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 2.025 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, y que la barra de los ritmos entre entera. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1334,6 +1338,26 @@ const lineales = await p.evaluate(() => {
 revisar('fraseo lineal', !lineales.mal.length && lineales.cuantos === 38, JSON.stringify(lineales));
 await p.context().close();
 
+// 14. La barra de los ritmos: entra entera, y en la computadora con «Anterior», «Siguiente» y «¿Te sale?» en todas las etapas
+for (const [ancho, alto] of [[320, 568], [390, 844], [820, 1180], [1280, 720], [1440, 900], [1920, 1080]]) {
+  for (const link of ['#c4', '#r18', '#sil4-r107', '#sil4-bombo-f15r8', '#tambor-b8r8', '#r1312']) {
+    p = await abrir(ancho, alto, link);
+    const barra = await p.evaluate(() => {
+      const seVe = e => !!e && e.offsetParent !== null && getComputedStyle(e).display !== 'none';
+      const caja = [document.getElementById('nav-etapa1'), document.getElementById('bar-r-single')].find(seVe);
+      const borde = caja.getBoundingClientRect();
+      return {
+        entra: [...caja.querySelectorAll('button')].filter(seVe).every(b => { const r = b.getBoundingClientRect(); return r.left > borde.left && r.right < borde.right && b.scrollWidth <= b.clientWidth + 1; }),
+        palabras: seVe(caja.querySelector('.step-word')),
+        teSale: caja.id === 'nav-etapa1' || seVe(caja.querySelector('.learned-text'))
+      };
+    });
+    const esCompu = ancho >= 1280;
+    revisar('barra de ritmos', barra.entra && (!esCompu || barra.teSale) && (ancho < 1440 || barra.palabras), link + ' en ' + ancho + ' ' + JSON.stringify(barra));
+    await p.context().close();
+  }
+}
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -1438,6 +1462,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | En la computadora con pantalla grande, todo el ancho y el dibujo que llena el alto | Lo pidió Imanol: en el monitor sobraba lugar a los costados y abajo. Solo con mouse o touchpad y 1280 px o más, para no tocar los celulares ni las tablets, que ya andaban bien |
 | Tope de 1800 px de ancho y de 170 px por fila | Para que en un monitor enorme el dibujo no quede estirado ni con aire de más |
 | El nombre del ritmo, grande, como título arriba del dibujo | Lo pidió Imanol: lo más importante es saber qué se está tocando, y era lo más chico. Eligió entre dos versiones (el nombre grande en la barra o como título) el título, que entra mejor en el celular |
+| Las flechas de anterior y siguiente, blancas y con la palabra | Lo pidió Imanol: eran chiquitas y oscuras, y costaba darse cuenta de que pasaban de ritmo. La de siguiente, además, se perdía entre ✓ y Compartir |
+| «¿Te sale?» también en las etapas 7 a 9 | Lo pidió Imanol: en la computadora tiene que ser igual en toda la app |
 | «Ritmo 4 de 14» y la referencia, chicos | Son datos de apoyo: la posición sirve para moverse y la referencia dice de dónde sale |
 | Técnica en un grupo propio, de a una parte: palillos, bombo y las dos cosas | Lo pidió Imanol. Cada parte se suma al mismo grupo cuando está lista |
 | Ejercicios de técnica simples y pocos | «Si es muy compleja, la mayoría de los alumnos no la va a hacer.» En Palillos, sin paradiddles ni cantidad de repeticiones |
@@ -1477,6 +1503,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - En los celulares más angostos, los círculos de Bombo y tambor, Stickings y Fraseos lineales quedan de 14 a 18 px: son 16 en un renglón. Acostado o en pantalla completa se ven más grandes.
 - En los celulares parados, los seisillos de Paradiddle quedan chicos, sobre todo en el 3: son 24 golpes en un renglón. Acostado o en pantalla completa se ven mejor.
 - Stickings, Paradiddle y Fraseos lineales se revisaron con el motor de Safari y en PDF, pero no en un iPhone de verdad ni en una impresora.
+- En la Etapa 8, que tiene dos selectores, en notebooks chicas (menos de unos 1366 px) las flechas van sin la palabra, y en ventanas de menos de unos 1090 px queda el ✓ solo.
 - En Técnica, para los lectores de pantalla las flechas siguen diciendo «Ritmo anterior» y «Ritmo siguiente».
 - En celulares angostos, los ritmos latinos de 2 compases, las zambas y los fills de compás entero se ven chicos. En la computadora y en pantalla completa se ven bien.
 - En los fills no pueden sonar dos tambores juntos, ni hay flam.
