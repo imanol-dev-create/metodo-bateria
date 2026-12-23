@@ -561,11 +561,30 @@
     }
     .inst-tom.is-lit .tom-ripple { opacity: 0.9; transform: scale(1.2); }
 
-    /* La referencia de cada ritmo: un renglón corto, entre el nombre y el dibujo */
+    /* El nombre del ritmo: el título de lo que se toca, grande, justo arriba del dibujo.
+       La segunda parte («· clave 2-3») va en un blanco más suave, para que se lea primero «Bossa nova» */
+    #rhythm-title {
+      margin: 2px 0 -4px;
+      text-align: center;
+      text-wrap: balance;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    #rhythm-title .rt-var { color: #cbd5e1; font-weight: 700; }
+    @media (max-width: 359px) { #rhythm-title { font-size: 18px; } }
+    @media (max-width: 639px) and (max-height: 600px) { #rhythm-title { font-size: 17px; margin: 0 0 -6px; } }   /* iPhone chicos */
+    @media (min-width: 640px) { #rhythm-title { font-size: 24px; } }
+    @media (min-width: 1024px) { #rhythm-title { font-size: 27px; } }
+    @media (max-height: 500px) and (orientation: landscape) { #rhythm-title { font-size: 18px; margin: 0 0 -6px; } }   /* acostado: hay poco alto */
+
+    /* La referencia de cada ritmo: un renglón corto y gris, debajo del nombre. Es un dato de apoyo */
     #rhythm-note, #fs-note {
-      color: #cbd5e1;
-      font-size: clamp(11px, 3.3vw, 14px);
-      font-weight: 600;
+      color: #94a3b8;
+      font-size: clamp(11px, 3.1vw, 13px);
+      font-weight: 500;
       line-height: 1.25;
       text-align: center;
       text-wrap: balance;
@@ -858,7 +877,7 @@
       .is-style #btn-open-rhythm-menu { padding-left: 0; padding-right: 0; gap: 2px; }
     }
     /* PANTALLA GRANDE DE COMPUTADORA (1280 px o más, con mouse o touchpad): la app usa todo el ancho, hasta 1800 px,
-       y el dibujo crece hasta llenar el alto (fitWideScore). En celulares y tablets no cambia nada */
+       y el dibujo crece hasta llenar el alto (fitScore). En celulares y tablets no cambia nada */
     @media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
       #app-shell { max-width: 1800px; }
       #stage-workspace:not(.fullscreen-mode) .inst-wrap svg { max-width: calc(100% + 48px); }   /* con columnas muy anchas, el aire a los costados no se sale de la pantalla */
@@ -1138,7 +1157,8 @@
     <!-- =======================================================================
          4 & 5. STAGE WORKSPACE (EXPANDS TO FULLSCREEN "MODO ATRIL")
          ======================================================================= -->
-    <!-- Estilos: qué se está tocando y por qué -->
+    <!-- Qué se está tocando (el nombre del ritmo, grande) y de dónde sale -->
+    <h2 id="rhythm-title" class="hidden"></h2>
     <p id="rhythm-note" class="hidden"></p>
 
     <div id="stage-workspace" class="flex flex-col gap-2.5 sm:gap-3">
@@ -5057,21 +5077,24 @@
         elBarRSeq.classList.toggle('hidden', isSingle);
         elBarRSeq.classList.toggle('flex', !isSingle);
 
-        let note = '';   // qué se está tocando y por qué
+        let note = '';   // de dónde sale
+        let title = '';  // qué se está tocando
         if (isSingle) {
           const idx = state.stageRhythmIdx[state.stage] || 0;
           const tag = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           elNavRhythmLabel.textContent = st.group
             ? `Ritmo ${idx % 8 + 1} de 8`
             : `Ritmo ${idx + 1} de ${st.rhythms.length}`;
-          elNavRhythmSub.textContent = tag || '';
+          elNavRhythmSub.textContent = '';   // el nombre va grande, como título, arriba del dibujo
+          title = tag || '';
           note = (selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].note) || '';
         } else {
           renderSequenceSlots();
         }
         elRhythmNote.textContent = elFsNote.textContent = note;
+        renderRhythmTitle(title);
       }
-      if (isE1) elRhythmNote.textContent = elFsNote.textContent = '';
+      if (isE1) { elRhythmNote.textContent = elFsNote.textContent = ''; renderRhythmTitle(''); }
       elRhythmNote.classList.toggle('hidden', !elRhythmNote.textContent);
       updateLearnedButtonUI();
       updateHashSilently();
@@ -5091,6 +5114,20 @@
       renderSingleLineScore(pattern);
       updateFullscreenHeader();
       renderMetroDots(getBeatsPerBar(getActivePattern()));
+    }
+
+    // El nombre del ritmo, grande: «Bossa nova» y, más suave, «· clave 2-3»
+    function renderRhythmTitle(tag) {
+      const el = document.getElementById('rhythm-title');
+      const [main, ...rest] = tag.split(' · ');
+      el.replaceChildren(main);
+      if (rest.length) {
+        const variant = document.createElement('span');
+        variant.className = 'rt-var';
+        variant.textContent = ' · ' + rest.join(' · ');
+        el.appendChild(variant);
+      }
+      el.classList.toggle('hidden', !tag);
     }
 
     function renderE1ModeControls(cls) {
@@ -5200,36 +5237,62 @@
       `).join('');
     }
 
-    // Pantalla grande de computadora: las filas del dibujo crecen hasta que la página llena el alto, sin pasarse.
-    // Se mide cuánto baja la página por cada píxel de fila y se elige el alto que entra justo. Nunca más chico que hoy,
-    // ni más de 170 px, ni más alto que lo que permite el ancho de cada columna (si no, el dibujo no crece y solo deja aire)
+    // El alto de las filas del dibujo, según lo que entra en la pantalla. Se mide cuánto baja la página por cada píxel
+    // de fila y se elige el alto justo:
+    // · En la pantalla grande de computadora, las filas crecen hasta que la página llena el alto, hasta 170 px y hasta lo
+    //   que permite el ancho de cada columna (más alto que eso el dibujo ya no crece: solo deja aire).
+    // · Con el nombre del ritmo arriba del dibujo, si la página no entra, las filas se achican lo justo para devolver el
+    //   lugar que ocupa el nombre: el dibujo no queda más tapado que sin él. Nunca se achican más que eso.
+    // Sin nombre y fuera de la pantalla grande, el dibujo queda como lo dicen las reglas de --lane.
     const wideScreen = window.matchMedia('(min-width: 1280px) and (hover: hover) and (pointer: fine)');
     const WIDE_LANE_MAX = 170;
-    function fitWideScore() {
+    function fitScore() {
       elScoreLine.style.removeProperty('--lane');
-      if (!wideScreen.matches || state.isFullscreen || !elScoreLine.querySelector('.lane-row')) return;
-      const footer = document.querySelector('#app-shell > footer');
-      const bottom = () => footer.getBoundingClientRect().bottom + window.scrollY + 16;
+      if (state.isFullscreen || !elScoreLine.querySelector('.lane-row')) return;
+      const wide = wideScreen.matches;
+      const title = document.getElementById('rhythm-title');
+      const titleH = title.classList.contains('hidden') ? 0
+        : title.getBoundingClientRect().height + (parseFloat(getComputedStyle(title.parentElement).rowGap) || 0);
+      if (!wide && !titleH) return;
+      // En la pantalla grande cuenta toda la página; en el resto, hasta Reproducir, que queda fijo abajo
+      const end = wide ? document.querySelector('#app-shell > footer') : elStageWorkspace;
+      const bottom = () => end.getBoundingClientRect().bottom + window.scrollY + (wide ? 16 : 8);
+      const probe = document.createElement('div');   // el alto de fila de hoy, en píxeles
+      probe.style.cssText = 'position:absolute;visibility:hidden;width:0;height:var(--lane)';
+      elScoreLine.appendChild(probe);
+      const laneToday = probe.getBoundingClientRect().height;
+      probe.remove();
       const today = bottom();
-      elScoreLine.style.setProperty('--lane', '100px');
-      const at100 = bottom();
-      elScoreLine.style.setProperty('--lane', '140px');
-      const perPx = (bottom() - at100) / 40;
-      elScoreLine.style.removeProperty('--lane');
-      if (!(perPx > 0.5)) return;
-      const laneToday = 100 + (today - at100) / perPx;
-      const colW = elScoreLine.querySelector('.step-col')?.getBoundingClientRect().width || 0;
-      const lane = Math.floor(Math.min(100 + (window.innerHeight - at100) / perPx, WIDE_LANE_MAX, colW * 1.2));
-      if (lane > laneToday + 2) elScoreLine.style.setProperty('--lane', lane + 'px');
+      const room = window.innerHeight - today;      // lo que sobra abajo (negativo si falta)
+      const slope = lane => {                       // cuánto baja la página por cada píxel de fila, cerca de hoy
+        elScoreLine.style.setProperty('--lane', lane + 'px');
+        const s = (bottom() - today) / (lane - laneToday);
+        elScoreLine.style.removeProperty('--lane');
+        return s;
+      };
+      let lane = laneToday;
+      if (wide && room > 0) {
+        const s = slope(laneToday + 20);
+        const colW = elScoreLine.querySelector('.step-col')?.getBoundingClientRect().width || 0;
+        if (s > 0.5) lane = Math.max(laneToday, Math.min(laneToday + room / s, WIDE_LANE_MAX, colW * 1.2));
+      } else if (titleH && room < 0) {
+        const s = slope(laneToday - 10);
+        if (s > 0.5) lane = Math.max(laneToday + room / s, laneToday - titleH / s, 24);
+      }
+      lane = Math.floor(lane);
+      if (Math.abs(lane - laneToday) >= 1.5) elScoreLine.style.setProperty('--lane', lane + 'px');
     }
-    let wideFitPending = false;
-    function refitWideScore() {
-      if (wideFitPending) return;
-      wideFitPending = true;
-      requestAnimationFrame(() => { wideFitPending = false; fitWideScore(); });
+    // En el celular, la barra del navegador cambia el alto al deslizar: ahí solo se vuelve a medir si cambia el ancho
+    let fitPending = false, lastFitWidth = window.innerWidth;
+    function refitScore() {
+      if (!wideScreen.matches && window.innerWidth === lastFitWidth) return;
+      lastFitWidth = window.innerWidth;
+      if (fitPending) return;
+      fitPending = true;
+      requestAnimationFrame(() => { fitPending = false; fitScore(); });
     }
-    window.addEventListener('resize', refitWideScore);
-    wideScreen.addEventListener?.('change', refitWideScore);
+    window.addEventListener('resize', refitScore);
+    wideScreen.addEventListener?.('change', () => { lastFitWidth = -1; refitScore(); });
 
     function renderSingleLineScore(pattern) {
       const steps = pattern.steps;
@@ -5419,7 +5482,7 @@
 
         elScoreLine.appendChild(col);
       });
-      fitWideScore();
+      fitScore();
     }
 
     function flashColumn(idx, isFinal = false) {
@@ -6245,8 +6308,10 @@
         const st = getStageConfig(state.stage);
         if (state.rhythmMode === 'single') {
           const idx = state.stageRhythmIdx[state.stage] || 0;
-          elFsTitle.textContent = `${st.label} · Ritmo ${st.group ? idx % 8 + 1 : idx + 1}`;
-          elFsSub.textContent = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag || st.sub;
+          const where = `${st.label} · Ritmo ${st.group ? idx % 8 + 1 : idx + 1}`;
+          const tag = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
+          elFsTitle.textContent = tag || where;
+          elFsSub.textContent = tag ? where : selector ? '' : st.sub;
           elFsSeqPills.classList.toggle('hidden', !pair);
           elFsSeqPills.classList.toggle('flex', !!pair);
           elFsSeqPills.innerHTML = (pair || []).map((_, i) => `<span class="px-2 py-1 rounded-lg text-xs sm:text-sm font-extrabold border ${
@@ -6272,7 +6337,7 @@
       state.isFullscreen = true;
       document.body.classList.add('is-fullscreen');
       elStageWorkspace.classList.add('fullscreen-mode');
-      fitWideScore();   // en pantalla completa, el tamaño de siempre
+      fitScore();   // en pantalla completa, el tamaño de siempre
       elFsTopBar.classList.remove('hidden');
       elFsTopBar.classList.add('flex');
       elBtnFullscreen.classList.add('hidden');
@@ -6296,7 +6361,7 @@
       elFsTopBar.classList.remove('flex');
       elBtnFullscreen.classList.remove('hidden');
       syncWakeLock();
-      fitWideScore();   // ya sin la barra de pantalla completa
+      fitScore();   // ya sin la barra de pantalla completa
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
