@@ -134,7 +134,7 @@ En el menú están agrupadas por tema: Base (1 a 6), Ostinatos y semicorcheas (7
 | 5 | Combinaciones | Comb. 1 · Comb. 2 · Comb. 3 |
 | 6 | Bombo corrido («el tumbadito») | En 2 tiempos · En 4 tiempos |
 
-Cada clase tiene una frase de Imanol abajo del dibujo. Esas frases y los «Tips del profe» (botón Tips) salieron de sus ideas y los aprobó él: **no cambiarlos sin su OK**.
+Cada clase tiene una frase de Imanol abajo del dibujo. Esas frases y los «Tips del profe» (botón Tips) salieron de sus ideas y los aprobó él: **no cambiarlos sin su OK**. Los tips no hablan del metrónomo, de los fills ni de la técnica a propósito: eso lo explica él en persona.
 
 ### Etapa 7: los ostinatos
 
@@ -1720,13 +1720,11 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 
 La app es de ritmos. El repertorio de canciones va aparte, no acá. La técnica va en un grupo propio.
 
-Lo que charlamos con Imanol, en este orden y **de a una cosa por vez**. Lo que sigue no está empezado, y no tiene que aparecer en el menú hasta que esté listo:
+**El material está completo** (diciembre de 2026). Imanol siente que su método ya está plasmado acá y no quiere sumar más, salvo que aparezca algo suyo que se haya olvidado. No proponer contenido nuevo porque sí. Lo que queda es revisar palabras y detalles, a medida que los encuentre.
 
-El orden que eligió Imanol (el candombe, el metrónomo, el flamenco, las etapas 8, 14 y 16 y la técnica de palillos, de acentos, de bombo, de bombo y tambor, los stickings, el paradiddle y los fraseos lineales, también en los fills, que iban antes, ya están):
+Todo lo que se había charlado ya está: el candombe, el metrónomo, el flamenco, las etapas 8, 14 y 16 y la técnica de palillos, de acentos, de bombo, de bombo y tambor, los stickings, el paradiddle y los fraseos lineales, también en los fills.
 
-1. **Una búsqueda final en Técnica,** para ver si falta algo, y lo que se le ocurra a Imanol.
-
-**Descartados por Imanol:** chamamé, cuarteto y funk (se parece mucho a lo que ya está), y las ideas de subir la velocidad sola y de dejar compases en silencio.
+**Descartados por Imanol:** chamamé, cuarteto y funk (se parece mucho a lo que ya está), y las ideas de subir la velocidad sola, de dejar compases en silencio, de elegir un ritmo y meterle un fill en el cuarto compás (eso se une en las canciones) y de armar una lista de tareas (alcanza con mandar el link de lo que hay que tocar).
 
 En la partitura, **cuatro renglones como máximo** para que se lea en el celular: platillo o campana, lo que toque la izquierda, bombo y hi-hat pisado.
 
