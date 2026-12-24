@@ -173,7 +173,7 @@
     @media (min-width: 1024px) { .is-two-beats { --pulse-gap: 44px; } }
 
     /* Etapa 11: O donde el hi-hat abre, C donde cierra, y un arco que las une */
-    /* Etapa 14: qué mano toca, debajo de la cuenta y con su misma regla de color */
+    /* Etapa 15: qué mano toca, debajo de la cuenta y con su misma regla de color */
     .hand-row {
       margin-bottom: 4px;
       color: #64748b;
@@ -373,7 +373,7 @@
     .is-dense.has-snare-runs .inst-wrap .inst-svg-snare { width: 135%; }
     .is-dense.is-jazz .inst-wrap .inst-svg-tom { width: 138%; }
     .is-dense.is-jazz .inst-wrap .inst-svg-foot { width: 165%; }
-    /* Etapa 14: los bombos seguidos caen siempre en pulsos distintos, con aire en el medio */
+    /* Etapa 15: los bombos seguidos caen siempre en pulsos distintos, con aire en el medio */
     .is-dense.is-tight.has-hands .inst-wrap .inst-svg-kick { width: 165%; }
     @media (max-width: 359px) { #stages-name { font-size: 13.5px; } }
     @media (min-width: 1024px) {
@@ -604,7 +604,7 @@
     .is-dense.is-latin .inst-wrap .inst-svg-foot { width: 165%; }
     .is-dense.is-latin .inst-wrap .inst-svg-ride { width: 128%; }
     .is-dense.is-latin.has-wide-cymbal .inst-wrap .inst-svg-ride { width: 205%; }   /* la campana, en negras: tiene lugar */
-    /* Los bombos seguidos caen en pulsos distintos, con aire en el medio (como en la Etapa 14) */
+    /* Los bombos seguidos caen en pulsos distintos, con aire en el medio (como en la Etapa 15) */
     .is-dense.is-latin.is-tight .inst-wrap .inst-svg-kick { width: 165%; }
     /* Los dos compases juntos: que se vea bien dónde termina uno y empieza el otro */
     .is-latin .bar-start::before { width: 3px; left: calc(var(--pulse-gap) * -1 - 3.5px); top: 0; bottom: 0; background: rgba(255, 255, 255, 0.8); }
@@ -1435,7 +1435,7 @@
       </button></div>
     </div>
 
-    <!-- Etapas 2–15 Nav: selector de ostinato (7), de frase (9) o de bloque (10) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
+    <!-- Etapas 2–16 Nav: selector de ostinato (7), de frase (9) o de bloque (10) + Switch (1 Ritmo | Secuencia) + Rhythm / Sequence Bar -->
     <div id="nav-rhythms" class="hidden flex-col md:flex-row gap-2">
       <!-- Solo en la Etapa 9, que también elige ostinato -->
       <button id="btn-ostinato" type="button" class="hidden items-center justify-between gap-2 md:w-full lg:w-[300px] shrink-0 px-3.5 py-0.5 min-h-[40px] rounded-2xl bg-[#131924] border border-yellow-400/45 hover:border-yellow-400/80 text-left transition-all active:scale-[0.99]">
@@ -2518,8 +2518,8 @@
       224: { o: [1,4,7], k: [0,4,7], s: [2,6] }
     };
 
-    // Ojo: el `id` no es el número. En diciembre de 2026 entró la 8 y las siguientes se corrieron uno: la que se ve como Etapa 9 es `etapa8`,
-    // la 14 es `etapa13`. Los ids quedan como estaban porque los usan los links y las marcas de aprendido
+    // Ojo: el `id` no es el número. En diciembre de 2026 entraron la 8 y la 14, y las siguientes se corrieron: la que se ve como Etapa 9 es `etapa8`,
+    // la 15 es `etapa13`. Los ids quedan como estaban porque los usan los links y las marcas de aprendido
     const STAGES = [
       {
         id: 'etapa1',
@@ -2818,7 +2818,56 @@
     });
 
     /**
-     * Etapa 14, ostinato a dos manos: semicorcheas alternadas, derecha e izquierda, 16 lugares del 0 al 15.
+     * Etapa 14, hi-hat en negras y tresillos: el hi-hat cae a tierra, en cada pulso, y abajo pasan los tresillos. Los mismos 12 lugares, del 0 al
+     * 11; `g` es el tambor suave. En el catálogo son los ritmos 1471 a 1494, en este orden.
+     * De dónde salen: Carmine Appice, «Realistic Rock»: 5 a 8, 17 y 18 (pág. 54), 9 a 11, 14 a 16 y 20 (pág. 56) y 19 (pág. 58). Todd Bishop,
+     * sobre «Syncopation» de Ted Reed: 3 y 4 (cruiseshipdrummer.com, 14/7/2017) y 21 a 24 (17/8/2022). El 1, el 2, el 12 y el 13 son el 16, el 7,
+     * el 5 y el 4 de la Etapa 12, con este hi-hat
+     */
+    const QUARTER_HAT_BARS = [
+      { k: [0,6,8], s: [3,9] },   // ritmo 1: el bombo en la tercera del tresillo
+      { k: [0,5,6], s: [3,9] },
+      { k: [0,2,5,6], s: [3,9] },
+      { k: [0,6,8,11], s: [3,9] },
+      { k: [0,2,5,8], s: [3,9] },
+      { k: [0,5,8,11], s: [3,9] },
+      { k: [0,2,5,6,8,11], s: [3,9] },
+      { k: [2,5,8,11], s: [3,9] },
+      { k: [1,2,7,8], s: [3,9] },   // ritmo 9: frases de tresillo en el bombo
+      { k: [1,2,4,5,6], s: [3,9] },
+      { k: [1,2,4,5,7,8], s: [3,9] },
+      { k: [0,1,2,6], s: [3,9] },
+      { k: [0,1,2,6,7,8], s: [3,9] },
+      { k: [0,2,4,5,6,8,10,11], s: [3,9] },
+      { k: [1,2,4,5,7,8,10,11], s: [3,9] },
+      { k: [0,1,2,3,4,5,6,7,8,9,10,11], s: [3,9] },
+      { k: [2,8], s: [3,5,9,11] },   // ritmo 17: el tambor contesta
+      { k: [0,2,6,8], s: [3,5,9,11] },
+      { k: [2,5,8,11], s: [0,3,6,9] },
+      { k: [1,2,4,5,7,8,10,11], s: [0,3,6,9] },
+      { k: [0,6], s: [3,9], g: [1,2,4,5,7,8,10,11] },   // ritmo 21: entre los dos llenan el tresillo
+      { k: [0,2,5,6,8,11], s: [3,9], g: [1,4,7,10] },
+      { k: [2,5,8,11], s: [3,9], g: [1,4,7,10] },
+      { k: [0,5,8], s: [3,9], g: [1,2,4,7,10,11] }
+    ];
+    QUARTER_HAT_BARS.forEach((bar, i) => { RHYTHM_CATALOG[1471 + i] = { ...bar, perBeat: 3, isQuarterHat: true }; });
+
+    STAGES.push({
+      id: 'negras-tresillos',
+      num: 14,
+      label: 'Etapa 14',
+      sub: 'Hi-hat en negras y tresillos',
+      isTernary: true,
+      rhythms: QUARTER_HAT_BARS.map((_, i) => 1471 + i),
+      blocks: [
+        { id: 'snt-1', label: 'Bloque 1', startIdx: 0, endIdx: 7 },
+        { id: 'snt-2', label: 'Bloque 2', startIdx: 8, endIdx: 15 },
+        { id: 'snt-3', label: 'Bloque 3', startIdx: 16, endIdx: 23 }
+      ]
+    });
+
+    /**
+     * Etapa 15, ostinato a dos manos: semicorcheas alternadas, derecha e izquierda, 16 lugares del 0 al 15.
      * Los pares son de la derecha y los impares, de la izquierda. Donde la mano baja al tambor no hay hi-hat.
      * En el catálogo son los ritmos 501 a 531, en este orden.
      */
@@ -2861,8 +2910,8 @@
 
     STAGES.push({
       id: 'etapa13',
-      num: 14,
-      label: 'Etapa 14',
+      num: 15,
+      label: 'Etapa 15',
       sub: 'Ostinato a dos manos',
       section: 'Derecha e izquierda',
       onlyHiHat: true,
@@ -2875,7 +2924,7 @@
     });
 
     /**
-     * Etapa 15, tresillos a dos manos: tresillos alternados (D I D, I D I). La mano que baja al tambor deja el hi-hat, como en la 14: el 2 y
+     * Etapa 16, tresillos a dos manos: tresillos alternados (D I D, I D I). La mano que baja al tambor deja el hi-hat, como en la 15: el 2 y
      * el 4 caen con la izquierda. Son los ritmos 1441 a 1456. Los 12 primeros, los de la hoja de Imanol, en su orden. Los otros 4 se sumaron:
      * son el 20, el 8, el 3 y el 9 de la Etapa 12, con estas manos. Traen lo que no estaba: el bombo antes del 1 y el pulso entero al tambor
      */
@@ -2903,8 +2952,8 @@
 
     STAGES.push({
       id: 'tresillos-manos',
-      num: 15,
-      label: 'Etapa 15',
+      num: 16,
+      label: 'Etapa 16',
       sub: 'Tresillos a dos manos',
       isTernary: true,
       onlyHiHat: true,
@@ -4063,7 +4112,7 @@
       return `${st.group.word} ${group}, ritmo ${num}`;
     }
 
-    // Etapa 14: las manos no paran. Cada golpe es hi-hat o tambor, nunca los dos, y por eso no se escriben silencios
+    // Etapa 15: las manos no paran. Cada golpe es hi-hat o tambor, nunca los dos, y por eso no se escriben silencios
     // La Etapa 8 (`isSemiHat`) es igual, pero con el hi-hat en una sola mano: no para, y no hay letras
     function getTwoHandsPattern({ k, s, isSemiHat }) {
       const hasRuns = hits => hits.some(i => hits.includes(i + 1));   // golpes seguidos: cada uno en su columna
@@ -4087,7 +4136,7 @@
     }
 
     // Etapas 12 y 13: en el shuffle, el hi-hat hace silencio en el medio de cada pulso
-    // Con `isTwoHands` (la 15), las manos alternan y la que baja al tambor deja el hi-hat
+    // Con `isTwoHands` (la 16), las manos alternan y la que baja al tambor deja el hi-hat
     function getTripletPattern({ k, s, isShuffle, isTwoHands }) {
       const beams = getBeamParts(isShuffle ? 'x-x' : 'xxx');
       const steps = Array.from({ length: 12 }, (_, i) => {
@@ -4118,6 +4167,34 @@
         }
       }
       return { subdivision: 'triplet', perBeat: 3, loop: true, hasHands: !!isTwoHands, lanes: ['cymbal', 'snare', 'kick'], steps };
+    }
+
+    // Etapa 14: el hi-hat va en negras. La barra del tresillo aparece solo en los pulsos donde abajo pasa algo, y une el hi-hat con lo que sigue.
+    // Donde el tresillo queda con un lugar vacío, el silencio va en la fila de lo que toca después
+    function getQuarterHatPattern({ k, s, g = [] }) {
+      const sounds = i => [k, s, g].some(list => list.includes(i));
+      const steps = Array.from({ length: 12 }, (_, i) => {
+        const place = i % 3;
+        const [mid, last] = [i - place + 1, i - place + 2];
+        const isTriplet = sounds(mid) || sounds(last);
+        const isEmpty = isTriplet && place > 0 && !sounds(i);
+        const isKickPhrase = k.includes(mid) || k.includes(last);
+        const beams = getBeamParts(isTriplet ? ['x', sounds(mid) ? 'x' : '-', sounds(last) ? 'x' : '-'].join('') : 'x  ');
+        return {
+          label: String(place + 1),
+          pulse: place ? 0 : i / 3 + 1,
+          cymbal: !place,
+          snare: s.includes(i) || g.includes(i),
+          ghost: g.includes(i),
+          kick: k.includes(i),
+          kickRest: isEmpty && isKickPhrase && 'c',
+          snareRest: isEmpty && !isKickPhrase && 'c',
+          isStrong: sounds(i),
+          beams: beams[place],
+          isTripletMid: isTriplet && place === 1
+        };
+      });
+      return { subdivision: 'triplet', perBeat: 3, loop: true, isQuarterHat: true, lanes: ['cymbal', 'snare', 'kick'], steps };
     }
 
     // Reggae. Si alguno de los compases tiene semicorcheas van 16 lugares; si no, 8, y se lee más grande
@@ -4991,6 +5068,7 @@
       if (r.isFolk) return getFolkPattern(rId);
       if (r.isFill) return getFillPattern(rId);
       if (r.isTech) return getTechPattern(rId, idx);
+      if (r.isQuarterHat) return getQuarterHatPattern(r);
       if (r.perBeat === 3) return getTripletPattern(r);
       if (r.isTwoHands || r.isSemiHat) return getTwoHandsPattern(r);
       const steps = buildEighthMeasure(r.k, r.s);
@@ -5042,14 +5120,14 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'hihat-semis' | 'tresillos-manos' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'candombe' | 'flamenco' | 'fills' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'hihat-semis' | 'negras-tresillos' | 'tresillos-manos' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'candombe' | 'flamenco' | 'fills' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
       class4Count: 2,
-      // Etapas 2..15
+      // Etapas 2..16
       rhythmMode: 'single',   // 'single' | 'sequence'
-      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0, etapa11: 0, etapa12: 0, etapa13: 0, 'hihat-semis': 0, 'tresillos-manos': 0, reggae: 0, jazz: 0, cumbia: 0 },
+      stageRhythmIdx: { etapa2: 0, etapa3: 0, etapa4: 0, etapa5: 0, etapa6: 0, etapa7: 0, etapa8: 0, etapa9: 0, etapa10: 0, etapa11: 0, etapa12: 0, etapa13: 0, 'hihat-semis': 0, 'negras-tresillos': 0, 'tresillos-manos': 0, reggae: 0, jazz: 0, cumbia: 0 },
       stageSequences: {
         etapa2: [1, 44],
         etapa3: [17, 20],
@@ -5064,6 +5142,7 @@
         etapa12: [401, 402],
         etapa13: [501, 502],
         'hihat-semis': [1421, 1422],
+        'negras-tresillos': [1471, 1472],
         'tresillos-manos': [1441, 1442],
         reggae: [620, 601, 601, 601],   // el crash en el 1 cada 4 compases, como en un tema
         jazz: [702, 715],               // un compás de base y uno de frase
@@ -5599,7 +5678,7 @@
       });
     }
 
-    // Etapa 14: el mismo golpe, tocado con la izquierda: apenas más grave, menos brillante y más suave
+    // Etapa 15: el mismo golpe, tocado con la izquierda: apenas más grave, menos brillante y más suave
     function makeLeftHand(buf, pitch, bright, level) {
       const right = buf.getChannelData(0);
       const left = audioCtx.createBuffer(1, Math.floor((right.length - 1) / pitch), buf.sampleRate);
@@ -5744,7 +5823,7 @@
         else playBuffer('ride', time, 0.56);
       }
       if (step.rim && drumBuffers.rim) playBuffer('rim', time, 0.9);
-      else if (step.snare) playBuffer(isLeft ? 'snareLeft' : 'snare', time, 0.96);
+      else if (step.snare) playBuffer(isLeft ? 'snareLeft' : 'snare', time, step.ghost ? 0.28 : 0.96);   // el suave, tanto como en los latinos
       if (step.kick) playBuffer('kick', time, 1.0);
       if (step.tom) playBuffer('tom', time, 1.0);
     }
@@ -6648,7 +6727,7 @@
     function renderSingleLineScore(pattern) {
       const steps = pattern.steps;
       const isEight = steps.length === 8;
-      const isNotated = !!pattern.perBeat;        // Etapas 7, 9, 10, 12, 13 y 14, y estilos: plicas, barras y silencios escritos
+      const isNotated = !!pattern.perBeat;        // Etapas 7 a 10 y 12 a 16, y estilos: plicas, barras y silencios escritos
       const hasPulse = pattern.perBeat > 2 && !pattern.isDoce;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
       const isTriplet = pattern.perBeat === 3;
       const isDense = isNotated && steps.length > 8;
@@ -8604,7 +8683,7 @@
       copyLink(`¡Link de Clase ${getCurrentClass().id} copiado!`);
     });
 
-    // Etapas 2–15 y estilos: navegación
+    // Etapas 2–16 y estilos: navegación
     elBtnRSingle.addEventListener('click', () => {
       if (state.rhythmMode === 'single') return;
       stopPlayback();
