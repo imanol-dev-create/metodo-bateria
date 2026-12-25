@@ -746,7 +746,10 @@ No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, si
 | Archivo | Para qué |
 |---|---|
 | `index.html` | Toda la app: HTML, estilos y código en un solo archivo |
-| `icono.png` | Ícono de la pestaña y de la pantalla de inicio |
+| `icono-192.png` e `icono-512.png` | Ícono de la pestaña y del acceso directo en la computadora, con las puntas redondeadas |
+| `icono-celular-192.png` e `icono-celular-512.png` | Ícono para Android, que recorta la forma: el logo va un poco más chico para que no se corte |
+| `icono-iphone.png` | Ícono para iPhone, que redondea las puntas solo |
+| `app.webmanifest` | Nombre e íconos del acceso directo. Sin esto, el navegador puede inventar uno con una letra |
 | `logo-cuadrado.png` | Logo de 600 × 600 para la vista previa de WhatsApp |
 | `README.md` | Esta nota |
 
@@ -1086,6 +1089,8 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - **Las etapas van en un menú,** no en una fila de botones: un solo botón, igual en el celular y en la computadora. **Es lo más grande de arriba,** porque es el índice de todo: 74 px de alto (60 con el celular acostado), con el borde de colores y un brillo suave. Arriba, chica, la etapa; abajo, grande, su nombre, que si es largo pasa a un segundo renglón en vez de cortarse; a la derecha, «Menú» en blanco. Debajo, la barra de los ritmos va sin fondo, más liviana, para que el menú se note primero; ahí lo único que resalta son las dos flechas. La lista va en dos columnas, y en tres con el celular acostado, para que entre casi sin deslizar.
 - **En la computadora con pantalla grande, la app ocupa todo el ancho** (hasta 1800 px, para que en un monitor enorme no quede estirada) y el dibujo llena el alto. Lo pidió Imanol, que usa la notebook con un monitor al lado: antes quedaba como un recuadro en el medio.
 - **Lo que se está tocando es lo más grande después del menú:** el nombre del ritmo, como título arriba del dibujo (20 px en el celular, 27 en la computadora; 17 o 18 cuando hay poco alto). «Ritmo 4 de 14» y la referencia van chicos: son datos de apoyo. Lo pidió Imanol: antes el nombre era lo más chico de la pantalla.
+- **El ícono es el logo en colores:** el palillo en amarillo, la eme en celeste y la ge en rosa, sobre el fondo oscuro. Son los colores del hi-hat, el tambor y el bombo, en el mismo orden que en la partitura. El logo de adentro de la app, el de la hoja impresa y el de WhatsApp siguen de un solo color.
+- **Si algún día se cambia el ícono, usar nombres de archivo nuevos** y ponerlos en `index.html` y en `app.webmanifest`: con el mismo nombre, el navegador puede no enterarse.
 - Los avisos salen en el cartelito de abajo (`showToast`), nunca con `alert()`.
 - **El verde de aprendido (`#10b981`) se usa solo para lo que ya está aprendido.** Un botón sin apretar no lleva verde. El cronómetro andando usa otro verde, más oscuro.
 - **La campana del ride** es el ride con la campana pintada entera, del color del platillo. **El tambor suave** es el tambor más chico y entre paréntesis. En celulares muy angostos, si la leyenda tiene muchos nombres, los ritmos latinos y el folklore la muestran sin el puntito de color: los nombres ya van en su color. **El acento de la zamba** es un «>» blanco debajo del bombo, con su propio lugar para que no toque el marco. **En los fills,** la parte del fill va con el fondo de la columna más claro, y el tom 2 es un tom colgado, un poco más grande que el tom 1. **El 6 del seisillo** va chico, arriba de la barra.
@@ -1690,6 +1695,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Sin fusas | Son 32 golpes en un compás: no se leen en un celular |
 | «Fraseo lineal» escrito en todo lo lineal | Lo pidió Imanol, para todo el método: el alumno tiene que saber qué está tocando |
 | La fuente, solo si se puede comprobar | Imanol no quiere leyendas sin fundamento. Si no hay libro o profesor donde verlo, va solo el nombre del ejercicio |
+| El ícono con el logo en colores | Lo eligió Imanol entre cinco. El acceso directo que tenía era un cuadrado gris con una «I», inventado por el navegador |
+| `"display": "browser"` en `app.webmanifest` | Para que la app se abra igual que siempre y no le aparezca a nadie un cartel para instalarla. En iPhone, además, una app instalada aparte puede no compartir las marcas de aprendido con Safari |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
@@ -1714,6 +1721,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - El flamenco se revisó con el motor de Safari y en PDF, pero no en un iPhone de verdad ni en una impresora. En celulares de 4 pulgadas (320 × 568) los dibujos quedan chicos: acostado o en pantalla completa se ven bien.
 - Las etapas 8, 14 y 16 se revisaron con el motor de Safari y en PDF, pero no en un iPhone de verdad ni en una impresora.
 - No se encontró ninguna zamba escrita para batería: las 4 son el bombo legüero de Mola pasado a la batería, con el criterio que se usa para la chacarera.
+- El ícono se revisó instalando la app en Chrome de computadora: queda bien en todos los tamaños, y sacarla y volver a ponerla no borra las marcas de aprendido, salvo que se elija borrar también los datos. Falta verlo en un iPhone y en un Android de verdad.
+- Si la app está instalada en la computadora, los links (también el de la copia de prueba) se pueden abrir adentro de esa ventana, sin pestaña.
 - Hace falta internet para abrir la app.
 
 ## 16. Lo que sigue
