@@ -310,29 +310,29 @@
       .is-notated { --beam-h: 14px; --pulse-size: 17px; }
     }
 
-    /* Fills: la palabra y, en el menú, su desarrollo en tarjetas */
-    @media (max-width: 767px) { .has-words #btn-selector { grid-column: 1 / -1; } }
+    /* Fills: la figura y, en el menú, su desarrollo en tarjetas */
+    @media (max-width: 767px) { .has-figures #btn-selector { grid-column: 1 / -1; } }
     @media (max-width: 639px) and (max-height: 600px) {   /* iPhone chicos: hay un botón más, así que todo va más junto */
-      .has-words #btn-selector { min-height: 34px; padding-top: 0; padding-bottom: 0; }
-      #nav-rhythms.has-words { gap: 5px; }
-      .has-words ~ #rhythm-title { font-size: 15px; line-height: 1.1; margin-bottom: -8px; }
+      .has-figures #btn-selector { min-height: 34px; padding-top: 0; padding-bottom: 0; }
+      #nav-rhythms.has-figures { gap: 5px; }
+      .has-figures ~ #rhythm-title { font-size: 15px; line-height: 1.1; margin-bottom: -8px; }
     }
-    @media (max-width: 379px) and (max-height: 600px) { .has-words ~ #rhythm-title { font-size: clamp(12.5px, 4vw, 15px); white-space: nowrap; } }
-    @media (max-width: 359px) { .word-card.is-short { gap: 4px; padding-left: 4px; padding-right: 2px; } .word-card.is-short strong { font-size: 11.5px; letter-spacing: -.02em; white-space: nowrap; } .word-card.is-short b { font-size: 14px; min-width: 14px; } }
-    .word-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-content: start; }
-    .word-cards h3 { grid-column: 1 / -1; margin: 8px 4px 0; font-size: 12px; font-weight: 800; color: #facc15; }
-    .word-cards h3:first-child { margin-top: 0; }
-    .word-card { grid-column: span 3; position: relative; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 10px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: #0b0e14; color: #fff; text-align: left; transition: all .15s; }
-    .word-card.is-short { grid-column: span 2; gap: 6px; padding-left: 8px; padding-right: 6px; }
-    .word-card:hover { border-color: rgba(255,255,255,.35); }
-    .word-card:active { transform: scale(.97); }
-    .word-card b { flex: none; min-width: 18px; text-align: center; font-size: 16px; font-weight: 900; color: #94a3b8; }
-    .word-card span { min-width: 0; }
-    .word-card strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.2; }
-    .word-card small { display: block; font-size: 11px; font-weight: 600; line-height: 1.2; color: #94a3b8; }
-    .word-card i { position: absolute; top: 3px; right: 8px; font-style: normal; font-size: 11px; font-weight: 900; color: #6ee7b7; }
-    .word-card.is-learned { background: rgba(16,185,129,.15); border-color: rgba(52,211,153,.5); }
-    .word-card.is-current { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.5); }
+    @media (max-width: 379px) and (max-height: 600px) { .has-figures ~ #rhythm-title { font-size: clamp(12.5px, 4vw, 15px); white-space: nowrap; } }
+    @media (max-width: 359px) { .figure-card.is-short { gap: 4px; padding-left: 4px; padding-right: 2px; } .figure-card.is-short strong { font-size: 11.5px; letter-spacing: -.02em; white-space: nowrap; } .figure-card.is-short b { font-size: 14px; min-width: 14px; } }
+    .figure-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-content: start; }
+    .figure-cards h3 { grid-column: 1 / -1; margin: 8px 4px 0; font-size: 12px; font-weight: 800; color: #facc15; }
+    .figure-cards h3:first-child { margin-top: 0; }
+    .figure-card { grid-column: span 3; position: relative; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 10px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: #0b0e14; color: #fff; text-align: left; transition: all .15s; }
+    .figure-card.is-short { grid-column: span 2; gap: 6px; padding-left: 8px; padding-right: 6px; }
+    .figure-card:hover { border-color: rgba(255,255,255,.35); }
+    .figure-card:active { transform: scale(.97); }
+    .figure-card b { flex: none; min-width: 18px; text-align: center; font-size: 16px; font-weight: 900; color: #94a3b8; }
+    .figure-card span { min-width: 0; }
+    .figure-card strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .figure-card small { display: block; font-size: 11px; font-weight: 600; line-height: 1.2; color: #94a3b8; }
+    .figure-card i { position: absolute; top: 3px; right: 8px; font-style: normal; font-size: 11px; font-weight: 900; color: #6ee7b7; }
+    .figure-card.is-learned { background: rgba(16,185,129,.15); border-color: rgba(52,211,153,.5); }
+    .figure-card.is-current { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.5); }
 
     /* Etapa 9: ostinato y frase van juntos, en la misma fila */
     .has-two-selectors #btn-ostinato .selector-mini { display: none; }
@@ -3848,11 +3848,11 @@
       RHYTHM_CATALOG[1160 + i] = { perBeat: 4, ...bar, isFill: true };
     });
     /*
-     * Las palabras: diez figuras de un pulso, de la más fácil a la más difícil. Lo pidió Imanol, que las explica así en clase:
-     * primero sola, en 1, 2 y 4 tiempos en el tambor; después por la batería, y al final con las palabras que ya se vieron.
-     * Cada palabra se toca siempre con las mismas manos. El dibujo (`shape`): T golpe, - silencio.
+     * Los fills por figura: diez figuras de un pulso, de la más fácil a la más difícil. Lo pidió Imanol, que enseña así:
+     * primero sola, en 1, 2 y 4 tiempos en el tambor; después por la batería, y al final combinada con las figuras que ya se vieron.
+     * Cada figura se toca siempre con las mismas manos. El dibujo (`shape`): T golpe, - silencio.
      */
-    const FILL_FIGURES = {
+    const FILL_FIGURE_BARS = {
       1511: { desde: 12, s: [12], manos: '............D...', tag: '1 tiempo · en el tambor' },
       1512: { desde: 8, s: [8, 12], manos: '........D...D...', tag: '2 tiempos · en el tambor' },
       1513: { desde: 0, s: [0, 4, 8, 12], manos: 'D...D...D...D...', tag: '4 tiempos · en el tambor' },
@@ -3912,10 +3912,10 @@
       1555: { desde: 0, s: [2], t: [6], m: [10], c: [14], manos: '..D...I...D...I.', tag: '4 tiempos · por toda la batería' },
       1556: { desde: 8, s: [8, 10, 14], manos: '........D.I...D.', tag: '2 tiempos · con corcheas' }
     };
-    Object.entries(FILL_FIGURES).forEach(([id, bar]) => {
+    Object.entries(FILL_FIGURE_BARS).forEach(([id, bar]) => {
       RHYTHM_CATALOG[id] = { perBeat: 4, ...bar, isFill: true };
     });
-    const FILL_WORDS = [
+    const FILL_FIGURES = [
       { label: 'Negra', shape: 'T---', tambor: [1511, 1512, 1513], bateria: [1514, 1515, 1516], juntas: [] },
       { label: 'Dos corcheas', shape: 'T-T-', tambor: [1101, 1105, 1111], bateria: [1106, 1112, 1119], juntas: [1517, 1518] },
       { label: 'Cuatro semis', shape: 'TTTT', tambor: [1102, 1107, 1113], bateria: [1103, 1108, 1121, 1114, 1120], juntas: [1152, 1153, 1154, 1155, 1519] },
@@ -3927,7 +3927,7 @@
       { label: 'Arranca con silencio', shape: '-TTT', tambor: [1546, 1547, 1548], bateria: [1549, 1550], juntas: [1551, 1552] },
       { label: 'Todo en la «y»', shape: '--T-', tambor: [1553, 1554, 1122], bateria: [1555], juntas: [1556, 1123] }
     ];
-    // Los que no son palabras: su propio botón, en orden de dificultad dentro de cada bloque
+    // Los que no van por figura: su propio botón, en orden de dificultad dentro de cada bloque
     const FILL_MORE = [
       ['Con bombo', [1104, 1110, 1115, 1116, 1117]],
       ['Dobles y paradiddle', [1124, 1125, 1126]],
@@ -3943,19 +3943,19 @@
     STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
       id: 'fills',
       label: 'Fills',
-      sub: 'Palabra por palabra',
+      sub: 'Por figura',
       chip: 'Fills',
       section: 'Fills',
       isStyle: true,
       ownCymbal: true,   // hi-hat y crash, siempre
       noSequence: true,  // la base y el fill van juntos en el mismo dibujo
-      words: { menuTitle: 'Elegí una palabra', menuSub: 'Sola, por la batería y con las anteriores' },
-      rhythms: FILL_WORDS.flatMap(w => [...w.tambor, ...w.bateria, ...w.juntas]),
-      blocks: getBlocks('pal', FILL_WORDS.map(w => [w.label, [...w.tambor, ...w.bateria, ...w.juntas]])).map((block, i) => ({
+      figures: { menuTitle: 'Elegí una figura', menuSub: 'Primero sola, después por la batería y combinada' },
+      rhythms: FILL_FIGURES.flatMap(w => [...w.tambor, ...w.bateria, ...w.juntas]),
+      blocks: getBlocks('fig', FILL_FIGURES.map(w => [w.label, [...w.tambor, ...w.bateria, ...w.juntas]])).map((block, i) => ({
         ...block,
-        title: `Palabra ${i + 1} de ${FILL_WORDS.length}`,
-        shape: FILL_WORDS[i].shape,
-        parts: [['En el tambor', FILL_WORDS[i].tambor], ['Por la batería', FILL_WORDS[i].bateria], ['Con otras palabras', FILL_WORDS[i].juntas]]
+        title: `Figura ${i + 1} de ${FILL_FIGURES.length}`,
+        shape: FILL_FIGURES[i].shape,
+        parts: [['En el tambor', FILL_FIGURES[i].tambor], ['Por la batería', FILL_FIGURES[i].bateria], ['Combinada con otras', FILL_FIGURES[i].juntas]]
       }))
     }, {
       id: 'mas-fills',
@@ -6526,7 +6526,7 @@
         const selector = getStageSelector();
         const ostinatoSelector = getOstinatoSelector();
         elNavRhythms.classList.toggle('has-selector', !!(selector || ostinatoSelector));
-        elNavRhythms.classList.toggle('has-words', !!st.words);
+        elNavRhythms.classList.toggle('has-figures', !!st.figures);
         elNavRhythms.classList.toggle('has-two-selectors', !!(selector && ostinatoSelector));
         fillSelector(elBtnSelector, selector);
         fillSelector(elBtnOstinato, ostinatoSelector);
@@ -6549,7 +6549,7 @@
         let title = '';  // qué se está tocando
         if (isSingle) {
           const idx = state.stageRhythmIdx[state.stage] || 0;
-          const tag = selector && !st.words ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
+          const tag = selector && !st.figures ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           const [num, total] = getRhythmPlace(st, idx);
           elNavRhythmLabel.textContent = `${st.isTech ? 'Ejercicio' : 'Ritmo'} ${num} de ${total}`;
           elNavRhythmSub.textContent = '';   // el nombre va grande, como título, arriba del dibujo
@@ -7423,25 +7423,25 @@
         const block = st.blocks[parseGroupId(getCurrentStageRhythmId()).group - 1];
         return { title: block.title, label: block.label, mini: getMiniHTML(block.shape, st.id === 'etapa8'), open: changeGroup };
       }
-      // En los fills, la palabra que se está trabajando
-      if (st.words) {
-        const block = getWord();
+      // En los fills, la figura que se está trabajando
+      if (st.figures) {
+        const block = getFigure();
         return { title: block.title, label: block.label, mini: getMiniHTML(block.shape), open: changeGroup };
       }
       return null;
     }
 
-    // Fills: en qué palabra se está, y qué número tiene el ritmo adentro de ella
-    function getWord(rId = getCurrentStageRhythmId()) {
+    // Fills: en qué figura se está, y qué número tiene el ritmo adentro de ella
+    function getFigure(rId = getCurrentStageRhythmId()) {
       const st = getStageConfig(state.stage);
       const idx = st.rhythms.indexOf(rId);
       return st.blocks.find(b => idx >= b.startIdx && idx <= b.endIdx);
     }
     function getRhythmPlace(st, idx) {
       if (st.group) return [idx % 8 + 1, 8];
-      if (!st.words) return [idx + 1, st.rhythms.length];
-      const word = getWord();
-      return [idx - word.startIdx + 1, word.endIdx - word.startIdx + 1];
+      if (!st.figures) return [idx + 1, st.rhythms.length];
+      const figure = getFigure();
+      return [idx - figure.startIdx + 1, figure.endIdx - figure.startIdx + 1];
     }
 
     function fillSelector(btn, selector) {
@@ -7473,9 +7473,9 @@
 
     function openGroupModal(currentId, onPick) {
       const st = getStageConfig(state.stage);
-      const current = st.words ? st.blocks.indexOf(getWord(currentId)) + 1 : parseGroupId(currentId).group;
+      const current = st.figures ? st.blocks.indexOf(getFigure(currentId)) + 1 : parseGroupId(currentId).group;
       const list = document.getElementById('phrases-list');
-      const { menuTitle, menuSub } = st.group || st.words;
+      const { menuTitle, menuSub } = st.group || st.figures;
       document.getElementById('phrases-menu-title').textContent = menuTitle;
       document.getElementById('phrases-menu-sub').textContent = menuSub;
       list.innerHTML = '';
@@ -7502,7 +7502,7 @@
           ${countHTML}
         ` : `
           <span class="w-full flex items-center justify-between gap-2">
-            <span class="text-left text-[13px] font-extrabold text-white leading-tight">${st.words ? `<span class="text-yellow-400">${p + 1}</span> ` : ''}${block.label}</span>
+            <span class="text-left text-[13px] font-extrabold text-white leading-tight">${st.figures ? `<span class="text-yellow-400">${p + 1}</span> ` : ''}${block.label}</span>
             ${countHTML}
           </span>
           <span class="slots-mini slots-mini-wide">${getMiniHTML(block.shape)}</span>
@@ -7605,14 +7605,14 @@
       const titleEl = document.getElementById('rhythms-menu-title');
       titleEl.textContent = state.seqEditingSlot !== null
         ? `${st.label} · ${st.group ? '' : 'Elegí ritmo para '}Compás ${state.seqEditingSlot + 1}`
-        : `${st.label} · Elegí un ${st.isTech ? 'ejercicio' : 'ritmo'}${st.group || st.words ? '' : ` (1 al ${st.rhythms.length})`}`;
+        : `${st.label} · Elegí un ${st.isTech ? 'ejercicio' : 'ritmo'}${st.group || st.figures ? '' : ` (1 al ${st.rhythms.length})`}`;
 
       const countLearned = ids => ids.filter(rId => state.learned.has(learnedKey(rId))).length;
       const learnedCount = countLearned(st.rhythms);
       const elSource = document.getElementById('rhythms-source');   // Stickings: de qué libro salen
       elSource.classList.toggle('hidden', !st.source);
       elSource.textContent = st.source || '';
-      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? `en ${st.label}` : st.words ? 'en todos los fills' : st.isStyle ? 'en este estilo' : 'en esta etapa';
+      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? `en ${st.label}` : st.figures ? 'en todos los fills' : st.isStyle ? 'en este estilo' : 'en esta etapa';
       document.getElementById('rhythms-progress-text').textContent = `${learnedCount} / ${st.rhythms.length} aprendidos ${where}`;
 
       const isEditing = state.seqEditingSlot !== null;
@@ -7642,12 +7642,12 @@
       let endIdx = st.rhythms.length - 1;
 
       const groupBtn = document.getElementById('btn-menu-group');
-      groupBtn.classList.toggle('hidden', !st.group && !st.words);
-      groupBtn.classList.toggle('flex', !!(st.group || st.words));
+      groupBtn.classList.toggle('hidden', !st.group && !st.figures);
+      groupBtn.classList.toggle('flex', !!(st.group || st.figures));
       // En la Etapa 9 la frase es el pulso 1 y los 8 ritmos son el pulso 2
       document.querySelectorAll('.menu-pulse').forEach(el => el.classList.toggle('hidden', st.id !== 'etapa8'));
 
-      if (st.group || st.words) {
+      if (st.group || st.figures) {
         const block = st.blocks.find(b => b.id === state.modalBlockId);
         startIdx = block.startIdx;
         endIdx = block.endIdx;
@@ -7655,7 +7655,7 @@
         document.getElementById('menu-group-title').textContent = block.title;
         document.getElementById('menu-group-label').textContent = block.label;
         const mini = document.getElementById('menu-group-mini');
-        mini.innerHTML = getMiniHTML(block.shape, st.id === 'etapa8' || !!st.words);
+        mini.innerHTML = getMiniHTML(block.shape, st.id === 'etapa8' || !!st.figures);
         mini.classList.toggle('is-full-bar', st.id === 'etapa9');
       } else if (st.blocks && st.blocks.length > 0) {
         tabsEl.classList.remove('hidden');
@@ -7688,8 +7688,8 @@
         : getCurrentStageRhythmId();
 
       gridEl.innerHTML = '';
-      if (st.words) {
-        renderWordCards(gridEl, st.blocks.find(b => b.id === state.modalBlockId), activeRId);
+      if (st.figures) {
+        renderFigureCards(gridEl, st.blocks.find(b => b.id === state.modalBlockId), activeRId);
         return;
       }
       const isFullBar = st.id === 'etapa9';   // se dibuja el compás entero: un ritmo por renglón
@@ -7732,11 +7732,11 @@
       }
     }
 
-    // Fills: el desarrollo de una palabra, a la vista. Cada tarjeta dice cuántos tiempos dura y por dónde va
-    function renderWordCards(gridEl, word, activeRId) {
-      gridEl.className = 'word-cards overflow-y-auto py-1';
+    // Fills: el desarrollo de una figura, a la vista. Cada tarjeta dice cuántos tiempos dura y por dónde va
+    function renderFigureCards(gridEl, figure, activeRId) {
+      gridEl.className = 'figure-cards overflow-y-auto py-1';
       let num = 0;
-      word.parts.filter(([, ids]) => ids.length).forEach(([label, ids], part) => {
+      figure.parts.filter(([, ids]) => ids.length).forEach(([label, ids], part) => {
         const title = document.createElement('h3');
         title.textContent = label;
         gridEl.appendChild(title);
@@ -7746,7 +7746,7 @@
           const isLearned = state.learned.has(learnedKey(rId));
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `word-card${part ? '' : ' is-short'}${rId === activeRId ? ' is-current' : ''}${isLearned ? ' is-learned' : ''}`;
+          btn.className = `figure-card${part ? '' : ' is-short'}${rId === activeRId ? ' is-current' : ''}${isLearned ? ' is-learned' : ''}`;
           btn.innerHTML = `<b>${num}</b><span><strong>${length}</strong>${part ? `<small>${where}</small>` : ''}</span>${isLearned ? '<i>✓</i>' : ''}`;
           btn.addEventListener('click', () => {
             setMenuRhythm(rId);
@@ -7779,7 +7779,7 @@
         : getCurrentStageRhythmId();
       document.getElementById('modal-rhythms').classList.add('invisible');
       openGroupModal(current, block => {
-        setMenuRhythm(st.rhythms[block.startIdx + (st.words ? 0 : parseGroupId(current).num - 1)]);
+        setMenuRhythm(st.rhythms[block.startIdx + (st.figures ? 0 : parseGroupId(current).num - 1)]);
         state.modalBlockId = block.id;
         renderRhythmModalContent();
       });
@@ -8039,7 +8039,7 @@
         if (state.rhythmMode === 'single') {
           const idx = state.stageRhythmIdx[state.stage] || 0;
           const where = `${st.label} · ${st.isTech ? 'Ejercicio' : 'Ritmo'} ${getRhythmPlace(st, idx)[0]}`;
-          const tag = selector && !st.words ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
+          const tag = selector && !st.figures ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           elFsTitle.textContent = tag || where;
           elFsSub.textContent = tag ? where : selector ? '' : st.sub;
           const group = getCurrentGroup();
