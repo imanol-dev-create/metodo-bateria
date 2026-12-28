@@ -307,7 +307,8 @@ Los rellenos (o breaks) que piden los alumnos, en binario, sobre la base de rock
 | 9 a 11 | **Grupos de 3, 5 y 7** | Figuras que cruzan los pulsos |
 | 12 a 21 | **Fraseos lineales** | El bombo entre las manos: primero en medio compás, después en el compás entero. Los tres últimos juntan grupos distintos: 3 5 3 5, Semis cortadas y 4 6 6 |
 
-- **Ninguno está repetido en Fills.** Los dos de dobles (6 y 7) tienen los mismos golpes que dos de Cuatro semis, con otras manos. Cinco (1, 12, 14, 15 y 16) son una figura con el bombo en el lugar del silencio.
+- **Ninguno está repetido en Fills,** e Imanol decidió dejarlos todos. Si algún día se saca uno, el link que ya se mandó tiene que seguir abriendo.
+- Los dos de dobles (6 y 7) tienen los mismos golpes que dos de Cuatro semis, con otras manos. Cinco (1, 12, 14, 15 y 16) son una figura con el bombo en el lugar del silencio.
 - **Los 14 lineales dicen «Fraseo lineal»** al lado del nombre, y también 7 de los seisillos.
 
 En los dos:
@@ -1797,8 +1798,6 @@ La app es de ritmos. El repertorio de canciones va aparte, no acá. La técnica 
 **El material está completo** (diciembre de 2026). Imanol siente que su método ya está plasmado acá y no quiere sumar más, salvo que aparezca algo suyo que se haya olvidado. No proponer contenido nuevo porque sí. Lo que queda es revisar palabras y detalles, a medida que los encuentre.
 
 Todo lo que se había charlado ya está: el candombe, el metrónomo, el flamenco, las etapas 8, 14 y 16 y la técnica de palillos, de acentos, de bombo, de bombo y tambor, los stickings, el paradiddle y los fraseos lineales, también en los fills.
-
-**Pendiente:** repasar con Imanol qué queda en Más fills. Repetido no hay nada; lo va a mirar él con calma. Si se saca alguno, el link que ya se mandó tiene que seguir abriendo.
 
 **Descartados por Imanol:** chamamé, cuarteto y funk (se parece mucho a lo que ya está), y las ideas de subir la velocidad sola, de dejar compases en silencio, de elegir un ritmo y meterle un fill en el cuarto compás (eso se une en las canciones) y de armar una lista de tareas (alcanza con mandar el link de lo que hay que tocar).
 
