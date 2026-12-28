@@ -310,6 +310,30 @@
       .is-notated { --beam-h: 14px; --pulse-size: 17px; }
     }
 
+    /* Fills: la palabra y, en el menú, su desarrollo en tarjetas */
+    @media (max-width: 767px) { .has-words #btn-selector { grid-column: 1 / -1; } }
+    @media (max-width: 639px) and (max-height: 600px) {   /* iPhone chicos: hay un botón más, así que todo va más junto */
+      .has-words #btn-selector { min-height: 34px; padding-top: 0; padding-bottom: 0; }
+      #nav-rhythms.has-words { gap: 5px; }
+      .has-words ~ #rhythm-title { font-size: 15px; line-height: 1.1; margin-bottom: -8px; }
+    }
+    @media (max-width: 379px) and (max-height: 600px) { .has-words ~ #rhythm-title { font-size: clamp(12.5px, 4vw, 15px); white-space: nowrap; } }
+    @media (max-width: 359px) { .word-card.is-short { gap: 4px; padding-left: 4px; padding-right: 2px; } .word-card.is-short strong { font-size: 11.5px; letter-spacing: -.02em; white-space: nowrap; } .word-card.is-short b { font-size: 14px; min-width: 14px; } }
+    .word-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-content: start; }
+    .word-cards h3 { grid-column: 1 / -1; margin: 8px 4px 0; font-size: 12px; font-weight: 800; color: #facc15; }
+    .word-cards h3:first-child { margin-top: 0; }
+    .word-card { grid-column: span 3; position: relative; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 10px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: #0b0e14; color: #fff; text-align: left; transition: all .15s; }
+    .word-card.is-short { grid-column: span 2; gap: 6px; padding-left: 8px; padding-right: 6px; }
+    .word-card:hover { border-color: rgba(255,255,255,.35); }
+    .word-card:active { transform: scale(.97); }
+    .word-card b { flex: none; min-width: 18px; text-align: center; font-size: 16px; font-weight: 900; color: #94a3b8; }
+    .word-card span { min-width: 0; }
+    .word-card strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .word-card small { display: block; font-size: 11px; font-weight: 600; line-height: 1.2; color: #94a3b8; }
+    .word-card i { position: absolute; top: 3px; right: 8px; font-style: normal; font-size: 11px; font-weight: 900; color: #6ee7b7; }
+    .word-card.is-learned { background: rgba(16,185,129,.15); border-color: rgba(52,211,153,.5); }
+    .word-card.is-current { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.5); }
+
     /* Etapa 9: ostinato y frase van juntos, en la misma fila */
     .has-two-selectors #btn-ostinato .selector-mini { display: none; }
     .has-two-selectors .selector-mini { width: 76px; }
@@ -3729,33 +3753,33 @@
     const ALL_16 = [...Array(16).keys()];
     const FILL_BARS = [
       // En el 4
-      { desde: 12, s: [12, 14], manos: '............D.I.', tag: 'Corcheas en el tambor' },
-      { desde: 12, s: [12, 13, 14, 15], manos: '............DIDI', tag: 'Semis en el tambor' },
-      { desde: 12, s: [12, 13], t: [14], c: [15], manos: '............DIDI', tag: 'Tambor, tom y chancha' },
+      { desde: 12, s: [12, 14], manos: '............D.I.', tag: '1 tiempo · en el tambor' },
+      { desde: 12, s: [12, 13, 14, 15], manos: '............DIDI', tag: '1 tiempo · en el tambor' },
+      { desde: 12, s: [12, 13], t: [14], c: [15], manos: '............DIDI', tag: '1 tiempo · tambor, tom 1 y chancha' },
       { desde: 12, s: [12, 13, 14], k: [15], manos: '............DID.', tag: 'D I D y bombo' },
       // Desde el 3
-      { desde: 8, s: [8, 10, 12, 14], manos: '........D.I.D.I.', tag: 'Corcheas en el tambor' },
-      { desde: 8, s: [8, 10], t: [12], c: [14], manos: '........D.I.D.I.', tag: 'Corcheas por la batería' },
-      { desde: 8, s: [8, 9, 10, 11, 12, 13, 14, 15], manos: '........DIDIDIDI', tag: 'Semis en el tambor' },
-      { desde: 8, s: [8, 9, 10, 11], t: [12, 13], c: [14, 15], manos: '........DIDIDIDI', tag: 'Semis por los toms' },
-      { desde: 8, s: [8, 10, 12, 13, 14], manos: '........D.I.DID.', tag: 'Corcheas y semis' },
+      { desde: 8, s: [8, 10, 12, 14], manos: '........D.I.D.I.', tag: '2 tiempos · en el tambor' },
+      { desde: 8, s: [8, 10], t: [12], c: [14], manos: '........D.I.D.I.', tag: '2 tiempos · tambor, tom 1 y chancha' },
+      { desde: 8, s: [8, 9, 10, 11, 12, 13, 14, 15], manos: '........DIDIDIDI', tag: '2 tiempos · en el tambor' },
+      { desde: 8, s: [8, 9, 10, 11], t: [12, 13], c: [14, 15], manos: '........DIDIDIDI', tag: '2 tiempos · tambor, tom 1 y chancha' },
+      { desde: 8, s: [8, 10, 12, 13, 14], manos: '........D.I.DID.', tag: '2 tiempos · corcheas y D I D' },
       { desde: 8, s: [8, 9], t: [11, 12], c: [14, 15], k: [10, 13], manos: '........DI.DI.DI', tag: 'D I y bombo' },
       // Compás entero
-      { desde: 0, s: [0, 2, 4, 6, 8, 10, 12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: 'Corcheas en el tambor' },
-      { desde: 0, s: [0, 2, 4, 6], t: [8, 10], c: [12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: 'Corcheas por la batería' },
-      { desde: 0, s: ALL_16, manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis en el tambor' },
-      { desde: 0, s: [0, 1, 2, 3, 4, 5, 6, 7], t: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis por los toms' },
+      { desde: 0, s: [0, 2, 4, 6, 8, 10, 12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: '4 tiempos · en el tambor' },
+      { desde: 0, s: [0, 2, 4, 6], t: [8, 10], c: [12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: '4 tiempos · tambor, tom 1 y chancha' },
+      { desde: 0, s: ALL_16, manos: 'DIDIDIDIDIDIDIDI', tag: '4 tiempos · en el tambor' },
+      { desde: 0, s: [0, 1, 2, 3, 4, 5, 6, 7], t: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DIDIDIDIDIDIDIDI', tag: '4 tiempos · tambor, tom 1 y chancha' },
       { desde: 0, s: ALL_16, k: [0, 4, 8, 12], manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis y bombo en negras' },
       { desde: 0, s: [0, 1, 3, 4], t: [6, 7, 9, 10], c: [12, 13, 15], k: [2, 5, 8, 11, 14], manos: 'DI.DI.DI.DI.DI.D', tag: 'D I y bombo, por toms' },
       { desde: 0, s: [0, 1, 2, 4, 5, 6], t: [8, 9, 10], c: [12, 13, 14], k: [3, 7, 11, 15], manos: 'DID.DID.DID.DID.', tag: 'D I D y bombo, por toms' },
       { desde: 0, t: [0, 3, 6, 9, 12, 15], s: [1, 2, 4, 5, 7, 8, 10, 11, 13, 14], manos: 'IDDIDDIDDIDDIDDI', tag: 'Grupos de 3: I D D' },
       // Otros recorridos, con el tom 2
-      { desde: 0, s: [0, 2], t: [4, 6], m: [8, 10], c: [12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: 'Corcheas por 3 toms' },
-      { desde: 0, s: [0, 1, 2, 3], t: [4, 5, 6, 7], m: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DIDIDIDIDIDIDIDI', tag: 'Semis por 3 toms' },
-      { desde: 8, t: [8, 9], s: [10, 11, 12, 13], c: [14, 15], manos: '........DIDIDIDI', tag: 'Tom, tambor y chancha' },
+      { desde: 0, s: [0, 2], t: [4, 6], m: [8, 10], c: [12, 14], manos: 'D.I.D.I.D.I.D.I.', tag: '4 tiempos · por toda la batería' },
+      { desde: 0, s: [0, 1, 2, 3], t: [4, 5, 6, 7], m: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DIDIDIDIDIDIDIDI', tag: '4 tiempos · por toda la batería' },
+      { desde: 8, t: [8, 9], s: [10, 11, 12, 13], c: [14, 15], manos: '........DIDIDIDI', tag: '2 tiempos · tom 1, tambor y chancha' },
       // Con silencios
-      { desde: 0, s: [2, 6, 10, 14], manos: '..D...I...D...I.', tag: 'Todo en la «y»' },
-      { desde: 0, s: [0, 2, 4, 6], t: [10], c: [14], manos: 'D.I.D.I...D...I.', tag: 'Cuatro y dos en la «y»' },
+      { desde: 0, s: [2, 6, 10, 14], manos: '..D...I...D...I.', tag: '4 tiempos · en el tambor' },
+      { desde: 0, s: [0, 2, 4, 6], t: [10], c: [14], manos: 'D.I.D.I...D...I.', tag: '4 tiempos · con corcheas' },
       // Dobles y paradiddle
       { desde: 8, s: [8, 9, 10, 11], t: [12, 13], c: [14, 15], manos: '........DDIIDDII', tag: 'Dobles desde el 3' },
       { desde: 0, s: [0, 1, 2, 3], t: [4, 5, 6, 7], m: [8, 9, 10, 11], c: [12, 13, 14, 15], manos: 'DDIIDDIIDDIIDDII', tag: 'Dobles por 3 toms' },
@@ -3802,14 +3826,14 @@
 
     // Frases que Imanol usa en clase y no estaban (su hoja de diciembre de 2026). Van por dificultad, en el medio de los otros
     const FILL_IMANOL = [
-      { desde: 8, s: [8, 10, 12, 13, 14, 15], manos: '........D.I.DIDI', tag: 'Dos corcheas y cuatro semis' },
-      { desde: 8, s: [8, 9, 10, 11, 12, 14], manos: '........DIDID.I.', tag: 'Cuatro semis y dos corcheas' },
-      { desde: 8, s: [8, 10], t: [12, 13], c: [14, 15], manos: '........D.I.DIDI', tag: 'Dos corcheas y semis por toms' },
-      { desde: 8, s: [8, 9, 10, 11], t: [12], c: [14], manos: '........DIDID.I.', tag: 'Semis y dos corcheas por toms' },
-      { desde: 12, s: [12, 14, 15], manos: '............D.DI', tag: 'Semi, silencio y dos semis' },
-      { desde: 12, s: [12, 13, 15], manos: '............DI.I', tag: 'Dos semis, silencio y una' },
-      { desde: 12, s: [12], t: [14], c: [15], manos: '............D.DI', tag: 'Semi, silencio, tom y chancha' },
-      { desde: 12, s: [12, 13], c: [15], manos: '............DI.I', tag: 'Dos semis, silencio, chancha' }
+      { desde: 8, s: [8, 10, 12, 13, 14, 15], manos: '........D.I.DIDI', tag: '2 tiempos · corcheas y semis' },
+      { desde: 8, s: [8, 9, 10, 11, 12, 14], manos: '........DIDID.I.', tag: '2 tiempos · semis y corcheas' },
+      { desde: 8, s: [8, 10], t: [12, 13], c: [14, 15], manos: '........D.I.DIDI', tag: '2 tiempos · corcheas y semis, por la batería' },
+      { desde: 8, s: [8, 9, 10, 11], t: [12], c: [14], manos: '........DIDID.I.', tag: '2 tiempos · semis y corcheas, por la batería' },
+      { desde: 12, s: [12, 14, 15], manos: '............D.DI', tag: '1 tiempo · en el tambor' },
+      { desde: 12, s: [12, 13, 15], manos: '............DI.I', tag: '1 tiempo · en el tambor' },
+      { desde: 12, s: [12], t: [14], c: [15], manos: '............D.DI', tag: '1 tiempo · tambor, tom 1 y chancha' },
+      { desde: 12, s: [12, 13], c: [15], manos: '............DI.I', tag: '1 tiempo · la última a la chancha' }
     ];
     FILL_IMANOL.forEach((bar, i) => {
       RHYTHM_CATALOG[1152 + i] = { perBeat: 4, ...bar, isFill: true };
@@ -3823,63 +3847,126 @@
     FILL_LINEAR.forEach((bar, i) => {
       RHYTHM_CATALOG[1160 + i] = { perBeat: 4, ...bar, isFill: true };
     });
-    // D I D y silencio (1163 en adelante): tres golpes por pulso y la última semicorchea vacía, en 1, 2 y 4 tiempos. En cada
-    // duración van de menos a más: todo en un tambor, después mezclado con otra figura y al final cambiando de tambor en el pulso
-    const FILL_DID = [
-      // En el 4
-      { desde: 12, s: [12, 13, 14], manos: '............DID.', tag: 'D I D en el tambor' },
-      { desde: 12, s: [12, 13], c: [14], manos: '............DID.', tag: 'D I D, la tercera a la chancha' },
-      { desde: 12, s: [12], t: [13], c: [14], manos: '............DID.', tag: 'D I D: tambor, tom y chancha' },
-      // Desde el 3
-      { desde: 8, s: [8, 9, 10, 12, 13, 14], manos: '........DID.DID.', tag: 'Dos D I D en el tambor' },
-      { desde: 8, s: [8, 9, 10, 12, 14], manos: '........DID.D.I.', tag: 'D I D y dos corcheas' },
-      { desde: 8, t: [8, 9, 10], s: [12, 13, 14, 15], manos: '........DID.DIDI', tag: 'D I D y cuatro semis' },
-      { desde: 8, s: [8, 9], t: [12, 13], c: [10, 14], manos: '........DID.DID.', tag: 'Dos D I D por la batería' },
-      // Compás entero
-      { desde: 0, s: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14], manos: 'DID.DID.DID.DID.', tag: 'Cuatro D I D en el tambor' },
-      { desde: 0, s: [0, 1, 2], t: [4, 5, 6], m: [8, 9, 10], c: [12, 13, 14], manos: 'DID.DID.DID.DID.', tag: 'Cuatro D I D por la batería' },
-      { desde: 0, s: [0, 2, 4, 5, 6], t: [8, 10], c: [12, 13, 14], manos: 'D.I.DID.D.I.DID.', tag: 'Dos corcheas y D I D, dos veces' },
-      { desde: 0, s: [0, 1, 2, 4, 5, 6, 8, 9, 10], t: [12, 13], c: [14, 15], manos: 'DID.DID.DID.DIDI', tag: 'Tres D I D y cuatro semis' },
-      { desde: 0, s: [0, 1, 4, 5, 8, 9, 12, 13], t: [2], m: [6], c: [10, 14], manos: 'DID.DID.DID.DID.', tag: 'D I D, la tercera por los toms' }
-    ];
-    FILL_DID.forEach((bar, i) => {
-      RHYTHM_CATALOG[1163 + i] = { perBeat: 4, ...bar, isFill: true };
+    /*
+     * Las palabras: diez figuras de un pulso, de la más fácil a la más difícil. Lo pidió Imanol, que las explica así en clase:
+     * primero sola, en 1, 2 y 4 tiempos en el tambor; después por la batería, y al final con las palabras que ya se vieron.
+     * Cada palabra se toca siempre con las mismas manos. El dibujo (`shape`): T golpe, - silencio.
+     */
+    const FILL_FIGURES = {
+      1511: { desde: 12, s: [12], manos: '............D...', tag: '1 tiempo · en el tambor' },
+      1512: { desde: 8, s: [8, 12], manos: '........D...D...', tag: '2 tiempos · en el tambor' },
+      1513: { desde: 0, s: [0, 4, 8, 12], manos: 'D...D...D...D...', tag: '4 tiempos · en el tambor' },
+      1514: { desde: 12, c: [12], manos: '............D...', tag: '1 tiempo · en la chancha' },
+      1515: { desde: 8, t: [8], c: [12], manos: '........D...D...', tag: '2 tiempos · tom 1 y chancha' },
+      1516: { desde: 0, s: [0], t: [4], m: [8], c: [12], manos: 'D...D...D...D...', tag: '4 tiempos · por toda la batería' },
+      1517: { desde: 8, s: [8, 12, 14], manos: '........D...D.I.', tag: '2 tiempos · negra y corcheas' },
+      1518: { desde: 0, s: [0, 4, 6], t: [8], c: [12, 14], manos: 'D...D.I.D...D.I.', tag: '4 tiempos · negra y corcheas, dos veces' },
+      1519: { desde: 0, s: [0, 4, 8, 10, 12, 13, 14, 15], manos: 'D...D...D.I.DIDI', tag: '4 tiempos · negras, corcheas y semis' },
+      1163: { desde: 12, s: [12, 13, 14], manos: '............DID.', tag: '1 tiempo · en el tambor' },
+      1166: { desde: 8, s: [8, 9, 10, 12, 13, 14], manos: '........DID.DID.', tag: '2 tiempos · en el tambor' },
+      1170: { desde: 0, s: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14], manos: 'DID.DID.DID.DID.', tag: '4 tiempos · en el tambor' },
+      1164: { desde: 12, s: [12, 13], c: [14], manos: '............DID.', tag: '1 tiempo · la tercera a la chancha' },
+      1165: { desde: 12, s: [12], t: [13], c: [14], manos: '............DID.', tag: '1 tiempo · tambor, tom 1 y chancha' },
+      1169: { desde: 8, s: [8, 9], t: [12, 13], c: [10, 14], manos: '........DID.DID.', tag: '2 tiempos · la tercera a la chancha' },
+      1171: { desde: 0, s: [0, 1, 2], t: [4, 5, 6], m: [8, 9, 10], c: [12, 13, 14], manos: 'DID.DID.DID.DID.', tag: '4 tiempos · por toda la batería' },
+      1174: { desde: 0, s: [0, 1, 4, 5, 8, 9, 12, 13], t: [2], m: [6], c: [10, 14], manos: 'DID.DID.DID.DID.', tag: '4 tiempos · la tercera por los toms' },
+      1167: { desde: 8, s: [8, 9, 10, 12, 14], manos: '........DID.D.I.', tag: '2 tiempos · D I D y corcheas' },
+      1168: { desde: 8, s: [12, 13, 14, 15], t: [8, 9, 10], manos: '........DID.DIDI', tag: '2 tiempos · D I D y semis' },
+      1172: { desde: 0, s: [0, 2, 4, 5, 6], t: [8, 10], c: [12, 13, 14], manos: 'D.I.DID.D.I.DID.', tag: '4 tiempos · corcheas y D I D, dos veces' },
+      1173: { desde: 0, s: [0, 1, 2, 4, 5, 6, 8, 9, 10], t: [12, 13], c: [14, 15], manos: 'DID.DID.DID.DIDI', tag: '4 tiempos · tres D I D y semis' },
+      1520: { desde: 12, s: [12, 13], manos: '............DI..', tag: '1 tiempo · en el tambor' },
+      1521: { desde: 8, s: [8, 9, 12, 13], manos: '........DI..DI..', tag: '2 tiempos · en el tambor' },
+      1522: { desde: 0, s: [0, 1, 4, 5, 8, 9, 12, 13], manos: 'DI..DI..DI..DI..', tag: '4 tiempos · en el tambor' },
+      1523: { desde: 8, t: [8, 9], c: [12, 13], manos: '........DI..DI..', tag: '2 tiempos · tom 1 y chancha' },
+      1524: { desde: 0, s: [0, 1], t: [4, 5], m: [8, 9], c: [12, 13], manos: 'DI..DI..DI..DI..', tag: '4 tiempos · por toda la batería' },
+      1525: { desde: 8, s: [8, 9, 12, 13, 14, 15], manos: '........DI..DIDI', tag: '2 tiempos · D I y semis' },
+      1526: { desde: 0, s: [0, 1, 4, 5], t: [8, 9, 10, 11], c: [12], manos: 'DI..DI..DIDID...', tag: '4 tiempos · dos D I, semis y negra' },
+      1527: { desde: 8, s: [8, 10, 11, 12, 14, 15], manos: '........D.DID.DI', tag: '2 tiempos · en el tambor' },
+      1528: { desde: 0, s: [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15], manos: 'D.DID.DID.DID.DI', tag: '4 tiempos · en el tambor' },
+      1529: { desde: 8, s: [8, 12], t: [10, 11], c: [14, 15], manos: '........D.DID.DI', tag: '2 tiempos · tambor, tom 1 y chancha' },
+      1530: { desde: 0, s: [0, 2, 3], t: [4, 6, 7], m: [8, 10, 11], c: [12, 14, 15], manos: 'D.DID.DID.DID.DI', tag: '4 tiempos · por toda la batería' },
+      1531: { desde: 8, s: [8, 10, 11, 12, 13, 14], manos: '........D.DIDID.', tag: '2 tiempos · con D I D' },
+      1532: { desde: 0, s: [0, 2, 4, 6, 7], t: [8, 10], c: [12, 14, 15], manos: 'D.I.D.DID.I.D.DI', tag: '4 tiempos · con corcheas, dos veces' },
+      1533: { desde: 8, s: [8, 9, 11, 12, 13, 15], manos: '........DI.IDI.I', tag: '2 tiempos · en el tambor' },
+      1534: { desde: 0, s: [0, 1, 3, 4, 5, 7, 8, 9, 11, 12, 13, 15], manos: 'DI.IDI.IDI.IDI.I', tag: '4 tiempos · en el tambor' },
+      1535: { desde: 8, s: [8, 9], t: [12, 13], c: [11, 15], manos: '........DI.IDI.I', tag: '2 tiempos · la última a la chancha' },
+      1536: { desde: 0, s: [0, 1, 3], t: [4, 5, 7], m: [8, 9, 11], c: [12, 13, 15], manos: 'DI.IDI.IDI.IDI.I', tag: '4 tiempos · por toda la batería' },
+      1537: { desde: 8, s: [8, 9, 10, 12, 13, 15], manos: '........DID.DI.I', tag: '2 tiempos · con D I D' },
+      1538: { desde: 0, s: [0, 1, 3, 4, 6, 7], t: [8, 9, 11], c: [12, 14, 15], manos: 'DI.ID.DIDI.ID.DI', tag: '4 tiempos · con silencio en la segunda' },
+      1539: { desde: 12, s: [12, 15], manos: '............D..I', tag: '1 tiempo · en el tambor' },
+      1540: { desde: 8, s: [8, 11, 12, 15], manos: '........D..ID..I', tag: '2 tiempos · en el tambor' },
+      1541: { desde: 0, s: [0, 3, 4, 7, 8, 11, 12, 15], manos: 'D..ID..ID..ID..I', tag: '4 tiempos · en el tambor' },
+      1542: { desde: 8, t: [8, 11], c: [12, 15], manos: '........D..ID..I', tag: '2 tiempos · tom 1 y chancha' },
+      1543: { desde: 0, s: [0, 3], t: [4, 7], m: [8, 11], c: [12, 15], manos: 'D..ID..ID..ID..I', tag: '4 tiempos · por toda la batería' },
+      1544: { desde: 8, s: [8, 11, 12, 13, 14], manos: '........D..IDID.', tag: '2 tiempos · con D I D' },
+      1545: { desde: 0, s: [0, 3, 4, 5, 6, 7], t: [8, 11], c: [12, 13, 14, 15], manos: 'D..IDIDID..IDIDI', tag: '4 tiempos · con semis, dos veces' },
+      1546: { desde: 12, s: [13, 14, 15], manos: '.............IDI', tag: '1 tiempo · en el tambor' },
+      1547: { desde: 8, s: [9, 10, 11, 13, 14, 15], manos: '.........IDI.IDI', tag: '2 tiempos · en el tambor' },
+      1548: { desde: 0, s: [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15], manos: '.IDI.IDI.IDI.IDI', tag: '4 tiempos · en el tambor' },
+      1549: { desde: 8, t: [9, 10, 11], c: [13, 14, 15], manos: '.........IDI.IDI', tag: '2 tiempos · tom 1 y chancha' },
+      1550: { desde: 0, s: [1, 2, 3], t: [5, 6, 7], m: [9, 10, 11], c: [13, 14, 15], manos: '.IDI.IDI.IDI.IDI', tag: '4 tiempos · por toda la batería' },
+      1551: { desde: 8, s: [8, 9, 10, 13, 14, 15], manos: '........DID..IDI', tag: '2 tiempos · con D I D' },
+      1552: { desde: 0, s: [0, 1, 2, 3, 5, 6, 7], t: [8, 9, 10, 11], c: [13, 14, 15], manos: 'DIDI.IDIDIDI.IDI', tag: '4 tiempos · con semis, dos veces' },
+      1553: { desde: 12, s: [14], manos: '..............D.', tag: '1 tiempo · en el tambor' },
+      1554: { desde: 8, s: [10, 14], manos: '..........D...I.', tag: '2 tiempos · en el tambor' },
+      1555: { desde: 0, s: [2], t: [6], m: [10], c: [14], manos: '..D...I...D...I.', tag: '4 tiempos · por toda la batería' },
+      1556: { desde: 8, s: [8, 10, 14], manos: '........D.I...D.', tag: '2 tiempos · con corcheas' }
+    };
+    Object.entries(FILL_FIGURES).forEach(([id, bar]) => {
+      RHYTHM_CATALOG[id] = { perBeat: 4, ...bar, isFill: true };
     });
-    // El orden de los fills en pantalla: los números internos no cambian, así los links y los «aprendidos» siguen andando
-    const FILL_ORDER = [
-      1101, 1102, 1103, 1104,                                   // En el 4
-      1105, 1106, 1107, 1108, 1152, 1153, 1154, 1155, 1109, 1110,   // Desde el 3
-      1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118,           // Compás entero
-      1119, 1120, 1121,                                         // Otros recorridos
-      1163, 1164, 1165, 1166, 1167, 1168, 1169, 1170, 1171, 1172, 1173, 1174,   // D I D y silencio
-      1156, 1157, 1158, 1159, 1122, 1123,                       // Con silencios
-      1124, 1125, 1126,                                         // Dobles y paradiddle
-      1127, 1128,                                               // Grupos de 5 y 7
-      1129, 1130, 1131, 1132, 1133, 1134, 1135, 1160, 1161, 1162   // Fraseos lineales: manos y bombo
+    const FILL_WORDS = [
+      { label: 'Negra', shape: 'T---', tambor: [1511, 1512, 1513], bateria: [1514, 1515, 1516], juntas: [] },
+      { label: 'Dos corcheas', shape: 'T-T-', tambor: [1101, 1105, 1111], bateria: [1106, 1112, 1119], juntas: [1517, 1518] },
+      { label: 'Cuatro semis', shape: 'TTTT', tambor: [1102, 1107, 1113], bateria: [1103, 1108, 1121, 1114, 1120], juntas: [1152, 1153, 1154, 1155, 1519] },
+      { label: 'D I D y silencio', shape: 'TTT-', tambor: [1163, 1166, 1170], bateria: [1164, 1165, 1169, 1171, 1174], juntas: [1109, 1167, 1168, 1172, 1173] },
+      { label: 'D I y silencio', shape: 'TT--', tambor: [1520, 1521, 1522], bateria: [1523, 1524], juntas: [1525, 1526] },
+      { label: 'Silencio en la segunda', shape: 'T-TT', tambor: [1156, 1527, 1528], bateria: [1158, 1529, 1530], juntas: [1531, 1532] },
+      { label: 'Silencio en la tercera', shape: 'TT-T', tambor: [1157, 1533, 1534], bateria: [1159, 1535, 1536], juntas: [1537, 1538] },
+      { label: 'Silencio en el medio', shape: 'T--T', tambor: [1539, 1540, 1541], bateria: [1542, 1543], juntas: [1544, 1545] },
+      { label: 'Arranca con silencio', shape: '-TTT', tambor: [1546, 1547, 1548], bateria: [1549, 1550], juntas: [1551, 1552] },
+      { label: 'Todo en la «y»', shape: '--T-', tambor: [1553, 1554, 1122], bateria: [1555], juntas: [1556, 1123] }
     ];
+    // Los que no son palabras: su propio botón, en orden de dificultad dentro de cada bloque
+    const FILL_MORE = [
+      ['Con bombo', [1104, 1110, 1115, 1116, 1117]],
+      ['Dobles y paradiddle', [1124, 1125, 1126]],
+      ['Grupos de 3, 5 y 7', [1118, 1127, 1128]],
+      ['Fraseos lineales', [1129, 1130, 1131, 1132, 1133, 1134, 1135, 1160, 1161, 1162]]
+    ];
+    const getBlocks = (id, lists) => lists.reduce((blocks, [label, ids]) => {
+      const startIdx = blocks.length ? blocks[blocks.length - 1].endIdx + 1 : 0;
+      return [...blocks, { id: `${id}-${blocks.length + 1}`, label, startIdx, endIdx: startIdx + ids.length - 1 }];
+    }, []);
 
     // Va en su propio grupo del menú, antes de los estilos
     STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
       id: 'fills',
       label: 'Fills',
-      sub: 'Sobre la base de rock',
+      sub: 'Palabra por palabra',
       chip: 'Fills',
       section: 'Fills',
       isStyle: true,
       ownCymbal: true,   // hi-hat y crash, siempre
       noSequence: true,  // la base y el fill van juntos en el mismo dibujo
-      rhythms: FILL_ORDER,
-      blocks: [
-        { id: 'fi-1', label: 'En el 4', startIdx: 0, endIdx: 3 },
-        { id: 'fi-2', label: 'Desde el 3', startIdx: 4, endIdx: 13 },
-        { id: 'fi-3', label: 'Compás entero', startIdx: 14, endIdx: 21 },
-        { id: 'fi-4', label: 'Otros recorridos', startIdx: 22, endIdx: 24 },
-        { id: 'fi-9', label: 'D I D y silencio', startIdx: 25, endIdx: 36 },
-        { id: 'fi-5', label: 'Con silencios', startIdx: 37, endIdx: 42 },
-        { id: 'fi-6', label: 'Dobles y paradiddle', startIdx: 43, endIdx: 45 },
-        { id: 'fi-7', label: 'Grupos de 5 y 7', startIdx: 46, endIdx: 47 },
-        { id: 'fi-8', label: 'Fraseos lineales', startIdx: 48, endIdx: 57 }
-      ]
+      words: { menuTitle: 'Elegí una palabra', menuSub: 'Sola, por la batería y con las anteriores' },
+      rhythms: FILL_WORDS.flatMap(w => [...w.tambor, ...w.bateria, ...w.juntas]),
+      blocks: getBlocks('pal', FILL_WORDS.map(w => [w.label, [...w.tambor, ...w.bateria, ...w.juntas]])).map((block, i) => ({
+        ...block,
+        title: `Palabra ${i + 1} de ${FILL_WORDS.length}`,
+        shape: FILL_WORDS[i].shape,
+        parts: [['En el tambor', FILL_WORDS[i].tambor], ['Por la batería', FILL_WORDS[i].bateria], ['Con otras palabras', FILL_WORDS[i].juntas]]
+      }))
+    }, {
+      id: 'mas-fills',
+      label: 'Más fills',
+      sub: 'Con bombo y grupos',
+      chip: 'Más fills',
+      isStyle: true,
+      ownCymbal: true,
+      noSequence: true,
+      rhythms: FILL_MORE.flatMap(([, ids]) => ids),
+      blocks: getBlocks('fi', FILL_MORE)
     });
 
     // Los seisillos van aparte, en el mismo grupo que los fills, para llegar directo
@@ -5146,7 +5233,7 @@
     }
 
     const state = {
-      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'hihat-semis' | 'negras-tresillos' | 'tresillos-manos' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'candombe' | 'flamenco' | 'fills' | 'crear'
+      stage: 'etapa1',        // 'etapa1' .. 'etapa13' | 'hihat-semis' | 'negras-tresillos' | 'tresillos-manos' | 'reggae' | 'jazz' | 'cumbia' | 'latinos' | 'folklore' | 'candombe' | 'flamenco' | 'fills' | 'mas-fills' | 'crear'
       // Etapa 1
       classIndex: 0,
       modeId: 'manos',
@@ -6439,6 +6526,7 @@
         const selector = getStageSelector();
         const ostinatoSelector = getOstinatoSelector();
         elNavRhythms.classList.toggle('has-selector', !!(selector || ostinatoSelector));
+        elNavRhythms.classList.toggle('has-words', !!st.words);
         elNavRhythms.classList.toggle('has-two-selectors', !!(selector && ostinatoSelector));
         fillSelector(elBtnSelector, selector);
         fillSelector(elBtnOstinato, ostinatoSelector);
@@ -6461,10 +6549,9 @@
         let title = '';  // qué se está tocando
         if (isSingle) {
           const idx = state.stageRhythmIdx[state.stage] || 0;
-          const tag = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
-          elNavRhythmLabel.textContent = st.group
-            ? `Ritmo ${idx % 8 + 1} de 8`
-            : `${st.isTech ? 'Ejercicio' : 'Ritmo'} ${idx + 1} de ${st.rhythms.length}`;
+          const tag = selector && !st.words ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
+          const [num, total] = getRhythmPlace(st, idx);
+          elNavRhythmLabel.textContent = `${st.isTech ? 'Ejercicio' : 'Ritmo'} ${num} de ${total}`;
           elNavRhythmSub.textContent = '';   // el nombre va grande, como título, arriba del dibujo
           title = tag || '';
           note = (selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].note) || '';
@@ -7336,7 +7423,25 @@
         const block = st.blocks[parseGroupId(getCurrentStageRhythmId()).group - 1];
         return { title: block.title, label: block.label, mini: getMiniHTML(block.shape, st.id === 'etapa8'), open: changeGroup };
       }
+      // En los fills, la palabra que se está trabajando
+      if (st.words) {
+        const block = getWord();
+        return { title: block.title, label: block.label, mini: getMiniHTML(block.shape), open: changeGroup };
+      }
       return null;
+    }
+
+    // Fills: en qué palabra se está, y qué número tiene el ritmo adentro de ella
+    function getWord(rId = getCurrentStageRhythmId()) {
+      const st = getStageConfig(state.stage);
+      const idx = st.rhythms.indexOf(rId);
+      return st.blocks.find(b => idx >= b.startIdx && idx <= b.endIdx);
+    }
+    function getRhythmPlace(st, idx) {
+      if (st.group) return [idx % 8 + 1, 8];
+      if (!st.words) return [idx + 1, st.rhythms.length];
+      const word = getWord();
+      return [idx - word.startIdx + 1, word.endIdx - word.startIdx + 1];
     }
 
     function fillSelector(btn, selector) {
@@ -7368,10 +7473,11 @@
 
     function openGroupModal(currentId, onPick) {
       const st = getStageConfig(state.stage);
-      const current = parseGroupId(currentId).group;
+      const current = st.words ? st.blocks.indexOf(getWord(currentId)) + 1 : parseGroupId(currentId).group;
       const list = document.getElementById('phrases-list');
-      document.getElementById('phrases-menu-title').textContent = st.group.menuTitle;
-      document.getElementById('phrases-menu-sub').textContent = st.group.menuSub;
+      const { menuTitle, menuSub } = st.group || st.words;
+      document.getElementById('phrases-menu-title').textContent = menuTitle;
+      document.getElementById('phrases-menu-sub').textContent = menuSub;
       list.innerHTML = '';
       // Las bases de la Etapa 10 ocupan el compás entero: una por renglón, para que se lean bien
       const isFullBar = st.id === 'etapa9';
@@ -7386,7 +7492,7 @@
         btn.className = `px-3 py-1.5 rounded-2xl border flex ${isFullBar ? 'items-center gap-3 min-h-[44px]' : 'flex-col'} transition-all ${
           p + 1 === current ? 'bg-white/15 border-white/40' : 'bg-[#0b0e14] border-white/10 hover:border-white/25'
         }`;
-        const countHTML = `<span class="text-[11px] font-extrabold shrink-0 ${learnedCount ? 'text-emerald-400' : 'text-slate-500'}">${learnedCount} / 8</span>`;
+        const countHTML = `<span class="text-[11px] font-extrabold shrink-0 ${learnedCount ? 'text-emerald-400' : 'text-slate-500'}">${learnedCount} / ${ids.length}</span>`;
         btn.innerHTML = isFullBar ? `
           <span class="flex-1 min-w-[66px] text-left">
             <span class="block text-[13px] font-extrabold text-white leading-tight">${block.label}</span>
@@ -7396,7 +7502,7 @@
           ${countHTML}
         ` : `
           <span class="w-full flex items-center justify-between gap-2">
-            <span class="text-[13px] font-extrabold text-white leading-tight">${block.label}</span>
+            <span class="text-left text-[13px] font-extrabold text-white leading-tight">${st.words ? `<span class="text-yellow-400">${p + 1}</span> ` : ''}${block.label}</span>
             ${countHTML}
           </span>
           <span class="slots-mini slots-mini-wide">${getMiniHTML(block.shape)}</span>
@@ -7499,13 +7605,14 @@
       const titleEl = document.getElementById('rhythms-menu-title');
       titleEl.textContent = state.seqEditingSlot !== null
         ? `${st.label} · ${st.group ? '' : 'Elegí ritmo para '}Compás ${state.seqEditingSlot + 1}`
-        : `${st.label} · Elegí un ${st.isTech ? 'ejercicio' : 'ritmo'}${st.group ? '' : ` (1 al ${st.rhythms.length})`}`;
+        : `${st.label} · Elegí un ${st.isTech ? 'ejercicio' : 'ritmo'}${st.group || st.words ? '' : ` (1 al ${st.rhythms.length})`}`;
 
-      const learnedCount = st.rhythms.filter(rId => state.learned.has(learnedKey(rId))).length;
+      const countLearned = ids => ids.filter(rId => state.learned.has(learnedKey(rId))).length;
+      const learnedCount = countLearned(st.rhythms);
       const elSource = document.getElementById('rhythms-source');   // Stickings: de qué libro salen
       elSource.classList.toggle('hidden', !st.source);
       elSource.textContent = st.source || '';
-      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? `en ${st.label}` : st.isStyle ? 'en este estilo' : 'en esta etapa';
+      const where = state.stage === 'etapa7' ? `con ${getOstinato().label}` : st.isTech ? `en ${st.label}` : st.words ? 'en todos los fills' : st.isStyle ? 'en este estilo' : 'en esta etapa';
       document.getElementById('rhythms-progress-text').textContent = `${learnedCount} / ${st.rhythms.length} aprendidos ${where}`;
 
       const isEditing = state.seqEditingSlot !== null;
@@ -7535,12 +7642,12 @@
       let endIdx = st.rhythms.length - 1;
 
       const groupBtn = document.getElementById('btn-menu-group');
-      groupBtn.classList.toggle('hidden', !st.group);
-      groupBtn.classList.toggle('flex', !!st.group);
+      groupBtn.classList.toggle('hidden', !st.group && !st.words);
+      groupBtn.classList.toggle('flex', !!(st.group || st.words));
       // En la Etapa 9 la frase es el pulso 1 y los 8 ritmos son el pulso 2
       document.querySelectorAll('.menu-pulse').forEach(el => el.classList.toggle('hidden', st.id !== 'etapa8'));
 
-      if (st.group) {
+      if (st.group || st.words) {
         const block = st.blocks.find(b => b.id === state.modalBlockId);
         startIdx = block.startIdx;
         endIdx = block.endIdx;
@@ -7548,7 +7655,7 @@
         document.getElementById('menu-group-title').textContent = block.title;
         document.getElementById('menu-group-label').textContent = block.label;
         const mini = document.getElementById('menu-group-mini');
-        mini.innerHTML = getMiniHTML(block.shape, st.id === 'etapa8');
+        mini.innerHTML = getMiniHTML(block.shape, st.id === 'etapa8' || !!st.words);
         mini.classList.toggle('is-full-bar', st.id === 'etapa9');
       } else if (st.blocks && st.blocks.length > 0) {
         tabsEl.classList.remove('hidden');
@@ -7581,6 +7688,10 @@
         : getCurrentStageRhythmId();
 
       gridEl.innerHTML = '';
+      if (st.words) {
+        renderWordCards(gridEl, st.blocks.find(b => b.id === state.modalBlockId), activeRId);
+        return;
+      }
       const isFullBar = st.id === 'etapa9';   // se dibuja el compás entero: un ritmo por renglón
       gridEl.className = `grid overflow-y-auto py-1 ${isFullBar ? 'gap-1.5 grid-cols-1' : st.group ? 'gap-2 grid-cols-2' : 'gap-2 grid-cols-4 sm:grid-cols-5'}`;
       for (let i = startIdx; i <= endIdx; i++) {
@@ -7621,6 +7732,31 @@
       }
     }
 
+    // Fills: el desarrollo de una palabra, a la vista. Cada tarjeta dice cuántos tiempos dura y por dónde va
+    function renderWordCards(gridEl, word, activeRId) {
+      gridEl.className = 'word-cards overflow-y-auto py-1';
+      let num = 0;
+      word.parts.filter(([, ids]) => ids.length).forEach(([label, ids], part) => {
+        const title = document.createElement('h3');
+        title.textContent = label;
+        gridEl.appendChild(title);
+        ids.forEach(rId => {
+          num++;
+          const [length, where] = RHYTHM_CATALOG[rId].tag.split(' · ');
+          const isLearned = state.learned.has(learnedKey(rId));
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `word-card${part ? '' : ' is-short'}${rId === activeRId ? ' is-current' : ''}${isLearned ? ' is-learned' : ''}`;
+          btn.innerHTML = `<b>${num}</b><span><strong>${length}</strong>${part ? `<small>${where}</small>` : ''}</span>${isLearned ? '<i>✓</i>' : ''}`;
+          btn.addEventListener('click', () => {
+            setMenuRhythm(rId);
+            closeModal('modal-rhythms');
+          });
+          gridEl.appendChild(btn);
+        });
+      });
+    }
+
     // Pone el ritmo elegido en el compás que se está editando, o como ritmo actual
     function setMenuRhythm(rId) {
       stopPlayback();
@@ -7643,7 +7779,7 @@
         : getCurrentStageRhythmId();
       document.getElementById('modal-rhythms').classList.add('invisible');
       openGroupModal(current, block => {
-        setMenuRhythm(st.rhythms[block.startIdx + parseGroupId(current).num - 1]);
+        setMenuRhythm(st.rhythms[block.startIdx + (st.words ? 0 : parseGroupId(current).num - 1)]);
         state.modalBlockId = block.id;
         renderRhythmModalContent();
       });
@@ -7902,8 +8038,8 @@
         const st = getStageConfig(state.stage);
         if (state.rhythmMode === 'single') {
           const idx = state.stageRhythmIdx[state.stage] || 0;
-          const where = `${st.label} · ${st.isTech ? 'Ejercicio' : 'Ritmo'} ${st.group ? idx % 8 + 1 : idx + 1}`;
-          const tag = selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
+          const where = `${st.label} · ${st.isTech ? 'Ejercicio' : 'Ritmo'} ${getRhythmPlace(st, idx)[0]}`;
+          const tag = selector && !st.words ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           elFsTitle.textContent = tag || where;
           elFsSub.textContent = tag ? where : selector ? '' : st.sub;
           const group = getCurrentGroup();
