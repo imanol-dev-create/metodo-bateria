@@ -319,7 +319,7 @@
     }
     @media (max-width: 379px) and (max-height: 600px) { .has-figures ~ #rhythm-title { font-size: clamp(12.5px, 4vw, 15px); white-space: nowrap; } }
     @media (max-width: 359px) { .figure-card.is-short { gap: 4px; padding-left: 4px; padding-right: 2px; } .figure-card.is-short strong { font-size: 11.5px; letter-spacing: -.02em; white-space: nowrap; } .figure-card.is-short b { font-size: 14px; min-width: 14px; } }
-    .figure-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-content: start; }
+    .figure-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: max-content; gap: 6px; align-content: start; }
     .figure-cards h3 { grid-column: 1 / -1; margin: 8px 4px 0; font-size: 12px; font-weight: 800; color: #facc15; }
     .figure-cards h3:first-child { margin-top: 0; }
     .figure-card { grid-column: span 3; position: relative; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 10px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: #0b0e14; color: #fff; text-align: left; transition: all .15s; }
@@ -333,6 +333,12 @@
     .figure-card i { position: absolute; top: 3px; right: 8px; font-style: normal; font-size: 11px; font-weight: 900; color: #6ee7b7; }
     .figure-card.is-learned { background: rgba(16,185,129,.15); border-color: rgba(52,211,153,.5); }
     .figure-card.is-current { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.5); }
+    /* El menú de los que tienen nombre: de a dos en el celular, de a tres si hay ancho */
+    .has-names > div { max-height: 94dvh; }
+    @media (min-width: 640px) { .has-names > div { max-width: 620px; } .has-names .figure-card { grid-column: span 2; } }
+    .has-names .figure-card :is(strong, small) { text-wrap: balance; }
+    .has-names #rhythm-block-tabs { flex-shrink: 0; }   /* si la lista es larga, se desliza la lista y las solapas quedan enteras */
+    @media (max-width: 359px) { .has-names .figure-card { gap: 5px; padding: 6px; } .has-names .figure-card b { min-width: 15px; font-size: 14px; } }
 
     /* Etapa 9: ostinato y frase van juntos, en la misma fila */
     .has-two-selectors #btn-ostinato .selector-mini { display: none; }
@@ -1187,9 +1193,7 @@
     }
     @media (min-width: 640px) { .linear-tag { font-size: 14px; } }
     #fs-sub .fs-linear { color: #c7d2fe; font-weight: 800; white-space: nowrap; }
-    button.has-linear { padding-block: 6px 5px; }   /* el botón queda del mismo alto que los demás */
-    .menu-linear { display: block; margin-top: 3px; font-size: 10px; font-weight: 800; line-height: 1; letter-spacing: -.01em; color: #c7d2fe; }
-    .bg-white > .menu-linear { color: #4338ca; }
+    .figure-card .menu-linear { margin-top: 2px; font-weight: 800; color: #c7d2fe; }
 
     /* El cronómetro: solo en Técnica, grande, arriba del dibujo (en lugar de la leyenda) y en la barra de pantalla completa.
        Verde mientras anda */
@@ -3274,12 +3278,9 @@
       noSequence: true,  // cada ritmo se toca solo, entero
       rhythms: FOLK_BARS.map((_, i) => 1001 + i),
       blocks: [
-        { id: 'fo-1', label: 'La base', startIdx: 0, endIdx: 3 },
-        { id: 'fo-2', label: 'Bombo', startIdx: 4, endIdx: 6 },
-        { id: 'fo-3', label: 'Pisado', startIdx: 7, endIdx: 8 },
-        { id: 'fo-4', label: 'Bases', startIdx: 9, endIdx: 10 },
-        { id: 'fo-5', label: 'Toms', startIdx: 11, endIdx: 12 },
-        { id: 'fo-6', label: 'Zamba', startIdx: 13, endIdx: 16 }
+        // `sections`: los títulos de adentro y en qué ritmo empieza cada uno
+        { id: 'fo-1', label: 'Chacarera', startIdx: 0, endIdx: 12, sections: { 0: 'La base', 4: 'Bombo', 7: 'Pisado', 9: 'Bases', 11: 'Toms' } },
+        { id: 'fo-2', label: 'Zamba', startIdx: 13, endIdx: 16 }
       ]
     });
 
@@ -3356,17 +3357,17 @@
     const OPEN_1_3 = { h: ALL_EIGHTHS, o: [0, 8] };
     const FLAMENCO_BARS = [
       // Rumba y tangos
-      { two: [{ h: ALL_EIGHTHS, s: [8], k: [0, 12] }, { h: ALL_EIGHTHS, s: [8], k: [0] }], ...RUMBA, palo: 'catalana', tag: 'Rumba catalana', card: 'Rumba catalana', fuente: MERCADER + '46' },
-      { two: [{ h: ALL_EIGHTHS, s: [6], k: [0] }, { h: ALL_EIGHTHS, s: [8], k: [0, 6] }], ...RUMBA, palo: 'rumba', tag: 'Rumba flamenca', card: 'Rumba flamenca', fuente: MERCADER + '46' },
-      { two: [{ ...OPEN_1_3, k: [6, 12] }, { ...OPEN_1_3, s: [8], k: [6, 12] }], ...TANGOS, tag: 'Tangos', card: 'Tangos', fuente: MERCADER + '45' },
-      { two: [{ ...OPEN_1_3, s: [2, 4], k: [6, 12] }, { ...OPEN_1_3, s: [8], k: [6, 12] }], ...TANGOS, tag: 'Tangos · con más tambor', card: 'Más tambor', fuente: MERCADER + '45' },
+      { two: [{ h: ALL_EIGHTHS, s: [8], k: [0, 12] }, { h: ALL_EIGHTHS, s: [8], k: [0] }], ...RUMBA, palo: 'catalana', tag: 'Rumba catalana', fuente: MERCADER + '46' },
+      { two: [{ h: ALL_EIGHTHS, s: [6], k: [0] }, { h: ALL_EIGHTHS, s: [8], k: [0, 6] }], ...RUMBA, palo: 'rumba', tag: 'Rumba flamenca', fuente: MERCADER + '46' },
+      { two: [{ ...OPEN_1_3, k: [6, 12] }, { ...OPEN_1_3, s: [8], k: [6, 12] }], ...TANGOS, tag: 'Tangos', fuente: MERCADER + '45' },
+      { two: [{ ...OPEN_1_3, s: [2, 4], k: [6, 12] }, { ...OPEN_1_3, s: [8], k: [6, 12] }], ...TANGOS, tag: 'Tangos · con más tambor', fuente: MERCADER + '45' },
       // Bulería
-      { doce: { h: [0, 4, 8, 12, 16, 20], s: [3, 12, 20], k: [0, 6, 14, 16] }, ...BULERIA, tag: 'Bulería · rock', card: 'Rock', fuente: MERCADER + '44' },
-      { doce: { h: [0, 4, 8, 12, 16, 20], s: [3, 12, 20], k: [0, 5, 6, 14, 16, 19] }, ...BULERIA, tag: 'Bulería · rock con más bombo', card: 'Más bombo', fuente: MERCADER + '44' },
-      { doce: { h: EVERY_COUNT, r: [3, 9, 12, 13], s: [20], k: [0, 6, 14, 16, 19] }, ...BULERIA, tag: 'Bulería · funk', card: 'Funk', fuente: MERCADER + '44' },
-      { doce: { h: EVERY_COUNT.filter(i => i !== 6 && i !== 20), s: [6, 20], g: EVERY_AND, k: [0, 14, 16] }, ...BULERIA, manos: true, tag: 'Bulería · golpes simples', card: 'Golpes simples', fuente: 'Pancho Brañas, Batacas' },
+      { doce: { h: [0, 4, 8, 12, 16, 20], s: [3, 12, 20], k: [0, 6, 14, 16] }, ...BULERIA, tag: 'Bulería · rock', fuente: MERCADER + '44' },
+      { doce: { h: [0, 4, 8, 12, 16, 20], s: [3, 12, 20], k: [0, 5, 6, 14, 16, 19] }, ...BULERIA, tag: 'Bulería · rock con más bombo', fuente: MERCADER + '44' },
+      { doce: { h: EVERY_COUNT, r: [3, 9, 12, 13], s: [20], k: [0, 6, 14, 16, 19] }, ...BULERIA, tag: 'Bulería · funk', fuente: MERCADER + '44' },
+      { doce: { h: EVERY_COUNT.filter(i => i !== 6 && i !== 20), s: [6, 20], g: EVERY_AND, k: [0, 14, 16] }, ...BULERIA, manos: true, tag: 'Bulería · golpes simples', fuente: 'Pancho Brañas, Batacas' },
       // Seguiriya
-      { doce: { s: [0, 4, 8, 14, 20], g: [...EVERY_COUNT, ...EVERY_AND].filter(i => ![0, 4, 8, 14, 20].includes(i)), k: [0, 4, 8, 14, 20] }, acentos: [0, 4, 8, 14, 20], cuenta: ['1', '·', '2', '·', '3', '·', '·', '4', '·', '·', '5', '·'], speeds: [40, 50, 65, 85], manos: true, palo: 'seguiriya', tag: 'Seguiriya', card: 'Seguiriya', fuente: 'Pancho Brañas, Batacas' }
+      { doce: { s: [0, 4, 8, 14, 20], g: [...EVERY_COUNT, ...EVERY_AND].filter(i => ![0, 4, 8, 14, 20].includes(i)), k: [0, 4, 8, 14, 20] }, acentos: [0, 4, 8, 14, 20], cuenta: ['1', '·', '2', '·', '3', '·', '·', '4', '·', '·', '5', '·'], speeds: [40, 50, 65, 85], manos: true, palo: 'seguiriya', tag: 'Seguiriya', fuente: 'Pancho Brañas, Batacas' }
     ];
     /**
      * Qué es cada ritmo flamenco y cómo se cuenta. Debajo del nombre va `line` (en pantalla completa y en los celulares bajos, `short`), y al
@@ -3436,7 +3437,6 @@
       isStyle: true,
       ownCymbal: true,   // cada ritmo trae su platillo
       noSequence: true,  // cada ritmo se toca solo, entero
-      hasCards: true,    // en el menú, cada número con su nombre (`card`)
       rhythms: FLAMENCO_BARS.map((_, i) => 1401 + i),
       blocks: [
         { id: 'fc-1', label: 'Rumba y tangos', startIdx: 0, endIdx: 3 },
@@ -3484,21 +3484,21 @@
      */
     const ACCENT_TIP = 'Acento alto; lo demás, suave y cerca del parche';
     const TECH_ACCENTS = [
-      { tag: 'Con la derecha', card: 'Derecha', lugares: [[1], [3], [1, 3]] },
-      { tag: 'Con la izquierda', card: 'Izquierda', lugares: [[2], [4], [2, 4]] },
-      { tag: 'El acento se corre', card: 'Se corre', compases: [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]], seCorre: true },
-      { tag: 'De a dos', card: 'De a dos', lugares: [[1, 2], [2, 3], [3, 4], [1, 4]] },
-      { tag: 'Wipe Out · The Surfaris', card: 'Wipe Out', compases: [[0, 4, 8, 12], [0, 2, 4, 6, 12]], fuente: 'Transcripción de Pete Neville, OnlineDrummer' },
+      { tag: 'Con la derecha', lugares: [[1], [3], [1, 3]] },
+      { tag: 'Con la izquierda', lugares: [[2], [4], [2, 4]] },
+      { tag: 'El acento se corre', compases: [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]], seCorre: true },
+      { tag: 'De a dos', lugares: [[1, 2], [2, 3], [3, 4], [1, 4]] },
+      { tag: 'Wipe Out · The Surfaris', compases: [[0, 4, 8, 12], [0, 2, 4, 6, 12]], fuente: 'Transcripción de Pete Neville, OnlineDrummer' },
       { tag: '3 3 2', compases: [[0, 3, 6, 8, 11, 14]], frase: true, fuente: 'La caja del coco: Monobloco, Río 2007' },
-      { tag: 'Bo Diddley · clave de son', card: 'Bo Diddley', compases: [[0, 3, 6, 10, 12]], frase: true, fuente: 'Dann Sherrill, «Learn & Master Drums»' },
+      { tag: 'Bo Diddley · clave de son', compases: [[0, 3, 6, 10, 12]], frase: true, fuente: 'Dann Sherrill, «Learn & Master Drums»' },
       { tag: '3 3 3 3 4', compases: [[0, 3, 6, 9, 12]], frase: true, fuente: 'DrumsTheWord' },
-      { tag: 'El tren · country', card: 'El tren', compases: [[2, 6, 10, 14], [2, 6, 7, 10, 14, 15]], fuente: 'Alex Ribchester, OnlineDrummer' },
+      { tag: 'El tren · country', compases: [[2, 6, 10, 14], [2, 6, 7, 10, 14, 15]], fuente: 'Alex Ribchester, OnlineDrummer' },
       { tag: 'Murga y samba', compases: [[0, 3, 6, 10, 13]], frase: true, fuente: 'Murga: Imanol García · Samba: escuela Mocidade, Río' },
-      { tag: 'Clave de rumba', card: 'Rumba', compases: [[0, 3, 7, 10, 12]], frase: true, fuente: 'Tweety Capmany, Batacas' },
-      { tag: 'Candombeado · murga uruguaya', card: 'Candom\u00ADbeado', compases: [[0, 3, 5, 8, 12]], frase: true, fuente: 'Los acentos, de «Sin Disfraz» (Lamolle y Lombardo)' },
-      { tag: 'Second line · Nueva Orleans', card: 'Second line', compases: [[2, 5, 8, 11, 14]], frase: true, fuente: 'Stanton Moore, «Second Line Worksheet»' },
-      { tag: 'Samba · telecoteco', card: 'Telecoteco', compases: [[0, 2, 4, 5, 7, 9, 11, 13, 14]], fuente: 'Sergio Gomes, «New Ways of Brazilian Drumming»' },
-      { tag: 'El acento en el tresillo', card: 'Tresillos', perBeat: 3, lugares: [[1], [3]], fuente: 'Virtual Drumming, «Accents 2»' }
+      { tag: 'Clave de rumba', compases: [[0, 3, 7, 10, 12]], frase: true, fuente: 'Tweety Capmany, Batacas' },
+      { tag: 'Candombeado · murga uruguaya', compases: [[0, 3, 5, 8, 12]], frase: true, fuente: 'Los acentos, de «Sin Disfraz» (Lamolle y Lombardo)' },
+      { tag: 'Second line · Nueva Orleans', compases: [[2, 5, 8, 11, 14]], frase: true, fuente: 'Stanton Moore, «Second Line Worksheet»' },
+      { tag: 'Samba · telecoteco', compases: [[0, 2, 4, 5, 7, 9, 11, 13, 14]], fuente: 'Sergio Gomes, «New Ways of Brazilian Drumming»' },
+      { tag: 'El acento en el tresillo', perBeat: 3, lugares: [[1], [3]], fuente: 'Virtual Drumming, «Accents 2»' }
     ];
     const ACCENT_IDS = [1341, 1342, 1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1394, 1395, 1396, 1397, 1398];
     TECH_ACCENTS.forEach((ex, i) => { RHYTHM_CATALOG[ACCENT_IDS[i]] = { perBeat: 4, ...ex, speeds: [50, 60, 75, 90], note: ex.fuente || ACCENT_TIP, isTech: true, isAccent: true }; });
@@ -3663,9 +3663,9 @@
     const PARA_FIGURES = { 2: 'corcheas', 3: 'tresillos', 4: 'semis', 6: 'seisillos' };
     const PARA_TIP = 'Pulso en el hi-hat con el pie izquierdo, y contalo en voz alta';
     const TECH_PARADIDDLES = [
-      { tag: 'En el tambor', card: 'Tambor', nivel: 1, speeds: [50, 60, 75, 90] },
-      { tag: 'Acentos a los toms', card: 'Toms', nivel: 2, speeds: [50, 60, 75, 90] },
-      { tag: 'Platos, bombo y toms', card: 'Platos', nivel: 3, speeds: [40, 50, 60, 75] }   // los dos pies se cruzan: más lento
+      { tag: 'En el tambor', nivel: 1, speeds: [50, 60, 75, 90] },
+      { tag: 'Acentos a los toms', nivel: 2, speeds: [50, 60, 75, 90] },
+      { tag: 'Platos, bombo y toms', nivel: 3, speeds: [40, 50, 60, 75] }   // los dos pies se cruzan: más lento
     ];
     TECH_PARADIDDLES.forEach((ex, i) => { RHYTHM_CATALOG[1391 + i] = { ...ex, acentos: [0], note: PARA_TIP, isTech: true, isPara: true }; });
     // Los compases que se escuchan, con los golpes por pulso de cada uno
@@ -7711,8 +7711,14 @@
         : getCurrentStageRhythmId();
 
       gridEl.innerHTML = '';
+      const hasNames = !st.group && !st.figures && st.rhythms.every(rId => RHYTHM_CATALOG[rId].tag);
+      document.getElementById('modal-rhythms').classList.toggle('has-names', hasNames);
       if (st.figures) {
         renderFigureCards(gridEl, st.blocks.find(b => b.id === state.modalBlockId), activeRId);
+        return;
+      }
+      if (hasNames) {
+        renderNameCards(gridEl, st, (st.blocks || []).find(b => b.id === state.modalBlockId), activeRId, canPick);
         return;
       }
       const isFullBar = st.id === 'etapa9';   // se dibuja el compás entero: un ritmo por renglón
@@ -7743,16 +7749,51 @@
           btn.classList.replace('py-3', 'py-1.5');
           btn.classList.add('px-3');
         }
-        const isNamed = !!(st.withClick || st.hasCards);   // Flamenco: qué ritmo es. Stickings y Fraseos lineales: qué grupo es. Que son fraseos lineales ya lo dice el título del menú
-        const linear = !st.group && (isNamed || isLinear(rId));
-        btn.classList.toggle('has-linear', linear);
-        btn.innerHTML = `${displayNum}${linear ? `<span class="menu-linear">${isNamed ? RHYTHM_CATALOG[rId].card || RHYTHM_CATALOG[rId].tag.split(' · ')[0] : LINEAR_LABEL}</span>` : ''}${miniHTML}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
+        btn.innerHTML = `${displayNum}${miniHTML}${isLearned ? '<span class="absolute top-1 right-1.5 text-[10px]">✓</span>' : ''}`;
         btn.addEventListener('click', () => {
           setMenuRhythm(rId);
           closeModal('modal-rhythms');
         });
         gridEl.appendChild(btn);
       }
+    }
+
+    // El nombre en el menú es el mismo que va de título arriba del dibujo; en Stickings y Fraseos lineales, con los golpes del grupo
+    function getMenuName(rId) {
+      const r = RHYTHM_CATALOG[rId];
+      const [main, ...rest] = r.tag.split(' · ');
+      if (r.isGroup || (r.isPara && r.nivel === 1)) rest.push(...getGroupLoop(r).turns.map(turn => [...turn].join(' ')));
+      return [main, rest.join(' · ')];
+    }
+
+    // Todo lo que tiene nombre: el número y el nombre, en tarjetas. Si la solapa ya dice de qué ritmo son todos,
+    // queda solo lo que los distingue: en «Bossa nova», «Ride y pie»
+    function renderNameCards(gridEl, st, block, activeRId, canPick) {
+      gridEl.className = 'figure-cards overflow-y-auto py-1';
+      const { startIdx, endIdx, label, sections = {} } = block || { startIdx: 0, endIdx: st.rhythms.length - 1, label: '' };
+      const shown = st.rhythms.map((rId, i) => [i, rId, ...getMenuName(rId)]).filter(([i]) => i >= startIdx && i <= endIdx && canPick(i));
+      const family = shown[0][2];
+      const isSaid = label.startsWith(family) && shown.every(([, , main, rest]) => main === family && rest);
+      shown.forEach(([i, rId, main, rest]) => {
+        if (sections[i]) {
+          const title = document.createElement('h3');
+          title.textContent = sections[i];
+          gridEl.appendChild(title);
+        }
+        const name = isSaid ? rest[0].toUpperCase() + rest.slice(1) : main;
+        const linear = isLinear(rId) && st.id !== 'tecnica-lineales';   // en Fraseos lineales ya lo dice el título del menú
+        const isLearned = state.learned.has(learnedKey(rId));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `figure-card${rId === activeRId ? ' is-current' : ''}${isLearned ? ' is-learned' : ''}`;
+        btn.innerHTML = `<b>${i + 1}</b><span><strong>${name}</strong>${!isSaid && rest ? `<small>${rest}</small>` : ''}${linear ? `<small class="menu-linear">${LINEAR_LABEL}</small>` : ''}</span>${isLearned ? '<i>✓</i>' : ''}`;
+        btn.addEventListener('click', () => {
+          setMenuRhythm(rId);
+          closeModal('modal-rhythms');
+        });
+        gridEl.appendChild(btn);
+        if (rId === activeRId) requestAnimationFrame(() => btn.scrollIntoView({ block: 'nearest' }));
+      });
     }
 
     // Fills: el desarrollo de una figura, a la vista. Cada tarjeta dice cuántos tiempos dura y por dónde va
