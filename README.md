@@ -428,6 +428,7 @@ El quinto estilo (ritmos 1001 a 1017): chacarera y zamba, en 6/8. Lo aprobó Ima
 | 12 y 13 | **Toms:** el golpe del 2 en el tom y en la chancha |
 | 14 a 17 | **Zamba.** El bombo legüero de Mola: básico, sin el 1, llegando al 1 y con el hi-hat en corcheas |
 
+- **En el menú hay dos solapas, Chacarera y Zamba.** Adentro de Chacarera están los trece, separados con títulos: La base, Bombo, Pisado, Bases y Toms. Antes esas cinco partes eran solapas y la palabra «chacarera» no aparecía en ningún lado del menú.
 - **Las chacareras salen de las hojas de Imanol.** Lo que él marcó como opcional quedó afuera. La base del estribillo tiene los dos compases iguales: se ve uno solo, más grande.
 - **Las zambas son el bombo legüero de Sergio Mola** («Bombo legüero: una propuesta metodológica…», 9ª JIDAP, UNLP, 2019: base 1, base 2 y variación), pasado a la batería igual que la chacarera: el parche al bombo y el aro al tambor y al hi-hat. No se encontró ninguna zamba escrita para batería.
 - **La zamba lleva acento** en el bombo del 2º tiempo del 3/4, como lo escribe Mola: ese bombo suena más fuerte que los otros y lleva un «>» abajo, también en la hoja impresa. Lo pidió Imanol: le da sentido al ritmo.
@@ -637,10 +638,11 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 - **Referencia del ritmo:** en la cumbia, en los ritmos latinos y en el folklore, algunos ritmos llevan un renglón arriba del dibujo que dice qué son. En el candombe y en Acentos, desde el 5, la llevan todos: es la fuente. En el flamenco, en su lugar va qué es el ritmo y cómo se cuenta, y al tocarla se abre la explicación entera. En pantalla completa se ve si hay lugar; en la hoja impresa no va.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
 - **Perillas de los grupos** (en Stickings, en los grupos de Fraseos lineales, en Paradiddle y en Acentos): la figura y la mano que lidera, arriba del dibujo; en pantalla completa, en la barra. Si se cambian mientras suena, arranca de nuevo con la cuenta. En Paradiddle hay una sola: la figura, con la escalera. En Acentos, cuál va fuerte y dónde se toca.
-- **La aclaración «Fraseo lineal»:** al lado del nombre, en pantalla completa, en los números del menú y abajo a la izquierda en la hoja impresa.
+- **La aclaración «Fraseo lineal»:** al lado del nombre, en pantalla completa, en las tarjetas del menú y abajo a la izquierda en la hoja impresa.
 - **Cronómetro** (solo en Técnica): grande, arriba del dibujo; en pantalla completa, en la barra. Se explica en la sección «El cronómetro», más abajo.
 - **Imprimir** (etapas 2 a 16, fills, seisillos, estilos, Técnica y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
 - **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 10, y dos en la 9: el ostinato y la frase. En las secuencias de la 9 queda el del ostinato, que vale para todos los compases. En la 9 y en el creador se cambia sin cortar lo que suena.
+- **El menú de ritmos muestra los nombres.** Todo lo que tiene nombre lo lleva al lado del número: la Etapa 5, Más fills, Seisillos, todos los estilos y toda la Técnica. Es el mismo nombre que va de título arriba del dibujo, y en Stickings y Fraseos lineales, con los golpes del grupo. Si la solapa ya dice de qué ritmo son todos, queda lo que los distingue: en «Bossa nova», «Ride y pie». Las demás etapas van con números, porque sus ritmos no tienen nombre. De a dos por renglón en el celular y de a tres con más ancho. Lo pidió Imanol: con números pelados, para encontrar un ritmo había que ir probando.
 - **En el menú de ritmos de las etapas 9 y 10 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 9, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **En la computadora con pantalla grande** (1280 px o más, con mouse o touchpad), la app usa todo el ancho, hasta 1800 px, y el dibujo crece hasta llenar el alto sin pasarse. Si se cambia el tamaño de la ventana, se acomoda sola. En los celulares y las tablets no cambia nada.
 - **Pantalla completa**, para ver en grande. Al girar el celular se abre sola y al enderezarlo se cierra. En la Etapa 1, sus flechas avanzan paso por paso.
@@ -866,6 +868,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Plicas y barras | `getBeamParts()` |
 | Selector de arriba (etapas 7 a 10, y la figura en los fills) | `getStageSelector()`, y `getOstinatoSelector()` para el segundo de la Etapa 9 |
 | Menú de ritmos | `openRhythmModal()` y `renderRhythmModalContent()` |
+| Los nombres en el menú de ritmos | `renderNameCards()` y `getMenuName()`, con las tarjetas de los fills (`.figure-card`) y `.has-names`. Los títulos de adentro de una solapa son `sections`, en su bloque de `STAGES`: el lugar donde empieza cada uno y su nombre |
 | Cambiar frase o bloque desde ese menú | `changeMenuGroup()` |
 | Lista de frases o bloques | `openGroupModal()` |
 | Creador: datos y conversión | `getCreatorPattern()`, `getCodeFromScreen()` y `parseCreatorCode()` |
@@ -944,7 +947,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
   { h: CHICO, k: PIANO, handMap: '.DDD.DDD.DDD.DDD', tag: 'Chico en el hi-hat', note: 'Willy Muñoz, ejemplo 15 sin el tambor: el chico, con la derecha en el hi-hat' }
   ```
 
-- **Flamenco:** hay dos formas, con las letras de los ritmos latinos. Rumba y tangos llevan `two`: dos compases de 16 lugares, y `o` donde se abre el hi-hat. Bulería y seguiriya llevan `doce`: 24 lugares, dos por tiempo (el tiempo y su «y»). `acentos` son los lugares que van en amarillo y más fuerte; `cuenta`, los 12 números o puntos; `manos`, si va D I D I. `palo` es su explicación en `PALOS`, `card`, el nombre corto del menú, y `fuente`, de dónde sale.
+- **Flamenco:** hay dos formas, con las letras de los ritmos latinos. Rumba y tangos llevan `two`: dos compases de 16 lugares, y `o` donde se abre el hi-hat. Bulería y seguiriya llevan `doce`: 24 lugares, dos por tiempo (el tiempo y su «y»). `acentos` son los lugares que van en amarillo y más fuerte; `cuenta`, los 12 números o puntos; `manos`, si va D I D I. `palo` es su explicación en `PALOS` y `fuente`, de dónde sale.
 
   ```js
   { doce: { h: [0, 4, 8, 12, 16, 20], s: [3, 12, 20], k: [0, 6, 14, 16] }, ...BULERIA, tag: 'Bulería · rock', card: 'Rock', fuente: MERCADER + '44' }
@@ -996,13 +999,13 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
   { tag: 'Frase de 7', golpes: 'DIBDIBB', partes: [3, 4] }
   ```
 
-- **Paradiddle:** la digitación es una sola y no se escribe en cada ejercicio. `nivel` dice qué se toca (1, tambor; 2, acentos a los toms; 3, platos, bombo y toms), `card` es el nombre corto del menú y `speeds`, sus cuatro velocidades.
+- **Paradiddle:** la digitación es una sola y no se escribe en cada ejercicio. `nivel` dice qué se toca (1, tambor; 2, acentos a los toms; 3, platos, bombo y toms) y `speeds` son sus cuatro velocidades.
 
   ```js
   { tag: 'Platos, bombo y toms', card: 'Platos', nivel: 3, speeds: [40, 50, 60, 75] }
   ```
 
-- **Acentos:** siempre D I D I, así que se escribe solo dónde va el acento. `lugares`: qué golpes de cada pulso, una opción por botón. `compases`: los acentos de cada compás, del 0 al 15 (0 al 11 con `perBeat: 3`). `frase`: el recuadro va de un acento al otro. `fuente` es lo que se lee debajo del nombre y `card`, el nombre corto del menú.
+- **Acentos:** siempre D I D I, así que se escribe solo dónde va el acento. `lugares`: qué golpes de cada pulso, una opción por botón. `compases`: los acentos de cada compás, del 0 al 15 (0 al 11 con `perBeat: 3`). `frase`: el recuadro va de un acento al otro. `fuente` es lo que se lee debajo del nombre.
 
   ```js
   { tag: 'Con la derecha', card: 'Derecha', lugares: [[1], [3], [1, 3]] }
@@ -1139,7 +1142,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 **Agregar una etapa.** El `id` va en minúsculas y no lleva el número: si entra en el medio, se corren `num` y `label` de las que siguen, y nada más. Hay que tocar `STAGES`, los valores iniciales en `state` (`stageRhythmIdx` y `stageSequences`), los links en `currentLinkHash` y `parseHashRoute`, la marca en `learnedKey`, la letra del id en `parseGroupId` si usa compases de 2 tiempos. En el menú aparece sola, porque la lista sale de `STAGES`. Si arranca un grupo nuevo, lleva `section` con el título. Si es ternaria, lleva `isTernary: true` y sus ritmos, `perBeat: 3`. Los ritmos con `perBeat` propio no se mezclan en secuencias con los de otra etapa. **No cargar una etapa en `STAGES` hasta que esté completa:** nadie tiene que poder entrar a algo vacío.
 
-**Agregar un estilo.** Igual que una etapa, con `isStyle: true`, `label` con el nombre y sin `num` ni `sub`: con eso aparece en el menú sin número y «Crear» arranca con el ritmo básico. `section: 'Estilos'` lo lleva solo el primero, que es Reggae. Si es solo de hi-hat lleva `onlyHiHat: true`, y si es solo de ride, `onlyRide: true`. Si sus ritmos son de aro o tienen crash, mirar `getReggaeSteps()` antes de escribir otra función; si llevan toms o hi-hat pisado, `getJazzSteps()` o `getCumbiaSteps()`. Cada ritmo lleva un `tag` con su nombre y puede llevar una `note`, la referencia: unas 50 letras como máximo, para que entre en un renglón, y solo con datos comprobados. En el candombe la `note` es la fuente completa y llega a unas 90 letras: dos renglones en el celular, a pedido de Imanol. En el flamenco no hay `note`: va la explicación de `PALOS`. Si en el menú conviene el nombre al lado del número, `hasCards: true` y un `card` en cada ritmo. Si cada ritmo trae su platillo, `ownCymbal: true`; si no lleva secuencias, `noSequence: true`. Para ritmos con campana del ride, tambor suave o velocidades propias, mirar `getLatinSteps()`; para ritmos en 6/8, con o sin semicorcheas, `getFolkSteps()`.
+**Agregar un estilo.** Igual que una etapa, con `isStyle: true`, `label` con el nombre y sin `num` ni `sub`: con eso aparece en el menú sin número y «Crear» arranca con el ritmo básico. `section: 'Estilos'` lo lleva solo el primero, que es Reggae. Si es solo de hi-hat lleva `onlyHiHat: true`, y si es solo de ride, `onlyRide: true`. Si sus ritmos son de aro o tienen crash, mirar `getReggaeSteps()` antes de escribir otra función; si llevan toms o hi-hat pisado, `getJazzSteps()` o `getCumbiaSteps()`. Cada ritmo lleva un `tag` con su nombre y puede llevar una `note`, la referencia: unas 50 letras como máximo, para que entre en un renglón, y solo con datos comprobados. En el candombe la `note` es la fuente completa y llega a unas 90 letras: dos renglones en el celular, a pedido de Imanol. En el flamenco no hay `note`: va la explicación de `PALOS`. En el menú, el nombre sale solo del `tag`: si todos los ritmos lo tienen, van en tarjetas. Si cada ritmo trae su platillo, `ownCymbal: true`; si no lleva secuencias, `noSequence: true`. Para ritmos con campana del ride, tambor suave o velocidades propias, mirar `getLatinSteps()`; para ritmos en 6/8, con o sin semicorcheas, `getFolkSteps()`.
 
 **Agregar un fill.** Sumarlo a `FILL_FIGURE_BARS` con un número libre (sección 7) y poner ese número en su figura de `FILL_FIGURES`, en la parte que le toca. Si no va por figura, en su bloque de `FILL_MORE`. Los bloques y los números de pantalla se arman solos. El `tag` se escribe «2 tiempos · qué es»: el menú separa la duración del resto. Los números que se ven en pantalla cambian, pero los links y los «aprendidos» no, porque van por el número interno. Si arranca en el 1, el código ya lo muestra al lado de un compás de base. Si usa un tambor nuevo, mirar la leyenda: más de 5 nombres no entran en el celular. Un seisillo nuevo va al final de `FILL_SEIS`, con `seis: true`, y en los `blocks` de la etapa `seisillos`.
 
@@ -1182,7 +1185,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 2.120 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, y que la barra de los ritmos entre entera. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 2.120 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera y que cada nombre del menú sea el de su ritmo. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1616,6 +1619,38 @@ const figuras = await p.evaluate(() => {
   return { mal, cuantas: st.blocks.length };
 });
 revisar('fills por figura', !figuras.mal.length && figuras.cuantas === 10, JSON.stringify(figuras));
+
+// El menú de ritmos: lo que tiene nombre lo muestra, y cada tarjeta dice lo mismo que el título de ese ritmo
+const enMenu = await p.evaluate(() => {
+  const mal = [];
+  let cuantas = 0;
+  STAGES.filter(st => st.rhythms && !st.group && !st.figures).forEach(st => {
+    const conNombre = st.rhythms.every(id => RHYTHM_CATALOG[id].tag);
+    (st.blocks || [{ label: '', startIdx: 0, endIdx: st.rhythms.length - 1 }]).forEach(solapa => {
+      state.stage = st.id;
+      state.rhythmMode = 'single';
+      state.stageRhythmIdx[st.id] = solapa.startIdx;
+      renderApp();
+      openRhythmModal();
+      const boton = [...document.querySelectorAll('#rhythm-block-tabs button')].find(b => b.textContent === solapa.label);
+      if (boton) boton.click();
+      const botones = [...document.querySelectorAll('#rhythm-grid-numbers button')];
+      if (botones.length !== solapa.endIdx - solapa.startIdx + 1) mal.push(st.label + ' ' + solapa.label + ' cantidad');
+      botones.forEach((b, i) => {
+        const partes = RHYTHM_CATALOG[st.rhythms[solapa.startIdx + i]].tag?.toLowerCase().split(' · ');
+        const dice = b.textContent.toLowerCase();
+        if (!dice.startsWith(String(solapa.startIdx + i + 1))) mal.push(st.label + ' número ' + (i + 1));
+        if (!conNombre) return;
+        cuantas++;
+        // la familia puede faltar en la tarjeta solo si la dice la solapa
+        if (partes.some((parte, n) => !dice.includes(parte) && (n || !solapa.label.toLowerCase().startsWith(parte)))) mal.push(st.label + ' ' + partes.join(' · '));
+      });
+      closeModal('modal-rhythms');
+    });
+  });
+  return { mal, cuantas, folklore: getStageConfig('folklore').blocks.map(b => b.label).join() };
+});
+revisar('nombres en el menú', !enMenu.mal.length && enMenu.cuantas === 248 && enMenu.folklore === 'Chacarera,Zamba', JSON.stringify(enMenu));
 await p.context().close();
 
 await navegador.close();
@@ -1700,6 +1735,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | La base y el fill se ven juntos | Lo pidió Imanol: un compás y después el otro, o el fill por separado, «queda cortado». En un celular parado los de compás entero quedan chicos; acostado se leen bien |
 | Tom 1, tom 2 y chancha | Es la batería con la que trabaja Imanol |
 | En los fills suena un tambor por vez | La app no toca dos tambores juntos. Imanol lo aceptó |
+| Los nombres en el menú de ritmos, y Folklore en Chacarera y Zamba | Lo pidió Imanol: que recorrer la app sea más llevadero, desde el celular y desde la computadora. Con los nombres que ya estaban, sin inventar ninguno |
 | Los fills, por figura | Lo pidió Imanol: por duración y por tema estaban «muy mezclados». Necesita decir «estamos con esta figura» y tener ahí todo su desarrollo |
 | «Figura», y no «palabra» ni «frase» | «Palabra» es la comparación que usa él en clase; en la app confunde. «Frase» da idea de varios golpes, y ya se usa en la Etapa 9 |
 | El botón de la Etapa 9 para elegir la figura | Imanol pidió que fuera simple y visual, sin funciones raras. Los alumnos ya lo conocen |
