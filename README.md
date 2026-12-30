@@ -69,7 +69,7 @@ Además:
 ## 4. Reglas musicales
 
 - **Palabras:** tambor (no «redoblante» ni «caja»), bombo, hi-hat, ride, crash, chancha (tom de piso), tom, hi-hat pisado, palillo, aro (no «cross stick» ni «rim»), pulso, ritmo, compás, ostinato.
-- **Sin golpes fantasma ni acentos.** Todos los tambores suenan igual de fuerte. Las únicas diferencias son la de las dos manos, en las etapas 15 y 16, los tambores suaves de la 14 (ritmos 21 a 24) y la «y» del hi-hat, que en el reggae va apenas más fuerte. El jazz, la cumbia, los ritmos latinos, el folklore, el flamenco y los fills son la excepción: ahí los volúmenes son parte del estilo (sección 5). **Los acentos con «>» son cinco:** el del bombo de la zamba, con el signo abajo; los de Acentos, los de Stickings y los de «En el tambor», en Paradiddle, con el signo arriba, y los del hi-hat en el flamenco, arriba a la derecha.
+- **Sin golpes fantasma ni acentos.** Todos los tambores suenan igual de fuerte. Las únicas diferencias son la de las dos manos, en las etapas 15 y 16, los tambores suaves de la 14 (ritmos 21 a 24) y la «y» del hi-hat, que en el reggae va apenas más fuerte. El jazz, la cumbia, los ritmos latinos, el folklore, el flamenco y los fills son la excepción: ahí los volúmenes son parte del estilo (sección 5). **Los acentos con «>» son seis:** el del bombo de la zamba, con el signo abajo; los de «Fuerte y suave», en Bombo; los de Acentos, los de Stickings y los de «En el tambor», en Paradiddle, con el signo arriba, y los del hi-hat en el flamenco, arriba a la derecha.
 - **El tambor suave (golpe fantasma) existe solo en la Etapa 14, en los ritmos latinos, en el folklore, en el flamenco, en un fill, en un ejercicio de Paradiddle y en Acentos:** en los ritmos 21 a 24 de la 14, en la samba, en el songo, en la base del estribillo de la chacarera en el fill «Paradiddle a los toms» (en Más fills), en «Acentos a los toms» de Paradiddle y en los golpes sin acento de Acentos, cuando van a los toms o a los platos. Se dibuja más chico y entre paréntesis.
 - **«Fraseo lineal» va escrito siempre,** en todo el método, donde las manos y el bombo suenan de a uno y nunca juntos: en Técnica y también en los fills. Lo pidió Imanol, con ese nombre: «Fraseo lineal», no «frase lineal». La app lo calcula sola (sección 9).
 - **Sin puntillos.** Cuando un pulso está en semicorcheas, lo que no suena se escribe con silencios de semicorchea.
@@ -523,19 +523,26 @@ Quince ejercicios (1341 a 1350 y 1394 a 1398) con una sola digitación, D I D I.
 
 ### Técnica · Bombo
 
-Quince ejercicios de bombo solo (1321 a 1335), con un pie y un pedal: Imanol no enseña con doble pedal. **La base son tres hojas suyas,** que suman un pulso nuevo por vez; tres ejercicios salen de una investigación (él pidió que se buscara antes de ver sus hojas, para no condicionarla) y uno lo sumó al ver la guía. Los aprobó en una guía dibujada con audio y después en la copia de prueba.
+Treinta y cuatro ejercicios de bombo solo, con un pie y un pedal (Imanol no enseña con doble pedal), en **seis módulos**. Del 1 al 4 van en orden; el 5 y el 6 van aparte, para sumar cuando uno quiera. Cada módulo es una escalerita y cuenta sus ejercicios desde el 1.
 
-| Ejercicios | Qué son |
-|---|---|
-| 1 a 7 | **Negras y corcheas.** Negras; corcheas en el 4, después en el 3 y el 4, después en el 2, el 3 y el 4; todo corcheas; la escalera de negras y corcheas, y en la «y» |
-| 8 a 10 | **Golpes dobles.** Dos semicorcheas con descanso (en el 1 y el 3), en cada pulso y desde la «y» |
-| 11 a 15 | **Semicorcheas.** Igual que con las corcheas: en el 4, en el 3 y el 4, en el 2, el 3 y el 4, y todo. Al final, la escalera negras, corcheas, negras y semicorcheas: el segundo compás de negras deja descansar el pie |
+| Módulo | Ejercicios | Qué son |
+|---|---|---|
+| 1. Negras y corcheas | 6 | Negras; corcheas en el 4, después en el 3 y el 4, después en el 2, el 3 y el 4; todo corcheas, y la escalera |
+| 2. De a dos, tres y cuatro | 7 | Dos, tres y cuatro golpes seguidos: primero con descanso y después en cada pulso. El 6 llega al pulso y el 7 junta uno, dos, tres y cuatro |
+| 3. Semicorcheas | 5 | Un pulso nuevo por vez, como con las corcheas, y la escalera negras, corcheas, negras y semicorcheas |
+| 4. Tresillos | 6 | Un pulso nuevo por vez, la escalera hasta tresillos y la de las cuatro figuras |
+| 5. Fuerte y suave (aparte) | 6 | Un compás suave y uno fuerte, y después el acento en negras, corcheas (en el número y en la «y»), semicorcheas y tresillos |
+| 6. En la «y» (aparte) | 4 | En la «y», un compás en el número y otro en la «y», y dos seguidos desde la «y» y llegando al pulso |
 
+- **Los tresillos van siempre después de las semicorcheas.** Es una regla de Imanol para cualquier escalerita: primero negras, corcheas y semicorcheas, con todas las mezclas, y los tresillos al final, porque son lo que más le cuesta al que arranca. En la escalera de las cuatro figuras van en el medio, porque ahí se sube de a un golpe por pulso, como en Palillos.
+- **El módulo se elige con el botón de borde amarillo,** «Módulo 1 de 6». En la ventana están los cuatro que van «En este orden» y los dos que van «Aparte».
 - **Se dibuja un solo renglón,** con círculos rosas (el color del bombo) y una B. El dibujo del bombo se encimaba en las semicorcheas.
-- **Todos los pulsos miden lo mismo** en un compás: la negra ocupa el lugar de dos corcheas o de cuatro semicorcheas, y lo que sobra queda vacío, sin punto. Los silencios se escriben.
+- **El fuerte va lleno y con «>»; el suave, más chico y vacío.** Solo en el módulo 5. En los demás todos suenan igual.
+- **Todos los pulsos miden lo mismo** en un compás: la negra ocupa el lugar de dos corcheas, de tres golpes de tresillo o de cuatro semicorcheas, y lo que sobra queda vacío, sin punto. Los silencios se escriben.
 - **Arranca en 60** al entrar desde el menú, más lento que los palillos: un pie solo se cansa antes que dos manos.
-- **Fuentes:** el 7 y el 8, del calentamiento de bombo de Kyle Radomsky (Drumeo), y el 10, de la hoja «Single Pedal Bass Drum Speed - Intermediate» de Jared Falk (DrumLessons). Van en la referencia de arriba. En esas hojas el bombo va con hi-hat y tambor; acá va solo la parte del pie. El 9 lo sumó Imanol. Los demás son de sus hojas y no llevan referencia; el 11 está igual en la hoja de principiantes de Falk.
-- **Quedó afuera a propósito:** tres golpes seguidos, los bombos sueltos en la 2 y la 4 de las semicorcheas, los dobles en seisillos, las técnicas de velocidad (deslizar el pie, talón y punta), la escalera con tresillos y un ejercicio aparte de talón apoyado o levantado: eso lo marca Imanol en clase.
+- **De dónde salen.** La base son tres hojas de Imanol (1321 a 1326 y 1331 a 1335), que suman un pulso nuevo por vez, y «Dos seguidos · en cada pulso», que lo sumó él. 1327 y 1328 son del calentamiento de bombo de Kyle Radomsky (Drumeo), y 1330, de la hoja «Single Pedal Bass Drum Speed - Intermediate» de Jared Falk (DrumLessons): esos tres llevan la referencia arriba. En esas hojas el bombo va con hi-hat y tambor; acá va solo la parte del pie.
+- **Los otros 19 (1336 a 1340 y 1557 a 1570) no llevan referencia,** porque no están copiados de ningún libro: se armaron para la app con la misma escalerita de las hojas de Imanol. La idea de crecer de a dos, tres y cuatro golpes es la del método de Colin Bailey («Bass Drum Control»), y la de trabajar el pie por figura y con acentos, la de Ron Spagnardi («Building Bass Drum Technique»). De esos libros se vieron el índice y la descripción, no las páginas: por eso no se los nombra en la app.
+- **Quedó afuera a propósito:** los bombos sueltos en la 2 y la 4 de las semicorcheas, los dobles en seisillos, los grupos de cinco golpes o más, las técnicas de velocidad (deslizar el pie, talón y punta) y un ejercicio aparte de talón apoyado o levantado: eso lo marca Imanol en clase.
 
 ### Técnica · Bombo y tambor
 
@@ -641,7 +648,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 - **La aclaración «Fraseo lineal»:** al lado del nombre, en pantalla completa, en las tarjetas del menú y abajo a la izquierda en la hoja impresa.
 - **Cronómetro** (solo en Técnica): grande, arriba del dibujo; en pantalla completa, en la barra. Se explica en la sección «El cronómetro», más abajo.
 - **Imprimir** (etapas 2 a 16, fills, seisillos, estilos, Técnica y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
-- **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 10, y dos en la 9: el ostinato y la frase. En las secuencias de la 9 queda el del ostinato, que vale para todos los compases. En la 9 y en el creador se cambia sin cortar lo que suena.
+- **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 10, la figura en Fills, el módulo en Bombo, y dos en la 9: el ostinato y la frase. En las secuencias de la 9 queda el del ostinato, que vale para todos los compases. En la 9 y en el creador se cambia sin cortar lo que suena.
 - **El menú de ritmos muestra los nombres.** Todo lo que tiene nombre lo lleva al lado del número: la Etapa 5, Más fills, Seisillos, todos los estilos y toda la Técnica. Es el mismo nombre que va de título arriba del dibujo, y en Stickings y Fraseos lineales, con los golpes del grupo. Si la solapa ya dice de qué ritmo son todos, queda lo que los distingue: en «Bossa nova», «Ride y pie». Las demás etapas van con números, porque sus ritmos no tienen nombre. De a dos por renglón en el celular y de a tres con más ancho. Lo pidió Imanol: con números pelados, para encontrar un ritmo había que ir probando.
 - **En el menú de ritmos de las etapas 9 y 10 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 9, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **En la computadora con pantalla grande** (1280 px o más, con mouse o touchpad), la app usa todo el ancho, hasta 1800 px, y el dibujo crece hasta llenar el alto sin pasarse. Si se cambia el tamaño de la ventana, se acomoda sola. En los celulares y las tablets no cambia nada.
@@ -685,7 +692,7 @@ El botón está arriba a la izquierda del dibujo. En el celular es solo el ícon
 - **En los fills y los seisillos, además, va el nombre de cada tambor** (tambor, tom 1, tom 2, chancha) abajo del dibujo, la primera vez que suena en el fill. En blanco y negro el tambor y los toms se parecen. Si dos nombres no entran juntos, uno baja un renglón. Lo pidió Imanol.
 - **En el flamenco,** los números acentuados van en blanco adentro de un recuadro negro, y el hi-hat acentuado, más grande y con «>».
 - **En Técnica va una fila por mano:** la derecha en círculos negros y la izquierda en círculos blancos, con su letra. Las escaleras salen enteras, una figura por renglón, con los pulsos alineados de arriba a abajo: se ve cómo entran 1, 2, 3 o 4 golpes en el mismo lugar.
-- **En Técnica · Bombo** va un solo renglón, con círculos negros y una B, y los silencios escritos.
+- **En Técnica · Bombo** va un solo renglón, con círculos negros y una B, y los silencios escritos. El suave va más chico y vacío; el fuerte, con su «>». Las escaleras y los de dos compases salen enteros, un renglón por compás.
 - **En Bombo y tambor,** tres filas: derecha, izquierda y bombo.
 - **En Stickings y en los grupos lineales sale el recorrido entero:** un renglón por compás, hasta que el grupo vuelve al 1 (9 en la frase de 9), con la figura escrita una sola vez arriba. La derecha es un círculo negro; la izquierda, uno blanco; el bombo, un cuadrado negro. Cada vuelta va en su recuadro, los acentos llevan «>» y los golpes suaves son más chicos. Si el grupo entra en un compás, va grande, con una fila por mano.
 - **En Acentos** va lo que está elegido: en el tambor, con círculos; en los toms y en los platos, con los dibujos. Los de varios compases salen enteros, un renglón por compás, y la escalera, cada lugar una sola vez.
@@ -731,7 +738,7 @@ Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una ve
 | Flamenco | `#r1405` (ritmo 5) · sin secuencias |
 | Técnica · Palillos | `#r1306` (ejercicio 6) · sin secuencias |
 | Técnica · Acentos | `#r1341` (ejercicio 1) · `#r1341-1y3-toms` · `#r1344-escalera-platos-90bpm` · `#r1350` (murga y samba) · sin secuencias |
-| Técnica · Bombo | `#r1329-60bpm` (ejercicio 9) · sin secuencias |
+| Técnica · Bombo | `#r1329-60bpm` (módulo 2, ejercicio 2) · sin secuencias |
 | Técnica · Bombo y tambor | `#r1355-60bpm` (ejercicio 5) · sin secuencias |
 | Técnica · Stickings | `#r1365` (ejercicio 5) · `#r1365-tresillos-izquierda-60bpm` · sin secuencias |
 | Técnica · Paradiddle | `#r1391` (ejercicio 1, en corcheas) · `#r1393-tresillos` · `#r1392-escalera-75bpm` · sin secuencias |
@@ -752,7 +759,7 @@ De ahí salen estas reglas:
 
 - **No cambiar ni reutilizar ids:** ni el número de un ritmo del catálogo, ni el id de un ostinato, ni los `id` de los pasos de la Etapa 1, ni el orden de las frases, finales, bloques o ritmos de las etapas 9 y 10.
 - **Se puede reordenar cómo se muestran** los ritmos de las etapas 2 a 6, porque el número del catálogo es distinto del «Ritmo 3 de 18» que ve el alumno.
-- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 al 200 para las etapas 2 a 6, del 225 al 300 para la 11, del 325 al 400 para la 12, del 425 al 500 para la 13, del 532 al 600 para la 15, del 629 al 700 para el reggae, del 721 al 800 para el jazz, del 814 al 900 para la cumbia, del 915 al 950 para los ritmos latinos, del 1018 al 1100 para el folklore, del 1175 al 1200 para más fills o seisillos, del 1210 al 1300 para más candombe, del 1313 al 1320 para más palillos, del 1336 al 1340 para más bombo, el 1359 y el 1360 para más bombo y tambor, el 1369 y el 1370 para más stickings, del 1383 al 1390 para más frases, el 1399 y el 1400 para lo que siga de técnica, del 1410 al 1420 para más flamenco, del 1433 al 1440 para más de la Etapa 8, del 1457 al 1470 para más de la 16, del 1495 al 1510 para más de la 14, y desde el 1557 para lo que se sume (del 951 al 999 quedaron sin usar). El link acepta hasta 4 cifras.
+- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 al 200 para las etapas 2 a 6, del 225 al 300 para la 11, del 325 al 400 para la 12, del 425 al 500 para la 13, del 532 al 600 para la 15, del 629 al 700 para el reggae, del 721 al 800 para el jazz, del 814 al 900 para la cumbia, del 915 al 950 para los ritmos latinos, del 1018 al 1100 para el folklore, del 1175 al 1200 para más fills o seisillos, del 1210 al 1300 para más candombe, del 1313 al 1320 para más palillos, el 1359 y el 1360 para más bombo y tambor, el 1369 y el 1370 para más stickings, del 1383 al 1390 para más frases, el 1399 y el 1400 para lo que siga de técnica, del 1410 al 1420 para más flamenco, del 1433 al 1440 para más de la Etapa 8, del 1457 al 1470 para más de la 16, del 1495 al 1510 para más de la 14, y desde el 1571 para lo que se sume, también más bombo (del 951 al 999 quedaron sin usar). El link acepta hasta 4 cifras.
 - **La dirección de la app tampoco cambia:** no renombrar el repositorio ni `index.html`.
 
 ## 8. Marcas de aprendido: no se pueden perder
@@ -813,6 +820,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Los fills y la base de rock | `FILL_BARS` (los 35 de la investigación), `FILL_IMANOL` (las 8 frases de Imanol), `FILL_LINEAR` (los 3 fraseos lineales del final), `FILL_FIGURE_BARS` (los 58 que se sumaron por figura, con su número adelante) y `FILL_BASE`, que también se suman a `RHYTHM_CATALOG` |
 | Las 10 figuras y su orden | `FILL_FIGURES`: nombre, dibujo (`shape`: `T` golpe, `-` silencio) y los números internos de cada parte (`tambor`, `bateria` y `juntas`) |
 | El orden de Más fills | `FILL_MORE`: bloque por bloque |
+| Los módulos de Bombo | El mismo botón y la misma ventana de los fills: `figures` con `isModules`, que hace contar desde el 1 en cada módulo y pone los nombres en el menú |
 | La figura en pantalla y su desarrollo en el menú | `figures` en su entrada de `STAGES`, `getFigure()`, `getRhythmPlace()` y `renderFigureCards()` (`.figure-card`). El botón y la ventana para elegir son los de la Etapa 9: `getStageSelector()` y `openGroupModal()` |
 | Columnas, compases, manos y duración de cada golpe de los fills | `getFillBar()`, `getFillPattern()` y `getFillSteps()` |
 | Dibujo del tom 2 | `SVG_MID_TOM` |
@@ -831,7 +839,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Los 12 ejercicios de Palillos, los nombres de las figuras y la velocidad de entrada | `TECH_STICKS`, `TECH_FIGURES` y `TECH_BPM`. Se suman a `RHYTHM_CATALOG` con `isTech` |
 | Los 15 de Acentos | `TECH_ACCENTS`, con `isTech` e `isAccent`; los números, en `ACCENT_IDS`. Las columnas, en `getAccentPattern()`; los compases que suenan, en `getAccentBars()` |
 | Las perillas de Acentos | `state.accPos` (0, 1, 2… o `'E'`, la escalera) y `state.accWhere` (1 tambor, 2 toms, 3 platos con bombo). `getAccentPos()` dice cuál vale en ese ejercicio y `getAccentWays()`, los botones |
-| Los 15 ejercicios de Bombo | `TECH_KICKS`, que también se suman a `RHYTHM_CATALOG`, con `isTech` e `isFoot`. La velocidad de entrada es `bpm`, en su entrada de `STAGES` |
+| Los 34 ejercicios de Bombo | `TECH_KICK_MODULES`: los seis módulos, cada uno con su lista de número interno y ejercicio. También se suman a `RHYTHM_CATALOG`, con `isTech` e `isFoot`. Los que van aparte llevan `isApart`. La velocidad de entrada es `bpm`, en su entrada de `STAGES` |
 | Columnas de Técnica | `getTechPattern()` para las manos y `getTechKickPattern()` para el bombo. Las escaleras pasan de compás con `getPairedBars()` y `renderPairRow()`, como los de 2 compases |
 | Los 8 de Bombo y tambor y las 4 frases para fills | `TECH_MIX` y `TECH_PHRASES`, con `isTech` e `isMix`. Las columnas, en `getTechMixPattern()` |
 | Los grupos de Stickings y Fraseos lineales | `TECH_STICKINGS` y `TECH_LINEARS`, con `isTech` e `isGroup`. Las columnas, en `getTechGroupPattern()` |
@@ -839,7 +847,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Las perillas de los grupos | `renderGroupWays()`, en `#group-ways` y `#fs-group-ways`. El ejercicio que las lleva lo dice `getCurrentGroup()` |
 | Los 3 de Paradiddle | `TECH_PARADIDDLES`, con `isTech` e `isPara`. `PARADIDDLE` es la digitación y `PARA_LADDER`, la escalera. Las columnas, en `getParaPattern()`; los compases que suenan, en `getParaBars()` |
 | La figura de Paradiddle | `state.paraFig` (2, 3, 4, 6 o `'E'`, la escalera) y `PARA_WAYS`, la perilla. Los escalones, en `getStairsHTML()` |
-| El alto parejo de la escalera | `holdLadderHeight()`: el recuadro queda del alto de la figura más grande, para que Reproducir no se mueva al cambiar de compás |
+| El alto parejo de la escalera (Paradiddle y Bombo) | `holdLadderHeight()`: el recuadro queda del alto de la figura más grande, para que Reproducir no se mueva al cambiar de compás |
 | El aviso del compás que viene, en celeste | `highlightNextMeasure()`, con la clase `.is-next`. No cuenta la palabra «Compás» (`.bar-label`) |
 | Metrónomo que arranca con Reproducir | `withClick` en su entrada de `STAGES`, `state.autoClick` (lo prendió Reproducir) y `state.clickMuted` (lo apagó el alumno) |
 | La aclaración «Fraseo lineal» | `isLinear()` y `LINEAR_LABEL`. No se escribe a mano: un fill o un ejercicio nuevo la lleva solo si corresponde |
@@ -978,11 +986,13 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
   { tag: 'Escalera · corcheas y semicorcheas', ladder: [2, 4] }
   ```
 
-- **Técnica · Bombo:** `kicks` son los 4 pulsos. `x` es golpe, `-` es silencio y un espacio es la nota anterior que sigue. Los 4 pulsos tienen el mismo largo: 1, 2 o 4 lugares, según la figura más rápida. Las escaleras llevan `ladder`, como en Palillos.
+- **Técnica · Bombo:** `kicks` son los 4 pulsos. `x` es golpe, `F` golpe fuerte, `s` golpe suave, `-` es silencio y un espacio es la nota anterior que sigue. Los 4 pulsos tienen el mismo largo: 1, 2, 3 o 4 lugares, según la figura más rápida (3 son tresillos). Las escaleras llevan `ladder`, como en Palillos. Si son dos compases distintos, van en `compases`, y sus botones, en `nombres`.
 
   ```js
-  { tag: 'Semicorcheas en el 4', kicks: ['x x ', 'x x ', 'x x ', 'xxxx'] }
-  { tag: 'Golpes dobles · en cada pulso', kicks: ['xx--', 'xx--', 'xx--', 'xx--'] }
+  [1331, { tag: 'Semicorcheas en el 4', kicks: ['x x ', 'x x ', 'x x ', 'xxxx'] }]
+  [1557, { tag: 'Tresillo en el 4', kicks: ['x  ', 'x  ', 'x  ', 'xxx'] }]
+  [1565, { tag: 'Corcheas · fuerte en el número', kicks: ['Fs', 'Fs', 'Fs', 'Fs'] }]
+  [1563, { tag: 'Negras · un compás suave y uno fuerte', compases: [['s', 's', 's', 's'], ['F', 'F', 'F', 'F']], nombres: ['Suave', 'Fuerte'] }]
   ```
 
 - **Técnica · Bombo y tambor, y las frases para fills:** `perBeat` son los golpes por pulso y `golpes`, qué toca cada uno: `D`, `I`, `B`, `d` (derecha con bombo) o `i` (izquierda con bombo). Se repiten hasta llenar el compás. Las frases llevan `grupos`: cuántos golpes tiene cada recuadro.
@@ -1041,7 +1051,7 @@ Según el ritmo, `renderSingleLineScore()` le pone estas clases a `#score-line`:
 | `is-tech` | Técnica: con círculos, una fila por mano o un renglón de bombo |
 | `is-foot` | Técnica · Bombo: un solo renglón, más alto |
 | `is-mix` | Bombo y tambor, Stickings y Fraseos lineales: una fila por mano, y la del bombo si lo hay. Los recuadros son `.tech-group` |
-| `has-accents` | Stickings, el Paradiddle 1 y Acentos en el tambor: deja lugar arriba para el «>» |
+| `has-accents` | Stickings, el Paradiddle 1, Acentos en el tambor y «Fuerte y suave», en Bombo: deja lugar arriba para el «>» |
 | `is-acento` | Acentos, además de las de Paradiddle: la cuenta más junta en los celulares bajos y aire a los costados para el bombo |
 | `is-para` | Paradiddle 2 y 3: la mano va más grande, arriba de cada golpe y con su color |
 | `is-para-toms` | Paradiddle 2: un solo renglón, más alto |
@@ -1087,6 +1097,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - **La campana del ride de los ritmos latinos** es otra grabación de Virtuosity Drums (CC0), recortada a 0,7 s y con 6 dB menos de agudos, para que no aturda. Suena al volumen del ride del jazz. Los volúmenes de los ritmos latinos son los del audio que aprobó Imanol, con el bombo de siempre, sin el golpe de medios.
 - **El tom 2 de los fills** se fabrica por código, como los otros toms: un poco más grave que el tom 1 y con el golpe de medios de `addKnock()`. Suena al volumen de los toms de los estilos.
 - **En los fills cada columna dice cuánto dura** (`dur`): así el secuenciador mezcla un compás de base en corcheas con uno de fill en semicorcheas sin correrse. En los seisillos, una columna del fill dura 2/3 de semicorchea. En lo demás `dur` no está y todas las columnas duran lo mismo, como siempre.
+- **En el módulo «Fuerte y suave» de Bombo,** el suave suena a un tercio del fuerte (`KICK_SOFT`, unos 10 dB menos). El fuerte es el volumen de siempre.
 - **En Stickings y en Acentos, el golpe suave suena a un 27 % del acentuado** (unos 11 dB menos): la diferencia se tiene que escuchar en un celular. En Paradiddle los volúmenes están en `getParaPattern()`: en el 3, el ride y el crash van más fuertes que los toms, porque un celular casi no da el bombo que los acompaña.
 - **En el flamenco, cada acento suena más que cualquier golpe de afuera del acento.** Antes el hi-hat solo sonaba unos 8 dB más bajo que el tambor, y el ritmo no se entendía. Los volúmenes están al final de `getFlamencoPattern()`. En la bulería rock, el 3 y el 7 los marca el bombo solo: en el parlante de un celular se escuchan poco.
 - **Cada golpe arranca justo en una muestra de audio** (`playBuffer()` redondea el tiempo). Si cae entre dos, Chrome lo suaviza y algunos golpes de hi-hat y de ride salen apagados.
@@ -1146,7 +1157,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 **Agregar un fill.** Sumarlo a `FILL_FIGURE_BARS` con un número libre (sección 7) y poner ese número en su figura de `FILL_FIGURES`, en la parte que le toca. Si no va por figura, en su bloque de `FILL_MORE`. Los bloques y los números de pantalla se arman solos. El `tag` se escribe «2 tiempos · qué es»: el menú separa la duración del resto. Los números que se ven en pantalla cambian, pero los links y los «aprendidos» no, porque van por el número interno. Si arranca en el 1, el código ya lo muestra al lado de un compás de base. Si usa un tambor nuevo, mirar la leyenda: más de 5 nombres no entran en el celular. Un seisillo nuevo va al final de `FILL_SEIS`, con `seis: true`, y en los `blocks` de la etapa `seisillos`.
 
-**Agregar técnica.** Un ejercicio de palillos va al final de `TECH_STICKS` y uno de bombo, al final de `TECH_KICKS` (los números internos salen de ese orden: no intercalar ni reordenar una vez publicado) y hay que correr los `blocks` de la etapa `palillos` o `tecnica-bombo`. Uno de bombo y tambor va al final de `TECH_MIX` (hasta el 1360), un sticking, al final de `TECH_STICKINGS` (hasta el 1370) y una frase, al final de `TECH_PHRASES` (hasta el 1390). A `TECH_LINEARS` no se le puede sumar: el número que sigue ya es de una frase; un grupo lineal nuevo necesita su propia lista desde un número libre. A `TECH_PARADIDDLES` tampoco: el 1394 ya es de Acentos. Un ejercicio de acentos va donde corresponda por dificultad en `TECH_ACCENTS`, con su número en el mismo lugar de `ACCENT_IDS` (quedan el 1399 y el 1400): ahí el orden y el número son dos cosas distintas. Una parte nueva es otra entrada en `STAGES`, con `isTech: true` y sin `section`, para que quede en el mismo grupo del menú. Con `isTech` ya vienen el cronómetro y la palabra «Ejercicio», y con `withClick`, el metrónomo que arranca solo.
+**Agregar técnica.** Un ejercicio de palillos va al final de `TECH_STICKS` (los números internos salen de ese orden: no intercalar ni reordenar una vez publicado) y hay que correr los `blocks` de la etapa `palillos`. Uno de bombo va en su módulo de `TECH_KICK_MODULES`, en el lugar que le toca por dificultad, con un número interno libre: ahí el orden y el número son dos cosas distintas, y los `blocks` salen solos. Uno de bombo y tambor va al final de `TECH_MIX` (hasta el 1360), un sticking, al final de `TECH_STICKINGS` (hasta el 1370) y una frase, al final de `TECH_PHRASES` (hasta el 1390). A `TECH_LINEARS` no se le puede sumar: el número que sigue ya es de una frase; un grupo lineal nuevo necesita su propia lista desde un número libre. A `TECH_PARADIDDLES` tampoco: el 1394 ya es de Acentos. Un ejercicio de acentos va donde corresponda por dificultad en `TECH_ACCENTS`, con su número en el mismo lugar de `ACCENT_IDS` (quedan el 1399 y el 1400): ahí el orden y el número son dos cosas distintas. Una parte nueva es otra entrada en `STAGES`, con `isTech: true` y sin `section`, para que quede en el mismo grupo del menú. Con `isTech` ya vienen el cronómetro y la palabra «Ejercicio», y con `withClick`, el metrónomo que arranca solo.
 
 **Usar una clase de Tailwind que no estaba.** Si no se regenera el bloque de estilos, la clase no hace nada:
 
@@ -1221,9 +1232,9 @@ let p = await abrir(390, 664, '#c1');
 const datos = await p.evaluate(() => {
   const mal = [];
   const cantidad = STAGES.map(s => (s.rhythms || []).length).join();
-  if (cantidad !== '0,18,8,8,14,30,78,12,120,64,24,24,24,24,31,16,83,21,16,28,20,13,14,17,9,9,12,15,15,8,8,3,12') mal.push('cantidades ' + cantidad);
+  if (cantidad !== '0,18,8,8,14,30,78,12,120,64,24,24,24,24,31,16,83,21,16,28,20,13,14,17,9,9,12,15,34,8,8,3,12') mal.push('cantidades ' + cantidad);
   const catalogo = Object.values(RHYTHM_CATALOG).map(r => JSON.stringify([r.isShuffle, r.isTwoHands, r.isSemiHat, r.isQuarterHat, r.perBeat, r.o, r.k, r.s, r.h, r.r, r.x, r.t, r.two, r.rd, r.bl, r.g, r.c, r.f, r.stick, r.ladder, r.kicks, r.isFoot, r.golpes, r.acentos, r.partes, r.nivel, r.lugares, r.compases, r.doce]));
-  if (new Set(catalogo).size !== 534) mal.push('repetidos en el catálogo');   // dos pares de fills cambian solo la mano
+  if (new Set(catalogo).size !== 553) mal.push('repetidos en el catálogo');   // dos pares de fills cambian solo la mano
   const cortos = ['etapa8', 'etapa9'].flatMap(id => getStageConfig(id).rhythms);
   if (new Set(cortos.map(getShortBar)).size !== 184) mal.push('repetidos en las etapas 9 y 10');
   cortos.forEach(id => {
@@ -1244,7 +1255,7 @@ const datos = await p.evaluate(() => {
     parseHashRoute();
     if (currentLinkHash() !== link) mal.push('link ' + link + ' abre ' + currentLinkHash());
   });
-  ['seq=301-44', 'seq=44-301', 'seq=1421-1441', 'seq=1421-501', 'seq=1441-301', 'seq=1421-44', 'seq=1471-301', 'seq=1471-1441', 'semis-r1421', 'r1433', 'r1457', 'r1495', 'r1510', 'r1175', 'r1557', 'semis-r301', 'seq=301-401', 'seq=501-44', 'seq=401-501',
+  ['seq=301-44', 'seq=44-301', 'seq=1421-1441', 'seq=1421-501', 'seq=1441-301', 'seq=1421-44', 'seq=1471-301', 'seq=1471-1441', 'semis-r1421', 'r1433', 'r1457', 'r1495', 'r1510', 'r1175', 'r1571', 'semis-r301', 'seq=301-401', 'seq=501-44', 'seq=401-501',
     'seq=601-1', 'seq=601-625', 'seq=601-621', 'seq=702-718', 'seq=702-625', 'seq=803-813', 'seq=803-601', 'seq=901-905', 'seq=910-911', 'seq=1001-1002', 'seq=1014-1015', 'seq=1101-1102', 'seq=1117-1101', 'seq=1511-1512', 'seq=1136-1137', 'seq=1201-1202', 'seq=1014-1201', 'seq=1401-1402', 'seq=1405-1406', 'seq=1301-1302', 'seq=1321-1322', 'seq=1341-1342', 'seq=1349-1350', 'seq=1397-1398', 'seq=1351-1352', 'seq=1361-1362', 'seq=1371-1372', 'seq=1379-1380', 'seq=1391-1392'].forEach(link => {   // lo que no se mezcla no abre, y los fills, los latinos, el folklore, el candombe, el flamenco y la técnica no tienen secuencias
     history.replaceState(null, '', '#' + link);
     parseHashRoute();
@@ -1276,6 +1287,7 @@ for (const [link, bpm, lugares, bombo, tambor, izquierda = [], aro = []] of [
   ['#r1451-92bpm', 92, 12, [0, 6], [10], [3, 5, 9]], ['#r1456-92bpm', 92, 12, [0, 5, 6], [10], [3, 9, 11]],   // tresillos a dos manos: el 2 y el 4, con la izquierda
   ['#r1304-92bpm', 92, 16, [], [0, 1, 4, 5, 8, 9, 12, 13], [2, 3, 6, 7, 10, 11, 14, 15]],   // técnica: 2 y 2, cada mano con su sonido
   ['#r1329-92bpm', 92, 16, [0, 1, 4, 5, 8, 9, 12, 13], []], ['#r1331-92bpm', 92, 16, [0, 2, 4, 6, 8, 10, 12, 13, 14, 15], []],   // técnica de bombo: dobles, y corcheas con semis en el 4
+  ['#r1340-92bpm', 92, 16, [0, 4, 5, 8, 9, 10, 12, 13, 14, 15], []], ['#r1557-92bpm', 92, 12, [0, 3, 6, 9, 10, 11], []], ['#r1568-92bpm', 92, 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], []],   // uno, dos, tres y cuatro; tresillo en el 4, y con acento
   ['#r1353-92bpm', 92, 16, [0, 4, 8, 12], [0, 2, 4, 6, 8, 10, 12, 14], [1, 3, 5, 7, 9, 11, 13, 15]], ['#r1380-92bpm', 92, 16, [4, 7, 12, 15], [0, 2, 5, 8, 10, 13], [1, 3, 6, 9, 11, 14]],   // bombo y tambor: la mano con el pie, y un fraseo lineal
   ['#crear-y-1200300010022021-116bpm', 116, 16, [0, 4, 8, 15], [1, 4, 11, 12, 14]],
   ['#bombo-f5r3-116bpm', 116, 8, [0, 1, 6], [4]], ['#semis-bombo-f5r3', 70, 8, [0, 1, 6], [4]], ['#tambor-b8r7-160bpm', 160, 8, [0, 2, 5, 7], [1, 3, 4, 6]]
@@ -1296,7 +1308,7 @@ for (const [link, bpm, lugares, bombo, tambor, izquierda = [], aro = []] of [
 
 // 3. Pantallas: sin scroll horizontal y con Reproducir siempre a la vista
 for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [1024, 700], [1366, 625], [1920, 945]]) {
-  for (const link of ['#c1', '#c4-4t', '#r107', '#r209', '#r313', '#r414', '#r518', '#r1429', '#r1432', '#r1449', '#r1456', '#r1486', '#r1494', '#r621', '#r624', '#r707', '#r719', '#r805', '#r813', '#r903', '#r907', '#r909', '#r912', '#r913', '#r1004', '#r1009', '#r1011', '#r1014', '#r1101', '#r1114', '#r1120', '#r1155', '#r1511', '#r1538', '#r1550', '#r1132', '#r1141', '#r1150', '#r1160', '#r1161', '#r1162', '#r1201', '#r1204', '#r1208', '#r1403', '#r1405', '#r1408', '#r1409', '#r1303', '#r1312', '#r1328', '#r1335', '#r1341', '#r1343-platos', '#r1344-escalera-toms', '#r1349-toms', '#r1397-platos', '#r1398-escalera', '#r1355', '#r1358', '#r1361', '#r1365-alternado', '#r1374', '#r1378-alternado', '#r1382', '#r1391-seisillos', '#r1392-tresillos', '#r1393-tresillos', '#r1393-escalera', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
+  for (const link of ['#c1', '#c4-4t', '#r107', '#r209', '#r313', '#r414', '#r518', '#r1429', '#r1432', '#r1449', '#r1456', '#r1486', '#r1494', '#r621', '#r624', '#r707', '#r719', '#r805', '#r813', '#r903', '#r907', '#r909', '#r912', '#r913', '#r1004', '#r1009', '#r1011', '#r1014', '#r1101', '#r1114', '#r1120', '#r1155', '#r1511', '#r1538', '#r1550', '#r1132', '#r1141', '#r1150', '#r1160', '#r1161', '#r1162', '#r1201', '#r1204', '#r1208', '#r1403', '#r1405', '#r1408', '#r1409', '#r1303', '#r1312', '#r1328', '#r1335', '#r1340', '#r1562', '#r1563', '#r1568', '#r1341', '#r1343-platos', '#r1344-escalera-toms', '#r1349-toms', '#r1397-platos', '#r1398-escalera', '#r1355', '#r1358', '#r1361', '#r1365-alternado', '#r1374', '#r1378-alternado', '#r1382', '#r1391-seisillos', '#r1392-tresillos', '#r1393-tresillos', '#r1393-escalera', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
     '#tambor-b8r8', '#tambor-seq=b8r8-b7r8',
     '#crear-semis-1200300010022021-3333333333333333']) {
     p = await abrir(ancho, alto, link);
@@ -1310,7 +1322,7 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [10
 }
 
 // 4. Hoja impresa: una sola página A4, con todos los golpes y sin nada afuera
-for (const [link, golpes] of [['#r44', 14], ['#r209', 15], ['#r313', 21], ['#r414', 25], ['#r518', 17], ['#r1432', 27], ['#r1456', 14], ['#seq=1421-1432', 40], ['#r1486', 18], ['#r1494', 15], ['#seq=1471-1494', 24], ['#r621', 23], ['#r714', 12], ['#r719', 25], ['#r805', 16], ['#r813', 32], ['#r909', 22], ['#r912', 22], ['#r1009', 10], ['#r1011', 13], ['#r1014', 7], ['#r1101', 11], ['#r1120', 28], ['#r1156', 12], ['#r1511', 9], ['#r1526', 24], ['#r1550', 27], ['#r1160', 26], ['#r1161', 23], ['#r1162', 26], ['#r1141', 18], ['#r1148', 36], ['#r1204', 19], ['#r1208', 21], ['#r1404', 22], ['#r1408', 26], ['#r1409', 28], ['#r1303', 16], ['#r1311', 24], ['#r1312', 40], ['#r1328', 4], ['#r1331', 10], ['#r1335', 32], ['#r1341-escalera', 47], ['#r1343-platos', 79], ['#r1344-escalera-toms', 63], ['#r1345-platos', 40], ['#r1348-toms', 15], ['#r1349', 31], ['#r1397-platos', 24], ['#r1398-escalera-toms', 23], ['#r1358', 15], ['#r1361', 15], ['#r1365-alternado', 79], ['#r1378-alternado', 79], ['#r1382', 15], ['#r1391-escalera', 71], ['#r1392-tresillos', 23], ['#r1393-semis', 20], ['#r1393-escalera', 90], ['#seq=1-44-7', 0], ['#semis-r44', 22], ['#bombo-seq=f15r8-f7r6', 0], ['#tambor-b8r8', 0],
+for (const [link, golpes] of [['#r44', 14], ['#r209', 15], ['#r313', 21], ['#r414', 25], ['#r518', 17], ['#r1432', 27], ['#r1456', 14], ['#seq=1421-1432', 40], ['#r1486', 18], ['#r1494', 15], ['#seq=1471-1494', 24], ['#r621', 23], ['#r714', 12], ['#r719', 25], ['#r805', 16], ['#r813', 32], ['#r909', 22], ['#r912', 22], ['#r1009', 10], ['#r1011', 13], ['#r1014', 7], ['#r1101', 11], ['#r1120', 28], ['#r1156', 12], ['#r1511', 9], ['#r1526', 24], ['#r1550', 27], ['#r1160', 26], ['#r1161', 23], ['#r1162', 26], ['#r1141', 18], ['#r1148', 36], ['#r1204', 19], ['#r1208', 21], ['#r1404', 22], ['#r1408', 26], ['#r1409', 28], ['#r1303', 16], ['#r1311', 24], ['#r1312', 40], ['#r1328', 4], ['#r1331', 10], ['#r1335', 32], ['#r1340', 10], ['#r1558', 8], ['#r1562', 40], ['#r1563', 8], ['#r1567', 16], ['#r1569', 8], ['#r1341-escalera', 47], ['#r1343-platos', 79], ['#r1344-escalera-toms', 63], ['#r1345-platos', 40], ['#r1348-toms', 15], ['#r1349', 31], ['#r1397-platos', 24], ['#r1398-escalera-toms', 23], ['#r1358', 15], ['#r1361', 15], ['#r1365-alternado', 79], ['#r1378-alternado', 79], ['#r1382', 15], ['#r1391-escalera', 71], ['#r1392-tresillos', 23], ['#r1393-semis', 20], ['#r1393-escalera', 90], ['#seq=1-44-7', 0], ['#semis-r44', 22], ['#bombo-seq=f15r8-f7r6', 0], ['#tambor-b8r8', 0],
   ['#crear-corcheas-1002200110102002-1000201000102110', 0]]) {
   p = await abrir(1280, 720, link);
   const r = await p.evaluate(() => {
@@ -1444,12 +1456,12 @@ p = await abrir(390, 664, '#r44');
 revisar('cronómetro solo en técnica', !(await reloj()).seVe);
 await p.context().close();
 for (const [ancho, alto] of [[320, 568], [390, 844], [667, 375], [844, 390], [768, 1024]]) {   // en pantalla completa, arriba no se encima nada
-  for (const link of ['#r1305', '#r1312', '#r1328', '#r1335', '#r1341-escalera', '#r1344-escalera-platos', '#r1345-toms', '#r1397-toms', '#r1398-escalera', '#r1352', '#r1361', '#r1365-alternado', '#r1378-alternado', '#r1382', '#r1391-escalera', '#r1392-seisillos', '#r1393-tresillos']) {
+  for (const link of ['#r1305', '#r1312', '#r1328', '#r1335', '#r1340', '#r1562', '#r1563', '#r1569', '#r1341-escalera', '#r1344-escalera-platos', '#r1345-toms', '#r1397-toms', '#r1398-escalera', '#r1352', '#r1361', '#r1365-alternado', '#r1378-alternado', '#r1382', '#r1391-escalera', '#r1392-seisillos', '#r1393-tresillos']) {
     p = await abrir(ancho, alto, link);
     const g = await p.evaluate(() => {
       Element.prototype.requestFullscreen = undefined;
       if (!state.isFullscreen) document.getElementById('btn-fullscreen').click();
-      const cajas = [...document.querySelectorAll('#fs-arrows, #fs-title, #fs-sub, #fs-seq-pills, #fs-group-ways, #btn-fs-timer, #btn-exit-fullscreen')].filter(e => e.offsetWidth).map(e => {
+      const cajas = [...document.querySelectorAll('#fs-arrows, #fs-title, #fs-sub, #btn-fs-selector, #fs-seq-pills, #fs-group-ways, #btn-fs-timer, #btn-exit-fullscreen')].filter(e => e.offsetWidth).map(e => {
         const r = document.createRange();
         r.selectNodeContents(e);
         return e.tagName === 'P' ? r.getBoundingClientRect() : e.getBoundingClientRect();
@@ -1587,8 +1599,7 @@ revisar('hi-hat en negras', await p.evaluate(() => getStageConfig('negras-tresil
 })));
 await p.context().close();
 
-console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
-// 16. Fills por figura: cada una sola, en 1, 2 y 4 tiempos; después por la batería, y combinada solo con figuras ya vistas
+// 17. Fills por figura: cada una sola, en 1, 2 y 4 tiempos; después por la batería, y combinada solo con figuras ya vistas
 p = await abrir(390, 844, '#r1511');
 const figuras = await p.evaluate(() => {
   const mal = [];
@@ -1620,11 +1631,11 @@ const figuras = await p.evaluate(() => {
 });
 revisar('fills por figura', !figuras.mal.length && figuras.cuantas === 10, JSON.stringify(figuras));
 
-// El menú de ritmos: lo que tiene nombre lo muestra, y cada tarjeta dice lo mismo que el título de ese ritmo
+// 18. El menú de ritmos: lo que tiene nombre lo muestra, y cada tarjeta dice lo mismo que el título de ese ritmo
 const enMenu = await p.evaluate(() => {
   const mal = [];
   let cuantas = 0;
-  STAGES.filter(st => st.rhythms && !st.group && !st.figures).forEach(st => {
+  STAGES.filter(st => st.rhythms && !st.group && (!st.figures || st.figures.isModules)).forEach(st => {
     const conNombre = st.rhythms.every(id => RHYTHM_CATALOG[id].tag);
     (st.blocks || [{ label: '', startIdx: 0, endIdx: st.rhythms.length - 1 }]).forEach(solapa => {
       state.stage = st.id;
@@ -1639,7 +1650,8 @@ const enMenu = await p.evaluate(() => {
       botones.forEach((b, i) => {
         const partes = RHYTHM_CATALOG[st.rhythms[solapa.startIdx + i]].tag?.toLowerCase().split(' · ');
         const dice = b.textContent.toLowerCase();
-        if (!dice.startsWith(String(solapa.startIdx + i + 1))) mal.push(st.label + ' número ' + (i + 1));
+        if (!dice.startsWith(String((st.figures ? 0 : solapa.startIdx) + i + 1)))   // en Bombo, cada módulo cuenta desde el 1
+          mal.push(st.label + ' número ' + (i + 1));
         if (!conNombre) return;
         cuantas++;
         // la familia puede faltar en la tarjeta solo si la dice la solapa
@@ -1650,9 +1662,36 @@ const enMenu = await p.evaluate(() => {
   });
   return { mal, cuantas, folklore: getStageConfig('folklore').blocks.map(b => b.label).join() };
 });
-revisar('nombres en el menú', !enMenu.mal.length && enMenu.cuantas === 248 && enMenu.folklore === 'Chacarera,Zamba', JSON.stringify(enMenu));
+revisar('nombres en el menú', !enMenu.mal.length && enMenu.cuantas === 267 && enMenu.folklore === 'Chacarera,Zamba', JSON.stringify(enMenu));
+
+// 19. Bombo: seis módulos, sin tresillos hasta después de las semicorcheas, y el suave bien más bajo que el fuerte
+const modulos = await p.evaluate(() => {
+  const mal = [];
+  const st = getStageConfig('tecnica-bombo');
+  const compases = id => {
+    const r = RHYTHM_CATALOG[id];
+    return Array.from({ length: (r.ladder || r.compases || [0]).length }, (_, i) => getTechKickPattern(id, i));
+  };
+  st.blocks.forEach((modulo, n) => {
+    const ids = st.rhythms.slice(modulo.startIdx, modulo.endIdx + 1);
+    const conTresillos = ids.map(id => compases(id).some(c => c.perBeat === 3));
+    if (n < 3 && conTresillos.some(Boolean)) mal.push(modulo.label + ' con tresillos');
+    if (conTresillos.lastIndexOf(false) > conTresillos.indexOf(true) && conTresillos.includes(true)) mal.push(modulo.label + ': tresillos antes de terminar');
+    ids.forEach(id => compases(id).forEach(c => c.steps.filter(s => s.kick).forEach(s => {
+      if (s.volume.kick !== (s.soft ? KICK_SOFT : 0.77) || (s.soft || s.accent) && modulo.label !== 'Fuerte y suave') mal.push(id + ' volumen');
+    })));
+    state.stage = st.id;
+    state.stageRhythmIdx[st.id] = modulo.endIdx;
+    renderApp();
+    if (document.querySelector('#btn-selector .selector-label').textContent !== modulo.label) mal.push(modulo.label + ' en el botón');
+    if (learnedKey(ids[0]) !== ids[0]) mal.push(modulo.label + ' marca');   // las marcas van por el número interno, no por el lugar
+  });
+  return { mal, orden: st.blocks.map(b => b.label).join() };
+});
+revisar('módulos de bombo', !modulos.mal.length && modulos.orden === 'Negras y corcheas,De a dos, tres y cuatro,Semicorcheas,Tresillos,Fuerte y suave,En la «y»', JSON.stringify(modulos));
 await p.context().close();
 
+console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
 
@@ -1782,6 +1821,9 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | En Técnica, una fila por mano con su letra y su color | La digitación tiene que verse de lejos. El dibujo del tambor, repetido 16 veces, se encimaba |
 | Las escaleras, de a un compás | Todas las figuras juntas quedaban muy chicas en el celular. En la hoja impresa sí van enteras |
 | El bombo solo suma un pulso nuevo por vez | Es como lo tiene Imanol en sus hojas: el alumno avanza sin darse cuenta de que se complica |
+| El bombo, en seis módulos | Lo pidió Imanol: es de lo que más le piden los alumnos, y tienen que poder entrenarlo todos los días y ver cómo avanzan |
+| Los tresillos, siempre después de las semicorcheas | Regla de Imanol para cualquier escalerita: al que arranca le cuestan más. Primero se domina la mezcla de negras, corcheas y semicorcheas |
+| «Fuerte y suave» y «En la «y»», aparte | No son el paso que sigue: se suman a cualquier altura, para el control del pie |
 | Dobles antes de las cuatro semicorcheas | El pie pasa de uno a cuatro golpes: conviene pasar antes por dos |
 | Bombo en 60 y Palillos en 70 | Todo semicorcheas con un pie solo a 70 es mucho para el que arranca |
 | Solo un pedal y un pie | Imanol no enseña con doble pedal |
