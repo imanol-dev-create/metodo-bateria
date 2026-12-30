@@ -2098,4 +2098,4 @@ Con cada estilo, el mismo camino que con los que ya están: las hojas de Imanol,
 
 El creador de ritmos está completo (30 de diciembre de 2026): Imanol dijo que le permite crear todo lo que necesita. «Musicalizar» se publicó ese mismo día.
 
-**Charlado y sin hacer:** el flam. Primero en el creador, después en los fills (la frase de la apoyatura) y, si Imanol lo trabaja, en Técnica. Falta que elija cómo se dibuja.
+**En prueba, en `ensayo.html`, desde el 30 de diciembre de 2026:** el flam, dibujado con la notita tachada (la eligió Imanol). Está en el creador, en Más fills (1577 a 1582) y en Técnica (1571 a 1576). Falta que Imanol lo pruebe y elija de oído cuánto se separa la notita del golpe. La app no cambió.
