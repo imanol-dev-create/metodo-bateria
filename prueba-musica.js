@@ -9,7 +9,7 @@
   'use strict';
   if (typeof state === 'undefined' || typeof triggerStepSound !== 'function') return;
 
-  const VERSION = 'b2';
+  const VERSION = 'b3';
 
   /* ---------- 1. LO QUE SUENA ---------- */
 
@@ -53,7 +53,7 @@
     open: false, ready: false, loading: null,
     on: { bajo: true, acordes: true, sinte: false, perc: false },   // lo elegido
     live: {},                                                        // lo que ya entró: cada uno entra en el 1
-    idea: 0, nextIdea: null, pc: 9, mode: 'minor', mute: false, bass: 'dedos',
+    idea: 0, nextIdea: null, pc: 9, mode: 'minor', mute: false, bass: 'dedos', volume: 70,
     bar: 0, fresh: true, shown: [], view: 0, edits: {}, picking: null, panel: '', takes: 0
   };
 
@@ -216,6 +216,21 @@
   /* ---------- 2. EL SONIDO ---------- */
 
   const LEVELS = { bajo: 1.0, acordes: 0.43, sinte: 0.42, perc: 0.85, bateria: 0.72 };
+  /**
+   * Un solo volumen para toda la música, de 0 a 100. En 70 está como se midió. Para abajo, baja la música y la batería queda igual.
+   * Para arriba, la música sube un poco y la batería baja otro tanto: así se despega sin que todo junto sature.
+   */
+  const VOLUME_START = 70;
+  function getMix(volume) {
+    if (volume <= VOLUME_START) return [Math.pow(volume / VOLUME_START, 1.6), 1];
+    const extra = Math.pow(10, 3.5 * (volume - VOLUME_START) / (100 - VOLUME_START) / 20);
+    return [extra, 1 / extra];
+  }
+  function setVolume(volume) {
+    music.volume = volume;
+    if (!rack) return;
+    getMix(volume).forEach((gain, i) => rack.mix[i].gain.setTargetAtTime(gain, audioCtx.currentTime, 0.02));
+  }
   const buffers = {};
   const files = {};
   const voices = new Set();
@@ -312,8 +327,10 @@
 
     const buses = {};
     Object.keys(LEVELS).forEach(id => { buses[id] = makeGain(LEVELS[id]); });
-    buses.bateria.connect(out); buses.perc.connect(out);
-    chain(buses.bajo, makeFilter('highpass', 30), out);
+    const mix = getMix(music.volume).map(makeGain), [band, drums] = mix;   // toda la música por un lado, la batería por el otro
+    band.connect(out); drums.connect(out);
+    buses.bateria.connect(drums); buses.perc.connect(band);
+    chain(buses.bajo, makeFilter('highpass', 30), band);
 
     // Sala
     const room = audioCtx.createConvolver();
@@ -322,7 +339,7 @@
     for (let c = 0; c < 2; c++) { const d = wave.getChannelData(c); let soft = 0; for (let i = 0; i < len; i++) { soft += ((Math.random() * 2 - 1) - soft) * (0.5 - 0.35 * i / len); d[i] = soft * Math.pow(1 - i / len, 3); } }
     room.buffer = wave;
     const roomIn = makeGain(0.2);
-    chain(roomIn, makeFilter('highpass', 250), room).connect(out);
+    chain(roomIn, makeFilter('highpass', 250), room).connect(band);
 
     // Hammond: previo con vibrato (el «coro» del órgano), válvulas y Leslie. Sin graves de más, para dejarle ese lugar al bajo
     const organIn = makeGain(1), drives = {};
@@ -337,7 +354,7 @@
       const open = drives[drive] = makeGain(0);
       chain(organPre, open, makeDrive(drive), makeFilter('lowpass', 5600, 0.5), makeGain(trim[0]), toLeslie.input);
     });
-    buses.acordes.connect(out); buses.acordes.connect(roomIn);
+    buses.acordes.connect(band); buses.acordes.connect(roomIn);
 
     // Sinte: un phaser a cada lado, girando al revés, y un eco que va y viene de un parlante al otro
     const synthOut = makeGain(1), split = audioCtx.createChannelSplitter(2), merge = audioCtx.createChannelMerger(2);
@@ -351,12 +368,12 @@
       last.connect(merge, 0, side);
     });
     merge.connect(synthOut);
-    synthOut.connect(out);
+    synthOut.connect(band);
     const echoIn = makeGain(0.42), echoes = [0, 1].map(() => audioCtx.createDelay(2.5)), cross = [0, 1].map(() => makeGain(0.52)), pans = audioCtx.createChannelMerger(2);
     chain(synthOut, echoIn, makeFilter('highpass', 350), echoes[0]);
     echoes.forEach((d, side) => { chain(d, makeFilter('lowpass', 2900, 0.5), cross[side], echoes[1 - side]); d.connect(pans, 0, side); });
-    pans.connect(out); pans.connect(roomIn); synthOut.connect(roomIn);
-    rack = { out, buses, echoes, organIn, drives, turnLeslie: toLeslie.turn, drive: null, speed: '' };
+    pans.connect(band); pans.connect(roomIn); synthOut.connect(roomIn);
+    rack = { out, mix, buses, echoes, organIn, drives, turnLeslie: toLeslie.turn, drive: null, speed: '' };
     return rack;
   }
 
@@ -687,6 +704,8 @@
     #mz-chords button.is-sel { background: #ede9fe; color: #2e1065; }
     #mz-more, #mz-bass { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     #mz-more:empty { display: none; }
+    #mz-volume { margin-left: auto; display: flex; align-items: center; gap: 10px; height: 38px; font-size: 13.5px; font-weight: 800; color: #ede9fe; }
+    #mz-volume input { width: 210px; height: 38px; margin: 0; accent-color: #a78bfa; cursor: pointer; }
     #mz-bass p, #mz-more p { font-size: 12.5px; font-weight: 700; color: #c4b5fd; margin-right: 4px; }
     #mz-bass button, #mz-more button { min-width: 44px; height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(167, 139, 250, .5); background: #241f47; font-size: 14px; font-weight: 800; color: #fff; }
     #mz-bass button:hover, #mz-more button:hover { background: #3b2f78; }
@@ -701,6 +720,7 @@
       #mz-idea, #mz-key, #mz-drums { flex: 1 1 calc(50% - 4px); justify-content: space-between; }
       #mz-drums { flex-basis: 100%; } #mz-drums button { flex: 1; }
       #mz-key button { flex: 1; }
+      #mz-volume { margin-left: 0; flex: 1 1 100%; } #mz-volume input { flex: 1; width: auto; min-width: 0; }
       #mz-strip .mz-cell b { font-size: 11px; border-radius: 6px; letter-spacing: -.5px; overflow: visible; }
     }
     @media (max-width: 359px) { .mz-box button { padding: 0 6px; min-width: 32px; } .mz-box { font-size: 12.5px; } }
@@ -820,7 +840,8 @@
     elPanel.innerHTML = `
       <div id="mz-strip" role="group" aria-label="Notas del bajo"></div>
       <div id="mz-more"></div>
-      <div id="mz-bass" role="group" aria-label="Sonido del bajo"><p>Para elegir, el sonido del bajo:</p>${BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}</div>
+      <div id="mz-bass" role="group" aria-label="Sonido del bajo"><p>Para elegir, el sonido del bajo:</p>${BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}
+        <label id="mz-volume"><span>Volumen de la música</span><input type="range" min="0" max="100" step="1" value="${music.volume}"></label></div>
       <div class="mz-row">
         ${LAYERS.map(([id, name]) => `<button type="button" class="mz-pad" data-act="pad" data-val="${id}"><i></i>${name}</button>`).join('')}
         <div class="mz-box" id="mz-chords" role="group" aria-label="Acordes"></div>
@@ -828,6 +849,11 @@
         <div class="mz-box" id="mz-key"><button type="button" data-act="open-key"></button></div>
         <div class="mz-box" id="mz-drums" role="group" aria-label="Batería"><button type="button" data-act="drums" data-val="app">Con batería</button><button type="button" data-act="drums" data-val="yo">Sin batería</button></div>
       </div>`;
+    const slider = elPanel.querySelector('#mz-volume input');
+    slider.addEventListener('input', () => setVolume(Number(slider.value)));
+    slider.addEventListener('change', () => { if (!slider.matches(':focus-visible')) slider.blur(); });   // para que la barra espaciadora siga siendo Reproducir
+    slider.addEventListener('pointerup', () => slider.blur());
+    slider.addEventListener('keydown', e => { if (e.code.startsWith('Arrow')) e.stopPropagation(); });
     render();
     fitScore();
   }
@@ -902,5 +928,5 @@
     if (/M$/.test(wanted)) { music.mode = 'major'; music.pc = 0; }
     open(false);
   }
-  window.MUSICA = { music, getBass, getParts, getTurn, getChordName, getKeyName, getNoteName, getBassLength, readPlaces, IDEAS, LEVELS, loadBass, newRack() { rack = null; noise = null; voices.clear(); } };   // para las pruebas
+  window.MUSICA = { music, getBass, getParts, getTurn, getChordName, getKeyName, getNoteName, getBassLength, readPlaces, IDEAS, LEVELS, loadBass, setVolume, newRack() { rack = null; noise = null; voices.clear(); } };   // para las pruebas
 })();
