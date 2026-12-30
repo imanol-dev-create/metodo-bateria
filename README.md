@@ -1864,7 +1864,7 @@ revisar('musicalizar: una nota por bombo', !reglas.mal.length && reglas.ritmos >
 await p.context().close();
 
 const sinMusica = await navegador.newContext({ viewport: { width: 1366, height: 768 } });
-await sinMusica.route('**/musica.js*', pedido => pedido.abort());
+await sinMusica.route('**/*musica.js*', pedido => pedido.abort());
 p = await sinMusica.newPage();
 p.on('pageerror', e => fallas.push('error de JS sin musica.js: ' + e.message));
 await p.goto(URL_APP + '#crear-v2-2hkh02hsh02hkh02hsh0');
