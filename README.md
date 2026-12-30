@@ -43,11 +43,11 @@ Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. 
 ## 2. Cómo trabajamos
 
 1. **Explicar o dibujar la propuesta** y esperar el OK de Imanol. Si es contenido musical, mostrar un dibujo de los ritmos, no una lista de números.
-2. **Armarla en una copia de prueba:** copiar `index.html` como `prueba.html`, hacer ahí el cambio y subirla. Se ve en `https://imanol-dev-create.github.io/metodo-bateria/prueba.html`. La app de los alumnos no cambia. Lo único que comparten son las marcas de aprendido, si se abren en el mismo navegador. Los links copiados desde ahí dejan de andar cuando se borra la copia: no mandárselos a los alumnos.
+2. **Armarla en una copia de prueba:** copiar `index.html` como `ensayo.html`, hacer ahí el cambio y subirla. Se ve en `https://imanol-dev-create.github.io/metodo-bateria/ensayo.html`. La app de los alumnos no cambia. Lo único que comparten son las marcas de aprendido y «Mis ritmos», si se abren en el mismo navegador.
 3. **Revisarla** (sección 12) y pasarle el link, con dos o tres cosas concretas para que pruebe.
-4. **Con su OK, pasarla a la app:** copiar `prueba.html` sobre `index.html`, volver a revisar y subir.
+4. **Con su OK, pasarla a la app:** copiar `ensayo.html` sobre `index.html`, volver a revisar y subir.
 5. **Abrir la app ya publicada** y confirmar que se ve el cambio.
-6. **Borrar `prueba.html`** del repositorio.
+6. **Dejar `ensayo.html` igual a `prueba.html`:** una página que solo lleva a la app, en el mismo ritmo. No borrarlas: si Imanol le mandó a un alumno un link de la prueba, así le sigue andando (ya pasó, el 30 de diciembre de 2026).
 7. **Actualizar esta nota** si cambió algo de lo que dice.
 
 Además:
@@ -649,7 +649,7 @@ Botón violeta **«Musicalizar»**, en el creador, al lado del nombre del ritmo.
 - **Una vuelta son cuatro acordes,** uno por compás. Un ritmo de 1 compás se repite y los acordes cambian igual. Con 3 compases, la vuelta es de 3.
 - **El tono:** las 12 notas, mayor o menor. Se mueve todo junto. Los acordes quedan escritos, para sumarse con la guitarra.
 - **«Con batería» o «Sin batería»:** la segunda calla la batería y deja lo demás. El dibujo se sigue moviendo.
-- **El sonido del bajo:** «Dedos», «Vintage» o «Púa». Es el mismo bajo, tocado de tres maneras.
+- **El bajo es con púa.** Lo eligió Imanol. Si algún día hay otro, tiene que ser bien distinto: los tres primeros (dedos, vintage y púa, el mismo bajo) se parecían demasiado.
 - **«Volumen de la música»:** uno solo para toda la música; la batería va aparte. En el lugar donde arranca está como se midió. Más arriba, la música sube un poco y la batería baja otro tanto, para que no sature.
 - **En pantalla completa** la música sigue, pero la pantallita no se ve.
 
@@ -811,7 +811,8 @@ No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, si
 |---|---|
 | `index.html` | Toda la app: HTML, estilos y código en un solo archivo |
 | `musica.js` | «Musicalizar»: su código, sus estilos y su pantallita. Se engancha en la app sin cambiarla |
-| `musica-bajo-dedos.js`, `musica-bajo-vintage.js` y `musica-bajo-pua.js` | Las grabaciones del bajo, en MP3. Se baja solo la que se usa |
+| `musica-bajo-pua.js` | Las grabaciones del bajo, en MP3 |
+| `prueba.html` y `ensayo.html` | Fuera de una prueba, solo llevan a la app en el mismo ritmo, para los links de prueba que ya se mandaron (sección 2) |
 | `musica-percusion.js` | Shaker, pandereta y palmas, en MP3 |
 | `icono-192.png` e `icono-512.png` | Ícono de la pestaña y del acceso directo en la computadora, con las puntas redondeadas |
 | `icono-celular-192.png` e `icono-celular-512.png` | Ícono para Android, que recorta la forma: el logo va un poco más chico para que no se corte |
@@ -1208,11 +1209,11 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 npx tailwindcss@3.4.17 --content index.html --minify
 ```
 
-Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si se trabaja en la copia de prueba, usar `--content prueba.html`.
+Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si se trabaja en la copia de prueba, usar `--content ensayo.html`.
 
 **Cambiar la imagen de WhatsApp.** Tiene que ser cuadrada, porque las apaisadas se ven pixeladas. Conviene subirla con un nombre nuevo y actualizar `og:image`, porque WhatsApp guarda la vieja un buen tiempo.
 
-**Cambiar algo de «Musicalizar».** Para probar sin que lo vean los alumnos: copiar `musica.js` como `prueba-musica.js`, cambiar ahí, y en `prueba.html` llamar a ese archivo. Al pasarlo a la app, subirle el número a `musica.js?1` en `index.html`, y a `VERSION` si cambió algún sonido: si no, el navegador puede seguir usando el de antes. Una idea nueva es una línea más en `IDEAS`; `trim` es el volumen de su órgano y de su sinte, y hay que medirlo para que no salte al cambiar de idea.
+**Cambiar algo de «Musicalizar».** Para probar sin que lo vean los alumnos: copiar `musica.js` como `ensayo-musica.js`, cambiar ahí, y en `ensayo.html` llamar a ese archivo. Al pasarlo a la app, subirle el número a `musica.js?2` en `index.html`, y a `VERSION` si cambió algún sonido: si no, el navegador puede seguir usando el de antes. Una idea nueva es una línea más en `IDEAS`; `trim` es el volumen de su órgano y de su sinte, y hay que medirlo para que no salte al cambiar de idea.
 
 ## 12. Qué revisar antes de publicar
 
@@ -1249,7 +1250,7 @@ El control automático de abajo cubre los datos, los 2.200 links, los tiempos, e
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
 
 ```js
-// Uso:  npm i playwright && npx playwright install chromium && node revisar.mjs prueba.html
+// Uso:  npm i playwright && npx playwright install chromium && node revisar.mjs ensayo.html
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'url';
 const URL_APP = pathToFileURL(process.argv[2] || 'index.html').href;
@@ -1920,6 +1921,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | «Musicalizar» en archivos aparte, con una sola línea en `index.html` | Condición de Imanol: lo que ya está no se toca. Y el que no la usa no baja nada de más |
 | El bajo, pegado al bombo golpe por golpe | Lo pidió Imanol, aunque a veces quede raro: el alumno practica el bombo con una línea de bajo |
 | El bajo, lo de mejor calidad | Lo pidió Imanol: se usa sobre todo en la sala, con parlantes grandes. El primero, un bajo económico grabado directo, sonaba «latoso» |
+| El bajo, con púa y sin las otras dos formas | Lo eligió Imanol: entre dedos, vintage y púa casi no había diferencia |
 | Un Hammond para los acordes y un sinte que se despegue | Lo pidió Imanol. Eran un piano eléctrico y un sinte muy parecidos entre sí |
 | «Con batería» y «Sin batería» | Lo pidió Imanol: «La toco yo» no era claro |
 | Un solo volumen para toda la música | Idea de Imanol. El balance entre las partes ya viene medido |

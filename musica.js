@@ -47,13 +47,13 @@
     major: [[0, 0], [1, -1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]]
   };
   const LAYERS = [['bajo', 'Bajo'], ['acordes', 'Hammond'], ['sinte', 'Sinte'], ['perc', 'Percusión']];
-  const BASSES = [['dedos', 'Dedos', 'f'], ['vintage', 'Vintage', 'v'], ['pua', 'Púa', 'p']];   // el mismo bajo, tocado de tres maneras
+  const BASSES = [['pua', 'Con púa', 'p']];   // [archivo, nombre, letra de sus grabaciones]. Con más de uno, aparecen los botones para elegir
 
   const music = {
     open: false, ready: false, loading: null,
     on: { bajo: true, acordes: true, sinte: false, perc: false },   // lo elegido
     live: {},                                                        // lo que ya entró: cada uno entra en el 1
-    idea: 0, nextIdea: null, pc: 9, mode: 'minor', mute: false, bass: 'dedos', volume: 70,
+    idea: 0, nextIdea: null, pc: 9, mode: 'minor', mute: false, bass: 'pua', volume: 70,
     bar: 0, fresh: true, shown: [], view: 0, edits: {}, picking: null, panel: '', takes: 0
   };
 
@@ -840,7 +840,7 @@
     elPanel.innerHTML = `
       <div id="mz-strip" role="group" aria-label="Notas del bajo"></div>
       <div id="mz-more"></div>
-      <div id="mz-bass" role="group" aria-label="Sonido del bajo"><p>Sonido del bajo</p>${BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}
+      <div id="mz-bass" role="group" aria-label="Sonido">${BASSES.length < 2 ? '' : '<p>Sonido del bajo</p>' + BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}
         <label id="mz-volume"><span>Volumen de la música</span><input type="range" min="0" max="100" step="1" value="${music.volume}"></label></div>
       <div class="mz-row">
         ${LAYERS.map(([id, name]) => `<button type="button" class="mz-pad" data-act="pad" data-val="${id}"><i></i>${name}</button>`).join('')}
