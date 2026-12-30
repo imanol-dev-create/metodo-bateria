@@ -158,7 +158,7 @@ Compases de 4 tiempos con semicorcheas en el ostinato y frases en semicorcheas e
 - **Los cuatro primeros compases de la hoja no van:** son en negras, sin semicorcheas en el bombo, y tres ya están en la Etapa 7 con el ostinato de 4 semicorcheas (ritmos 35, 42 y 1).
 - **Desde el 9 también se corre el tambor.** El 10 arranca sin bombo en el 1: está escrito así.
 - **El hi-hat va con una sola mano,** por eso no lleva D ni I. Se puede tocar con hi-hat o con ride.
-- **Si se toca «Crear» desde acá,** el ritmo pasa entero, con el ostinato de 4 semicorcheas.
+- **Si se toca «Creá tu ritmo» desde acá,** el ritmo pasa entero.
 
 ### Etapa 9: 15 frases × 8 finales
 
@@ -190,7 +190,7 @@ Compases de 4 tiempos en corcheas, con el catálogo de siempre (ritmos 201 a 224
 - **Bloque 2 (ritmos 13 a 24):** más variaciones. Todos abren y cierran: no va ninguno con el hi-hat siempre cerrado, porque esos ya están en las otras etapas. El 23 es el ritmo disco: bombo en negras y el hi-hat abre en todas las «y».
 - **En una secuencia, lo que abre al final de un compás cierra en el 1 del que sigue.** Si el que sigue arranca abierto, no hay C.
 - **Solo hi-hat:** en esta etapa no aparece el botón de Ride.
-- **El creador no tiene open / close.** Si se toca «Crear» desde acá, el ritmo pasa sin las aperturas.
+- **Si se toca «Creá tu ritmo» desde acá,** el ritmo pasa entero, con las aperturas.
 
 ### Etapa 12: tresillos
 
@@ -199,7 +199,7 @@ Compases de 4 tiempos con 3 golpes de hi-hat en cada pulso (ritmos 301 a 324). S
 - **Ritmos 1 a 7:** la hoja de tresillos escrita por Imanol, en el orden que él eligió. El 7 es su último compás. No cambiarlos.
 - **Ritmo 8:** el 7 con un bombo más en el tercer golpe del pulso 4, para que la frase se repita. Lo pidió él.
 - **Ritmos 9 a 24:** variaciones para blues y baladas. Las aprobó Imanol en un dibujo.
-- **El creador es solo binario.** Si se toca «Crear» desde acá, arranca con un ritmo básico.
+- **Si se toca «Creá tu ritmo» desde acá,** el ritmo pasa entero, en tresillos.
 
 ### Etapa 13: shuffle
 
@@ -238,7 +238,7 @@ Compases de 4 tiempos con el hi-hat en negras, siempre a tierra, y abajo frases 
 - **Seis tienen el mismo bombo y tambor que uno de la Etapa 12 o la 13** (1, 2, 3, 7, 12 y 13). No son repetidos: cambia el hi-hat.
 - **El 16 lleva los 12 bombos del compás con un solo pie.** Va último en su bloque a propósito.
 - **El nombre:** no se encontró uno único en los libros. Este lo aprobó Imanol.
-- **El creador es solo binario.** Si se toca «Crear» desde acá, arranca con un ritmo básico.
+- **Si se toca «Creá tu ritmo» desde acá,** el ritmo pasa entero, en tresillos.
 
 ### Etapa 15: ostinato a dos manos
 
@@ -259,7 +259,7 @@ Compases de 4 tiempos en semicorcheas alternadas, lo que en la batería se llama
 - **La D y la I siguen la regla de los números:** blancas donde hay bombo o tambor, grises en el resto. Mientras suena, se aclara la que está tocando.
 - **Las dos manos no suenan igual:** la izquierda es apenas más suave y más grave, en el hi-hat y en el tambor.
 - **El tumbado va acá** y no en los estilos: para Imanol es parte de este trabajo de manos.
-- **Si se toca «Crear» desde acá,** el ritmo pasa con el ostinato de 4 semicorcheas. Ahí el hi-hat suena siempre, también junto con el tambor, porque el creador no maneja las dos manos.
+- **Si se toca «Creá tu ritmo» desde acá,** pasan todos los golpes, sin hi-hat donde la mano baja al tambor. La D y la I no: el creador no escribe las manos.
 
 ### Etapa 16: tresillos a dos manos
 
@@ -269,7 +269,7 @@ Compases de 4 tiempos en tresillos alternados, «1 y 1» (ritmos 1441 a 1456). S
 - **Ritmos 13 a 16:** sumados, y aprobados por él en la copia de prueba. Son el 20, el 8, el 3 y el 9 de la Etapa 12, con estas manos: el bombo justo antes del 1 (13 y 14) y un pulso entero en el tambor (15 y 16).
 - **Varios tienen el mismo bombo y tambor que uno de la Etapa 12.** No son repetidos: ahí el hi-hat no para y acá las manos se reparten.
 - **La D y la I, y el sonido de cada mano,** como en la Etapa 15.
-- **El creador es solo binario.** Si se toca «Crear» desde acá, arranca con un ritmo básico.
+- **Si se toca «Creá tu ritmo» desde acá,** el ritmo pasa entero, en tresillos.
 
 ### Fills
 
@@ -355,7 +355,7 @@ El primer estilo (ritmos 601 a 628). Solo con hi-hat, y con golpe de aro en luga
 - **La secuencia arranca con el crash cada 4 compases:** el ritmo 20 y tres veces el 1, como en un tema.
 - **En las secuencias no se mezcla lo atresillado con lo demás.** El menú muestra solo lo que se puede encadenar.
 - **Quedó afuera a propósito:** el bombo en 1 y 3 con el aro en 2 y 4 (es el primer ritmo de la Etapa 2) y el ejercicio de probar el aro en cada corchea (son combinaciones).
-- **El creador no tiene aro.** Si se toca «Crear» desde acá, arranca con un ritmo básico.
+- **Si se toca «Creá tu ritmo» desde acá,** el ritmo pasa entero, con el aro.
 
 ### Jazz
 
@@ -369,7 +369,7 @@ El segundo estilo (ritmos 701 a 720). Es un camino corto para poder tocar un tem
 | 18 a 20 | **Cortes.** Un compás de base y uno de corte. Se cae en el 1 con crash y bombo, y se vuelve al ride |
 
 - **Siempre con ride y con hi-hat pisado en el 2 y el 4.** No hay botón de Hi-Hat o Ride.
-- **El hi-hat pisado y el tom no están en el creador.** Imanol no los quiere ahí. Aparecieron con el jazz y hoy los usan también otros estilos, los fills y Paradiddle.
+- **El hi-hat pisado no está en el creador.** Si un ritmo lo lleva, pasa sin él y la app lo avisa. Apareció con el jazz, igual que el tom, y hoy los usan también otros estilos, los fills y Paradiddle.
 - **El 9, el 10, el 18, el 19 y el 20 son ejercicios de 2 compases.** Se ven de a uno, con los botones «Compás 1» y «Compás 2», y cambian solos al sonar: los dos juntos son 24 lugares y en el celular no se leen. No entran en las secuencias.
 - **La secuencia arranca con un compás de base y uno de frase:** el 2 y el 15.
 - **Orden de dificultad:** cuántos golpes de la izquierda caen sueltos, sin el ride. Cuantos más, más difícil.
@@ -619,28 +619,34 @@ Doce ejercicios: ocho grupos y frases largas del material que trajo Imanol (1371
 
 ### El creador de ritmos
 
-Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: el método es el camino y esto es una herramienta aparte, para armar cualquier ritmo y mandarlo por link.
+Botón **«Creá tu ritmo»**, al lado de Tips, y también primero en el Menú. Queda fuera de las etapas a propósito: el método es el camino y esto es una herramienta aparte, para componer cualquier ritmo, guardarlo, imprimirlo y mandarlo por link. Es solo para ritmos: no arma ejercicios de técnica.
 
-- **1 o 2 compases de 4 tiempos**, con 16 lugares cada uno, siempre en un solo renglón.
-- **El ostinato se elige y queda fijo:** los 7 de la Etapa 7 más corcheas. Se tocan los puntos de tambor y de bombo para poner o sacar golpes. Pueden caer juntos.
-- **Arranca con el ritmo que estaba en pantalla.** Los compases de 2 tiempos de las etapas 9 y 10 se juntan de a dos; uno solo se repite; si sobra lugar, queda vacío. De una secuencia larga trae los dos compases que se están viendo. Desde las etapas 1, 12, 13, 14 y 16 y desde los estilos arranca con un ritmo básico.
-- **Se edita en pausa o sonando.** El segundo compás empieza igual al primero, para hacerle una variación.
-- **«Vaciar»** borra el compás a la vista y el mismo botón pasa a «Deshacer».
-- **No hay lista de ritmos guardados:** para guardar uno, se copia su link. La app recuerda solo el último y lo ofrece con «Volver a mi último ritmo».
-- **Los lugares vacíos muestran puntos, no silencios**, porque ahí se toca. Los silencios del ostinato sí se escriben.
-- **Se edita cómodo en la computadora o con el celular acostado.** Parado se puede, pero queda chico. Es una decisión tomada: no partirlo en dos renglones.
+- **De 1 a 4 compases de 4 tiempos.** Se ven de a uno; al sonar, pasan solos. El «+» agrega un compás igual al último, para hacerle una variación. La ✕ del que está a la vista lo saca.
+- **Cada compás en corcheas, semicorcheas o tresillos.** Al cambiar la figura se conserva todo lo que entra; si algo no entra, avisa cuántos golpes se sacaron.
+- **Un ostinato distinto en cada pulso.** Tocando el 1, el 2, el 3 o el 4 se elige: están los ostinatos de la Etapa 7, más corcheas, negras, tresillos, shuffle y sin platillo, para ese pulso o para todo el compás. También se puede armar a mano, tocando los puntos. Así un compás puede mezclar figuras: tres pulsos en corcheas y el último en semicorcheas o tresillos.
+- **Tres filas para tocar.** En la del platillo van hi-hat, hi-hat abierto, ride, campana o crash; en la del medio, tambor, tambor suave, aro, tom 1, tom 2 o chancha; en la de abajo, el bombo. Tocar un punto pone lo elegido; tocarlo de nuevo lo saca. En pausa, cada golpe suena al ponerlo.
+- **Qué se pone al tocar** se elige arriba del dibujo. En la computadora y en la tablet están las 11 opciones a la vista, con su dibujo; en el celular son dos botones grandes, «Platillo» y «Tambores», que abren las opciones, porque las 11 juntas no entran sin achicar los puntos. «Todo el compás» pasa el compás entero a hi-hat, ride o campana.
+- **El hi-hat abierto cierra solo** en el golpe de hi-hat que sigue, también de un compás al otro. Si el que sigue está a más de un pulso, cierra donde empieza el pulso que viene.
+- **Arranca con el ritmo que estaba en pantalla.** Pasan 700 de los 725 ritmos de la app (todos menos los de Técnica). No entran 25: 16 seisillos, las 4 zambas y 5 ritmos de 12 tiempos del flamenco. Desde esos, desde la Etapa 1 y desde Técnica arranca con un ritmo básico. El hi-hat pisado, los acentos y la D y la I no pasan. Los compases de 2 tiempos de las etapas 9 y 10 se juntan de a dos; uno solo se repite. Las secuencias pasan enteras.
+- **Se edita en pausa o sonando.** Solo para si cambia la figura o la cantidad de compases.
+- **La flecha deshace** hasta 60 pasos, también después de «Vaciar».
+- **El nombre.** «Ponerle nombre», arriba del dibujo: hasta 40 letras. Sale también arriba de la hoja impresa, en el nombre del PDF y en el link.
+- **«Mis ritmos»** guarda solo lo que se arma, en ese aparato. Los que tienen nombre quedan hasta que se los borra (hasta 200); de los demás, los últimos 12. Borrar pide un segundo toque.
+- **Un ritmo con nombre no se pisa.** Si se lo abre y se lo cambia, el original queda igual hasta tocar «Guardar los cambios». También está «Guardar como otro». Recién nombrado, en cambio, se sigue guardando solo mientras se lo arma.
+- **Los lugares vacíos muestran puntos, no silencios**, porque ahí se toca. En la hoja impresa van los silencios.
+- **Se edita más cómodo en la computadora o con el celular acostado.** Parado, un compás en semicorcheas se puede, pero queda chico. Es una decisión tomada: no partirlo en dos renglones.
 
 ## 6. Qué hace la app
 
 - **Menú de etapas:** el botón de arriba es el menú de todo el método. Dice dónde se está (arriba, chico, «ETAPA 2»; abajo, grande, «Bombo en 1 y 3») y tiene a la derecha un botón blanco que dice «Menú». Tocándolo en cualquier parte se abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
-- **El nombre del ritmo, grande:** si el ritmo tiene nombre («Bossa nova · clave 2-3»), va como título justo arriba del dibujo; la segunda parte, después del «·», en un blanco más suave. Debajo, chica y gris, la referencia de dónde sale, si tiene. La barra de arriba queda solo con «Ritmo 4 de 14», para pasar de un ritmo a otro. En pantalla completa el nombre también va arriba, grande, y debajo, chico, «Ritmos latinos · Ritmo 4». Donde los ritmos no tienen nombre (etapas 1 a 4, 6 y 8 a 16, y «Crear»), no hay título. En Stickings y en los grupos lineales, al lado del nombre van los golpes («Grupo de 5 · D I D I I»), con los acentos más fuertes.
+- **El nombre del ritmo, grande:** si el ritmo tiene nombre («Bossa nova · clave 2-3»), va como título justo arriba del dibujo; la segunda parte, después del «·», en un blanco más suave. Debajo, chica y gris, la referencia de dónde sale, si tiene. La barra de arriba queda solo con «Ritmo 4 de 14», para pasar de un ritmo a otro. En pantalla completa el nombre también va arriba, grande, y debajo, chico, «Ritmos latinos · Ritmo 4». Donde los ritmos no tienen nombre (etapas 1 a 4, 6 y 8 a 16), no hay título. En el creador va el que le puso quien lo armó. En Stickings y en los grupos lineales, al lado del nombre van los golpes («Grupo de 5 · D I D I I»), con los acentos más fuertes.
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada (en el folklore dice 1 2 1 2) y después el ritmo en loop. El golpe que suena se ilumina.
 - **Velocidad:** 40 a 160 BPM, de a 5. Cuatro velocidades de referencia: Muy lento 52, Lento 70 (la inicial), Medio 92 y Rápido 116. La salsa, la zamba, el flamenco, Acentos y Paradiddle tienen las suyas (sección 5).
 - **Metrónomo:** el botón de al lado de Reproducir, del mismo tamaño. Marca el pulso con un bip, más agudo en el 1. Hay una sola velocidad para el ritmo y el metrónomo. Se explica en la sección «El metrónomo», más abajo.
-- **Hi-Hat o Ride** en todo, salvo en la Clase 1, en las etapas 11, 15 y 16, en los fills, en los seisillos, en los estilos y en Técnica. Se cambia arriba del dibujo, en la leyenda: el nombre del platillo es un botón amarillo, «Hi-Hat ⇄», que pasa a Ride y vuelve. En pantalla completa no está: el platillo se elige antes de entrar.
+- **Hi-Hat o Ride** en todo, salvo en la Clase 1, en las etapas 11, 15 y 16, en los fills, en los seisillos, en los estilos, en Técnica y en el creador, que tiene sus propios botones. Se cambia arriba del dibujo, en la leyenda: el nombre del platillo es un botón amarillo, «Hi-Hat ⇄», que pasa a Ride y vuelve. En pantalla completa no está: el platillo se elige antes de entrar.
 - **Tocar una columna** del dibujo hace sonar ese golpe suelto.
 - **Secuencia (etapas 2 a 16, reggae, jazz y cumbia):** encadena de 2 a 4 compases. En pausa, tocar un compás abre el menú para cambiarlo; sonando, salta a ese compás. En las etapas 9 y 10 se ven dos compases juntos; con 3 compases, al lado del tercero se anticipa el primero, más claro.
-- **Anterior y Siguiente:** dos botones blancos, a los costados de «Ritmo 4 de 78». En la computadora llevan la palabra; en el celular, la tablet y la pantalla completa, solo la flecha. En la Etapa 1 dicen «Clase anterior» y «Clase siguiente». Donde no hay más ritmos queda el contorno, apagado. En las secuencias y en «Crear» no están.
+- **Anterior y Siguiente:** dos botones blancos, a los costados de «Ritmo 4 de 78». En la computadora llevan la palabra; en el celular, la tablet y la pantalla completa, solo la flecha. En la Etapa 1 dicen «Clase anterior» y «Clase siguiente». Donde no hay más ritmos queda el contorno, apagado. En las secuencias y en el creador no están.
 - **✓ Aprendido:** marca el ritmo y lleva la cuenta en los menús. Sin apretar es gris, sin nada de verde, para que no parezca marcado; en la computadora dice «¿Te sale?». Al apretarlo se pinta entero de verde, dice «Aprendido» y el recuadro de la partitura se pone verde y más grueso. Así, al volver a un ritmo, se ve enseguida si ya está aprendido. En la computadora la palabra está en todas las etapas. En el celular y en la tablet va solo el ✓, del mismo ancho de siempre: con la palabra, el nombre del ritmo se parte en dos renglones.
 - **Referencia del ritmo:** en la cumbia, en los ritmos latinos y en el folklore, algunos ritmos llevan un renglón arriba del dibujo que dice qué son. En el candombe y en Acentos, desde el 5, la llevan todos: es la fuente. En el flamenco, en su lugar va qué es el ritmo y cómo se cuenta, y al tocarla se abre la explicación entera. En pantalla completa se ve si hay lugar; en la hoja impresa no va.
 - **Compartir:** copia un link que abre exactamente lo que se está viendo.
@@ -648,7 +654,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 - **La aclaración «Fraseo lineal»:** al lado del nombre, en pantalla completa, en las tarjetas del menú y abajo a la izquierda en la hoja impresa.
 - **Cronómetro** (solo en Técnica): grande, arriba del dibujo; en pantalla completa, en la barra. Se explica en la sección «El cronómetro», más abajo.
 - **Imprimir** (etapas 2 a 16, fills, seisillos, estilos, Técnica y creador): arma una hoja con el ritmo solo, para imprimir o guardar como PDF. Se explica al final de esta sección.
-- **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 10, la figura en Fills, el módulo en Bombo, y dos en la 9: el ostinato y la frase. En las secuencias de la 9 queda el del ostinato, que vale para todos los compases. En la 9 y en el creador se cambia sin cortar lo que suena.
+- **Selector de borde amarillo:** el ostinato en la Etapa 7, el bloque en la 10, la figura en Fills, el módulo en Bombo, y dos en la 9: el ostinato y la frase. En las secuencias de la 9 queda el del ostinato, que vale para todos los compases. En la 9 se cambia sin cortar lo que suena.
 - **El menú de ritmos muestra los nombres.** Todo lo que tiene nombre lo lleva al lado del número: la Etapa 5, Más fills, Seisillos, todos los estilos y toda la Técnica. Es el mismo nombre que va de título arriba del dibujo, y en Stickings y Fraseos lineales, con los golpes del grupo. Si la solapa ya dice de qué ritmo son todos, queda lo que los distingue: en «Bossa nova», «Ride y pie». Las demás etapas van con números, porque sus ritmos no tienen nombre. De a dos por renglón en el celular y de a tres con más ancho. Lo pidió Imanol: con números pelados, para encontrar un ritmo había que ir probando.
 - **En el menú de ritmos de las etapas 9 y 10 está el mismo selector**, con su dibujo. Así se cambia la frase o el bloque de cada compás de una secuencia. El cambio se aplica en el momento y conserva el número de ritmo. En la Etapa 9, el menú separa «Pulso 1» (la frase) y «Pulso 2» (el final).
 - **En la computadora con pantalla grande** (1280 px o más, con mouse o touchpad), la app usa todo el ancho, hasta 1800 px, y el dibujo crece hasta llenar el alto sin pasarse. Si se cambia el tamaño de la ventana, se acomoda sola. En los celulares y las tablets no cambia nada.
@@ -662,7 +668,7 @@ Botón **«Crear»**, al lado de Tips. Queda fuera de las etapas a propósito: e
 
 Lo pidió Imanol para que el pulso esté siempre a mano, en clase y cuando practican los alumnos: en los ritmos con muchas síncopas es fácil perder el golpe a tierra.
 
-- **Está en toda la app,** al lado de Reproducir: clases de la Etapa 1, etapas, fills, seisillos, estilos, «Crear» y pantalla completa.
+- **Está en toda la app,** al lado de Reproducir: clases de la Etapa 1, etapas, fills, seisillos, estilos, el creador y pantalla completa.
 - **Cada botón prende y apaga su sonido:** Reproducir, el ritmo; Metrónomo, el pulso. Los dos van siempre en el mismo pulso.
 - **Solo:** arranca enseguida, en el 1, a la velocidad que está puesta.
 - **Con el metrónomo andando, Reproducir no lleva palillos:** la cuenta grande muestra los pulsos que faltan y el ritmo entra justo en el próximo 1.
@@ -688,7 +694,8 @@ Está solo en Técnica: sirve para saber cuánto tiempo se lleva practicando un 
 
 El botón está arriba a la izquierda del dibujo. En el celular es solo el ícono. No aparece en la Etapa 1 ni en pantalla completa.
 
-- **A4 acostada, en blanco y negro:** el ritmo y el logo de Imanol, chiquito, abajo a la derecha. Nada más.
+- **A4 acostada, en blanco y negro:** el ritmo y el logo de Imanol, chiquito, abajo a la derecha. Nada más. En el creador, si el ritmo tiene nombre, va arriba, chico y centrado: lo pidió Imanol.
+- **Los ritmos del creador de 3 o 4 compases** van en una hoja si se leen bien (el tambor de 10 mm o más); si no, en dos, y el nombre lleva «1 de 2» y «2 de 2». Si hay toms, va el nombre de cada tambor, como en los fills.
 - **En los fills y los seisillos, además, va el nombre de cada tambor** (tambor, tom 1, tom 2, chancha) abajo del dibujo, la primera vez que suena en el fill. En blanco y negro el tambor y los toms se parecen. Si dos nombres no entran juntos, uno baja un renglón. Lo pidió Imanol.
 - **En el flamenco,** los números acentuados van en blanco adentro de un recuadro negro, y el hi-hat acentuado, más grande y con «>».
 - **En Técnica va una fila por mano:** la derecha en círculos negros y la izquierda en círculos blancos, con su letra. Las escaleras salen enteras, una figura por renglón, con los pulsos alineados de arriba a abajo: se ve cómo entran 1, 2, 3 o 4 golpes en el mismo lugar.
@@ -702,7 +709,7 @@ El botón está arriba a la izquierda del dibujo. En el celular es solo el ícon
 - **Dos compases van uno debajo del otro.** Solo van en el mismo renglón si así el dibujo queda un 30 % más grande. Con 3 o 4 compases, van de a dos por renglón si no pierden tamaño. En los ritmos latinos y en el folklore, los de 2 compases van siempre juntos, en un renglón, igual que la base y el fill. En el flamenco, en dos, como en el celular.
 - **El bombo nunca es más chico que el hi-hat ni que el tambor.** Dos bombos seguidos se enciman un poco, sin tapar el parche: si no, había que achicarlos a todos.
 - **Imprime lo que está en pantalla:** el ritmo solo o la secuencia entera, con hi-hat o ride.
-- **Con el ostinato en corcheas** se escriben los silencios de bombo, en la Etapa 9 y en el creador. Con los otros, solo los del platillo.
+- **Con el ostinato en corcheas** se escriben los silencios de bombo, en la Etapa 9, y los del tambor y el bombo, en el creador. Con los otros, solo los del platillo.
 - **Si la app se abrió adentro de Instagram o Facebook,** no se puede imprimir: un cartelito pide abrir el link en Chrome o Safari.
 
 ## 7. Links: no se pueden romper
@@ -743,9 +750,13 @@ Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una ve
 | Técnica · Stickings | `#r1365` (ejercicio 5) · `#r1365-tresillos-izquierda-60bpm` · sin secuencias |
 | Técnica · Paradiddle | `#r1391` (ejercicio 1, en corcheas) · `#r1393-tresillos` · `#r1392-escalera-75bpm` · sin secuencias |
 | Técnica · Fraseos lineales | `#r1374` (ejercicio 4) · `#r1378-alternado-60bpm` · `#r1380` (frase para fills) · sin secuencias |
-| Creador | `#crear-corcheas-1000200010002000` · con 2 compases, se agrega otro grupo de 16 |
+| Creador | `#crear-v2-2hkh02hsh02hkh02hsh0` · con nombre, `…~Mi_ritmo` · los de antes, `#crear-corcheas-1000200010002000` |
 
-En el creador, cada número es un lugar del compás: `0` nada, `1` bombo, `2` tambor, `3` los dos. Adelante va el id del ostinato.
+**Los links del creador** se leen así, y tampoco pueden cambiar:
+
+- **`crear-v2-` y un texto por compás,** separados por un guion. Cada compás son 4 pulsos. Cada pulso empieza con cuántos lugares tiene (`2` corcheas, `3` tresillos, `4` semicorcheas) y sigue con dos letras por lugar. La primera es el platillo: `h` hi-hat, `o` abierto, `r` ride, `b` campana, `c` crash. La segunda, lo demás: `k` bombo, `s` tambor, `g` suave, `r` aro, `t` tom 1, `m` tom 2, `f` chancha; con el bombo junto son `x`, `y`, `z`, `u`, `v` y `w`, en ese orden. `0` es nada. Un compás igual a otro va solo con el número de aquel.
+- **El formato de antes** (`crear-corcheas-…`) sigue abriendo, y se sigue escribiendo cuando el ritmo entra en él: hasta 2 compases, un solo ostinato y nada más que tambor y bombo. Adelante va el id del ostinato; después, cada número es un lugar del compás: `0` nada, `1` bombo, `2` tambor, `3` los dos.
+- **El nombre va al final,** después de `~`, con guiones bajos en lugar de espacios. Va después del platillo y la velocidad. Lo escribe cualquiera, así que siempre se limpia y se muestra como texto (`cleanName()` y `escapeHTML()`).
 
 Al final pueden llevar el platillo y la velocidad, en ese orden: `#r44-ride-92bpm`. Si no dicen nada, es hi-hat a 70 (la salsa, a 120; la zamba y la seguiriya, a 50; la bulería, a 60, y la rumba y los tangos, a 90). En los fills, en los seisillos, en los ritmos latinos, en el folklore, en el candombe y en el flamenco el platillo es el del ritmo, y en Técnica no hay: `-ride` no cambia nada.
 
@@ -773,7 +784,7 @@ Se guardan en el navegador de cada alumno, en `localStorage`, con la clave `iman
 | 9 | Frase y ritmo | `"bombo:f5r3"` |
 | 10 | Bloque y ritmo | `"tambor:b5r3"` |
 
-No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, sin importar el ostinato. En los grupos de Stickings y Fraseos lineales es una por grupo, sin importar la figura ni la mano, y en Paradiddle y en Acentos, una por ejercicio, sin importar las perillas. El creador guarda aparte el último ritmo armado, con la clave `imanol_garcia_creador_v1`. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
+No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, sin importar el ostinato. En los grupos de Stickings y Fraseos lineales es una por grupo, sin importar la figura ni la mano, y en Paradiddle y en Acentos, una por ejercicio, sin importar las perillas. El creador guarda aparte el último ritmo armado, con la clave `imanol_garcia_creador_v1`, y la lista de «Mis ritmos», con `imanol_garcia_mis_ritmos_v1`: cada uno con su `id`, su `code` (lo mismo que va en el link), su `name` y, si salió de otro que tiene nombre, `of`. Tampoco se cambian: son los ritmos de cada uno. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
 
 ## 9. Cómo está hecho el código
 
@@ -862,7 +873,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Las 16 etapas y los estilos: nombre, grupo, ritmos y bloques | `STAGES` |
 | El alto de las filas según la pantalla: crece en la pantalla grande y devuelve el lugar del nombre del ritmo | `#app-shell` (el contenedor, con su `max-width`), `wideScreen`, `fitScore()` y `refitScore()` |
 | Menú de etapas | `renderStageButton()`, `openStagesModal()` y `selectStage()`. El botón es `#btn-stages`, con `#stages-num` (la etapa, chica) y `#stages-name` (el nombre, grande, hasta 2 renglones) dentro de `.stages-text`, y `.stages-menu` (el «Menú» blanco) |
-| Ostinatos | `OSTINATOS` (los 7 de la Etapa 7) y `ALL_OSTINATOS` (más corcheas: Etapa 9 y creador) |
+| Ostinatos | `OSTINATOS` (los 7 de la Etapa 7) y `ALL_OSTINATOS` (más corcheas: Etapa 9). El creador suma negras, tresillos y shuffle en `PULSE_OSTINATOS` |
 | Un pulso del platillo, con silencios y barras | `getCymbalPulse()` |
 | Etapa 9 | `KICK_PHRASES` y `KICK_ENDINGS` |
 | Etapa 10 | `SNARE_BLOCKS` |
@@ -879,11 +890,15 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Los nombres en el menú de ritmos | `renderNameCards()` y `getMenuName()`, con las tarjetas de los fills (`.figure-card`) y `.has-names`. Los títulos de adentro de una solapa son `sections`, en su bloque de `STAGES`: el lugar donde empieza cada uno y su nombre |
 | Cambiar frase o bloque desde ese menú | `changeMenuGroup()` |
 | Lista de frases o bloques | `openGroupModal()` |
-| Creador: datos y conversión | `getCreatorPattern()`, `getCodeFromScreen()` y `parseCreatorCode()` |
-| Creador: acciones | `openCreator()`, `toggleCreatorHit()` y `renderCreatorBars()` |
+| Creador: datos y links | `getCreatorPattern()`, `getCreatorCode()`, `parseCreatorCode()` y, para el nombre, `getNameForLink()` y `readNameFromLink()` |
+| Creador: traer el ritmo de la pantalla | `getCreationFromScreen()` y `readScreenPulses()` |
+| Creador: acciones | `openCreator()`, `toggleCreatorHit()`, `setPulseOstinato()`, `setCreatorFigure()`, `setBarCymbal()` y `undoCreation()`. Todo cambio pasa por `editCreation()` |
+| Creador: qué se pone al tocar | `CYMBAL_TOOLS`, `DRUM_TOOLS`, `getCreatorToolsHTML()` y `chooseCreatorHit()`; las ventanitas, `openCreatorMenu()` |
+| Creador: nombre y «Mis ritmos» | `loadCreations()`, `storeCreations()`, `saveCreation()`, `nameCreation()`, `openNameModal()`, `openCreationsModal()` y `renderCreatorName()` |
+| Creador: la hoja | `getCreatorPrintBars()`, `addPrintRests()` y `CREATOR_SHEET_MIN`. `buildPrintSheet()` decide si va en una hoja o en dos |
 | Hoja impresa: qué compases lleva | `getPrintBars()` |
 | Hoja impresa: tamaños y lugares | `getSheetLayout()` |
-| Hoja impresa: dibujo | `buildPrintSheet()` |
+| Hoja impresa: dibujo | `buildPrintSheet()` y `buildSheet()`, que arma cada hoja |
 | Hoja impresa de Técnica | `buildTechSheet()` y, para los grupos de más de un compás, `buildGroupSheet()`. El logo lo ponen las dos con `wrapSheet()` |
 | Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
 | Clave de cada marca | `learnedKey()` |
@@ -1071,7 +1086,7 @@ El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en algu
 
 Sin nombre y fuera de la pantalla grande, no hace nada: el dibujo queda como lo dicen las reglas de `--lane`. En el celular solo vuelve a medir si cambia el ancho, porque la barra del navegador cambia el alto al deslizar.
 
-En el creador, cada lugar de tambor y de bombo es un botón (`tap-cell`) y los vacíos muestran un punto (`tap-dot`).
+En el creador, cada lugar de las tres filas es un botón (`tap-cell`) y los vacíos muestran un punto (`tap-dot`). Un compás puede mezclar figuras: cada columna lleva su duración (`dur`) y todos los compases se dibujan con el tamaño del pulso más lleno (`getCreatorSize()`), para que el dibujo no salte al pasar de uno a otro.
 
 ### Cómo se arma la hoja impresa
 
@@ -1153,7 +1168,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 
 **Agregar una etapa.** El `id` va en minúsculas y no lleva el número: si entra en el medio, se corren `num` y `label` de las que siguen, y nada más. Hay que tocar `STAGES`, los valores iniciales en `state` (`stageRhythmIdx` y `stageSequences`), los links en `currentLinkHash` y `parseHashRoute`, la marca en `learnedKey`, la letra del id en `parseGroupId` si usa compases de 2 tiempos. En el menú aparece sola, porque la lista sale de `STAGES`. Si arranca un grupo nuevo, lleva `section` con el título. Si es ternaria, lleva `isTernary: true` y sus ritmos, `perBeat: 3`. Los ritmos con `perBeat` propio no se mezclan en secuencias con los de otra etapa. **No cargar una etapa en `STAGES` hasta que esté completa:** nadie tiene que poder entrar a algo vacío.
 
-**Agregar un estilo.** Igual que una etapa, con `isStyle: true`, `label` con el nombre y sin `num` ni `sub`: con eso aparece en el menú sin número y «Crear» arranca con el ritmo básico. `section: 'Estilos'` lo lleva solo el primero, que es Reggae. Si es solo de hi-hat lleva `onlyHiHat: true`, y si es solo de ride, `onlyRide: true`. Si sus ritmos son de aro o tienen crash, mirar `getReggaeSteps()` antes de escribir otra función; si llevan toms o hi-hat pisado, `getJazzSteps()` o `getCumbiaSteps()`. Cada ritmo lleva un `tag` con su nombre y puede llevar una `note`, la referencia: unas 50 letras como máximo, para que entre en un renglón, y solo con datos comprobados. En el candombe la `note` es la fuente completa y llega a unas 90 letras: dos renglones en el celular, a pedido de Imanol. En el flamenco no hay `note`: va la explicación de `PALOS`. En el menú, el nombre sale solo del `tag`: si todos los ritmos lo tienen, van en tarjetas. Si cada ritmo trae su platillo, `ownCymbal: true`; si no lleva secuencias, `noSequence: true`. Para ritmos con campana del ride, tambor suave o velocidades propias, mirar `getLatinSteps()`; para ritmos en 6/8, con o sin semicorcheas, `getFolkSteps()`.
+**Agregar un estilo.** Igual que una etapa, con `isStyle: true`, `label` con el nombre y sin `num` ni `sub`: con eso aparece en el menú sin número y sus ritmos ya pasan al creador, si son de 4 tiempos en corcheas, semicorcheas o tresillos. `section: 'Estilos'` lo lleva solo el primero, que es Reggae. Si es solo de hi-hat lleva `onlyHiHat: true`, y si es solo de ride, `onlyRide: true`. Si sus ritmos son de aro o tienen crash, mirar `getReggaeSteps()` antes de escribir otra función; si llevan toms o hi-hat pisado, `getJazzSteps()` o `getCumbiaSteps()`. Cada ritmo lleva un `tag` con su nombre y puede llevar una `note`, la referencia: unas 50 letras como máximo, para que entre en un renglón, y solo con datos comprobados. En el candombe la `note` es la fuente completa y llega a unas 90 letras: dos renglones en el celular, a pedido de Imanol. En el flamenco no hay `note`: va la explicación de `PALOS`. En el menú, el nombre sale solo del `tag`: si todos los ritmos lo tienen, van en tarjetas. Si cada ritmo trae su platillo, `ownCymbal: true`; si no lleva secuencias, `noSequence: true`. Para ritmos con campana del ride, tambor suave o velocidades propias, mirar `getLatinSteps()`; para ritmos en 6/8, con o sin semicorcheas, `getFolkSteps()`.
 
 **Agregar un fill.** Sumarlo a `FILL_FIGURE_BARS` con un número libre (sección 7) y poner ese número en su figura de `FILL_FIGURES`, en la parte que le toca. Si no va por figura, en su bloque de `FILL_MORE`. Los bloques y los números de pantalla se arman solos. El `tag` se escribe «2 tiempos · qué es»: el menú separa la duración del resto. Los números que se ven en pantalla cambian, pero los links y los «aprendidos» no, porque van por el número interno. Si arranca en el 1, el código ya lo muestra al lado de un compás de base. Si usa un tambor nuevo, mirar la leyenda: más de 5 nombres no entran en el celular. Un seisillo nuevo va al final de `FILL_SEIS`, con `seis: true`, y en los `blocks` de la etapa `seisillos`.
 
@@ -1192,11 +1207,12 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - En Acentos, cada lugar del acento en el tambor, los toms y los platos: que suene lo que se dibuja, que las manos sean siempre D I D I y que la escalera pase por todos.
 - En Paradiddle, los tres ejercicios en cada figura y en la escalera: que suene lo que se dibuja, que las manos sigan D I D D I D I I de un compás al otro, que la escalera suba y vuelva, y que Reproducir no se mueva al cambiar de figura.
 - Que «Fraseo lineal» esté en todo lo lineal y solo ahí.
-- La hoja impresa, si cambió algo del dibujo: un ritmo, secuencias de 2, 3 y 4 compases y el creador, guardadas como PDF. Siempre una sola página y nada encimado.
+- La hoja impresa, si cambió algo del dibujo: un ritmo, secuencias de 2, 3 y 4 compases y el creador, guardadas como PDF. Siempre una sola página (el creador, hasta dos) y nada encimado.
+- En el creador, armar un ritmo de 4 compases tocando, en el celular y en la computadora: poner, sacar, cambiar de ostinato, ponerle nombre, abrirlo de nuevo, cambiarlo y borrarlo.
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 2.120 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera y que cada nombre del menú sea el de su ritmo. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 2.200 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera que cada nombre del menú sea el de su ritmo y que el creador traiga los ritmos, suene en su lugar, guarde y salga en una o dos hojas. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1310,13 +1326,14 @@ for (const [link, bpm, lugares, bombo, tambor, izquierda = [], aro = []] of [
 for (const [ancho, alto] of [[320, 568], [360, 640], [390, 664], [768, 950], [1024, 700], [1366, 625], [1920, 945]]) {
   for (const link of ['#c1', '#c4-4t', '#r107', '#r209', '#r313', '#r414', '#r518', '#r1429', '#r1432', '#r1449', '#r1456', '#r1486', '#r1494', '#r621', '#r624', '#r707', '#r719', '#r805', '#r813', '#r903', '#r907', '#r909', '#r912', '#r913', '#r1004', '#r1009', '#r1011', '#r1014', '#r1101', '#r1114', '#r1120', '#r1155', '#r1511', '#r1538', '#r1550', '#r1132', '#r1141', '#r1150', '#r1160', '#r1161', '#r1162', '#r1201', '#r1204', '#r1208', '#r1403', '#r1405', '#r1408', '#r1409', '#r1303', '#r1312', '#r1328', '#r1335', '#r1340', '#r1562', '#r1563', '#r1568', '#r1341', '#r1343-platos', '#r1344-escalera-toms', '#r1349-toms', '#r1397-platos', '#r1398-escalera', '#r1355', '#r1358', '#r1361', '#r1365-alternado', '#r1374', '#r1378-alternado', '#r1382', '#r1391-seisillos', '#r1392-tresillos', '#r1393-tresillos', '#r1393-escalera', '#semis-r44', '#bombo-f15r8', '#dos-bombo-f15r8',
     '#tambor-b8r8', '#tambor-seq=b8r8-b7r8',
-    '#crear-semis-1200300010022021-3333333333333333']) {
+    '#crear-semis-1200300010022021-3333333333333333', '#crear-v2-4hkhshkhs4oso0osos4ryrzrkr040t0m0f0u-3cxhkhs3hkhshk3hshkhs3hkhshk-1-1~Con_nombre']) {
     p = await abrir(ancho, alto, link);
     const r = await p.evaluate(() => ({
       ancho: document.documentElement.scrollWidth <= innerWidth,
-      boton: document.getElementById('btn-play').getBoundingClientRect().bottom <= innerHeight
+      boton: document.getElementById('btn-play').getBoundingClientRect().bottom <= innerHeight,
+      etapa: state.stage
     }));
-    revisar('pantalla ' + ancho + 'x' + alto + ' ' + link, r.ancho && r.boton);
+    revisar('pantalla ' + ancho + 'x' + alto + ' ' + link, r.ancho && r.boton && link.startsWith('#crear') === (r.etapa === 'crear'));
     await p.context().close();
   }
 }
@@ -1691,6 +1708,77 @@ const modulos = await p.evaluate(() => {
 revisar('módulos de bombo', !modulos.mal.length && modulos.orden === 'Negras y corcheas,De a dos, tres y cuatro,Semicorcheas,Tresillos,Fuerte y suave,En la «y»', JSON.stringify(modulos));
 await p.context().close();
 
+// 20. Creador: traer cualquier ritmo, mezclar figuras, sonar en su lugar, nombrarlo, guardarlo e imprimirlo en una o dos hojas
+p = await abrir(1366, 768, '#c1');
+const creador = await p.evaluate(() => {
+  const mal = [];
+  let pasan = 0, no = 0;
+  STAGES.filter(s => s.rhythms && !s.isTech).forEach(s => s.rhythms.forEach((id, i) => {
+    state.stage = s.id;
+    state.mode = 'single';
+    state.stageRhythmIdx[s.id] = i;
+    const { bars, notice } = getCreationFromScreen();
+    if (/no pasa/.test(notice || '')) { no++; return; }
+    pasan++;
+    const codigo = getCreatorCode(bars);
+    if (getCreatorCode(parseCreatorCode(codigo).bars) !== codigo) mal.push('código de ' + id);
+  }));
+  ['crear-v2-2ckh02hsh03hkh0hs4hko0h0hx', 'crear-v2-4rkr0brr04rgr0rzr02000k3cu0m0f-1-2hkh02hsh02hkh02hsh0-3-ride~Mi_ritmo', 'crear-y-1200300010022021', 'crear-corcheas-1002200110102002-1000201000102110-92bpm~Clase_del_martes'].forEach(link => {
+    history.replaceState(null, '', '#' + link);
+    parseHashRoute();
+    if (state.stage !== 'crear') { mal.push(link + ' no abre'); return; }
+    const ida = currentLinkHash();
+    history.replaceState(null, '', '#' + ida);
+    parseHashRoute();
+    if (currentLinkHash() !== ida || ida.split('~')[1] !== link.split('~')[1]) mal.push(link + ' vuelve ' + currentLinkHash());
+  });
+  return { mal, pasan, no };
+});
+revisar('creador: datos', !creador.mal.length && creador.pasan === 700 && creador.no === 25, JSON.stringify(creador));
+await p.context().close();
+
+p = await abrir(1366, 768, '#crear-v2-2hkh02hsh02hkh04hs0s0k0s-3hkh0hk2hsh02hkh02hsh0-150bpm');   // corcheas, semicorcheas en el 4 y tresillos en el 1
+await p.click('#btn-play');
+await p.waitForTimeout(60000 / 150 * 12 + 300);
+const suena = (await p.evaluate(() => window.golpes)).sort((a, b) => a.t - b.t);
+const primero = suena.find(g => g.dura === BOMBO)?.t;
+const donde = dura => suena.filter(g => g.dura === dura).map(g => Number(((g.t - primero) / 0.4).toFixed(2))).filter(t => t < 7.9).join();
+revisar('creador: tiempos', donde(BOMBO) === '0,2,3.5,4,4.67,6' && donde(TAMBOR) === '1,3,3.25,3.75,5,7', donde(BOMBO) + ' / ' + donde(TAMBOR));
+await p.context().close();
+
+p = await abrir(1366, 768, '#r205');
+await p.click('#btn-create');
+const pasos = await p.evaluate(() => {
+  const lista = () => loadCreations().map(e => e.name + '=' + e.code);
+  const tocar = (fila, n) => document.querySelectorAll('.tap-cell[data-voice="' + fila + '"]')[n].click();
+  const mal = [];
+  if (document.querySelectorAll('#color-legend .tool-btn').length !== 11) mal.push('faltan opciones a la vista');
+  tocar('kick', 1);
+  nameCreation('Uno');
+  const antes = getCreatorCode();
+  loadCreatorCode(antes, { entry: loadCreations().find(e => e.name === 'Uno') });
+  renderApp();
+  tocar('snare', 1);
+  if (!lista().includes('Uno=' + antes) || !isUnsaved()) mal.push('se pisó el que tenía nombre');
+  document.getElementById('btn-save-creation').click();
+  if (!lista().includes('Uno=' + getCreatorCode()) || isUnsaved()) mal.push('no guardó los cambios');
+  undoCreation();
+  if (getCreatorCode() !== antes) mal.push('no deshace');
+  nameCreation('<img src=x>');
+  if (document.querySelector('#creator-name img')) mal.push('el nombre se lee como código');
+  return mal;
+});
+revisar('creador: guardar', !pasos.length, pasos.join(' / '));
+await p.context().close();
+
+for (const [link, hojas] of [['#crear-v2-2hkh02hsh02hkh02hsh0~Corto', 1], ['#crear-v2-4hkh0h0h04hsh0h0h04hkh0h0h04hsh0h0h0-1-1-4hkh0h0h04hsh0h0h040t0t0m0m40f0f0f0f~Largo', 2]]) {
+  p = await abrir(1280, 720, link);
+  const titulos = await p.evaluate(() => { preparePrintSheet(); return [...document.querySelectorAll('#print-sheet > svg')].map(hoja => hoja.querySelector('text').textContent); });
+  const paginas = (await p.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page\b/g).length;
+  revisar('creador: hoja ' + link, paginas === hojas && titulos.length === hojas && titulos.every((t, i) => t === link.split('~')[1] + (hojas > 1 ? ' · ' + (i + 1) + ' de 2' : '')), paginas + ' ' + titulos);
+  await p.context().close();
+}
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -1730,7 +1818,13 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | La Etapa 11 tiene 24 ritmos y no más | Alcanza: lo demás sale combinándolos en secuencias |
 | Tresillos en una etapa y un grupo aparte | Lo ternario y lo binario no se mezclan. Ahí mismo entra después el shuffle |
 | Los tresillos se cuentan 1, 2, 3 | Lo eligió Imanol: es lo más simple de decir mientras se toca |
-| El creador no tiene tresillos, shuffle, dos manos, aro, tom ni hi-hat pisado | Queda como está: sumarlos complicaría una herramienta que ya funciona |
+| El creador tiene todo lo que hace falta para componer un ritmo | Lo pidió Imanol: antes tenía 2 compases, un solo ostinato, tambor y bombo, y no le alcanzaba para lo que arma en clase. Quedan afuera el hi-hat pisado, los acentos y la mano |
+| En el creador, un ostinato por pulso | Lo pidió Imanol: mezclar los que ya están o armarlos |
+| Hasta 4 compases, aunque se impriman en dos hojas | Es el largo de una frase. Imanol prefiere dos hojas a que se lea chico |
+| El botón dice «Creá tu ritmo» y no «Crear» | Solo «Crear» no decía qué se crea |
+| En el creador, grande lo que elige qué suena | Lo pidió Imanol: es lo que más se toca y al principio no lo encontraba |
+| El nombre lo pone cada uno, y sale chico en la hoja | Lo pidió Imanol: para encontrar un ritmo y saber cuál es al imprimirlo |
+| Un ritmo con nombre no se pisa solo | Abrirlo para probar una variación no puede romper el original |
 | La etapa se llama «Shuffle» y no «Shuffle rock» | Es más corto y abarca también el blues y el half-time |
 | El shuffle mezcla la hoja de Imanol con ritmos investigados | Su hoja era corta. Pidió sumar solo cosas que se tocan de verdad, no combinaciones porque sí |
 | «Hi-hat y bombo en semis» antes de «Bombo en semis», y los números que se corren | Es como lo usa Imanol: con el hi-hat en semis, el bombo en semis es más fácil de ubicar. Lo aprobó sabiendo que las etapas que siguen cambian de número |
@@ -1853,7 +1947,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - La hoja impresa se revisó en PDF, en A4 y en carta, y con el motor de Safari. Falta verla salir de una impresora y desde un iPhone de verdad.
 - En la pantalla grande, los ritmos con muchas columnas (semicorcheas, seisillos, candombe) ganan ancho pero crecen poco de alto: el ancho de cada columna no da para dibujarlos más grandes, y abajo queda algo de lugar.
 - En los celulares de 4 pulgadas (320 × 568), seis ritmos con nombre (jazz 7 y 14, cumbia 2 a 5) quedan unos píxeles más tapados abajo que antes del título: las filas ya no se pueden achicar más. En pantalla completa entran enteros.
-- Las marcas de aprendido no pasan de un aparato a otro.
+- Las marcas de aprendido y «Mis ritmos» no pasan de un aparato a otro. Un ritmo del creador se pasa con su link.
+- En el creador, un compás de semicorcheas en un celular parado queda chico para tocar: acostado se arma mejor. Se revisó con el motor de Safari, pero no en un iPhone de verdad.
 - En los celulares más angostos, los círculos de Bombo y tambor, Acentos, Stickings y Fraseos lineales quedan de 14 a 18 px: son 16 en un renglón. Acostado o en pantalla completa se ven más grandes.
 - En los celulares parados, los seisillos de Paradiddle quedan chicos, sobre todo en el 3: son 24 golpes en un renglón. Acostado o en pantalla completa se ven mejor.
 - Acentos, Stickings, Paradiddle y Fraseos lineales se revisaron con el motor de Safari y en PDF, pero no en un iPhone de verdad ni en una impresora.
@@ -1886,4 +1981,4 @@ Al probar sonidos nuevos, escucharlos **también en un celular con mal parlante*
 
 Con cada estilo, el mismo camino que con los que ya están: las hojas de Imanol, una investigación de cómo lo trabajan otros métodos, una guía dibujada con audio para que elija y recién después la copia de prueba.
 
-El creador de ritmos queda como está.
+El creador de ritmos está completo (30 de diciembre de 2026): Imanol dijo que le permite crear todo lo que necesita.
