@@ -1008,6 +1008,8 @@
     .is-tech.is-foot .lane-row { height: calc(var(--lane) * 1.1); }
     .is-tech.is-foot .tech-dot { container-type: inline-size; width: min(88%, max(calc(var(--lane) * .66), min(calc(var(--lane) * .98), 52px))); }   /* si la fila es baja, el círculo la llena */
     .fullscreen-mode .is-tech.is-foot .tech-dot { width: min(88%, 26dvh); }
+    @media (max-height: 340px) { .fullscreen-mode .is-tech.is-foot.has-accents .tech-dot { width: min(88%, 20dvh); } }   /* que el acento no toque el número */
+    @media (max-width: 639px) and (max-height: 600px) { .is-tech.is-foot.is-pair .lane-row { height: calc(var(--lane) * .98); } }
     .is-tech.is-foot .tech-dot span { font-size: clamp(10px, 44cqw, 52px); }
     @media (max-width: 639px) { .is-tech.is-foot.is-dense .lane-row { height: calc(var(--lane) * .72); } }
     .is-hold.is-active-col { background: none; }
@@ -1040,6 +1042,8 @@
     .tech-dot.is-soft { background: transparent; box-shadow: none; border: 2px solid; transform: scale(.8); }
     .tech-dot-right.is-soft { color: var(--hand-d); }
     .tech-dot-left.is-soft { color: var(--hand-i); }
+    .tech-dot-kick.is-soft { color: var(--kick); }
+    .modules-title { padding: 2px 4px 0; font-size: 11px; font-weight: 800; color: #facc15; }
     .tech-dot.is-accent { overflow: visible; }
     .tech-dot.is-accent b { position: absolute; left: 0; right: 0; bottom: 100%; padding-bottom: 3px; text-align: center; color: #fff; font-weight: 900; font-size: max(16px, 38cqw); line-height: .7; }
     .has-accents .lane-row:has(.is-accent) { z-index: 11; }
@@ -3553,28 +3557,65 @@
      * investigación (la «y» y los golpes dobles). `kicks` son los 4 pulsos: x golpe, - silencio que se escribe y
      * espacio, la nota de antes que sigue. Son los ejercicios 1321 en adelante, en este orden.
      */
+    // Los bloques de una entrada del menú, con dónde empieza y dónde termina cada uno
+    const getBlocks = (id, lists) => lists.reduce((blocks, [label, ids]) => {
+      const startIdx = blocks.length ? blocks[blocks.length - 1].endIdx + 1 : 0;
+      return [...blocks, { id: `${id}-${blocks.length + 1}`, label, startIdx, endIdx: startIdx + ids.length - 1 }];
+    }, []);
+
     const KICK_WARMUP = 'Kyle Radomsky (Drumeo): calentamiento de bombo';
-    const TECH_KICKS = [
-      // Negras y corcheas
-      { tag: 'Negras', kicks: ['x', 'x', 'x', 'x'] },
-      { tag: 'Corcheas en el 4', kicks: ['x ', 'x ', 'x ', 'xx'] },
-      { tag: 'Corcheas en el 3 y el 4', kicks: ['x ', 'x ', 'xx', 'xx'] },
-      { tag: 'Corcheas en el 2, el 3 y el 4', kicks: ['x ', 'xx', 'xx', 'xx'] },
-      { tag: 'Todo corcheas', kicks: ['xx', 'xx', 'xx', 'xx'] },
-      { tag: 'Escalera · negras y corcheas', ladder: [1, 2] },
-      { tag: 'En la «y»', kicks: ['-x', '-x', '-x', '-x'], note: KICK_WARMUP },
-      // Golpes dobles
-      { tag: 'Golpes dobles · con descanso', kicks: ['xx--', '----', 'xx--', '----'], note: KICK_WARMUP },
-      { tag: 'Golpes dobles · en cada pulso', kicks: ['xx--', 'xx--', 'xx--', 'xx--'] },   // lo sumó Imanol
-      { tag: 'Golpes dobles · desde la «y»', kicks: ['--xx', '--xx', '--xx', '--xx'], note: 'Jared Falk (DrumLessons): velocidad con un solo pedal' },
-      // Semicorcheas
-      { tag: 'Semicorcheas en el 4', kicks: ['x x ', 'x x ', 'x x ', 'xxxx'] },
-      { tag: 'Semicorcheas en el 3 y el 4', kicks: ['x x ', 'x x ', 'xxxx', 'xxxx'] },
-      { tag: 'Semicorcheas en el 2, el 3 y el 4', kicks: ['x x ', 'xxxx', 'xxxx', 'xxxx'] },
-      { tag: 'Todo semicorcheas', kicks: ['xxxx', 'xxxx', 'xxxx', 'xxxx'] },
-      { tag: 'Escalera · hasta semicorcheas', ladder: [1, 2, 1, 4] }
+    // Seis módulos, cada uno con su escalerita: del 1 al 4 en orden, y dos aparte. Cada ejercicio lleva su número interno,
+    // que no cambia aunque cambie el orden. Los tresillos van siempre después de las semicorcheas (lo pidió Imanol).
+    const TECH_KICK_MODULES = [
+      { label: 'Negras y corcheas', list: [
+        [1321, { tag: 'Negras', kicks: ['x', 'x', 'x', 'x'] }],
+        [1322, { tag: 'Corcheas en el 4', kicks: ['x ', 'x ', 'x ', 'xx'] }],
+        [1323, { tag: 'Corcheas en el 3 y el 4', kicks: ['x ', 'x ', 'xx', 'xx'] }],
+        [1324, { tag: 'Corcheas en el 2, el 3 y el 4', kicks: ['x ', 'xx', 'xx', 'xx'] }],
+        [1325, { tag: 'Todo corcheas', kicks: ['xx', 'xx', 'xx', 'xx'] }],
+        [1326, { tag: 'Escalera · negras y corcheas', ladder: [1, 2] }]
+      ] },
+      { label: 'De a dos, tres y cuatro', list: [
+        [1328, { tag: 'Dos seguidos · con descanso', kicks: ['xx--', '----', 'xx--', '----'], note: KICK_WARMUP }],
+        [1329, { tag: 'Dos seguidos · en cada pulso', kicks: ['xx--', 'xx--', 'xx--', 'xx--'] }],   // lo sumó Imanol
+        [1336, { tag: 'Tres seguidos · con descanso', kicks: ['xxx-', '----', 'xxx-', '----'] }],
+        [1337, { tag: 'Tres seguidos · en cada pulso', kicks: ['xxx-', 'xxx-', 'xxx-', 'xxx-'] }],
+        [1338, { tag: 'Cuatro seguidos · con descanso', kicks: ['xxxx', '----', 'xxxx', '----'] }],
+        [1339, { tag: 'Cuatro, y llegar al pulso', kicks: ['xxxx', 'x   ', 'xxxx', 'x   '] }],
+        [1340, { tag: 'Escalera · uno, dos, tres y cuatro', kicks: ['x   ', 'xx--', 'xxx-', 'xxxx'] }]
+      ] },
+      { label: 'Semicorcheas', list: [
+        [1331, { tag: 'Semicorcheas en el 4', kicks: ['x x ', 'x x ', 'x x ', 'xxxx'] }],
+        [1332, { tag: 'Semicorcheas en el 3 y el 4', kicks: ['x x ', 'x x ', 'xxxx', 'xxxx'] }],
+        [1333, { tag: 'Semicorcheas en el 2, el 3 y el 4', kicks: ['x x ', 'xxxx', 'xxxx', 'xxxx'] }],
+        [1334, { tag: 'Todo semicorcheas', kicks: ['xxxx', 'xxxx', 'xxxx', 'xxxx'] }],
+        [1335, { tag: 'Escalera · hasta semicorcheas', ladder: [1, 2, 1, 4] }]
+      ] },
+      { label: 'Tresillos', list: [
+        [1557, { tag: 'Tresillo en el 4', kicks: ['x  ', 'x  ', 'x  ', 'xxx'] }],
+        [1558, { tag: 'Tresillos en el 3 y el 4', kicks: ['x  ', 'x  ', 'xxx', 'xxx'] }],
+        [1559, { tag: 'Tresillos en el 2, el 3 y el 4', kicks: ['x  ', 'xxx', 'xxx', 'xxx'] }],
+        [1560, { tag: 'Todo tresillos', kicks: ['xxx', 'xxx', 'xxx', 'xxx'] }],
+        [1561, { tag: 'Escalera · hasta tresillos', ladder: [1, 2, 1, 3] }],
+        [1562, { tag: 'Escalera · las cuatro figuras', ladder: [1, 2, 3, 4] }]
+      ] },
+      // F es fuerte y s, suave
+      { label: 'Fuerte y suave', isApart: true, list: [
+        [1563, { tag: 'Negras · un compás suave y uno fuerte', compases: [['s', 's', 's', 's'], ['F', 'F', 'F', 'F']], nombres: ['Suave', 'Fuerte'] }],
+        [1564, { tag: 'Negras · una fuerte y una suave', kicks: ['F', 's', 'F', 's'] }],
+        [1565, { tag: 'Corcheas · fuerte en el número', kicks: ['Fs', 'Fs', 'Fs', 'Fs'] }],
+        [1566, { tag: 'Corcheas · fuerte en la «y»', kicks: ['sF', 'sF', 'sF', 'sF'] }],
+        [1567, { tag: 'Semicorcheas · fuerte la primera', kicks: ['Fsss', 'Fsss', 'Fsss', 'Fsss'] }],
+        [1568, { tag: 'Tresillos · fuerte el primero', kicks: ['Fss', 'Fss', 'Fss', 'Fss'] }]
+      ] },
+      { label: 'En la «y»', isApart: true, list: [
+        [1327, { tag: 'En la «y»', kicks: ['-x', '-x', '-x', '-x'], note: KICK_WARMUP }],
+        [1569, { tag: 'Un compás en el número y otro en la «y»', compases: [['x', 'x', 'x', 'x'], ['-x', '-x', '-x', '-x']], nombres: ['En el número', 'En la «y»'] }],
+        [1330, { tag: 'Dos seguidos · desde la «y»', kicks: ['--xx', '--xx', '--xx', '--xx'], note: 'Jared Falk (DrumLessons): velocidad con un solo pedal' }],
+        [1570, { tag: 'Dos seguidos · llegando al pulso', kicks: ['--xx', 'x   ', '--xx', 'x   '] }]
+      ] }
     ];
-    TECH_KICKS.forEach((ex, i) => { RHYTHM_CATALOG[1321 + i] = { perBeat: 4, ...ex, isTech: true, isFoot: true }; });
+    TECH_KICK_MODULES.forEach(({ list }) => list.forEach(([id, ex]) => { RHYTHM_CATALOG[id] = { perBeat: 4, ...ex, isTech: true, isFoot: true }; }));
 
     STAGES.push({
       id: 'tecnica-bombo',
@@ -3585,12 +3626,15 @@
       bpm: 60,           // un pie solo se cansa antes que dos manos
       ownCymbal: true,
       noSequence: true,
-      rhythms: TECH_KICKS.map((_, i) => 1321 + i),
-      blocks: [
-        { id: 'bo-1', label: 'Negras y corcheas', startIdx: 0, endIdx: 6 },
-        { id: 'bo-2', label: 'Golpes dobles', startIdx: 7, endIdx: 9 },
-        { id: 'bo-3', label: 'Semicorcheas', startIdx: 10, endIdx: 14 }
-      ]
+      // El módulo se elige con el botón de las figuras de Fills, y adentro se cuenta desde el 1
+      figures: { menuTitle: 'Elegí un módulo', menuSub: 'Cada uno va de lo más fácil a lo más difícil', isModules: true },
+      rhythms: TECH_KICK_MODULES.flatMap(({ list }) => list.map(([id]) => id)),
+      blocks: getBlocks('bo', TECH_KICK_MODULES.map(({ label, list }) => [label, list])).map((block, i) => ({
+        ...block,
+        title: `Módulo ${i + 1} de ${TECH_KICK_MODULES.length}`,
+        shape: '',
+        isApart: TECH_KICK_MODULES[i].isApart
+      }))
     });
 
     /**
@@ -3934,10 +3978,6 @@
       ['Grupos de 3, 5 y 7', [1118, 1127, 1128]],
       ['Fraseos lineales', [1129, 1130, 1131, 1132, 1133, 1134, 1135, 1160, 1161, 1162]]
     ];
-    const getBlocks = (id, lists) => lists.reduce((blocks, [label, ids]) => {
-      const startIdx = blocks.length ? blocks[blocks.length - 1].endIdx + 1 : 0;
-      return [...blocks, { id: `${id}-${blocks.length + 1}`, label, startIdx, endIdx: startIdx + ids.length - 1 }];
-    }, []);
 
     // Va en su propio grupo del menú, antes de los estilos
     STAGES.splice(STAGES.findIndex(st => st.id === 'reggae'), 0, {
@@ -4220,6 +4260,10 @@
     // Nombre completo, para los avisos
     function getRhythmFullLabel(stageId, rId) {
       const st = getStageConfig(stageId);
+      if (st.figures?.isModules) {
+        const block = getFigure(rId);
+        return `Módulo ${st.blocks.indexOf(block) + 1}, ejercicio ${st.rhythms.indexOf(rId) - block.startIdx + 1}`;
+      }
       if (!st.group) return getRhythmDisplayLabel(stageId, rId);
       const { group, num } = parseGroupId(rId);
       return `${st.group.word} ${group}, ritmo ${num}`;
@@ -4684,29 +4728,34 @@
 
     // Técnica: una fila por mano (arriba la derecha, abajo la izquierda). Cada golpe es un círculo con su letra.
     // Suena el tambor con la mano que toca (la izquierda, un poco distinta). Las escaleras: el compás `barIdx`
+    const KICK_SOFT = 0.25;   // el bombo suave de «Fuerte y suave»: se tiene que notar también en el parlante del celular
     function getTechKickPattern(rId, barIdx = 0) {
       const r = RHYTHM_CATALOG[rId];
-      const beats = r.ladder ? Array(4).fill('x'.repeat(r.ladder[barIdx] || r.ladder[0])) : r.kicks;
+      const beats = r.ladder ? Array(4).fill('x'.repeat(r.ladder[barIdx] || r.ladder[0])) : r.compases ? r.compases[barIdx] || r.compases[0] : r.kicks;
       const perBeat = beats[0].length;
-      const steps = beats.flatMap((pulse, beat) => {
+      const steps = beats.flatMap((hits, beat) => {
+        const pulse = hits.replace(/[Fs]/g, 'x');   // F fuerte y s suave: se escriben igual que los demás
         const beams = getBeamParts(pulse);
-        const isSixteenths = perBeat === 4 && pulse !== 'x x ';   // en un pulso en corcheas alcanza con el 1 y la «y» de arriba
+        const isSixteenths = perBeat === 4 && !['x x ', 'x   '].includes(pulse);   // en un pulso en corcheas alcanza con el 1 y la «y» de arriba, y en una negra, con el número
         const rests = perBeat === 4 ? getPulseRests(pulse) : [...pulse].map(c => (c === '-' ? 'c' : ''));
         return [...pulse].map((c, i) => ({
-          label: perBeat === 4 ? (isSixteenths ? String(i + 1) : '') : i ? (c === ' ' ? '' : 'y') : String(beat + 1),
+          label: perBeat === 4 ? (isSixteenths ? String(i + 1) : '') : perBeat === 3 ? (pulse === 'xxx' ? String(i + 1) : '') : i ? (c === ' ' ? '' : 'y') : String(beat + 1),
           pulse: i ? 0 : beat + 1,
-          pulseMark: perBeat < 4 ? '' : i === 0 ? String(beat + 1) : i === 2 ? 'y' : '',
+          pulseMark: perBeat < 3 ? '' : i === 0 ? String(beat + 1) : perBeat === 4 && i === 2 && pulse !== 'x   ' ? 'y' : '',
           dur: 4 / perBeat,
           kick: c === 'x',
           kickRest: rests[i],
           isHold: c === ' ',
+          accent: hits[i] === 'F',
+          soft: hits[i] === 's',
           isStrong: c === 'x',
           beams: beams[i],
+          isTripletMid: pulse === 'xxx' && i === 1,
           cymbal: false, snare: false, foot: false, rest: '',
-          volume: { hat: 0, ride: 0, bell: 0, left: 0, kick: 0.77 }
+          volume: { hat: 0, ride: 0, bell: 0, left: 0, kick: hits[i] === 's' ? KICK_SOFT : 0.77 }
         }));
       });
-      return { subdivision: perBeat === 4 ? 'sixteenth' : perBeat === 2 ? 'eighth' : 'quarter', perBeat, loop: true, isLatin: true, isTech: true, isFoot: true, lanes: ['kick'], steps };
+      return { subdivision: ['quarter', 'eighth', 'triplet', 'sixteenth'][perBeat - 1], perBeat, loop: true, isLatin: true, isTech: true, isFoot: true, lanes: ['kick'], steps };
     }
 
     // Bombo y tambor: tres filas, derecha, izquierda y bombo
@@ -5322,7 +5371,7 @@
         if (r.isPara) return getParaBars().length > 1 ? getParaBars() : null;
         if (r.isAccent) return getAccentBars(r).length > 1 ? getAccentBars(r) : null;
         const bars = r.isGroup ? getGroupLoop(r).bars : 0;
-        return r.ladder || (bars > 1 ? Array.from({ length: bars }, (_, i) => i) : null);
+        return r.ladder || r.compases || (bars > 1 ? Array.from({ length: bars }, (_, i) => i) : null);
       }
       if (!['jazz', 'cumbia'].includes(state.stage)) return null;
       return RHYTHM_CATALOG[getCurrentStageRhythmId()].two || null;
@@ -6577,7 +6626,7 @@
           elNavRhythmLabel.textContent = `${st.isTech ? 'Ejercicio' : 'Ritmo'} ${num} de ${total}`;
           elNavRhythmSub.textContent = '';   // el nombre va grande, como título, arriba del dibujo
           title = tag || '';
-          note = (selector ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].note) || '';
+          note = (selector && !st.isTech ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].note) || '';
         } else {
           renderSequenceSlots();
         }
@@ -6773,12 +6822,13 @@
     let isMeasuringLadder = false;
     function holdLadderHeight() {
       const group = getCurrentGroup();
-      if (isMeasuringLadder || state.isFullscreen || !group || !group.isPara || state.paraFig !== 'E') return;
-      const key = [group.nivel, window.innerWidth, window.innerHeight].join();
+      const kicks = getStageConfig(state.stage).id === 'tecnica-bombo' && getPairedBars();   // las escaleras de bombo, igual
+      if (isMeasuringLadder || state.isFullscreen || !kicks && (!group || !group.isPara || state.paraFig !== 'E')) return;
+      const key = [kicks ? getCurrentStageRhythmId() : group.nivel, window.innerWidth, window.innerHeight].join();
       if (!ladderHeights[key]) {
         isMeasuringLadder = true;
         const at = state.seqActiveMeasure;
-        ladderHeights[key] = Math.max(...[0, 2, 4, 6].map(i => {
+        ladderHeights[key] = Math.max(...(kicks ? kicks.map((_, i) => i) : [0, 2, 4, 6]).map(i => {
           state.seqActiveMeasure = i;
           renderSingleLineScore(getVisiblePattern());
           return elMeasureFrame.offsetHeight;
@@ -6886,7 +6936,7 @@
       elScoreLine.classList.toggle('is-flamenco', !!pattern.isFlamenco);
       elScoreLine.classList.toggle('is-doce', !!pattern.isDoce);
       elScoreLine.style.gridTemplateColumns = pattern.isFlamenco ? Array(steps.length / 4).fill('minmax(0, 1fr) minmax(0, 1fr)').join(' var(--par-gap) ') : '';
-      elScoreLine.classList.toggle('has-accent', !pattern.isGroup && !pattern.isPara && steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
+      elScoreLine.classList.toggle('has-accent', !pattern.isGroup && !pattern.isPara && !pattern.isFoot && steps.some(s => s.accent));   // zamba: lugar para el acento del bombo
       elScoreLine.classList.toggle('has-wide-cymbal', !!pattern.hasWideCymbal);
       elScoreLine.classList.toggle('has-four-lanes', pattern.lanes.length > 3);
       elScoreLine.classList.toggle('is-pair', !!getPairedBars());
@@ -6897,7 +6947,7 @@
       elScoreLine.classList.toggle('is-para-toms', pattern.paraLevel === 2);
       elScoreLine.classList.toggle('is-acento', !!pattern.isAccent);
       elScoreLine.classList.toggle('is-para-six', !!pattern.isPara && pattern.perBeat === 6);
-      elScoreLine.classList.toggle('has-accents', !!pattern.isGroup && steps.some(s => s.soft));
+      elScoreLine.classList.toggle('has-accents', !!(pattern.isGroup || pattern.isFoot) && steps.some(s => s.soft || s.accent));
 
       if (pattern.beamed) {
         const pairCount = Math.floor(steps.length / 2);
@@ -7009,7 +7059,7 @@
           }
           if (lane === 'kick' && pattern.isTech) {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
-              ${step.kick ? `<div class="inst-wrap tech-dot tech-dot-kick" data-inst="${idx}"><span>B</span></div>`
+              ${step.kick ? `<div class="inst-wrap tech-dot tech-dot-kick${step.accent ? ' is-accent' : step.soft ? ' is-soft' : ''}" data-inst="${idx}"><span>B</span>${step.accent ? '<b aria-hidden="true">&gt;</b>' : ''}</div>`
                 : step.kickRest ? `<div class="rest-wrap">${step.kickRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>`
                 : step.isHold || step.techRest ? '' : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
@@ -7252,9 +7302,9 @@
           isActive ? 'bg-white/15 border-white/50 text-white' : 'bg-[#0b0e14] border-white/10 text-slate-400 hover:text-white'
         }`;
         btn.setAttribute('aria-pressed', isActive);
-        const ladder = getStageConfig(state.stage).isTech && RHYTHM_CATALOG[getCurrentStageRhythmId()].ladder;
-        btn.textContent = ladder ? TECH_FIGURES[ladder[idx] - 1] : getCurrentGroup() ? String(idx + 1) : `Compás ${idx + 1}`;   // escaleras: el nombre de la figura
-        btn.setAttribute('aria-label', ladder ? btn.textContent : `Compás ${idx + 1}`);
+        const { ladder, nombres } = getStageConfig(state.stage).isTech ? RHYTHM_CATALOG[getCurrentStageRhythmId()] : {};
+        btn.textContent = ladder ? TECH_FIGURES[ladder[idx] - 1] : nombres ? nombres[idx] : getCurrentGroup() ? String(idx + 1) : `Compás ${idx + 1}`;   // escaleras: el nombre de la figura
+        btn.setAttribute('aria-label', ladder || nombres ? btn.textContent : `Compás ${idx + 1}`);
         btn.addEventListener('click', () => {
           state.stepPointer = 0;
           visualQueue.length = 0;
@@ -7503,11 +7553,17 @@
       document.getElementById('phrases-menu-sub').textContent = menuSub;
       list.innerHTML = '';
       // Las bases de la Etapa 10 ocupan el compás entero: una por renglón, para que se lean bien
-      const isFullBar = st.id === 'etapa9';
+      const isFullBar = st.id === 'etapa9' || !!st.figures?.isModules;
       list.classList.toggle('sm:grid-cols-3', !isFullBar);
       list.classList.toggle('grid-cols-2', !isFullBar);
       list.classList.toggle('grid-cols-1', isFullBar);
       st.blocks.forEach((block, p) => {
+        if (st.figures?.isModules && (!p || block.isApart !== st.blocks[p - 1].isApart)) {   // los que van en orden, y los que van aparte
+          const title = document.createElement('h3');
+          title.className = 'modules-title';
+          title.textContent = block.isApart ? 'Aparte' : 'En este orden';
+          list.appendChild(title);
+        }
         const ids = st.rhythms.slice(block.startIdx, block.endIdx + 1);
         const learnedCount = ids.filter(rId => state.learned.has(learnedKey(rId))).length;
         const btn = document.createElement('button');
@@ -7518,7 +7574,7 @@
         const countHTML = `<span class="text-[11px] font-extrabold shrink-0 ${learnedCount ? 'text-emerald-400' : 'text-slate-500'}">${learnedCount} / ${ids.length}</span>`;
         btn.innerHTML = isFullBar ? `
           <span class="flex-1 min-w-[66px] text-left">
-            <span class="block text-[13px] font-extrabold text-white leading-tight">${block.label}</span>
+            <span class="block text-[13px] font-extrabold text-white leading-tight">${st.figures ? `<span class="text-yellow-400">${p + 1}</span>&nbsp;&nbsp;` : ''}${block.label}</span>
             ${block.note ? `<span class="block text-[11px] font-semibold text-slate-400 leading-tight">${block.note}</span>` : ''}
           </span>
           ${block.shape ? `<span class="slots-mini is-full-bar">${getMiniHTML(block.shape, false)}</span>` : ''}
@@ -7711,9 +7767,9 @@
         : getCurrentStageRhythmId();
 
       gridEl.innerHTML = '';
-      const hasNames = !st.group && !st.figures && st.rhythms.every(rId => RHYTHM_CATALOG[rId].tag);
+      const hasNames = !st.group && (!st.figures || !!st.figures.isModules) && st.rhythms.every(rId => RHYTHM_CATALOG[rId].tag);
       document.getElementById('modal-rhythms').classList.toggle('has-names', hasNames);
-      if (st.figures) {
+      if (st.figures && !hasNames) {
         renderFigureCards(gridEl, st.blocks.find(b => b.id === state.modalBlockId), activeRId);
         return;
       }
@@ -7786,7 +7842,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `figure-card${rId === activeRId ? ' is-current' : ''}${isLearned ? ' is-learned' : ''}`;
-        btn.innerHTML = `<b>${i + 1}</b><span><strong>${name}</strong>${!isSaid && rest ? `<small>${rest}</small>` : ''}${linear ? `<small class="menu-linear">${LINEAR_LABEL}</small>` : ''}</span>${isLearned ? '<i>✓</i>' : ''}`;
+        btn.innerHTML = `<b>${st.figures ? i - startIdx + 1 : i + 1}</b><span><strong>${name}</strong>${!isSaid && rest ? `<small>${rest}</small>` : ''}${linear ? `<small class="menu-linear">${LINEAR_LABEL}</small>` : ''}</span>${isLearned ? '<i>✓</i>' : ''}`;
         btn.addEventListener('click', () => {
           setMenuRhythm(rId);
           closeModal('modal-rhythms');
@@ -8102,7 +8158,8 @@
         const st = getStageConfig(state.stage);
         if (state.rhythmMode === 'single') {
           const idx = state.stageRhythmIdx[state.stage] || 0;
-          const where = `${st.label} · ${st.isTech ? 'Ejercicio' : 'Ritmo'} ${getRhythmPlace(st, idx)[0]}`;
+          const module = st.figures?.isModules ? ` · Módulo ${st.blocks.indexOf(getFigure()) + 1}` : '';
+          const where = `${st.label}${module} · ${st.isTech ? 'Ejercicio' : 'Ritmo'} ${getRhythmPlace(st, idx)[0]}`;
           const tag = selector && !st.figures ? '' : RHYTHM_CATALOG[getCurrentStageRhythmId()].tag;
           elFsTitle.textContent = tag || where;
           elFsSub.textContent = tag ? where : selector ? '' : st.sub;
@@ -8640,7 +8697,7 @@
       const free = rowH * (bars.length > 1 ? 0.9 : 0.96) - headH;
       const rows = bars[0].lanes.length;
       const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / (rows * (bars[0].isPara && bars.length > 1 ? 1.5 : 1.1)), bars[0].steps[0].group === undefined ? 34 : cw * 0.95);   // con recuadros, que entre en el suyo; tampoco toca la raya del costado
-      const hasAccents = bars[0].steps.some(s => s.soft);   // el acento necesita lugar arriba del círculo
+      const hasAccents = bars.some(bar => bar.steps.some(s => s.soft));   // el acento necesita lugar arriba del círculo
       const laneH = Math.min(free / rows, size * (hasAccents ? 1.65 : 1.35));
       const total = headH + laneH * rows;
       const ink = Math.max(0.5, Math.min(1, size * 0.035));
@@ -8705,7 +8762,15 @@
             drawBeams(s, x);
             if (s.pulseMark) sheet += text(x, beamY - pulse * 0.28, pulse, '#000', s.pulseMark);
             if (s.label) sheet += text(x, countY, count, s.kick || n < 4 ? '#000' : '#777', s.label);
-            if (s.kick) sheet += line(x, s.label ? countY + count * 0.25 : beamY + beam * 0.85, x, y) + `<circle cx="${x}" cy="${y}" r="${size / 2}" fill="#000"/>` + text(x, y + size * 0.235, size * 0.66, '#fff', 'B');
+            if (s.isTripletMid) {
+              const three = beam * 1.1;
+              sheet += `<rect x="${x - three * 0.5}" y="${beamY - three * 0.45}" width="${three}" height="${three * 0.9}" fill="#fff"/>` + text(x, beamY + three * 0.4, three, '#000', '3');
+            }
+            const dot = s.soft ? size * 0.66 : size;   // el suave, más chico y vacío; el fuerte, con su >
+            const from = s.label ? countY + count * 0.25 : beamY + beam * 0.85;
+            const to = s.accent ? y - size * 0.98 : y - dot / 2;
+            if (s.accent) sheet += text(x, y - size * 0.56, size * 0.46, '#000', '&gt;');
+            if (s.kick) sheet += (to > from ? line(x, from, x, to) : '') + `<circle cx="${x}" cy="${y}" r="${(dot - ink * 1.6) / 2}" fill="${s.soft ? '#fff' : '#000'}" stroke="#000" stroke-width="${ink * 1.6}"/>` + text(x, y + dot * 0.235, dot * 0.66, s.soft ? '#000' : '#fff', 'B');
             else if (s.kickRest) sheet += getPrintIcon(s.kickRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH, [0, 27], x, y, size * 0.5);
             return;
           }
