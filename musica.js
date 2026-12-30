@@ -9,7 +9,7 @@
   'use strict';
   if (typeof state === 'undefined' || typeof triggerStepSound !== 'function') return;
 
-  const VERSION = 'b3';
+  const VERSION = '1';
 
   /* ---------- 1. LO QUE SUENA ---------- */
 
@@ -47,7 +47,7 @@
     major: [[0, 0], [1, -1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]]
   };
   const LAYERS = [['bajo', 'Bajo'], ['acordes', 'Hammond'], ['sinte', 'Sinte'], ['perc', 'Percusión']];
-  const BASSES = [['dedos', 'Dedos', 'f'], ['vintage', 'Vintage', 'v'], ['pua', 'Púa', 'p']];   // para elegir en la prueba
+  const BASSES = [['dedos', 'Dedos', 'f'], ['vintage', 'Vintage', 'v'], ['pua', 'Púa', 'p']];   // el mismo bajo, tocado de tres maneras
 
   const music = {
     open: false, ready: false, loading: null,
@@ -256,9 +256,9 @@
       buffers[name] = buf;
     }))).then(() => { window.MUSICA_SONIDOS[key] = {}; }).catch(e => { delete files[file]; throw e; });
   }
-  const loadBass = id => loadFile(`prueba-bajo-${id}.js`, id);
+  const loadBass = id => loadFile(`musica-bajo-${id}.js`, id);
   function loadSounds() {
-    return music.loading ||= Promise.all([loadFile('prueba-sonidos.js', 'perc'), loadBass(music.bass)])
+    return music.loading ||= Promise.all([loadFile('musica-percusion.js', 'perc'), loadBass(music.bass)])
       .then(() => { music.ready = true; render(); }).catch(e => { music.loading = null; throw e; });
   }
 
@@ -840,7 +840,7 @@
     elPanel.innerHTML = `
       <div id="mz-strip" role="group" aria-label="Notas del bajo"></div>
       <div id="mz-more"></div>
-      <div id="mz-bass" role="group" aria-label="Sonido del bajo"><p>Para elegir, el sonido del bajo:</p>${BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}
+      <div id="mz-bass" role="group" aria-label="Sonido del bajo"><p>Sonido del bajo</p>${BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}
         <label id="mz-volume"><span>Volumen de la música</span><input type="range" min="0" max="100" step="1" value="${music.volume}"></label></div>
       <div class="mz-row">
         ${LAYERS.map(([id, name]) => `<button type="button" class="mz-pad" data-act="pad" data-val="${id}"><i></i>${name}</button>`).join('')}

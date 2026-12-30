@@ -4,7 +4,7 @@ App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo,
 
 - **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
 - **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
-- **Estado:** completa y en uso, con 16 etapas, 104 fills (83 ordenados por figura y 21 más) y 16 en seisillos, siete estilos (reggae, jazz, cumbia, ritmos latinos, folklore, candombe y flamenco), técnica (palillos, acentos, bombo, bombo y tambor, stickings, paradiddle y fraseos lineales) con cronómetro, un metrónomo, un creador de ritmos y hojas para imprimir (diciembre de 2026).
+- **Estado:** completa y en uso, con 16 etapas, 104 fills (83 ordenados por figura y 21 más) y 16 en seisillos, siete estilos (reggae, jazz, cumbia, ritmos latinos, folklore, candombe y flamenco), técnica (palillos, acentos, bombo, bombo y tambor, stickings, paradiddle y fraseos lineales) con cronómetro, un metrónomo, un creador de ritmos que se puede musicalizar y hojas para imprimir (diciembre de 2026).
 
 Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
 
@@ -636,6 +636,23 @@ Botón **«Creá tu ritmo»**, al lado de Tips, y también primero en el Menú. 
 - **Los lugares vacíos muestran puntos, no silencios**, porque ahí se toca. En la hoja impresa van los silencios.
 - **Se edita más cómodo en la computadora o con el celular acostado.** Parado, un compás en semicorcheas se puede, pero queda chico. Es una decisión tomada: no partirlo en dos renglones.
 
+### Musicalizar
+
+Botón violeta **«Musicalizar»**, en el creador, al lado del nombre del ritmo. Despliega una pantallita debajo del dibujo y le pone música al ritmo: para tocar encima, para que Imanol no tenga que tocar en clase y para que los más chicos jueguen a armar algo. **No es para hacer canciones:** es una pista que acompaña a la batería.
+
+**La condición de Imanol: no cambiar nada de lo que ya estaba.** Por eso va en archivos aparte. En `index.html` hay una sola línea que los llama. Cerrada, lo único que se ve de más es el botón. Los sonidos se bajan recién al tocarlo.
+
+- **Al tocarlo, arranca solo,** con bajo y Hammond. «Bajo», «Hammond», «Sinte» y «Percusión» se prenden y se apagan. Al prenderlos entran en el próximo 1; al apagarlos, se callan enseguida.
+- **El bajo va golpe por golpe con el bombo:** una nota por bombo, ni una más ni una menos, en corcheas, semicorcheas o tresillos. Donde no hay bombo, no hay bajo. Las notas cambian de un pulso a otro y adentro del pulso se repiten: con el bombo lleno se escucha una línea de bajo. Si se agrega o se saca un bombo mientras suena, el bajo lo sigue.
+- **Se ve abajo del dibujo,** cada nota debajo de su bombo y más arriba cuanto más aguda. Tocando una nota se la cambia o se la saca; tocando un punto vacío se pone una. Lo cambiado a mano lleva borde punteado, y «Como estaba» lo deshace.
+- **Seis ideas,** con las flechas. Cada una es una banda distinta: otros acordes, otra línea de bajo, otra forma de tocar el órgano y otro sinte. La que se elige entra en el próximo 1.
+- **Una vuelta son cuatro acordes,** uno por compás. Un ritmo de 1 compás se repite y los acordes cambian igual. Con 3 compases, la vuelta es de 3.
+- **El tono:** las 12 notas, mayor o menor. Se mueve todo junto. Los acordes quedan escritos, para sumarse con la guitarra.
+- **«Con batería» o «Sin batería»:** la segunda calla la batería y deja lo demás. El dibujo se sigue moviendo.
+- **El sonido del bajo:** «Dedos», «Vintage» o «Púa». Es el mismo bajo, tocado de tres maneras.
+- **«Volumen de la música»:** uno solo para toda la música; la batería va aparte. En el lugar donde arranca está como se midió. Más arriba, la música sube un poco y la batería baja otro tanto, para que no sature.
+- **En pantalla completa** la música sigue, pero la pantallita no se ve.
+
 ## 6. Qué hace la app
 
 - **Menú de etapas:** el botón de arriba es el menú de todo el método. Dice dónde se está (arriba, chico, «ETAPA 2»; abajo, grande, «Bombo en 1 y 3») y tiene a la derecha un botón blanco que dice «Menú». Tocándolo en cualquier parte se abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
@@ -793,6 +810,9 @@ No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, si
 | Archivo | Para qué |
 |---|---|
 | `index.html` | Toda la app: HTML, estilos y código en un solo archivo |
+| `musica.js` | «Musicalizar»: su código, sus estilos y su pantallita. Se engancha en la app sin cambiarla |
+| `musica-bajo-dedos.js`, `musica-bajo-vintage.js` y `musica-bajo-pua.js` | Las grabaciones del bajo, en MP3. Se baja solo la que se usa |
+| `musica-percusion.js` | Shaker, pandereta y palmas, en MP3 |
 | `icono-192.png` e `icono-512.png` | Ícono de la pestaña y del acceso directo en la computadora, con las puntas redondeadas |
 | `icono-celular-192.png` e `icono-celular-512.png` | Ícono para Android, que recorta la forma: el logo va un poco más chico para que no se corte |
 | `icono-iphone.png` | Ícono para iPhone, que redondea las puntas solo |
@@ -896,6 +916,10 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Creador: qué se pone al tocar | `CYMBAL_TOOLS`, `DRUM_TOOLS`, `getCreatorToolsHTML()` y `chooseCreatorHit()`; las ventanitas, `openCreatorMenu()` |
 | Creador: nombre y «Mis ritmos» | `loadCreations()`, `storeCreations()`, `saveCreation()`, `nameCreation()`, `openNameModal()`, `openCreationsModal()` y `renderCreatorName()` |
 | Creador: la hoja | `getCreatorPrintBars()`, `addPrintRests()` y `CREATOR_SHEET_MIN`. `buildPrintSheet()` decide si va en una hoja o en dos |
+| Musicalizar: las seis ideas | `IDEAS`, en `musica.js`: acordes, bajo, órgano, registros, Leslie, sinte, percusión y volúmenes |
+| Musicalizar: qué suena | `getBass()` (el bajo, pegado al bombo) y `getParts()` (lo demás). `playPlace()` lo toca, en el mismo instante que la batería |
+| Musicalizar: el sonido | `getRack()` (la mesa), `playOrgan()` y `makeLeslie()` (el Hammond), `playSynth()`, `playBass()`, `LEVELS`, `getMix()` y `setVolume()` |
+| Musicalizar: la pantallita | `putButton()`, `open()`, `close()`, `drawPanel()` y `render()`, en `#mz` |
 | Hoja impresa: qué compases lleva | `getPrintBars()` |
 | Hoja impresa: tamaños y lugares | `getSheetLayout()` |
 | Hoja impresa: dibujo | `buildPrintSheet()` y `buildSheet()`, que arma cada hoja |
@@ -1103,7 +1127,11 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 ### Sonido y tiempo
 
 - Los sonidos se fabrican por código al primer toque, con Web Audio. No hay archivos de audio aparte.
-- **Hay pocas grabaciones:** el hi-hat abierto, el golpe de aro y, en el jazz, dos golpes de ride y el hi-hat pisado. Son MP3 de menos de un segundo, adentro de `index.html`. Son de [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), de uso libre (CC0). El hi-hat fabricado por código sonaba a campana. Los eligió Imanol: el hi-hat entre cuatro, el aro entre tres y el ride entre tres. El hi-hat abierto se corta justo donde cierra, a cualquier velocidad.
+- **«Musicalizar» va aparte** (`musica.js`). Reemplaza seis funciones de la app (`triggerStepSound`, `stopPlayback`, `flashColumn`, `renderApp`, `renderSingleLineScore` y `fitLanes`) por otras que primero llaman a la original y después suman lo suyo. **Si se les cambia el nombre en `index.html`, hay que cambiarlo ahí.** Si `musica.js` no carga, la app anda igual y el botón no aparece.
+- **Mientras hay música, la batería pasa por la misma mesa** (`throughRack()`), para que todo junto no sature y quede en el mismo instante. Sin música, sale como siempre.
+- **El bajo** es un Fender Jazz Bass con un preamplificador REDDI y un Ampeg V4, grabado nota por nota: «Meta Electric Bass», de [Meta Open Sound](https://github.com/facebookincubator/Meta-open-sound), de uso libre (CC0). Solo se recortó y se emparejó el volumen; la afinación de cada nota se corrige al tocarla (`MUSICA_AFINACION`). Cuando una nota se repite, se alterna con la de al lado llevada a su altura: así no suena a máquina. El shaker, la pandereta y las palmas son de [Versilian Community Sample Library](https://github.com/sgossner/VCSL), también CC0.
+- **El Hammond y el sinte los fabrica la app.** El órgano suma nueve sonidos por tecla, como los registros de verdad, y pasa por un parlante Leslie que gira lento, rápido o acelerando.
+- **Hay pocas grabaciones en la app:** el hi-hat abierto, el golpe de aro y, en el jazz, dos golpes de ride y el hi-hat pisado. Son MP3 de menos de un segundo, adentro de `index.html`. Son de [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), de uso libre (CC0). El hi-hat fabricado por código sonaba a campana. Los eligió Imanol: el hi-hat entre cuatro, el aro entre tres y el ride entre tres. El hi-hat abierto se corta justo donde cierra, a cualquier velocidad.
 - **La mano izquierda de las etapas 15 y 16** es el mismo hi-hat y el mismo tambor, pasados por `makeLeftHand()`: un poco más graves, con menos brillo y unos 3 o 4 dB más suaves. La derecha es el sonido de siempre. Imanol eligió esta versión entre dos.
 - **El jazz tiene que sonar bien en un celular malo.** El primer ride era más abierto: en parlantes buenos sonaba hermoso, pero en el celular tapaba todo y el bombo no se escuchaba. Por eso el ride es seco (un flat ride) y al bombo y a los toms `addKnock()` les suma un golpe de medios, porque un parlante chico no da graves. **No volver a un ride con mucha cola.**
 - **Ese golpe de medios en el bombo es solo para el jazz.** En la cumbia, por parlantes buenos, el bombo parecía un tom: ahí va el de siempre, el de las etapas y el reggae.
@@ -1184,6 +1212,8 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 
 **Cambiar la imagen de WhatsApp.** Tiene que ser cuadrada, porque las apaisadas se ven pixeladas. Conviene subirla con un nombre nuevo y actualizar `og:image`, porque WhatsApp guarda la vieja un buen tiempo.
 
+**Cambiar algo de «Musicalizar».** Para probar sin que lo vean los alumnos: copiar `musica.js` como `prueba-musica.js`, cambiar ahí, y en `prueba.html` llamar a ese archivo. Al pasarlo a la app, subirle el número a `musica.js?1` en `index.html`, y a `VERSION` si cambió algún sonido: si no, el navegador puede seguir usando el de antes. Una idea nueva es una línea más en `IDEAS`; `trim` es el volumen de su órgano y de su sinte, y hay que medirlo para que no salte al cambiar de idea.
+
 ## 12. Qué revisar antes de publicar
 
 - Los ritmos nuevos, uno por uno contra el original aprobado: dibujo **y** sonido.
@@ -1209,10 +1239,11 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - Que «Fraseo lineal» esté en todo lo lineal y solo ahí.
 - La hoja impresa, si cambió algo del dibujo: un ritmo, secuencias de 2, 3 y 4 compases y el creador, guardadas como PDF. Siempre una sola página (el creador, hasta dos) y nada encimado.
 - En el creador, armar un ritmo de 4 compases tocando, en el celular y en la computadora: poner, sacar, cambiar de ostinato, ponerle nombre, abrirlo de nuevo, cambiarlo y borrarlo.
+- En «Musicalizar», con un ritmo en corcheas, uno en semicorcheas y uno en tresillos: que el bajo caiga con cada bombo, que cada parte entre en el 1, que «Sin batería» calle solo la batería, que nada sature con el volumen arriba de todo y que al cerrarla quede todo como estaba.
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 2.200 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera que cada nombre del menú sea el de su ritmo y que el creador traiga los ritmos, suene en su lugar, guarde y salga en una o dos hojas. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 2.200 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera que cada nombre del menú sea el de su ritmo y que el creador traiga los ritmos, suene en su lugar, guarde y salga en una o dos hojas, y que «Musicalizar» lleve el bajo con cada bombo y no deje rastros al cerrarla. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1779,6 +1810,67 @@ for (const [link, hojas] of [['#crear-v2-2hkh02hsh02hkh02hsh0~Corto', 1], ['#cre
   await p.context().close();
 }
 
+// 21. «Musicalizar»: el bajo con cada bombo y en el mismo instante, «Sin batería», y al cerrarla todo queda como estaba. Y sin su archivo, la app anda igual
+p = await abrir(1366, 768, '#r44');
+revisar('musicalizar: solo en el creador', await p.evaluate(() => typeof MUSICA === 'object' && !document.getElementById('btn-musica')));
+await p.context().close();
+
+p = await abrir(1366, 768, '#crear-v2-2hkhk2hsh02hkhk2hsh0-150bpm');
+const comoEsta = () => p.evaluate(() => elScoreLine.style.getPropertyValue('--lane') + ' ' + document.documentElement.scrollHeight);
+const cerrada = await comoEsta();
+await p.click('#btn-musica');
+await p.waitForFunction(() => MUSICA.music.live.bajo, null, { timeout: 20000 });
+await p.evaluate(() => { window.golpes.length = 0; });
+await p.waitForTimeout(3300);
+const junto = await p.evaluate(() => {
+  const bombos = window.golpes.filter(g => g.dura === 0.36).map(g => g.t), bajos = window.golpes.filter(g => g.dura > 3).map(g => g.t);
+  return { bombos: bombos.length, bajos: bajos.length, lejos: bombos.filter(t => !bajos.some(b => Math.abs(b - t) < 0.001)).length };
+});
+revisar('musicalizar: el bajo con el bombo', junto.bombos > 7 && Math.abs(junto.bombos - junto.bajos) < 2 && junto.lejos === 0, JSON.stringify(junto));
+await p.click('#mz-drums [data-val="yo"]');
+await p.waitForTimeout(300);
+await p.evaluate(() => { window.golpes.length = 0; });
+await p.waitForTimeout(1600);
+const sin = await p.evaluate(() => [window.golpes.filter(g => g.dura === 0.36 || g.dura === 0.22).length, window.golpes.filter(g => g.dura > 3).length]);
+revisar('musicalizar: sin batería', sin[0] === 0 && sin[1] > 2, sin.join());
+await p.click('#btn-play');
+await p.click('#btn-musica');
+await p.waitForTimeout(200);
+revisar('musicalizar: al cerrarla', await comoEsta() === cerrada && await p.evaluate(() => !document.getElementById('mz')), cerrada + ' / ' + await comoEsta());
+const reglas = await p.evaluate(() => {
+  const mal = [], ritmos = new Set(), { music, IDEAS } = MUSICA;
+  STAGES.filter(s => s.rhythms && !s.isTech).forEach(s => s.rhythms.forEach((id, i) => {
+    state.stage = s.id;
+    state.rhythmMode = 'single';
+    state.stageRhythmIdx[s.id] = i;
+    ritmos.add(getCreatorCode(getCreationFromScreen().bars));
+  }));
+  state.stage = 'crear';
+  [...ritmos].forEach((codigo, n) => {
+    state.creator.bars = parseCreatorCode(codigo).bars;
+    IDEAS.forEach((_, idea) => ['minor', 'major'].forEach(modo => {
+      Object.assign(music, { idea, mode: modo, pc: (n + idea) % 12 });
+      MUSICA.getTurn().forEach((acorde, vuelta) => {
+        const bombos = MUSICA.readPlaces(vuelta % state.creator.bars.length).filter(x => x.kick).map(x => x.i).join();
+        const bajo = MUSICA.getBass(vuelta);
+        if (bajo.map(x => x.i).join() !== bombos || bajo.some(x => x.midi < 28 || x.midi > 52)) mal.push(codigo + ' idea ' + (idea + 1));
+      });
+    }));
+  });
+  return { mal: mal.slice(0, 3), ritmos: ritmos.size };
+});
+revisar('musicalizar: una nota por bombo', !reglas.mal.length && reglas.ritmos > 600, JSON.stringify(reglas));
+await p.context().close();
+
+const sinMusica = await navegador.newContext({ viewport: { width: 1366, height: 768 } });
+await sinMusica.route('**/musica.js*', pedido => pedido.abort());
+p = await sinMusica.newPage();
+p.on('pageerror', e => fallas.push('error de JS sin musica.js: ' + e.message));
+await p.goto(URL_APP + '#crear-v2-2hkh02hsh02hkh02hsh0');
+await p.waitForTimeout(200);
+revisar('musicalizar: sin su archivo', await p.evaluate(() => { renderApp(); return !document.getElementById('btn-musica') && document.querySelectorAll('.tap-cell').length === 24; }));
+await sinMusica.close();
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -1825,6 +1917,13 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | En el creador, grande lo que elige qué suena | Lo pidió Imanol: es lo que más se toca y al principio no lo encontraba |
 | El nombre lo pone cada uno, y sale chico en la hoja | Lo pidió Imanol: para encontrar un ritmo y saber cuál es al imprimirlo |
 | Un ritmo con nombre no se pisa solo | Abrirlo para probar una variación no puede romper el original |
+| «Musicalizar» en archivos aparte, con una sola línea en `index.html` | Condición de Imanol: lo que ya está no se toca. Y el que no la usa no baja nada de más |
+| El bajo, pegado al bombo golpe por golpe | Lo pidió Imanol, aunque a veces quede raro: el alumno practica el bombo con una línea de bajo |
+| El bajo, lo de mejor calidad | Lo pidió Imanol: se usa sobre todo en la sala, con parlantes grandes. El primero, un bajo económico grabado directo, sonaba «latoso» |
+| Un Hammond para los acordes y un sinte que se despegue | Lo pidió Imanol. Eran un piano eléctrico y un sinte muy parecidos entre sí |
+| «Con batería» y «Sin batería» | Lo pidió Imanol: «La toco yo» no era claro |
+| Un solo volumen para toda la música | Idea de Imanol. El balance entre las partes ya viene medido |
+| Sin melodías propias, perillas de sinte ni más de 4 compases | Para hacer canciones hay otras aplicaciones, mucho más completas. Acá es una pista para tocar encima |
 | La etapa se llama «Shuffle» y no «Shuffle rock» | Es más corto y abarca también el blues y el half-time |
 | El shuffle mezcla la hoja de Imanol con ritmos investigados | Su hoja era corta. Pidió sumar solo cosas que se tocan de verdad, no combinaciones porque sí |
 | «Hi-hat y bombo en semis» antes de «Bombo en semis», y los números que se corren | Es como lo usa Imanol: con el hi-hat en semis, el bombo en semis es más fácil de ubicar. Lo aprobó sabiendo que las etapas que siguen cambian de número |
@@ -1948,6 +2047,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - En la pantalla grande, los ritmos con muchas columnas (semicorcheas, seisillos, candombe) ganan ancho pero crecen poco de alto: el ancho de cada columna no da para dibujarlos más grandes, y abajo queda algo de lugar.
 - En los celulares de 4 pulgadas (320 × 568), seis ritmos con nombre (jazz 7 y 14, cumbia 2 a 5) quedan unos píxeles más tapados abajo que antes del título: las filas ya no se pueden achicar más. En pantalla completa entran enteros.
 - Las marcas de aprendido y «Mis ritmos» no pasan de un aparato a otro. Un ritmo del creador se pasa con su link.
+- En «Musicalizar», la música no se guarda con el ritmo ni viaja en el link: al recargar vuelve a la primera idea. En el parlante de un celular el bajo se escucha poco, porque casi no reproduce los graves. Se revisó con el motor de Safari, pero no en un iPhone de verdad.
 - En el creador, un compás de semicorcheas en un celular parado queda chico para tocar: acostado se arma mejor. Se revisó con el motor de Safari, pero no en un iPhone de verdad.
 - En los celulares más angostos, los círculos de Bombo y tambor, Acentos, Stickings y Fraseos lineales quedan de 14 a 18 px: son 16 en un renglón. Acostado o en pantalla completa se ven más grandes.
 - En los celulares parados, los seisillos de Paradiddle quedan chicos, sobre todo en el 3: son 24 golpes en un renglón. Acostado o en pantalla completa se ven mejor.
@@ -1981,4 +2081,6 @@ Al probar sonidos nuevos, escucharlos **también en un celular con mal parlante*
 
 Con cada estilo, el mismo camino que con los que ya están: las hojas de Imanol, una investigación de cómo lo trabajan otros métodos, una guía dibujada con audio para que elija y recién después la copia de prueba.
 
-El creador de ritmos está completo (30 de diciembre de 2026): Imanol dijo que le permite crear todo lo que necesita.
+El creador de ritmos está completo (30 de diciembre de 2026): Imanol dijo que le permite crear todo lo que necesita. «Musicalizar» se publicó ese mismo día.
+
+**Charlado y sin hacer:** el flam. Primero en el creador, después en los fills (la frase de la apoyatura) y, si Imanol lo trabaja, en Técnica. Falta que elija cómo se dibuja.
