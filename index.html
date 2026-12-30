@@ -422,6 +422,7 @@
       body.has-print-sheet #print-sheet { display: block; }
       #print-sheet svg { display: block; overflow: visible; }
       #print-sheet > svg { width: 100%; height: auto; }
+      #print-sheet > svg + svg { break-before: page; }
     }
 
     /* Creador: cada lugar de tambor y de bombo se toca para poner o sacar el golpe */
@@ -444,9 +445,191 @@
       .tap-cell:hover .tap-dot { opacity: 1; transform: scale(1.25); }
     }
     .tap-cell:active .tap-dot { opacity: 1; transform: scale(1.4); }
-    .is-creator #btn-selector { grid-column: 1 / -1; }
-    .is-creator #nav-rhythms .selector-mini { display: flex; }
-    @media (max-width: 639px) { .is-creator #fs-title { display: none; } }   /* parado, primero los botones */
+    @media (min-width: 1024px) {   /* el botón de las etapas, siempre en el medio, sin importar cuánto miden los costados */
+      header.grid { grid-template-columns: 1fr auto 1fr; }
+      header.grid > #logo-home { justify-self: start; }
+      header.grid > div { justify-self: end; }
+    }
+    .create-btn { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.7); color: #fde047; white-space: nowrap; }
+    .create-btn:hover { background: rgba(250, 204, 21, 0.2); }
+    .create-btn.is-on { background: #fff; border-color: #fff; color: #0b0e14; }
+    #btn-menu-create { flex-shrink: 0; width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-width: 1px; border-style: solid; border-radius: 14px; text-align: left; transition: background-color 150ms; }
+    #btn-menu-create svg { width: 20px; height: 20px; flex-shrink: 0; }
+    #btn-menu-create b { display: block; font-size: 15px; font-weight: 800; line-height: 1.2; }
+    #btn-menu-create small { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.25; color: #cbd5e1; }
+    #btn-menu-create.is-on small { color: #334155; }
+    @media (max-height: 480px) { #btn-menu-create { min-height: 36px; } #btn-menu-create span { display: flex; align-items: baseline; gap: 10px; } }
+    #btn-creations { flex-shrink: 0; min-height: 40px; padding: 0 13px; border-radius: 16px; background: #131924; border: 1px solid rgba(255, 255, 255, 0.18); color: #e2e8f0; font-size: 12.5px; font-weight: 800; white-space: nowrap; transition: border-color 150ms; }
+    #btn-creations:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+    .creation-card { display: flex; align-items: stretch; flex-shrink: 0; border-radius: 16px; background: #0b0e14; border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color 150ms; }
+    .creation-card:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .creation-card.is-on { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.4); }
+    .creation-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 9px 4px 9px 14px; text-align: left; }
+    .creation-del { flex-shrink: 0; min-width: 42px; padding: 0 10px; color: #64748b; font-size: 12px; font-weight: 800; }
+    .creation-del svg { width: 17px; height: 17px; margin: 0 auto; }
+    .creation-del:hover { color: #e2e8f0; }
+    .creation-del.is-sure { color: #fda4af; }
+    @media (max-width: 359px) { .creation-card .creation-mini.is-grid { grid-template-columns: 1fr; } }
+    .creation-name strong { display: block; font-size: 14.5px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+    .creation-mini { flex: 1 1 0; min-width: 0; max-width: 260px; display: flex; flex-direction: column; gap: 7px; }
+    .creation-mini svg { display: block; width: 100%; height: auto; }
+    .creation-name { flex: 0 0 42%; font-size: 12.5px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .creation-name small { display: block; font-size: 11px; font-weight: 600; color: #94a3b8; }
+    .tap-cell[data-voice="cymbal"] { color: var(--cymbal); }
+    /* Los dibujos no crecen con la columna: en un compás mezclado, todos miden lo mismo */
+    .is-creator .step-col[style*="--fit"] .inst-wrap svg { transform: none; }
+    .is-creator .is-dense .step-col .inst-wrap .inst-svg-cymbal { width: calc(128% * var(--fit, 1)); }
+    .is-creator .is-dense .step-col .inst-wrap .inst-svg-ride { width: calc(118% * var(--fit, 1)); }
+    .is-creator .is-dense .step-col .inst-wrap .inst-svg-crash { width: calc(140% * var(--fit, 1)); }
+    .is-creator .is-dense .step-col .inst-wrap .inst-svg-snare, .is-creator .is-dense .step-col .inst-wrap .inst-svg-tom { width: calc(135% * var(--fit, 1)); }
+    .is-creator .is-dense .step-col .inst-wrap .inst-svg-kick { width: calc(128% * var(--fit, 1)); }
+    /* El número del pulso abre su ostinato */
+    .is-creator .step-col .pulse-num, .is-creator .step-col .beam-cell, .is-creator .step-col .count-wrap { cursor: pointer; }
+    .pulse-tap { position: relative; white-space: nowrap; }
+    .pulse-tap::before { content: ''; position: absolute; inset: -3px -7px 1px; border-radius: 8px; background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5); }
+    .count-badge.pulse-tap { color: #facc15 !important; }
+    .count-badge.pulse-tap::before { inset: 0; }
+    @media (hover: hover) { .pulse-tap:hover::before { background: rgba(250, 204, 21, 0.26); } }
+    /* Qué se pone en cada fila. En el celular, dos botones grandes que abren las opciones; desde la tablet, todas a la vista */
+    .tool-ico { display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--tool); }
+    .tool-ico svg { width: 42px; height: 30px; overflow: visible; }
+    .tool-chips { display: flex; gap: 7px; width: 100%; }
+    .tool-chip { --tool: #e2e8f0; display: flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 9px 0 7px; border-radius: 14px; border: 2px solid var(--tool); background: #0b0e14; color: #fff; font-size: 15px; font-weight: 900; line-height: 1.1; text-align: left; white-space: nowrap; }
+    .tool-txt { flex: 1; min-width: 0; }
+    .tool-txt small { display: block; font-size: 10px; font-weight: 700; color: #94a3b8; }
+    .tool-chip i { font-style: normal; font-size: 12px; color: var(--tool); }
+    .tool-chip:hover { background: #1b2331; }
+    .tool-panel { display: none; }
+    .is-creator #color-legend { min-height: 48px; padding: 0 42px; }
+    @media (max-width: 400px) { .tool-chip { font-size: 14px; } }
+    @media (max-width: 379px) { .tool-chip { font-size: 13.5px; padding: 0 6px 0 4px; gap: 3px; } .tool-ico svg { width: 34px; } }
+    @media (max-width: 345px) { .tool-txt small { display: none; } .tool-chip { font-size: 12px; } .tool-ico svg { width: 25px; } .tool-chip i { font-size: 10px; } }
+    @media (min-width: 768px) {
+      .is-creator:not(.fullscreen-mode) #color-legend .tool-chips { display: none; }
+      .is-creator:not(.fullscreen-mode) #color-legend .tool-panel { display: flex; gap: 12px; width: 100%; max-width: 1040px; }
+      .is-creator #color-legend { padding: 38px 0 0; }
+    }
+    @media (min-width: 1000px) { .is-creator #color-legend { padding: 0 112px; } }
+    .tool-group { min-width: 0; flex: 5 1 0; }
+    .tool-group + .tool-group { flex-grow: 6; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 18px; margin-bottom: 4px; padding: 0 3px; font-size: 11.5px; font-weight: 800; color: #94a3b8; }
+    .tool-more { padding: 1px 8px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.22); color: #e2e8f0; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .tool-more:hover { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+    .tool-list { display: flex; gap: 5px; }
+    .tool-btn { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 62px; padding: 5px 2px 6px; border-radius: 13px; border: 2px solid rgba(255, 255, 255, 0.1); background: #0b0e14; color: #cbd5e1; font-size: 12.5px; font-weight: 800; line-height: 1; white-space: nowrap; transition: background-color 120ms, border-color 120ms; }
+    .tool-btn .tool-ico { opacity: 0.75; }
+    .tool-btn:hover { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+    .tool-btn.is-on { border-color: var(--tool); background: #1f2937; color: #fff; box-shadow: 0 0 0 1px var(--tool), 0 0 16px -4px var(--tool); }
+    .tool-btn.is-on .tool-ico { opacity: 1; }
+    @media (min-width: 768px) and (max-width: 1199px) { .tool-btn { font-size: 11.5px; } .tool-ico svg { width: 36px; } }
+    @media (min-width: 1000px) and (max-height: 720px) { .is-creator #color-legend { min-height: 0; } .tool-btn { height: 52px; gap: 2px; padding: 3px 2px 5px; } .tool-list .tool-ico svg { width: 38px; height: 27px; } .tool-head { height: 16px; margin-bottom: 3px; } }
+    @media (min-width: 1500px) and (min-height: 800px) { .is-creator #color-legend .tool-panel { max-width: 1280px; } .tool-btn { height: 78px; font-size: 14.5px; } .tool-list .tool-ico svg { width: 58px; height: 42px; } .tool-head { font-size: 13px; height: 21px; } .tool-more { font-size: 12.5px; } }
+    /* Pantalla completa: los botones en la barra; en una pantalla ancha, todas las opciones */
+    .fullscreen-mode .tool-chip { flex: 0 0 auto; min-height: 42px; font-size: 13.5px; }
+    .fullscreen-mode .tool-txt small { display: none; }
+    .fullscreen-mode .tool-chip .tool-ico svg { width: 34px; height: 26px; }
+    @media (max-width: 760px) { .fullscreen-mode .tool-chip { font-size: 12.5px; padding: 0 6px 0 4px; } .fullscreen-mode .tool-chip .tool-ico svg { width: 28px; } }
+    @media (max-width: 600px) { .fullscreen-mode .tool-chip { font-size: 11.5px; gap: 2px; padding: 0 4px; } .fullscreen-mode .tool-chip .tool-ico svg { width: 22px; } }
+    @media (min-width: 1240px) {
+      .fullscreen-mode .tool-chips { display: none; }
+      .fullscreen-mode .tool-panel { display: flex; gap: 12px; }
+      .fullscreen-mode .tool-head { display: none; }
+      .fullscreen-mode .tool-btn { flex: 0 0 auto; min-width: 58px; height: 54px; font-size: 11.5px; gap: 2px; }
+      .fullscreen-mode .tool-list .tool-ico svg { width: 38px; height: 27px; }
+    }
+    @media (min-width: 1700px) { .fullscreen-mode .tool-btn { min-width: 76px; height: 70px; font-size: 13.5px; gap: 4px; } .fullscreen-mode .tool-list .tool-ico svg { width: 50px; height: 36px; } }
+    #fs-creator:not(.hidden) { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    /* La figura del compás */
+    #creator-figs:not(.hidden) { display: flex; gap: 3px; padding: 3px; border-radius: 15px; background: #131924; border: 1px solid rgba(255, 255, 255, 0.1); }
+    #creator-figs button { flex: 1 1 auto; min-height: 34px; padding: 0 8px; border-radius: 11px; border: 1px solid transparent; font-size: 12.5px; font-weight: 800; color: #94a3b8; white-space: nowrap; transition: background-color 150ms; }
+    #creator-figs button:hover { color: #fff; }
+    #creator-figs button.is-on { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+    #creator-figs button.is-part { border-color: rgba(255, 255, 255, 0.28); border-style: dashed; color: #e2e8f0; }
+    /* El nombre del ritmo */
+    #creator-name:not(.hidden) { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; min-height: 26px; margin: -2px 0 -5px; }
+    #btn-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 100%; padding: 2px 8px; border-radius: 9px; color: #fff; font-size: 19px; font-weight: 900; line-height: 1.15; }
+    #btn-name strong { font-weight: 900; overflow-wrap: anywhere; text-align: left; }
+    #btn-name svg { width: 15px; height: 15px; flex-shrink: 0; color: #94a3b8; }
+    #btn-name.is-empty { font-size: 13.5px; font-weight: 800; color: #cbd5e1; border: 1px dashed rgba(255, 255, 255, 0.35); padding: 3px 11px; }
+    #btn-name:hover { background: rgba(255, 255, 255, 0.07); }
+    #btn-save-creation { padding: 5px 12px; border-radius: 10px; background: #fff; color: #0b0e14; font-size: 12.5px; font-weight: 900; }
+    #btn-save-creation:hover { background: #e2e8f0; }
+    @media (min-width: 1024px) { #btn-name { font-size: 25px; } #btn-name svg { width: 18px; height: 18px; } }
+    @media (max-width: 639px) and (max-height: 600px) { #creator-name:not(.hidden) { min-height: 22px; margin: -4px 0 -6px; } #btn-name { font-size: 16px; padding-top: 0; padding-bottom: 0; } #btn-name.is-empty { font-size: 12.5px; } #btn-save-creation { padding: 2px 9px; font-size: 11.5px; } }
+    #name-input { width: 100%; height: 50px; padding: 0 14px; border-radius: 14px; background: #0b0e14; border: 2px solid rgba(255, 255, 255, 0.25); color: #fff; font-size: 18px; font-weight: 700; outline: none; }
+    #name-input:focus { border-color: #facc15; }
+    #name-input::placeholder { color: #64748b; font-weight: 600; }
+    #name-note { padding: 0 4px; font-size: 12px; font-weight: 600; line-height: 1.3; color: #94a3b8; }
+    .menu-btn.is-save { background: #fff; border-color: #fff; color: #0b0e14; font-weight: 900; }
+    .menu-btn:disabled { opacity: 0.4; pointer-events: none; }
+    /* Los compases */
+    .is-creator #seq-slots-row, .is-creator #fs-seq-pills { gap: 6px; }
+    .bar-tile { display: flex; align-items: stretch; flex: 1 1 0; min-width: 0; height: 40px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: #0b0e14; color: #cbd5e1; font-size: 13px; font-weight: 800; transition: background-color 150ms, border-color 150ms; }
+    .bar-tile:hover { border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+    .bar-tile.is-on { flex-grow: 1.7; background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+    .bar-tile:only-of-type.is-on { flex-grow: 1; }
+    .bar-tile-name { flex: 1; min-width: 0; white-space: nowrap; }
+    @media (max-width: 639px) { .has-many .bar-word { display: none; } }
+    .bar-tile-x { width: 30px; flex-shrink: 0; color: #94a3b8; font-size: 12px; }
+    .bar-tile-x:hover { color: #fff; }
+    .bar-add, .bar-tool { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; height: 40px; min-width: 38px; padding: 0 9px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: #0b0e14; color: #cbd5e1; font-size: 12px; font-weight: 800; }
+    .bar-add { border-style: dashed; border-color: rgba(255, 255, 255, 0.35); }
+    .bar-add b { font-size: 18px; line-height: 1; }
+    .bar-tool svg { width: 17px; height: 17px; }
+    .bar-add:hover, .bar-tool:hover { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+    .bar-tool:disabled { opacity: 0.35; pointer-events: none; }
+    .fullscreen-mode .bar-tile { flex: 0 0 auto; height: 36px; }
+    .fullscreen-mode .bar-tile-name { min-width: 32px; padding: 0 8px; }
+    .fullscreen-mode .bar-tile-x { width: 26px; }
+    .fullscreen-mode .bar-add, .fullscreen-mode .bar-tool { height: 36px; min-width: 34px; padding: 0 7px; }
+    /* Las ventanitas */
+    .menu-group { padding: 4px 4px 0; font-size: 11px; font-weight: 800; color: #facc15; }
+    .menu-row { display: flex; gap: 7px; }
+    .menu-btn { flex: 1; min-height: 42px; padding: 0 8px; border-radius: 13px; background: #0b0e14; border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font-size: 13px; font-weight: 800; line-height: 1.15; }
+    .menu-btn:hover { border-color: rgba(255, 255, 255, 0.35); }
+    .menu-btn.is-on { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.45); }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .tool-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 4px 9px; border-radius: 14px; background: #0b0e14; border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font-size: 12.5px; font-weight: 800; }
+    .tool-card:hover { border-color: rgba(255, 255, 255, 0.35); }
+    .tool-card.is-on { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
+    .tool-card span { height: 38px; display: flex; align-items: center; justify-content: center; }
+    .tool-card svg { width: 56px; height: 38px; overflow: visible; }
+    @media (min-width: 640px) { .tool-grid { grid-template-columns: repeat(6, 1fr); } .tool-grid.is-five { grid-template-columns: repeat(5, 1fr); } }
+    .ostinato-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    @media (min-width: 640px) { .ostinato-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-height: 480px) and (min-width: 560px) {   /* celular girado: que entren casi todos sin deslizar */
+      #creator-menu-body { gap: 5px; }
+      .ostinato-grid { grid-template-columns: repeat(5, 1fr); }
+      .ostinato-card { flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 4px; font-size: 11px; text-align: center; }
+      .menu-group { padding-top: 0; }
+      .menu-btn { min-height: 34px; }
+    }
+    .ostinato-card { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 4px 9px; border-radius: 13px; background: #0b0e14; border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font-size: 12.5px; font-weight: 800; line-height: 1.15; text-align: left; }
+    .ostinato-card:hover { border-color: rgba(255, 255, 255, 0.35); }
+    .ostinato-card .slots-mini { width: 66px; flex-shrink: 0; }
+    .creation-mini.is-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    /* Dónde va cada cosa */
+    .is-creator #nav-rhythms { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .is-creator #nav-rhythms:has(#btn-creations.hidden) #creator-figs, .is-creator #bar-r-seq { grid-column: 1 / -1; }
+    @media (min-width: 1024px) { .is-creator #nav-rhythms { display: flex; flex-direction: row; } #creator-figs button { padding: 0 12px; } }
+    @media (max-width: 379px) { #btn-creations { padding: 0 8px; width: 60px; white-space: normal; line-height: 1.1; } #creator-figs button { padding: 0 5px; font-size: 12px; } }
+    @media (max-width: 359px) { #btn-tips span { display: none; } }   /* queda la lamparita */
+    @media (max-width: 639px) and (max-height: 600px) {
+      .is-creator #nav-rhythms { gap: 5px; }
+      .is-creator #btn-stages { height: 56px; }
+      #creator-figs button { min-height: 27px; }
+      #btn-creations { min-height: 34px; }
+      .is-creator #bar-r-seq { padding: 3px 5px; }
+      .bar-tile, .bar-add, .bar-tool { height: 34px; }
+      .is-creator #color-legend { min-height: 42px; }
+      .tool-chip { min-height: 42px; }
+      .is-creator #score-card { padding-top: 6px; gap: 5px; }
+      .is-creator #score-line .count-wrap { height: 19px; margin-bottom: 0; }
+    }
+    .cym-chip.hidden { display: none; }
+    .is-creator #fs-heading { display: none; }
+    @media (min-width: 1500px) { .is-creator #fs-heading.has-creator-name { display: block; max-width: 260px; } }
+    @media (max-width: 700px) { .is-creator #fs-seq-pills { gap: 4px; } .is-creator #btn-exit-fullscreen span:first-child { display: none; } }
     @media (max-width: 639px) { #fs-seq-pills .bar-word { display: none; } }
     @media (max-width: 359px) { .bar-word { display: none; } }
     .hint-rotate { display: none; }
@@ -817,7 +1000,6 @@
     .fullscreen-mode #color-legend,
     .fullscreen-mode #btn-print,
     .fullscreen-mode #creator-hint,
-    .fullscreen-mode #btn-creator-last,
     .fullscreen-mode #tap-hint { display: none !important; }
 
     .fullscreen-mode #score-card {
@@ -1419,10 +1601,10 @@
       <div class="lg:order-3 flex items-center gap-2 shrink-0">
       <!-- Creador de ritmos: fuera de las etapas -->
       <button id="btn-create" type="button">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
-        <span>Crear</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+        <span>Creá tu ritmo</span>
       </button>
-      <button id="btn-tips" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#131924] border border-white/10 hover:border-white/30 text-slate-200 hover:text-white text-xs font-bold transition-all active:scale-95 shrink-0">
+      <button id="btn-tips" type="button" aria-label="Tips" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#131924] border border-white/10 hover:border-white/30 text-slate-200 hover:text-white text-xs font-bold transition-all active:scale-95 shrink-0">
         <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18h6"></path>
           <path d="M10 22h4"></path>
@@ -1495,6 +1677,10 @@
         </span>
       </button>
 
+      <!-- Creador: la figura del compás a la vista, y los últimos ritmos armados en este aparato -->
+      <div id="creator-figs" class="hidden" role="group" aria-label="Figura de este compás"></div>
+      <button id="btn-creations" type="button" class="hidden">Mis ritmos</button>
+
       <!-- Switch: 1 Ritmo vs Secuencia -->
       <div id="switch-single-seq" class="grid grid-cols-2 md:w-[270px] shrink-0 gap-1 p-1 rounded-2xl bg-[#131924] border border-white/10">
         <button id="btn-r-single" type="button" class="py-2 px-2 rounded-xl text-xs font-extrabold bg-white/15 text-white border border-white/20 transition-all">
@@ -1556,6 +1742,8 @@
          ======================================================================= -->
     <!-- Qué se está tocando (el nombre del ritmo, grande) y de dónde sale -->
     <h2 id="rhythm-title" class="hidden"></h2>
+    <!-- Creador: el nombre del ritmo, y guardarlo -->
+    <div id="creator-name" class="hidden"></div>
     <p id="rhythm-note" class="hidden"></p>
 
     <div id="stage-workspace" class="flex flex-col gap-2.5 sm:gap-3">
@@ -1577,6 +1765,7 @@
             <button id="btn-fs-ostinato" type="button" class="hidden relative text-[11px] sm:text-xs font-bold text-yellow-400 leading-tight text-left sm:h-9 sm:px-3 sm:rounded-xl sm:bg-[#131924] sm:border sm:border-yellow-400/45"></button>
             <button id="btn-fs-selector" type="button" class="hidden relative text-[11px] sm:text-xs font-bold text-yellow-400 leading-tight text-left sm:h-9 sm:px-3 sm:rounded-xl sm:bg-[#131924] sm:border sm:border-yellow-400/45"></button>
           </div>
+          <div id="fs-creator" class="hidden"></div>
           <div id="fs-seq-pills" class="hidden items-center gap-1.5"></div>
         </div>
         <div id="fs-group-ways" class="group-ways hidden"></div>
@@ -1638,11 +1827,10 @@
         </div>
 
         <!-- Tap Hint -->
-        <!-- Creador: ayuda, o volver a lo último que armaste -->
+        <!-- Creador: ayuda -->
         <p id="creator-hint" class="hidden text-[11px] text-slate-400 text-center">
-          Tocá los puntos para armar tu ritmo<span class="hint-rotate">. Mejor con el celular girado</span>
+          Tocá los puntos. En el 1, 2, 3 y 4 elegís el ostinato<span class="hint-rotate">. Con el celular girado es más cómodo</span>
         </p>
-        <button id="btn-creator-last" type="button" class="hidden self-center px-3 py-1.5 rounded-xl border border-white/15 hover:border-white/40 text-[11px] font-bold text-slate-200 hover:text-white transition-all">Volver a mi último ritmo</button>
         <p id="tap-hint" class="hidden text-[11px] text-slate-500 text-center">
           Tocá cualquier columna para escuchar ese golpe suelto
         </p>
@@ -1890,7 +2078,61 @@
         <h2 id="stages-menu-title" class="text-base font-black text-white">Etapas</h2>
         <button type="button" data-close-modal="modal-stages" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
       </div>
+      <button id="btn-menu-create" type="button" class="create-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        <span><b>Creá tu ritmo</b><small>Armalo tocando los puntos</small></span>
+      </button>
       <div id="stages-list" class="min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-3"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CREADOR, QUÉ PONER, OSTINATO DE UN PULSO Y FIGURA
+       ========================================================================= -->
+  <div id="modal-creator" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-3 bg-black/75 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="creator-menu-title">
+    <div class="w-full max-w-[460px] sm:max-w-[620px] rounded-3xl bg-[#131924] border border-white/15 p-4 shadow-2xl animate-fade-up flex flex-col gap-2 max-h-[94dvh]">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 id="creator-menu-title" class="text-base font-black text-white"></h2>
+          <p id="creator-menu-sub" class="text-[11px] font-semibold text-slate-400 leading-tight"></p>
+        </div>
+        <button type="button" data-close-modal="modal-creator" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <div id="creator-menu-body" class="min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CREADOR, EL NOMBRE DEL RITMO (arriba, para que el teclado del celular no lo tape)
+       ========================================================================= -->
+  <div id="modal-name" class="fixed inset-0 z-50 hidden items-start justify-center p-3 bg-black/75 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="name-title">
+    <form id="name-form" class="w-full max-w-[460px] rounded-3xl bg-[#131924] border border-white/15 p-4 shadow-2xl animate-fade-up flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 id="name-title" class="text-base font-black text-white">Nombre del ritmo</h2>
+        <button type="button" data-close-modal="modal-name" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <input id="name-input" type="text" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Por ejemplo: Rock con fill" aria-label="Nombre del ritmo">
+      <p id="name-note"></p>
+      <div class="menu-row">
+        <button id="name-other" type="button" class="menu-btn hidden">Guardar como otro</button>
+        <button id="name-save" type="submit" class="menu-btn is-save">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CREADOR, MIS RITMOS
+       ========================================================================= -->
+  <div id="modal-creations" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-3 bg-black/75 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="creations-title">
+    <div class="w-full max-w-[460px] rounded-3xl bg-[#131924] border border-white/15 p-4 shadow-2xl animate-fade-up flex flex-col gap-2 max-h-[94dvh]">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 id="creations-title" class="text-base font-black text-white">Mis ritmos</h2>
+          <p class="text-[11px] font-semibold text-slate-400 leading-tight">Se guardan en este aparato. Para llevar uno a otro, copiá su link</p>
+        </div>
+        <button type="button" data-close-modal="modal-creations" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <div id="creations-list" class="min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-2"></div>
     </div>
   </div>
 
@@ -4085,7 +4327,7 @@
       return OSTINATOS.find(o => o.id === id) || OSTINATOS[0];
     }
 
-    // La Etapa 9 y el creador suman el de corcheas, que es con el que arrancan
+    // La Etapa 9 suma el de corcheas, que es con el que arrancan
     const ALL_OSTINATOS = [{ id: 'corcheas', label: 'Corcheas', hits: 'x x ' }, ...OSTINATOS];
 
     function getKickOstinato() {
@@ -4105,71 +4347,261 @@
     }
 
     /**
-     * CREADOR DE RITMOS: fuera de las etapas. 1 o 2 compases de 4 tiempos, con 16 lugares cada uno.
-     * Cada lugar: 0 nada · 1 bombo · 2 tambor · 3 los dos. Así va también en el link: no cambiarlo.
+     * CREADOR DE RITMOS: fuera de las etapas. De 1 a 4 compases de 4 pulsos.
+     * Cada pulso tiene sus propios lugares (2 corcheas, 3 tresillos o 4 semicorcheas), así que un compás puede mezclarlos.
+     * Un pulso es { n, cym, drum, kick }: una letra por lugar en cada fila. El 0 es nada.
+     *   cym:  h hi-hat · o abierto · r ride · b campana · c crash
+     *   drum: s tambor · g tambor suave · r aro · t tom 1 · m tom 2 · f chancha
+     *   kick: k bombo
      */
-    const CREATOR = { id: 'crear', label: 'Tu ritmo' };
-    const CREATOR_BASE = 'corcheas-1000200010002000';
-    const EMPTY_BAR = '0'.repeat(16);
+    const CREATOR = { id: 'crear', label: 'Tu ritmo', ownCymbal: true };
+    const CREATOR_MAX_BARS = 4;
+    const CREATOR_BASE = 'v2-2hkh02hsh02hkh02hsh0';
+    const PLAIN_CYMBALS = 'hrb';   // los que hacen el ostinato: hi-hat, ride y campana
+    const FIGURE_NAMES = { 2: 'Corcheas', 3: 'Tresillos', 4: 'Semicorcheas' };
+    // El tambor y el bombo de un lugar van en una sola letra del link: k es bombo solo, y x y z u v w, cada tambor con bombo
+    const WITH_KICK = { 0: 'k', s: 'x', g: 'y', r: 'z', t: 'u', m: 'v', f: 'w' };
+    const PLACE_LETTERS = Object.fromEntries(Object.entries(WITH_KICK).flatMap(([drum, both]) => [[drum, [drum, '0']], [both, [drum, 'k']]]));
+    const PULSE_CODE = '(?:2(?:[0horcb][0ksgrtmfxyzuvw]){2}|3(?:[0horcb][0ksgrtmfxyzuvw]){3}|4(?:[0horcb][0ksgrtmfxyzuvw]){4})';
+    const BAR_CODE = new RegExp(`^${PULSE_CODE}{4}$`);
 
-    function getCreatorOstinato() {
-      return ALL_OSTINATOS.find(o => o.id === state.creator.ostinato);
+    const emptyPulse = n => ({ n, cym: '0'.repeat(n), drum: '0'.repeat(n), kick: '0'.repeat(n) });
+    const isEmptyPulse = p => !/[^0]/.test(p.cym + p.drum + p.kick);
+    const isEmptyBar = bar => bar.every(isEmptyPulse);
+    const copyBar = bar => bar.map(p => ({ ...p }));
+
+    // Dónde golpea un ostinato en 4 lugares: 'x x ' es x0x0
+    const getOstinatoPlaces = ({ hits }) => (hits.length === 2 ? `${hits[0]}0${hits[1]}0` : hits).replace(/[^x]/g, '0');
+
+    /**
+     * El ritmo completo en un texto: es lo que va en el link y lo que se guarda. No cambiarlo: hay links compartidos.
+     *   v2-2hkh02hsh0…-1   un texto por compás; cada pulso arranca con sus lugares (2, 3 o 4) y sigue con dos letras por lugar,
+     *                      el platillo y los tambores. Un compás igual a otro se escribe con su número
+     *   corcheas-1000200010002000   el de antes: un ostinato para todo y, por lugar, 0 nada, 1 bombo, 2 tambor, 3 los dos.
+     *                      Lo que entra en ese texto se sigue escribiendo así
+     */
+    function getCreatorCode(bars = state.creator.bars) {
+      return getShortCreatorCode(bars) || ['v2', ...bars.map(getBarCode).map((code, i, all) => (all.indexOf(code) < i ? String(all.indexOf(code) + 1) : code))].join('-');
     }
 
-    function getCreatorPattern(barIdx) {
-      const { bars } = state.creator;
-      const cymbals = getCymbalPulse(getCreatorOstinato());
+    function getBarCode(bar) {
+      return bar.map(p => p.n + [...p.cym].map((c, i) => c + (p.kick[i] === 'k' ? WITH_KICK[p.drum[i]] : p.drum[i])).join('')).join('');
+    }
+
+    function getShortCreatorCode(bars) {
+      const pulses = bars.flat();
+      const { cym } = pulses[0];
+      const voice = cym.replace(/0/g, '')[0];
+      if (bars.length > 2 || !'hr'.includes(voice || '-') || pulses.some(p => p.n !== 4 || p.cym !== cym || /[^0s]/.test(p.drum))) return '';
+      const ostinato = ALL_OSTINATOS.find(o => getOstinatoPlaces(o).replace(/x/g, voice) === cym);
+      if (!ostinato) return '';
+      const digits = bars.map(bar => bar.map(p => [...p.drum].map((d, i) => (p.kick[i] === 'k' ? 1 : 0) + (d === 's' ? 2 : 0)).join('')).join(''));
+      return [ostinato.id, ...digits, ...(voice === 'r' ? ['ride'] : [])].join('-');
+    }
+
+    function parseCreatorCode(text) {
+      const code = String(text);
+      if (code.startsWith('v2-')) {
+        const parts = code.slice(3).split('-');
+        if (parts.length > CREATOR_MAX_BARS) return null;
+        const bars = [];
+        for (const part of parts) {
+          const same = /^[1-3]$/.test(part) && bars[part - 1];
+          if (!same && !BAR_CODE.test(part)) return null;
+          bars.push(same ? copyBar(same) : part.match(new RegExp(PULSE_CODE, 'g')).map(readPulseCode));
+        }
+        return { bars };
+      }
+      const match = code.match(/^([a-z0-9]+)-([0-3]{16})(?:-([0-3]{16}))?(-ride)?$/);
+      const ostinato = match && ALL_OSTINATOS.find(o => o.id === match[1]);
+      if (!ostinato) return null;
+      const cym = getOstinatoPlaces(ostinato).replace(/x/g, match[4] ? 'r' : 'h');
       return {
-        subdivision: 'sixteenth',
-        perBeat: 4,
-        loop: true,
-        isEditable: true,
-        hasSnareRuns: true,
-        hasKickRuns: true,
-        lanes: ['cymbal', 'snare', 'kick'],
-        steps: [...(bars[barIdx] || bars[0])].map((c, i) => ({
-          label: String(i % 4 + 1),
-          pulse: i % 4 === 0 ? i / 4 + 1 : 0,
-          ...cymbals[i % 4],
-          snare: c === '2' || c === '3',
-          kick: c === '1' || c === '3',
-          isStrong: c !== '0'
-        }))
+        bars: [match[2], match[3]].filter(Boolean).map(bar => bar.match(/.{4}/g).map(places => ({
+          n: 4, cym, drum: places.replace(/./g, c => (c & 2 ? 's' : '0')), kick: places.replace(/./g, c => (c & 1 ? 'k' : '0'))
+        })))
       };
     }
 
-    // El ritmo completo en un texto: ostinato y compases (corcheas-1000200010002000)
-    function getCreatorCode() {
-      return [state.creator.ostinato, ...state.creator.bars].join('-');
+    function readPulseCode(text) {
+      const places = text.slice(1).match(/../g);
+      return {
+        n: Number(text[0]),
+        cym: places.map(p => p[0]).join(''),
+        drum: places.map(p => PLACE_LETTERS[p[1]][0]).join(''),
+        kick: places.map(p => PLACE_LETTERS[p[1]][1]).join('')
+      };
     }
 
-    function parseCreatorCode(code) {
-      const match = String(code).match(/^([a-z0-9]+)-([0-3]{16})(?:-([0-3]{16}))?$/);
-      if (!match || !ALL_OSTINATOS.some(o => o.id === match[1])) return null;
-      return { ostinato: match[1], bars: [match[2], match[3]].filter(Boolean) };
-    }
+    // Cuántos lugares tiene el pulso más lleno: así todos los compases se dibujan del mismo tamaño
+    const getCreatorSize = bars => Math.max(...bars.flat().map(p => p.n));
 
-    // Lo que está en pantalla, pasado a compases de 4 tiempos, para seguir a partir de ahí
-    function getCodeFromScreen() {
-      const st = getStageConfig(state.stage);
-      if (!st.rhythms || st.isTernary || st.isStyle) return CREATOR_BASE;   // el creador es solo binario y sin aro
-      const isSingle = state.rhythmMode === 'single';
-      const ids = isSingle ? [getCurrentStageRhythmId()] : getCurrentSequence();
-      if (st.group) {
-        // Compases de 2 tiempos: se juntan de a dos. Uno solo se repite; si sobra lugar, queda vacío
-        const halves = ids.map(id => getShortBar(id).replace(/./g, c => ({ x: 1, T: 2 }[c] || 0)));
-        const all = isSingle ? halves[0].repeat(2) : halves.join('');
-        return [state.stage === 'etapa8' ? state.kickOstinato : 'corcheas', ...all.padEnd(Math.ceil(all.length / 16) * 16, '0').match(/.{16}/g)].join('-');
-      }
-      // Compases de 4 tiempos. De una secuencia larga, los dos que se están viendo
-      const first = isSingle ? 0 : state.seqActiveMeasure - (state.seqActiveMeasure % 2);
-      const bars = ids.slice(first, first + 2).map(id => {
-        const { k, s, isTwoHands, isSemiHat } = RHYTHM_CATALOG[id];
-        const size = isTwoHands || isSemiHat ? 1 : 2;   // cuántos lugares de semicorchea ocupa cada uno
-        return Array.from({ length: 16 }, (_, i) => (k.includes(i / size) ? 1 : 0) + (s.includes(i / size) ? 2 : 0)).join('');
+    // Dónde cierra cada hi-hat abierto: en el golpe de hi-hat que sigue o, si falta más de un pulso, donde empieza el pulso que viene
+    function getCreatorOpens(bars) {
+      const places = bars.flatMap((bar, b) => bar.flatMap((p, beat) => [...p.cym].map((c, i) => ({ c, at: b * 4 + beat + i / p.n, left: 1 - i / p.n }))));
+      const total = bars.length * 4;
+      const opens = new Map(), closes = new Set();
+      const key = at => Math.round(at % total * 12);
+      places.forEach((place, i) => {
+        if (place.c !== 'o') return;
+        const next = [...places.slice(i + 1), ...places.slice(0, i + 1).map(p => ({ ...p, at: p.at + total }))].find(p => 'ho'.includes(p.c));
+        const beats = next && next.at - place.at <= 1.0001 ? next.at - place.at : place.left;
+        opens.set(key(place.at), beats);
+        closes.add(key(place.at + beats));
       });
-      const ostinato = { etapa7: state.ostinato, 'hihat-semis': 'semis', etapa13: 'semis' }[state.stage] || 'corcheas';
-      return [ostinato, ...bars].join('-');
+      return { opens, closes, key };
+    }
+
+    const CREATOR_DRUMS = { t: 'tom', m: 'mid', f: 'floor' };
+    const CREATOR_KINDS = { h: 'hihat', o: 'hihat', r: 'ride', b: 'bell' };
+    // Los volúmenes: los de las etapas, y el crash y los toms, en la proporción de los fills
+    const CREATOR_LEVELS = { h: 0.63, o: 0.72, r: 0.86, b: 0.45, c: 0.49, s: 0.74, g: 0.215, rim: 0.69, tom: 0.82, kick: 0.77 };
+
+    function getPlaceSound(cym, drum, kick) {
+      return {
+        cymbal: cym !== '0' && cym !== 'c',
+        cymbalKind: CREATOR_KINDS[cym] || 'hihat',
+        crash: cym === 'c',
+        crashSound: 'crash',
+        rideSound: 'ride',
+        open: cym === 'o',
+        snare: drum !== '0',
+        drum: CREATOR_DRUMS[drum] || '',
+        rim: drum === 'r',
+        ghost: drum === 'g',
+        kick: kick === 'k',
+        kickSound: 'kick',
+        volume: {
+          hat: cym === 'h' ? CREATOR_LEVELS.h : 0, open: CREATOR_LEVELS.o, ride: cym === 'r' ? CREATOR_LEVELS.r : 0, bell: cym === 'b' ? CREATOR_LEVELS.b : 0, crash: CREATOR_LEVELS.c,
+          left: CREATOR_DRUMS[drum] ? CREATOR_LEVELS.tom : drum === 'r' ? CREATOR_LEVELS.rim : drum === 'g' ? CREATOR_LEVELS.g : CREATOR_LEVELS.s, kick: CREATOR_LEVELS.kick
+        }
+      };
+    }
+
+    // Cómo se escribe el pulso: la figura la hace el platillo y, si no hay, o hay solo un crash, los tambores y el bombo
+    function getPulseFigure({ n, cym, drum, kick }) {
+      const fromHands = !/[horb]/.test(cym);
+      const on = [...cym].map((c, i) => c !== '0' || (fromHands && (drum[i] !== '0' || kick[i] === 'k')));
+      if (!on.includes(true)) return ' '.repeat(n);
+      if (n === 3) return on.map((hit, i) => (hit ? 'x' : on[1] || on[2] ? '-' : ' ')).join('');
+      const isFine = n === 4 && (on[1] || on[3]);
+      const startsLate = n === 4 && !on[0] && !on[1];
+      return on.map((hit, i) => (hit ? 'x' : (isFine && !startsLate) || (!on[0] && i === 0) ? '-' : ' ')).join('');
+    }
+
+    function getCreatorPattern(barIdx, bars = state.creator.bars, size = getCreatorSize(bars)) {
+      const at = Math.min(barIdx, bars.length - 1);
+      const { opens, closes, key } = getCreatorOpens(bars);
+      return {
+        subdivision: { 2: 'eighth', 3: 'triplet', 4: 'sixteenth' }[size],
+        perBeat: size,
+        loop: true,
+        isEditable: true,
+        isCreator: true,
+        isDense: size > 2,
+        hasSnareRuns: true,
+        hasKickRuns: true,
+        hasOpen: opens.size > 0,
+        hasToms: /[tmf]/.test(bars.flat().map(p => p.drum).join('')),
+        voices: { cymbal: true, kick: true },
+        lanes: ['cymbal', 'snare', 'kick'],
+        steps: bars[at].flatMap((pulse, beat) => {
+          const { n, cym, drum, kick } = pulse;
+          const figure = getPulseFigure(pulse);
+          const beams = getBeamParts(figure);
+          return [...cym].map((c, i) => {
+            const spot = key(at * 4 + beat + i / n);
+            const beats = opens.get(spot);
+            return {
+              ...getPlaceSound(c, drum[i], kick[i]),
+              beat, place: i, slots: n,
+              wide: size / n,                       // el ancho de la columna, si en otro pulso entran más lugares
+              dur: 4 / n,
+              label: size === 2 ? (i ? 'y' : String(beat + 1)) : n === 2 ? '' : String(i + 1),
+              pulse: i ? 0 : beat + 1,
+              pulseMark: size === 2 ? undefined : i === 0 ? String(beat + 1) : i * 2 === n ? 'y' : '',
+              isStrong: size === 2 ? undefined : drum[i] !== '0' || kick[i] === 'k',
+              openBeats: beats,
+              opensToClose: !!beats && !opens.has(key(at * 4 + beat + i / n + beats)),
+              closesIn: beats && beats * n,         // hasta dónde va el arco, en columnas como esta
+              closes: closes.has(spot) && !beats,
+              figure: figure[i],
+              beams: beams[i],
+              rest: '',
+              isTripletMid: n === 3 && i === 1 && /[x-]/.test(figure[1])
+            };
+          });
+        })
+      };
+    }
+
+    // Cambiar un pulso de figura: cada golpe va al lugar que suena más parecido. `lost`: los que no entran
+    const PLACE_MOVES = { 24: { 0: 0, 1: 2 }, 23: { 0: 0, 1: 2 }, 42: { 0: 0, 2: 1 }, 43: { 0: 0, 1: 1, 2: 2, 3: 2 }, 32: { 0: 0, 2: 1 }, 34: { 0: 0, 1: 1, 2: 2 } };
+    function convertPulse(pulse, n) {
+      if (pulse.n === n) return { pulse, lost: 0 };
+      const moves = PLACE_MOVES[`${pulse.n}${n}`];
+      let lost = 0;
+      const moveLane = (lane, isLoss) => {
+        const places = Array(n).fill('0');
+        [...lane].forEach((c, i) => {
+          if (c === '0') return;
+          if (moves[i] === undefined || places[moves[i]] !== '0') lost += isLoss(c) ? 1 : 0;
+          else places[moves[i]] = c;
+        });
+        return places.join('');
+      };
+      // Un ostinato parejo sigue siendo parejo en la otra figura: corcheas o semis pasan a tresillos, y al revés, a corcheas
+      const voice = pulse.cym[0];
+      const isEven = PLAIN_CYMBALS.includes(voice) && [voice.repeat(pulse.n), voice + '0' + voice + '0'].includes(pulse.cym);
+      const cym = isEven ? (n === 4 ? `${voice}0${voice}0` : voice.repeat(n)) : moveLane(pulse.cym, c => !PLAIN_CYMBALS.includes(c));
+      return { pulse: { n, cym, drum: moveLane(pulse.drum, () => true), kick: moveLane(pulse.kick, () => true) }, lost };
+    }
+
+    // Lo que está en pantalla, pasado a compases de 4 pulsos, para seguir a partir de ahí. Casi todos los ritmos de la app pasan
+    function getCreationFromScreen() {
+      const st = getStageConfig(state.stage);
+      const { bars: base } = parseCreatorCode(CREATOR_BASE);
+      if (state.stage === 'etapa1') return { bars: base, notice: '' };
+      const isSingle = state.rhythmMode === 'single';
+      const patterns = st.isTech ? [] : getPrintBars();
+      const pulses = patterns.flatMap(readScreenPulses);
+      if (!pulses.length || pulses.includes(null)) {
+        return { bars: base, notice: `${st.isTech ? 'Este ejercicio' : isSingle ? 'Este ritmo' : 'Esta secuencia'} no pasa al creador: arrancás con un ritmo básico` };
+      }
+      if (pulses.length === 2) pulses.push(...pulses.map(p => ({ ...p })));   // un compás de 2 pulsos se repite
+      while (pulses.length % 4) pulses.push(emptyPulse(pulses[pulses.length - 1].n));
+      const bars = Array.from({ length: Math.min(CREATOR_MAX_BARS, pulses.length / 4) }, (_, b) => pulses.slice(b * 4, b * 4 + 4));
+      const steps = patterns.flatMap(p => p.steps);
+      const lost = [steps.some(x => x.foot) && 'el hi-hat pisado', steps.some(x => x.accent || x.hatAccent) && 'los acentos'].filter(Boolean).join(' ni ');
+      return { bars, notice: lost && `${isSingle ? 'Pasó el ritmo' : 'Pasó la secuencia'}, sin ${lost}` };
+    }
+
+    function readScreenPulses(pattern) {
+      if (pattern.isDoce) return [null];   // los 12 tiempos del flamenco
+      const pulses = [];
+      let pos = 0;
+      pattern.steps.forEach(step => {
+        (pulses[Math.floor(pos + 1e-6)] ||= []).push(step);
+        pos += getStepBeats(pattern, step);
+      });
+      const plain = getCymbalType() === 'ride' ? 'r' : 'h';
+      const read = step => ({
+        cym: step.crash ? 'c' : !step.cymbal ? '0' : step.open ? 'o' : { ride: 'r', bell: 'b', hihat: 'h' }[step.cymbalKind] || plain,
+        drum: { tom: 't', mid: 'm', floor: 'f', kick: '0' }[step.drum] || (!step.snare && !step.rim ? '0' : step.rim ? 'r' : step.ghost ? 'g' : 's'),
+        kick: step.kick || step.drum === 'kick' ? 'k' : '0'
+      });
+      return pulses.map(list => {
+        let places = list.map(read);
+        const isFree = i => !places[i] || Object.values(places[i]).join('') === '000';
+        if (places.length === 6) {   // seisillos: pasan si alcanza con tresillos o con corcheas
+          if ([1, 3, 5].every(isFree)) places = [0, 2, 4].map(i => places[i]);
+          else if ([1, 2, 4, 5].every(isFree)) places = [0, 3].map(i => places[i]);
+        }
+        if (places.length === 1) places.push({ cym: '0', drum: '0', kick: '0' });
+        if (places.length > 4) return null;
+        const lane = name => places.map(p => p[name]).join('');
+        return { n: places.length, cym: lane('cym'), drum: lane('drum'), kick: lane('kick') };
+      });
     }
 
     // Plica y barras que le tocan a cada lugar del pulso
@@ -5313,7 +5745,7 @@
       ostinato: 'negras',     // Etapa 7
       ostinatoChosen: false,
       kickOstinato: 'corcheas',   // Etapa 9
-      creator: { ostinato: 'corcheas', bars: ['1000200010002000'], from: '', cleared: null },
+      creator: { bars: [], from: '', name: '', slot: '', origin: null, undo: [], cym: 'h', drum: 's' },   // cym y drum: qué se pone al tocar un punto
       seqActiveMeasure: 0,
       seqEditingSlot: null,
       modalBlockId: null,
@@ -6458,7 +6890,11 @@
     const elSwitchMode = document.getElementById('switch-single-seq');
     const elBtnCreate = document.getElementById('btn-create');
     const elBtnPrint = document.getElementById('btn-print');
-    const elBtnCreatorLast = document.getElementById('btn-creator-last');
+    const elBtnCreations = document.getElementById('btn-creations');
+    const elCreatorFigs = document.getElementById('creator-figs');
+    const elFsCreator = document.getElementById('fs-creator');
+    const elCreatorName = document.getElementById('creator-name');
+    const APP_TITLE = document.title;
     const elCreatorHint = document.getElementById('creator-hint');
 
     const elPhraseCard = document.getElementById('phrase-card');
@@ -6487,15 +6923,15 @@
       return st.sub ? `${st.label}: ${st.sub}` : st.label;
     }
 
-    // Botón de arriba: en qué etapa se está. En el creador, solo invita a elegir una
+    // Botón de arriba: en qué etapa se está, o que se está en el creador
     function renderStageButton() {
       const st = STAGES.find(x => x.id === state.stage);
       const elNum = document.getElementById('stages-num');
       elNum.textContent = !st ? '' : st.chip || (st.isStyle ? 'Estilo' : st.label);
       elNum.classList.toggle('hidden', !st);
       elNum.classList.toggle('flex', !!st);
-      document.getElementById('stages-name').textContent = st ? st.sub || st.label : 'Etapas';
-      elBtnStages.setAttribute('aria-label', st ? `${getStageTitle(st)}. Cambiar de etapa` : 'Elegir etapa');
+      document.getElementById('stages-name').textContent = st ? st.sub || st.label : 'Creá tu ritmo';
+      elBtnStages.setAttribute('aria-label', st ? `${getStageTitle(st)}. Cambiar de etapa` : 'Creá tu ritmo. Elegir etapa');
       elBtnStages.classList.toggle('is-idle', !st);
     }
 
@@ -6503,6 +6939,7 @@
     function openStagesModal() {
       const list = document.getElementById('stages-list');
       list.innerHTML = '';
+      document.getElementById('btn-menu-create').classList.toggle('is-on', state.stage === 'crear');
       let group;
       STAGES.forEach(st => {
         if (st.section) {
@@ -6558,17 +6995,18 @@
       const isE1 = state.stage === 'etapa1';
       const isCreator = state.stage === 'crear';
 
-      elBtnCreate.className = `flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-all active:scale-95 shrink-0 ${
-        isCreator
-          ? 'bg-white border-white text-slate-950'
-          : 'bg-[#131924] border-white/10 hover:border-white/30 text-slate-200 hover:text-white'
-      }`;
+      elBtnCreate.className = `create-btn flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold transition-all active:scale-95 shrink-0 ${isCreator ? 'is-on' : ''}`;
       document.body.classList.toggle('is-creator', isCreator);
       const noSwitch = isCreator || !!getStageConfig(state.stage).noSequence;
       elSwitchMode.classList.toggle('hidden', noSwitch);
       elSwitchMode.classList.toggle('grid', !noSwitch);
-      elBtnCreatorLast.classList.toggle('hidden', !isCreator || !getOfferedCode());
-      elCreatorHint.classList.toggle('hidden', !isCreator || !!getOfferedCode());
+      elBtnCreations.classList.toggle('hidden', !isCreator || !loadCreations().length);
+      elCreatorFigs.classList.toggle('hidden', !isCreator);
+      elFsCreator.classList.toggle('hidden', !isCreator);
+      elCreatorName.classList.toggle('hidden', !isCreator);
+      if (isCreator) renderCreatorName();
+      if (document.title !== APP_TITLE) document.title = APP_TITLE;   // al imprimir lleva el nombre del ritmo
+      elCreatorHint.classList.toggle('hidden', !isCreator);
 
       elNavE1.classList.toggle('hidden', !isE1);
       elNavRhythms.classList.toggle('hidden', isE1);
@@ -6755,6 +7193,11 @@
 
     function renderLegend(pattern) {
       const items = [];
+      if (pattern.isCreator) {
+        elColorLegend.classList.remove('is-latin', 'is-long', 'is-fill', 'has-chip');
+        elColorLegend.innerHTML = getCreatorToolsHTML();
+        return;
+      }
       if (pattern.isTech || pattern.isPara) {   // en Técnica la leyenda no se ve: en su lugar va el cronómetro, y los colores y las letras ya dicen qué mano es
         elColorLegend.classList.remove('is-latin', 'is-long', 'is-fill', 'has-chip');
         elColorLegend.innerHTML = '';
@@ -6848,6 +7291,15 @@
 
     // Flamenco, con el celular o la tablet parados: el ritmo va en dos renglones
     const isTwoRows = () => elScoreLine.classList.contains('is-flamenco') && getComputedStyle(elScoreLine).display === 'grid';
+    // Cuánto mide --lane por cada píxel de fila: en los compases llenos la fila es más baja que --lane
+    function getLaneFactor(rowH) {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;width:0;height:var(--lane)';
+      elScoreLine.appendChild(probe);
+      const lane = probe.getBoundingClientRect().height;
+      probe.remove();
+      return lane / rowH;
+    }
     function fitLanes() {
       elScoreLine.style.removeProperty('--lane');
       if (state.isFullscreen || !elScoreLine.querySelector('.lane-row')) return;
@@ -6855,6 +7307,12 @@
       const title = document.getElementById('rhythm-title');
       const titleH = title.classList.contains('hidden') ? 0
         : title.getBoundingClientRect().height + (parseFloat(getComputedStyle(title.parentElement).rowGap) || 0);
+      if (state.stage === 'crear') {   // lo justo para que Reproducir no tape el bombo
+        const over = elMeasureFrame.getBoundingClientRect().bottom + window.scrollY + 6 - (window.innerHeight - 8 - document.getElementById('controls-card').offsetHeight);
+        const rowH = elScoreLine.querySelector('.lane-row').offsetHeight;
+        if (over > 0) elScoreLine.style.setProperty('--lane', Math.floor(Math.max(22, rowH - over / 3) * getLaneFactor(rowH)) + 'px');
+        if (over > 0 || !wide) return;
+      }
       if (!wide && !titleH) return;
       // En la pantalla grande cuenta toda la página; en el resto, hasta Reproducir, que queda fijo abajo
       const end = wide ? document.querySelector('#app-shell > footer') : elStageWorkspace;
@@ -6916,7 +7374,7 @@
       const isNotated = !!pattern.perBeat;        // Etapas 7 a 10 y 12 a 16, y estilos: plicas, barras y silencios escritos
       const hasPulse = pattern.perBeat > 2 && !pattern.isDoce;       // 3 o 4 lugares por pulso, con la cuenta de los pulsos arriba
       const isTriplet = pattern.perBeat === 3;
-      const isDense = isNotated && steps.length > 8;
+      const isDense = pattern.isCreator ? pattern.isDense : isNotated && steps.length > 8;
       const { isEditable } = pattern;             // Creador: los lugares de tambor y bombo se tocan
       const cymbalSVG = getCymbalType() === 'hihat' ? SVG_HIHAT : SVG_RIDE;
       elScoreLine.classList.toggle('is-notated', isNotated);
@@ -6982,6 +7440,7 @@
           : (isEight && idx === 4) ? 'ml-2 sm:ml-4' : '';
         col.className = `step-col flex-1 min-w-0 relative flex flex-col items-center py-1 ${isNotated ? '' : 'px-[1px] sm:px-1'} cursor-pointer focus:outline-none ${centerSpacer} ${step.dimmed ? 'is-dimmed' : ''} ${step.isPreview ? 'is-preview' : ''} ${step.fill ? 'is-fill' : ''} ${step.isHold ? 'is-hold' : ''}`;
         if (step.fila) col.style.gridArea = `${step.fila} / ${step.lugar}`;
+        if (step.wide > 1) { col.style.flexGrow = step.wide; col.style.setProperty('--fit', 1 / step.wide); }   // creador: todos los pulsos miden lo mismo, y los dibujos también
 
         let connectorHTML = '';
         if (pattern.voices) {
@@ -7009,13 +7468,14 @@
         }
 
         const lanesHTML = pattern.lanes.map(lane => {
-          if (isEditable && lane !== 'cymbal') {
-            const name = lane === 'snare' ? 'Tambor' : 'Bombo';
+          if (isEditable) {
+            const [name, hit] = { cymbal: ['Platillo', step.cymbal || step.crash], snare: ['Tambor', step.snare], kick: ['Bombo', step.kick] }[lane];
+            const inst = lane === 'cymbal' ? (step.crash ? 'crash' : 'cymbal') : { tom: 'high-tom', mid: 'mid-tom', floor: 'tom' }[lane === 'snare' && step.drum] || lane;
+            const svg = lane === 'kick' ? SVG_KICK : lane === 'snare' ? JAZZ_DRUMS[step.drum] || (step.rim ? SVG_RIM : step.ghost ? SVG_GHOST : SVG_SNARE)
+              : step.crash ? SVG_CRASH : step.open ? SVG_HIHAT_OPEN : LATIN_CYMBALS[step.cymbalKind];
             return `<button type="button" class="lane-row tap-cell w-full flex items-center justify-center relative z-10" data-voice="${lane}"
-              aria-pressed="${step[lane]}" aria-label="${name}, pulso ${Math.floor(idx / 4) + 1}, lugar ${step.label}">
-              ${step[lane]
-                ? `<span class="inst-wrap inst-${lane} w-full" data-inst="${idx}">${lane === 'snare' ? SVG_SNARE : SVG_KICK}</span>`
-                : '<span class="tap-dot"></span>'}
+              aria-pressed="${!!hit}" aria-label="${name}, pulso ${step.beat + 1}, lugar ${step.place + 1}">
+              ${hit ? `<span class="inst-wrap inst-${inst} w-full" data-inst="${idx}">${svg}</span>` : '<span class="tap-dot"></span>'}
             </button>`;
           }
           if (lane === 'cymbal') {
@@ -7082,7 +7542,8 @@
         }).join('');
 
         const notationHTML = !isNotated ? '' : `
-          ${hasPulse ? `<span class="pulse-num">${step.pulseMark !== undefined ? step.pulseMark : step.pulse || (pattern.perBeat === 4 && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
+          ${hasPulse && isEditable && step.pulse ? `<button type="button" class="pulse-num pulse-tap" aria-label="Pulso ${step.pulse}. Elegir su ostinato">${step.pulse}</button>`
+            : hasPulse ? `<span class="pulse-num">${step.pulseMark !== undefined ? step.pulseMark : step.pulse || (pattern.perBeat === 4 && idx % 4 === 2 ? 'y' : '')}</span>` : ''}
           <div class="beam-cell" aria-hidden="true">
             ${step.beams.map(part => (part === 'flag' ? SVG_EIGHTH_FLAG : `<i class="${part}"></i>`)).join('')}
             ${step.isTripletMid ? '<b>3</b>' : ''}${step.sixMark ? '<b class="is-six">6</b>' : ''}
@@ -7103,9 +7564,10 @@
         col.innerHTML = `
           ${notationHTML}
           <div class="count-wrap ${isDense ? 'h-6 sm:h-8 lg:h-9' : 'h-8 sm:h-10 lg:h-11'} flex items-center justify-center w-full mb-1">
-            <span data-count="${idx}" class="count-badge rounded-xl flex items-center justify-center font-black ${countBadgeClass}${step.compas ? ' is-compas' : ''}">
+            ${isEditable && !hasPulse && step.pulse ? `<button type="button" data-count="${idx}" class="count-badge pulse-tap rounded-xl flex items-center justify-center font-black ${countBadgeClass}" aria-label="Pulso ${step.pulse}. Elegir su ostinato">${step.label}</button>`
+            : `<span data-count="${idx}" class="count-badge rounded-xl flex items-center justify-center font-black ${countBadgeClass}${step.compas ? ' is-compas' : ''}">
               ${step.label}
-            </span>
+            </span>`}
           </div>
           ${pattern.hasHands ? `<div class="hand-row ${step.isStrong ? 'is-strong' : ''}${pattern.isPara ? ` hand-${step.hand}${step.accent ? ' is-accent' : ''}` : ''}">${step.hand || '&nbsp;'}</div>` : ''}
           ${pattern.hasOpen ? `<div class="open-row ${step.open ? 'is-open' : ''} ${step.opensToClose ? 'has-arc' : ''} ${step.closes ? 'is-closing' : ''}"${step.closesIn > 1 && step.open ? ` style="--arc: ${idx + step.closesIn < steps.length ? step.closesIn : step.closesIn - 0.5}"` : ''}>${step.open ? 'O' : step.closes ? 'C' : ''}</div>` : ''}
@@ -7120,6 +7582,10 @@
           const cell = e.target.closest('.tap-cell');
           if (cell) {
             toggleCreatorHit(idx, cell.dataset.voice, e.detail === 0);
+            return;
+          }
+          if (isEditable && e.target.closest('.pulse-num, .beam-cell, .count-wrap')) {   // la cuenta: el ostinato de ese pulso
+            openCreatorMenu('pulse', step.beat);
             return;
           }
           if (step.dimmed) return;
@@ -7170,6 +7636,7 @@
     function renderSequenceSlots() {
       if (state.stage === 'crear') {
         renderCreatorBars(elSeqSlotsRow);
+        renderCreatorFigs();
         return;
       }
       const seq = getCurrentSequence();
@@ -7342,8 +7809,66 @@
       }
     }
 
-    function loadCreatorCode(code, from = '') {
-      Object.assign(state.creator, parseCreatorCode(code), { from, cleared: null, isEdited: false });
+    /**
+     * «Mis ritmos»: una lista de { id, code, name, of }, el más nuevo primero. Los que tienen nombre quedan hasta que se los borra;
+     * de los demás, los últimos 12. `of` es el que tiene nombre y del que salieron esos cambios.
+     *   `slot`: el lugar de la lista donde se va guardando solo lo que se arma.
+     *   `origin`: el ritmo con nombre que se abrió. No se pisa: los cambios van aparte hasta tocar «Guardar».
+     */
+    const CREATIONS_KEY = 'imanol_garcia_mis_ritmos_v1';
+    const CREATIONS_MAX = 12, NAMED_MAX = 200, NAME_MAX = 40;
+
+    const cleanName = name => String(name).replace(/[\u0000-\u001f\u007f~<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX).trim();
+    const sameName = (a, b) => a.toLocaleLowerCase('es') === b.toLocaleLowerCase('es');
+    const escapeHTML = text => text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);   // el nombre lo escribe cualquiera, y viaja en el link
+    const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+    function loadCreations() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CREATIONS_KEY));
+        if (Array.isArray(saved)) {
+          return saved.map(e => (typeof e === 'string' ? { id: 's' + e, code: e } : e)).filter(e => e && e.id && parseCreatorCode(e.code))
+            .map(e => ({ id: String(e.id), code: e.code, name: cleanName(e.name || ''), of: e.of || '' }));
+        }
+      } catch (_) {}
+      const last = loadLastCreation();   // el que ya estaba guardado de antes
+      return last && hasHits(last.code) ? [{ id: 's' + last.code, code: last.code, name: '', of: '' }] : [];
+    }
+
+    function storeCreations(list) {
+      let named = 0, loose = 0;
+      const kept = list.filter(e => (e.name ? ++named <= NAMED_MAX : ++loose <= CREATIONS_MAX));
+      try {
+        localStorage.setItem(CREATIONS_KEY, JSON.stringify(kept));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    const hasHits = code => !parseCreatorCode(code).bars.every(isEmptyBar);
+
+    // Abre un ritmo: uno de la lista (`entry`), o el de un link o el de la pantalla, con su nombre si lo trae
+    function loadCreatorCode(text, { from = '', name = '', entry = null } = {}) {
+      const { bars } = parseCreatorCode(text);
+      const code = getCreatorCode(bars);
+      const list = loadCreations();
+      const find = id => list.find(e => e.id === id);
+      const { creator } = state;
+      Object.assign(creator, { bars, from, name: '', slot: '', origin: null, undo: [], cym: 'h', drum: 's' });
+      if (entry) {
+        if (entry.name) creator.origin = entry;
+      } else {
+        const last = list[0];
+        const isLast = last && last.code === code && (!name || sameName(name, last.name || find(last.of)?.name || ''));   // al recargar, sigue con el mismo
+        const known = list.find(e => e.name && e.code === code && (!name || sameName(e.name, name)));
+        if (isLast) Object.assign(creator, { slot: last.id, name: last.name, origin: (last.of && find(last.of)) || null });
+        else if (known) creator.origin = known;
+        else if (name) creator.origin = { id: '', code, name };   // llegó por link y acá no está
+      }
+      if (creator.origin) creator.name = creator.origin.name;
+      const plain = bars.flat().map(p => p.cym).join('').match(/[hrb]/);   // al tocar, el platillo que ya tiene el ritmo
+      if (plain) creator.cym = plain[0];
       state.seqActiveMeasure = 0;
     }
 
@@ -7351,115 +7876,436 @@
     function openCreator() {
       if (state.stage === 'crear') return;
       stopPlayback();
-      const code = getCodeFromScreen();
+      const { bars, notice } = getCreationFromScreen();
+      const code = getCreatorCode(bars);
       const last = loadLastCreation();
+      const isResumed = !!last && last.from === code && last.code !== code;
       state.stage = 'crear';
-      loadCreatorCode(last && last.from === code ? last.code : code, code);
+      loadCreatorCode(isResumed ? last.code : code, { from: code });
       renderApp();
+      const message = isResumed ? 'Seguís con lo que habías armado' : notice;
+      if (message) showToast(message);
     }
 
-    // El último ritmo armado, si es otro y todavía no se tocó nada en este
-    function getOfferedCode() {
-      const last = loadLastCreation();
-      return last && !state.creator.isEdited && last.code !== getCreatorCode() ? last.code : '';
-    }
-
+    // Se llama con cada cambio
     function saveCreation() {
-      state.creator.isEdited = true;
+      const { creator } = state;
+      const code = getCreatorCode();
+      const list = loadCreations();   // antes de pisar el último: la primera vez, la lista sale de ahí
       try {
-        localStorage.setItem(CREATOR_KEY, JSON.stringify({ code: getCreatorCode(), from: state.creator.from }));
+        localStorage.setItem(CREATOR_KEY, JSON.stringify({ code, from: creator.from }));
       } catch (_) {}
+      const mine = list.find(e => e.id === creator.slot);
+      if (!hasHits(code)) {   // vacío: el que estaba queda guardado, y lo que se arme ahora es otro
+        if (mine?.name) creator.origin = mine;
+        creator.slot = '';
+        return;
+      }
+      if (creator.origin && creator.origin.code === code) {   // volvió a quedar como el guardado
+        if (mine) storeCreations(list.filter(e => e !== mine));
+        creator.slot = '';
+        return;
+      }
+      const entry = mine || { id: newId(), name: '', of: creator.origin?.id || '' };
+      creator.slot = entry.id;
+      storeCreations([{ ...entry, code }, ...list.filter(e => e.id !== entry.id && (e.name || e.code !== code))]);
+    }
+
+    // El ritmo con nombre que se está por pisar: el que se abrió, o el que ya se está guardando
+    function getNamedTarget(list = loadCreations()) {
+      const { origin, slot } = state.creator;
+      return list.find(e => e.name && e.id === (origin ? origin.id : slot));
+    }
+
+    // Hay algo para guardar: un ritmo con nombre que cambió, o uno que llegó por link
+    const isUnsaved = () => !!state.creator.origin && (!state.creator.origin.id || state.creator.origin.code !== getCreatorCode());
+
+    function nameCreation(name, asOther = false) {
+      const { creator } = state;
+      const code = getCreatorCode();
+      const list = loadCreations();
+      const target = !asOther && getNamedTarget(list);
+      const loose = list.find(e => e.id === creator.slot && !e.name);   // lo que se venía guardando sin nombre pasa a ser este
+      const entry = { id: target ? target.id : loose ? loose.id : newId(), code, name, of: '' };
+      const isStored = storeCreations([entry, ...list.filter(e => e.id !== entry.id && e !== loose && !(e.name && sameName(e.name, name)))]);
+      if (!isStored) {
+        showToast('No se pudo guardar en este aparato. Copiá el link para no perderlo');
+        return;
+      }
+      Object.assign(creator, { name, slot: entry.id, origin: null });
+      renderApp();
+      showToast(`Guardado: ${name}`);
+    }
+
+    function openNameModal() {
+      if (isEmptyCreation()) {
+        showToast('Primero armá el ritmo');
+        return;
+      }
+      const input = document.getElementById('name-input');
+      input.value = state.creator.name;
+      document.getElementById('name-other').classList.toggle('hidden', !getNamedTarget());
+      checkName();
+      openModal('modal-name');
+      input.focus();
+      input.select();
+    }
+
+    const isEmptyCreation = () => state.creator.bars.every(isEmptyBar);
+
+    // Mientras se escribe: si ya hay otro con ese nombre, se avisa antes de reemplazarlo
+    function checkName() {
+      const name = cleanName(document.getElementById('name-input').value);
+      const list = loadCreations();
+      const target = getNamedTarget(list);
+      const twin = name && list.find(e => e.name && sameName(e.name, name) && e !== target);
+      const isSame = !!target && sameName(target.name, name);
+      document.getElementById('name-note').textContent = twin ? 'Ya tenés uno con ese nombre. Si guardás, lo reemplaza' : isSame && isUnsaved() ? 'Guardar deja los cambios en ese ritmo' : 'Se guarda en «Mis ritmos» y sale arriba en la hoja';
+      document.getElementById('name-save').textContent = twin ? 'Reemplazar' : 'Guardar';
+      document.getElementById('name-save').disabled = !name;
+      document.getElementById('name-other').disabled = !name || isSame || !!twin;
+      return name;
+    }
+
+    // Arriba del dibujo: el nombre, o la invitación a ponerlo. Si hay cambios sin guardar, el botón
+    function renderCreatorName() {
+      const { name } = state.creator;
+      const pencil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.8 4 20z"/></svg>';
+      elCreatorName.innerHTML = `<button type="button" id="btn-name" class="${name ? '' : 'is-empty'}" aria-label="${name ? `${escapeHTML(name)}. Cambiar el nombre` : 'Ponerle nombre al ritmo'}">${name ? `<strong>${escapeHTML(name)}</strong>` : 'Ponerle nombre'}${pencil}</button>`
+        + (name && isUnsaved() ? `<button type="button" id="btn-save-creation">${state.creator.origin.id ? 'Guardar los cambios' : 'Guardar'}</button>` : '');
+    }
+
+    // «Guardar», al lado del nombre. Si hay otro con ese nombre, pregunta
+    function saveNamedCreation() {
+      const { name } = state.creator;
+      const list = loadCreations();
+      const target = getNamedTarget(list);
+      if (isEmptyCreation() || list.some(e => e.name && sameName(e.name, name) && e !== target)) openNameModal();
+      else nameCreation(name);
+    }
+
+    // Un ritmo en chico: un punto por lugar, con el platillo, los tambores y el bombo; un renglón por compás
+    const MINI_COLORS = { t: 'high-tom', m: 'mid-tom', f: 'tom' };
+    function getCreationMiniHTML(bars) {
+      const dot = (x, y, color, size = 4.4) => `<circle cx="${x}" cy="${y}" r="${size}" fill="${color}"/>`;
+      return bars.map(bar => `<svg viewBox="0 0 190 34" aria-hidden="true">${bar.map((p, beat) => [...p.cym].map((c, i) => {
+        const x = 7 + beat * 48 + i * 44 / p.n;
+        return (c === '0' ? dot(x, 5, '#475569', 1.3) : dot(x, 5, 'var(--cymbal)', 'oc'.includes(c) ? 4.4 : 2.6))
+          + (p.drum[i] === '0' ? dot(x, 17, '#475569', 1.3) : dot(x, 17, `var(--${MINI_COLORS[p.drum[i]] || 'snare'})`, p.drum[i] === 'g' ? 2.8 : 4.4))
+          + (p.kick[i] === '0' ? dot(x, 29, '#475569', 1.3) : dot(x, 29, 'var(--kick)'));
+      }).join('')).join('')}</svg>`).join('');
+    }
+
+    // «Corcheas», «Tresillos»… o las que mezcla
+    function getFiguresLabel(bars) {
+      return [2, 4, 3].filter(n => bars.flat().some(p => p.n === n)).map(n => FIGURE_NAMES[n]).join(' y ').replace(' y ', bars.flat().some(p => p.n === 2) && bars.flat().some(p => p.n === 3) && bars.flat().some(p => p.n === 4) ? ', ' : ' y ');
+    }
+
+    function openCreationsModal() {
+      const list = document.getElementById('creations-list');
+      const current = getCreatorCode();
+      const all = loadCreations();
+      list.innerHTML = '';
+      const addCard = entry => {
+        const { bars } = parseCreatorCode(entry.code);
+        const from = entry.of && all.find(e => e.id === entry.of);
+        const about = `${getFiguresLabel(bars)} · ${bars.length > 1 ? `${bars.length} compases` : '1 compás'}`;
+        const card = document.createElement('div');
+        const isOn = entry.id === state.creator.slot || (!state.creator.slot && entry.code === current);
+        card.className = `creation-card ${isOn ? 'is-on' : ''}`;
+        card.innerHTML = `<button type="button" class="creation-open"><span class="creation-mini${bars.length > 1 ? ' is-grid' : ''}">${getCreationMiniHTML(bars)}</span>
+          <span class="creation-name">${entry.name ? `<strong>${escapeHTML(entry.name)}</strong><small>${about}</small>` : `${getFiguresLabel(bars)}<small>${from ? `Cambios de ${escapeHTML(from.name)}` : bars.length > 1 ? `${bars.length} compases` : '1 compás'}</small>`}</span></button>
+          <button type="button" class="creation-del" aria-label="Borrar ${entry.name ? escapeHTML(entry.name) : 'este ritmo'}">${SVG_TRASH}</button>`;
+        card.querySelector('.creation-open').addEventListener('click', () => {
+          closeModal('modal-creations');
+          if (isOn) return;
+          stopPlayback();
+          loadCreatorCode(entry.code, { entry });
+          renderApp();
+        });
+        const del = card.querySelector('.creation-del');   // se borra con dos toques
+        del.addEventListener('click', () => {
+          if (!del.classList.contains('is-sure')) {
+            list.querySelectorAll('.is-sure').forEach(el => { el.classList.remove('is-sure'); el.innerHTML = SVG_TRASH; });
+            del.classList.add('is-sure');
+            del.textContent = '¿Borrar?';
+            return;
+          }
+          storeCreations(loadCreations().filter(e => e.id !== entry.id));
+          const { creator } = state;
+          if (creator.slot === entry.id || creator.origin?.id === entry.id) Object.assign(creator, { slot: creator.slot === entry.id ? '' : creator.slot, origin: null, name: '' });   // el que está en pantalla queda, sin nombre
+          renderApp();
+          if (loadCreations().length) openCreationsModal();
+          else closeModal('modal-creations');
+        });
+        list.appendChild(card);
+      };
+      [['Con nombre', all.filter(e => e.name)], ['Los últimos que armaste', all.filter(e => !e.name)]].forEach(([title, entries]) => {
+        if (!entries.length) return;
+        list.insertAdjacentHTML('beforeend', `<h3 class="menu-group">${title}</h3>`);
+        entries.forEach(addCard);
+      });
+      openModal('modal-creations');
     }
 
     function getVisibleCreatorBar() {
       return Math.min(Number(elScoreLine.dataset.firstBar) || 0, state.creator.bars.length - 1);
     }
 
-    // Cambia un compás sin cortar lo que está sonando
-    function setCreatorBar(barIdx, bar, cleared = null) {
-      state.creator.bars[barIdx] = bar;
-      state.creator.cleared = cleared;
+    /**
+     * Todo cambio pasa por acá: guarda cómo estaba para la flecha de deshacer, lo escribe en este aparato y vuelve a dibujar.
+     * Poner y sacar golpes no corta lo que suena. Si cambia cuántos lugares o cuántos compases hay, para.
+     * `change` recibe los compases y el que está a la vista, y puede devolver cuál mostrar.
+     */
+    const CREATOR_UNDO_MAX = 60;
+    function editCreation(change) {
+      const { creator } = state;
+      const barIdx = getVisibleCreatorBar();
+      const shape = () => creator.bars.map(bar => bar.map(p => p.n).join('')).join();
+      const before = { code: getCreatorCode(), barIdx, shape: shape() };
+      const bars = creator.bars.map(copyBar);
+      const shown = change(bars, barIdx) ?? barIdx;
+      if (getCreatorCode(bars) === before.code) return;
+      creator.bars = bars;
+      creator.undo.push({ code: before.code, barIdx });
+      if (creator.undo.length > CREATOR_UNDO_MAX) creator.undo.shift();
+      showCreation(shown, before.shape !== shape());
+    }
+
+    function undoCreation() {
+      const { creator } = state;
+      const last = creator.undo.pop();
+      if (!last) return;
+      const shape = () => creator.bars.map(bar => bar.map(p => p.n).join('')).join();
+      const before = shape();
+      creator.bars = parseCreatorCode(last.code).bars;
+      showCreation(last.barIdx, before !== shape());
+    }
+
+    function showCreation(barIdx, hasNewShape) {
+      if (hasNewShape) stopPlayback();
+      if (!state.isPlaying) state.seqActiveMeasure = barIdx;
       saveCreation();
       renderApp();
       if (barIdx !== state.seqActiveMeasure) renderSingleLineScore(getCreatorPattern(barIdx));
       elScoreLine.dataset.firstBar = barIdx;
     }
 
-    async function toggleCreatorHit(place, voice, isKeyboard) {
-      const barIdx = getVisibleCreatorBar();
-      const cells = [...state.creator.bars[barIdx]].map(Number);
-      const bit = voice === 'kick' ? 1 : 2;
-      cells[place] ^= bit;
-      setCreatorBar(barIdx, cells.join(''));
-      const col = elScoreLine.children[place];
-      if (isKeyboard) col.querySelector(`[data-voice="${voice}"]`).focus();
-      // Al poner un golpe en pausa, se escucha
-      if (cells[place] & bit && !state.isPlaying && await initAudio()) {
-        triggerStepSound({ [voice]: true }, audioCtx.currentTime);
-      }
+    const setPlace = (lane, i, c) => lane.slice(0, i) + c + lane.slice(i + 1);
+
+    async function toggleCreatorHit(idx, voice, isKeyboard) {
+      const { beat, place } = getCreatorPattern(getVisibleCreatorBar()).steps[idx];
+      const lane = { cymbal: 'cym', snare: 'drum', kick: 'kick' }[voice];
+      const hit = { cym: state.creator.cym, drum: state.creator.drum, kick: 'k' }[lane];
+      let isOn = false;
+      editCreation((bars, b) => {
+        const pulse = bars[b][beat];
+        isOn = pulse[lane][place] !== hit;   // si ya había otra cosa en esa fila, la cambia; si era lo mismo, la saca
+        pulse[lane] = setPlace(pulse[lane], place, isOn ? hit : '0');
+      });
+      if (isKeyboard) elScoreLine.children[idx].querySelector(`[data-voice="${voice}"]`).focus();
+      if (isOn && !state.isPlaying) playCreatorSound(lane, hit);   // al poner un golpe en pausa, se escucha
     }
 
+    async function playCreatorSound(lane, hit) {
+      if (!(await initAudio())) return;
+      triggerStepSound({ ...getPlaceSound(lane === 'cym' ? hit : '0', lane === 'drum' ? hit : '0', lane === 'kick' ? hit : '0'), openBeats: 0.75 }, audioCtx.currentTime);
+    }
+
+    function tellLost(lost) {
+      if (lost) showToast(`${lost === 1 ? 'Se sacó un golpe que no entra' : `Se sacaron ${lost} golpes que no entran`}. Con la flecha vuelve${lost === 1 ? '' : 'n'}`);
+    }
+
+    // La figura del compás a la vista: corcheas, semicorcheas o tresillos
+    function setCreatorFigure(n) {
+      let lost = 0;
+      editCreation((bars, b) => {
+        bars[b] = bars[b].map(p => { const next = convertPulse(p, n); lost += next.lost; return next.pulse; });
+      });
+      tellLost(lost);
+    }
+
+    // Los ostinatos que ya tiene la app: los de la Etapa 7, el de tresillos, el del shuffle y las negras
+    const PULSE_OSTINATOS = [
+      [2, 'En corcheas', [...ALL_OSTINATOS.slice(0, 1), ...ALL_OSTINATOS.filter(o => o.hits.length === 2)]],
+      [4, 'En semicorcheas', ALL_OSTINATOS.slice(1).filter(o => o.hits.length === 4)],
+      [3, 'En tresillos', [{ id: 'tresillos', label: 'Tresillos', hits: 'xxx' }, { id: 'shuffle', label: 'Shuffle', hits: 'x-x' }]]
+    ];
+
+    function setPulseOstinato(beats, ostinato, family) {
+      let lost = 0;
+      editCreation((bars, b) => {
+        const bar = bars[b];
+        const isFineBar = bar.some(p => p.n === 4);
+        const voice = PLAIN_CYMBALS.includes(state.creator.cym) ? state.creator.cym : bar.map(p => p.cym).join('').match(/[hrb]/)?.[0] || 'h';
+        beats.forEach(beat => {
+          const pulse = bar[beat];
+          if (!ostinato) {
+            pulse.cym = '0'.repeat(pulse.n);
+            return;
+          }
+          const places = getOstinatoPlaces(ostinato);
+          const isSlow = ostinato.id === 'negras';   // una negra entra en cualquier figura
+          const n = family > 2 ? family : pulse.n === 3 && !isSlow ? (isFineBar ? 4 : 2) : pulse.n;   // las corcheas entran en un pulso de 2 lugares o de 4
+          const next = convertPulse(pulse, n);
+          lost += next.lost;
+          const hits = n === 3 ? (isSlow ? 'x00' : places) : n === 4 ? places : places[0] + places[2];
+          bar[beat] = { ...next.pulse, cym: hits.replace(/x/g, voice) };
+        });
+      });
+      tellLost(lost);
+    }
+
+    // Todo el compás a hi-hat, ride o campana. Los abiertos y los crash quedan. Si no había platillo, va en corcheas
+    function setBarCymbal(voice) {
+      state.creator.cym = voice;
+      editCreation((bars, b) => {
+        const hasPlain = bars[b].some(p => /[hrb]/.test(p.cym));
+        bars[b].forEach(p => {
+          p.cym = hasPlain ? p.cym.replace(/[hrb]/g, voice) : p.n === 4 ? `${voice}0${voice}0` : voice.repeat(p.n);
+        });
+      });
+      renderApp();
+    }
+
+    /**
+     * Las ventanitas del creador: qué se pone en la fila del platillo, qué en la del tambor, el ostinato de un pulso y la figura
+     */
+    const CYMBAL_TOOLS = [['h', 'Hi-hat', SVG_HIHAT], ['o', 'Abierto', SVG_HIHAT_OPEN], ['r', 'Ride', SVG_RIDE], ['b', 'Campana', SVG_RIDE_BELL], ['c', 'Crash', SVG_CRASH]];
+    const DRUM_TOOLS = [['s', 'Tambor', SVG_SNARE, 'snare'], ['g', 'Suave', SVG_GHOST, 'snare'], ['r', 'Aro', SVG_RIM, 'snare'], ['t', 'Tom 1', SVG_HIGH_TOM, 'high-tom'], ['m', 'Tom 2', SVG_MID_TOM, 'mid-tom'], ['f', 'Chancha', SVG_TOM, 'tom']];
+
+    function getBarFigure() {
+      const sizes = new Set(state.creator.bars[Math.min(state.seqActiveMeasure, state.creator.bars.length - 1)].map(p => p.n));
+      return sizes.size === 1 ? [...sizes][0] : 0;
+    }
+
+    function getCreatorToolsHTML() {
+      const { cym, drum } = state.creator;
+      const chip = (tool, title, [, name, svg, color = 'cymbal']) => `<button type="button" class="tool-chip" style="--tool: var(--${color})" data-tool="${tool}" aria-label="${title}: ${name}. Cambiar">
+          <span class="tool-ico">${svg}</span><span class="tool-txt"><small>${title}</small>${name}</span><i aria-hidden="true">▾</i></button>`;
+      const group = (lane, title, tools, chosen, extra = '') => `<div class="tool-group" role="group" aria-label="${title}: qué se pone al tocar">
+          <div class="tool-head">${title}${extra}</div>
+          <div class="tool-list">${tools.map(([c, name, svg, color = 'cymbal']) => `<button type="button" class="tool-btn${c === chosen ? ' is-on' : ''}" style="--tool: var(--${color})" data-lane="${lane}" data-hit="${c}" aria-pressed="${c === chosen}"><span class="tool-ico">${svg}</span>${name}</button>`).join('')}</div>
+        </div>`;
+      return `<div class="tool-chips">${chip('cymbal', 'Platillo', CYMBAL_TOOLS.find(([c]) => c === cym))}${chip('drum', 'Tambores', DRUM_TOOLS.find(([c]) => c === drum))}</div>
+        <div class="tool-panel">${group('cym', 'Platillo', CYMBAL_TOOLS, cym, '<button type="button" class="tool-more" data-tool="bar">Todo el compás ▾</button>')}${group('drum', 'Tambores', DRUM_TOOLS, drum)}</div>`;
+    }
+
+    // Lo que se pone al tocar un punto de esa fila
+    function chooseCreatorHit(lane, hit) {
+      state.creator[lane] = hit;
+      renderApp();
+      if (!state.isPlaying) playCreatorSound(lane, hit);
+    }
+
+    function openCreatorMenu(kind, beat = 0, isWholeBar = false) {
+      const body = document.getElementById('creator-menu-body');
+      const setTitle = (title, sub) => {
+        document.getElementById('creator-menu-title').textContent = title;
+        document.getElementById('creator-menu-sub').textContent = sub;
+      };
+      const close = () => closeModal('modal-creator');
+      const section = (title, className) => {
+        if (title) body.insertAdjacentHTML('beforeend', `<h3 class="menu-group">${title}</h3>`);
+        const box = document.createElement('div');
+        box.className = className;
+        body.appendChild(box);
+        return box;
+      };
+      const option = (box, className, html, onPick) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = className;
+        btn.innerHTML = html;
+        btn.addEventListener('click', onPick);
+        box.appendChild(btn);
+      };
+      const tool = (box, lane, [c, name, svg, color = 'cymbal']) => option(box, `tool-card ${c === state.creator[lane] ? 'is-on' : ''}`, `<span style="color: var(--${color})">${svg}</span>${name}`, () => {
+        close();
+        chooseCreatorHit(lane, c);
+      });
+      body.innerHTML = '';
+
+      if (kind === 'cymbal' || kind === 'bar') {
+        setTitle('Platillo', kind === 'bar' ? 'Para todo el compás' : 'Elegí uno y tocá los puntos de la fila de arriba');
+        if (kind === 'cymbal') {
+          const each = section('', 'tool-grid is-five');
+          CYMBAL_TOOLS.forEach(t => tool(each, 'cym', t));
+        }
+        const whole = section('Cambiar todo el compás a', 'menu-row');
+        CYMBAL_TOOLS.filter(([c]) => PLAIN_CYMBALS.includes(c)).forEach(([c, name]) => option(whole, 'menu-btn', name, () => { close(); setBarCymbal(c); }));
+        option(section('', 'menu-row'), 'menu-btn', 'Elegir un ostinato para el compás', () => openCreatorMenu('pulse', 0, true));
+      } else if (kind === 'drum') {
+        setTitle('Tambores', 'Elegí uno y tocá los puntos de la fila del medio');
+        const each = section('', 'tool-grid');
+        DRUM_TOOLS.forEach(t => tool(each, 'drum', t));
+      } else if (kind === 'figure') {
+        setTitle('Figura', 'De este compás. Para mezclar, tocá el número de un pulso');
+        const box = section('', 'menu-row');
+        [2, 4, 3].forEach(n => option(box, `menu-btn ${n === getBarFigure() ? 'is-on' : ''}`, FIGURE_NAMES[n], () => { close(); setCreatorFigure(n); }));
+      } else {
+        setTitle(isWholeBar ? 'Todo el compás' : `Pulso ${beat + 1}`, 'Elegí el ostinato. Después podés cambiarlo tocando los puntos');
+        const scope = section('', 'menu-row is-switch');
+        option(scope, `menu-btn ${isWholeBar ? '' : 'is-on'}`, `Solo el pulso ${beat + 1}`, () => openCreatorMenu('pulse', beat, false));
+        option(scope, `menu-btn ${isWholeBar ? 'is-on' : ''}`, 'Todo el compás', () => openCreatorMenu('pulse', beat, true));
+        const beats = isWholeBar ? [0, 1, 2, 3] : [beat];
+        const voice = { r: SVG_RIDE, b: SVG_RIDE_BELL }[state.creator.cym] || SVG_HIHAT;
+        PULSE_OSTINATOS.forEach(([family, title, list]) => {
+          const box = section(title, 'ostinato-grid');
+          list.forEach(o => option(box, 'ostinato-card', `<span class="slots-mini">${getOstinatoMiniHTML(o, voice)}</span><span>${o.label}</span>`, () => { close(); setPulseOstinato(beats, o, family); }));
+        });
+        option(section('', 'menu-row'), 'menu-btn', 'Sin platillo', () => { close(); setPulseOstinato(beats, null); });
+      }
+      openModal('modal-creator');
+      body.scrollTop = 0;
+    }
+
+    const SVG_UNDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+    const SVG_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+
     function renderCreatorBars(row) {
-      const { bars, cleared } = state.creator;
+      const { bars, undo } = state.creator;
+      const isFs = row === elFsSeqPills;
       const current = Math.min(state.seqActiveMeasure, bars.length - 1);
-      const box = 'h-10 rounded-xl border font-extrabold text-xs transition-all';
-      const idle = 'bg-[#0b0e14] border-white/10 text-slate-300 hover:border-white/30 hover:text-white';
-      const active = 'bg-white/15 border-white/50 text-white';
       row.innerHTML = '';
+      row.classList.toggle('has-many', bars.length > 1);
       const add = (parent, className, html, onClick, label) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = className;
         btn.innerHTML = html;
-        if (label) btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-label', label);
         btn.addEventListener('click', onClick);
         parent.appendChild(btn);
         return btn;
       };
-
       bars.forEach((_, i) => {
         const tile = document.createElement('div');
-        tile.className = `${row === elFsSeqPills ? 'shrink-0' : 'flex-1 min-w-0'} flex items-center ${box} ${i === current ? active : idle}`;
-        add(tile, 'flex-1 min-w-0 h-full px-2 whitespace-nowrap', `<span class="bar-word">Compás </span>${i + 1}`, () => {
+        tile.className = `bar-tile ${i === current ? 'is-on' : ''}`;
+        add(tile, 'bar-tile-name', `${bars.length < 3 ? '<span class="bar-word">Compás </span>' : ''}${i + 1}`, () => {
           state.stepPointer = 0;
           visualQueue.length = 0;
           renderSequenceMeasureUI(i);
+          renderCreatorFigs();
         }, `Compás ${i + 1}`);
-        if (i > 0) {
-          add(tile, 'w-9 h-full shrink-0 text-slate-400 hover:text-white', '✕', () => {
-            stopPlayback();
-            bars.pop();
-            state.creator.cleared = null;
-            state.seqActiveMeasure = 0;
-            saveCreation();
-            renderApp();
-          }, 'Quitar el compás 2');
+        if (i === current && bars.length > 1) {
+          add(tile, 'bar-tile-x', '✕', () => editCreation(all => { all.splice(i, 1); return Math.max(0, i - 1); }), `Quitar el compás ${i + 1}`);
         }
         row.appendChild(tile);
       });
-
-      // El segundo compás arranca igual al primero, para hacerle una variación
-      if (bars.length < 2) {
-        add(row, `w-10 shrink-0 text-lg ${box} border-dashed ${idle}`, '+', () => {
-          stopPlayback();
-          bars.push(bars[0]);
-          state.creator.cleared = null;
-          state.seqActiveMeasure = 1;
-          saveCreation();
-          renderApp();
-        }, 'Agregar compás');
+      // El compás nuevo arranca igual al último, para hacerle una variación
+      if (bars.length < CREATOR_MAX_BARS) {
+        add(row, 'bar-add bar-label', `<b>+</b>${isFs || bars.length > 1 ? '' : '<span>Compás</span>'}`, () => editCreation(all => all.push(copyBar(all[all.length - 1])) - 1), 'Agregar un compás');
       }
+      add(row, 'bar-tool bar-label', SVG_UNDO, undoCreation, 'Deshacer').disabled = !undo.length;
+      add(row, 'bar-tool bar-label', isFs ? SVG_TRASH : 'Vaciar', () => editCreation((all, b) => { all[b] = all[b].map(p => emptyPulse(p.n)); }), 'Vaciar el compás').disabled = isEmptyBar(bars[current]);
+    }
 
-      const canUndo = !!cleared && cleared.barIdx === current;
-      const clearBtn = add(row, `px-3 shrink-0 ${box} ${idle} disabled:opacity-40 disabled:pointer-events-none`, canUndo ? 'Deshacer' : 'Vaciar', () => {
-        if (canUndo) {
-          setCreatorBar(cleared.barIdx, cleared.bar);
-          return;
-        }
-        const barIdx = getVisibleCreatorBar();
-        setCreatorBar(barIdx, EMPTY_BAR, { barIdx, bar: bars[barIdx] });
-      });
-      clearBtn.disabled = !canUndo && bars[current] === EMPTY_BAR;
+    function renderCreatorFigs() {
+      const figure = getBarFigure();
+      const sizes = state.creator.bars[Math.min(state.seqActiveMeasure, state.creator.bars.length - 1)].map(p => p.n);
+      elCreatorFigs.innerHTML = [2, 4, 3].map(n => `<button type="button" data-n="${n}" aria-pressed="${figure === n}" class="${figure === n ? 'is-on' : sizes.includes(n) ? 'is-part' : ''}">${FIGURE_NAMES[n]}</button>`).join('');
+      elFsCreator.innerHTML = `<button type="button" class="tool-chip is-figure" data-tool="figure"><span class="tool-txt">${FIGURE_NAMES[figure] || 'Mezcla'}</span><i aria-hidden="true">▾</i></button>${getCreatorToolsHTML()}`;
     }
 
     // En la segunda mitad del compás se ilumina el que viene, para anticipar el cambio
@@ -7488,7 +8334,6 @@
     }
 
     function getStageSelector() {
-      if (state.stage === 'crear') return describeOstinato(getCreatorOstinato());
       if (state.stage === 'etapa7') return describeOstinato(getOstinato());
       // En las secuencias cada compás puede ser de una frase distinta: se elige en cada compás
       const st = getStageConfig(state.stage);
@@ -7596,10 +8441,10 @@
       list.querySelector('.border-white\\/40').scrollIntoView({ block: 'nearest' });
     }
 
-    function getOstinatoMiniHTML(ostinato) {
+    function getOstinatoMiniHTML(ostinato, svg = SVG_HIHAT) {
       const rest = ostinato.hits.length === 4 ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH;
       return [...ostinato.hits]
-        .map(c => `<span>${c === 'x' ? SVG_HIHAT : c === '-' ? rest : ''}</span>`)
+        .map(c => `<span>${c === 'x' ? svg : c === '-' ? rest : ''}</span>`)
         .join('');
     }
 
@@ -7607,7 +8452,7 @@
       // En la Etapa 7 cada ostinato lleva su cuenta de aprendidos
       const isStage7 = state.stage === 'etapa7';
       const current = isStage7 ? (state.ostinatoChosen ? getOstinato() : null)
-        : state.stage === 'crear' ? getCreatorOstinato() : getKickOstinato();
+        : getKickOstinato();
       const total = getStageConfig('etapa7').rhythms.length;
       const list = document.getElementById('ostinatos-list');
       list.innerHTML = '';
@@ -7630,11 +8475,8 @@
             stopPlayback();
             state.ostinato = o.id;
             state.ostinatoChosen = true;
-          } else if (state.stage === 'crear') {
-            state.creator.ostinato = o.id;   // sin cortar: el cambio se escucha en el momento
-            saveCreation();
           } else {
-            state.kickOstinato = o.id;       // sin cortar, igual que en el creador
+            state.kickOstinato = o.id;       // sin cortar: el cambio se escucha en el momento
           }
           closeModal('modal-ostinatos');
           renderApp();
@@ -8150,7 +8992,8 @@
         elFsSeqPills.classList.add('hidden');
         elFsSeqPills.classList.remove('flex');
       } else if (isCreator) {
-        elFsTitle.textContent = CREATOR.label;
+        elFsTitle.textContent = state.creator.name;
+        document.getElementById('fs-heading').classList.toggle('has-creator-name', !!state.creator.name);
         elFsSeqPills.classList.remove('hidden');
         elFsSeqPills.classList.add('flex');
         renderCreatorBars(elFsSeqPills);
@@ -8278,7 +9121,8 @@
     //   Etapa 9, frase y ritmo:  #bombo-f5r3-60bpm  ·  #bombo-seq=f5r3-f7r1
     //     Con otro ostinato, va adelante:  #semis-bombo-f5r3  ·  #sil4-bombo-seq=f5r3-f7r1
     //   Etapa 10, bloque y ritmo:  #tambor-b5r3-60bpm  ·  #tambor-seq=b5r3-b7r1
-    //   Creador, ostinato y compases:  #crear-corcheas-1000200010002000-92bpm
+    //   Creador:  #crear-v2-2hkh02hsh02hkh02hsh0-92bpm  ·  los de antes, con un ostinato para todo:  #crear-corcheas-1000200010002000
+    //     Si tiene nombre, va al final:  #crear-v2-2hkh02hsh02hkh02hsh0~Rock_con_fill
     function currentLinkHash() {
       let hash;
       let hasCymbal = true;
@@ -8305,6 +9149,7 @@
       if (state.stage === 'etapa8' && state.kickOstinato !== 'corcheas') hash = `${state.kickOstinato}-${hash}`;
       if (hasCymbal && getCymbalType() === 'ride' && !getStageConfig(state.stage).onlyRide && !getStageConfig(state.stage).ownCymbal) hash += '-ride';
       if (state.bpm !== getSpeedSet()[1]) hash += `-${state.bpm}bpm`;   // la velocidad Lento no se escribe
+      if (state.stage === 'crear' && state.creator.name) hash += `~${getNameForLink(state.creator.name)}`;
       return hash;
     }
 
@@ -8339,8 +9184,17 @@
       showToast(copied ? okMsg : 'No se pudo copiar. Copiá la dirección de arriba');
     }
 
+    // El nombre va al final del link: «Rock con fill» es ~Rock_con_fill
+    function getNameForLink(name) {
+      return encodeURIComponent(name).replace(/_/g, '%5F').replace(/%20/g, '_').replace(/[!'()*.]/g, c => `%${c.charCodeAt(0).toString(16)}`);
+    }
+
+    function readNameFromLink(text) {
+      try { return cleanName(decodeURIComponent(text.replace(/_/g, ' '))); } catch (_) { return ''; }
+    }
+
     function parseHashRoute() {
-      let hash = window.location.hash.slice(1);
+      let [hash, linkName = ''] = window.location.hash.slice(1).split(/~|%7E/i);
       try { hash = decodeURIComponent(hash); } catch (_) {}
       hash = hash.trim().toLowerCase().replace(/[^a-z0-9]+$/, '');
 
@@ -8374,12 +9228,14 @@
         selectClass(idx, mode && mode.id);
         return;
       }
-      // Creador: #crear-corcheas-1000200010002000
+      // Creador: #crear-v2-2hkh02hsh02hkh02hsh0 o, los de antes, #crear-corcheas-1000200010002000
       const created = hash.startsWith('crear-') && hash.slice(6);
-      if (created && parseCreatorCode(created)) {
+      const createdCode = created && (state.cymbalType === 'ride' && !created.startsWith('v2-') ? `${created}-ride` : created);
+      if (created && parseCreatorCode(createdCode)) {
         stopPlayback();
+        state.cymbalType = 'hihat';   // acá el platillo es de cada golpe
         state.stage = 'crear';
-        loadCreatorCode(created);
+        loadCreatorCode(createdCode, { name: readNameFromLink(linkName) });
         renderApp();
         return;
       }
@@ -8485,7 +9341,7 @@
     const SHEET_FOOTER = 10;
 
     function getPrintBars() {
-      if (state.stage === 'crear') return state.creator.bars.map((_, i) => addPrintRests(getCreatorPattern(i)));
+      if (state.stage === 'crear') return getCreatorPrintBars(0);
       const ids = state.rhythmMode === 'single' ? [getCurrentStageRhythmId()] : getCurrentSequence();
       if (state.stage === 'etapa7') return ids.map(id => getOstinatoPattern(id, getOstinato()));
       const pair = getPairedBars();
@@ -8498,12 +9354,35 @@
       });
     }
 
-    // En el papel no hay puntos para tocar: con el hi-hat en corcheas van los silencios, como en la Etapa 9
+    // Los compases de una hoja: el tamaño y los nombres de los tambores salen solo de los que van en ella
+    function getCreatorPrintBars(from, to, page = '') {
+      const { bars, name } = state.creator;
+      const shown = bars.slice(from, to);
+      const hasToms = /[tmf]/.test(shown.flat().map(p => p.drum).join(''));
+      return shown.map((_, i) => addPrintRests({ ...getCreatorPattern(from + i, bars, getCreatorSize(shown)), hasToms, sheetTitle: name && [name, page].filter(Boolean).join(' · ') }));
+    }
+
+    // En el papel no hay puntos para tocar: van los silencios. Los del platillo, siempre; con el platillo en corcheas y semicorcheas
+    // abajo, también los de los tambores, como en la Etapa 9
     function addPrintRests(pattern) {
-      if (state.creator.ostinato !== 'corcheas') return pattern;
-      const places = pattern.steps.map(s => (s.kick || s.snare ? 'x' : '-')).join('');
-      const rests = splitPulses(places).flatMap(getPulseRests);
-      return { ...pattern, steps: pattern.steps.map((s, i) => ({ ...s, kickRest: rests[i] })) };
+      const bar = [0, 1, 2, 3].map(beat => pattern.steps.filter(s => s.beat === beat));
+      return {
+        ...pattern,
+        steps: bar.flatMap(steps => {
+          const figure = steps.map(s => s.figure).join('');
+          const hasCymbal = steps.some(s => s.cymbal || s.crash);
+          const low = steps.map(s => (s.kick || s.snare ? 'x' : '-')).join('');
+          const lowRests = figure === 'x x ' ? getPulseRests(low) : [];
+          const isFine = steps.length === 4 && (figure[1] === 'x' || figure[3] === 'x') && !(figure[0] !== 'x' && figure[1] !== 'x');
+          const hasTom = steps.some(s => s.drum);
+          return steps.map((s, i) => ({
+            ...s,
+            rest: !figure.trim() ? (i ? '' : 'n') : s.figure === '-' && (hasCymbal || low[i] === '-') ? (isFine ? 's' : 'c') : '',
+            kickRest: lowRests[i],
+            fill: pattern.hasToms && (hasTom || !hasCymbal)   // los nombres de los tambores, donde hay toms
+          }));
+        })
+      };
     }
 
     // Dibujo en líneas negras sobre blanco. El ancho es el del dibujo, sin el aire de los costados
@@ -8548,8 +9427,9 @@
         const cols = row.flatMap((bar, b) => bar.steps.map((step, i) => {
           if (i > 0) at += 1 + ((step.pulseMark !== undefined ? step.pulse > 0 : i % perBeat === 0) ? pulseGap : 0);
           else if (b > 0) { edges.push(at + 1); at += 2; }
+          if (bar.isCreator && perBeat > 2) at = step.beat * (perBeat + pulseGap) + step.place * step.wide;   // creador: los pulsos miden lo mismo y arrancan alineados
           if (isPara && row.length === 1) at = Math.floor(i / bar.perBeat) * (perBeat + pulseGap) + (i % bar.perBeat + 0.5) * perBeat / bar.perBeat - 0.5;   // cada pulso mide lo mismo en todos los renglones
-          return { ...step, at, wide: isPara ? perBeat / bar.perBeat : 1, beatPlace: i % perBeat, hasY: step.pulseMark !== undefined ? step.pulseMark === 'y' : perBeat === 4 && i % 4 === 2, isBeamed: bar.beamed };
+          return { ...step, at, wide: isPara ? perBeat / bar.perBeat : step.wide || 1, beatPlace: i % perBeat, hasY: step.pulseMark !== undefined ? step.pulseMark === 'y' : perBeat === 4 && i % 4 === 2, isBeamed: bar.beamed };
         }));
         return { cols, edges, span: at };
       };
@@ -8584,8 +9464,10 @@
           r.span = full;
         });
       }
+      if (bars[0].isCreator && perBeat > 2) laid.forEach(row => { row.span = 4 * (perBeat + pulseGap) - pulseGap - 1; });   // las barras de los costados, alineadas
       const span = Math.max(...laid.map(r => r.span));
-      const rowH = (SHEET_H - SHEET_FOOTER - nameRow) / rows.length;
+      const titleH = bars[0].sheetTitle ? 9 : 0;   // creador: el nombre del ritmo, arriba de todo
+      const rowH = (SHEET_H - SHEET_FOOTER - nameRow - titleH) / rows.length;
       const small = isPara && lanes.length > 3 ? 0.72 : 1;   // cuatro filas: la cuenta más chica, para que los dibujos crezcan
       const heightOf = sizes => lanes.reduce((sum, lane, i) => sum + sizes[i] * lane.tall, 0);
       let sizes = lanes.map(lane => lane.ratio * maxScale);
@@ -8600,7 +9482,7 @@
           hand: bars[0].hasHands ? Math.min(cw * 0.55, rowH * 0.09 * small, 11) : 0,
           open: bars.some(bar => bar.steps.some(s => s.open || s.closes)) ? Math.min(cw * 0.55, rowH * 0.1, 12) : 0,
           word: bars[0].hasWords ? Math.min(cw * 0.62, rowH * 0.1, 12) : 0,   // va abajo de todo
-          name: bars[0].isAccent && lanes.length > 1 ? 0 : nameRow ? 3.4 : bars[0].isFill || isPara ? Math.min(cw * 0.5, rowH * 0.06, 10) : 0   // fills: tambor, tom 1, tom 2 o chancha, en dos renglones
+          name: bars[0].isAccent && lanes.length > 1 ? 0 : nameRow ? 3.4 : bars[0].isFill || bars[0].hasToms || isPara ? Math.min(cw * 0.5, rowH * 0.06, 10) : 0   // fills: tambor, tom 1, tom 2 o chancha, en dos renglones
         };
         headH = head.pulse + head.beam + head.count * 1.15 + head.hand * 1.15 + head.open * 1.15;
         usable = rowH * (rows.length > 1 ? 0.92 : 0.96) - headH - head.word * 1.5 - (nameRow ? 0 : head.name * 2.6);
@@ -8621,7 +9503,7 @@
       const last = kickAt < 0 ? lanes.length - 1 : kickAt;
       const laneH = Math.min(widths[0] * lanes[0].tall, widths[last] * lanes[last].tall) * spread;
       const rest = Math.min(REST * cw, laneH * 0.48);
-      return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest, nameRow };
+      return { rows: laid, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest, nameRow, titleH };
     }
 
     // Técnica: una fila por mano, una sola para el bombo, o las tres. En blanco y negro, la derecha y el bombo van llenos y la izquierda, vacía. Los pulsos miden lo mismo
@@ -8799,26 +9681,33 @@
 
     function buildPrintSheet() {
       const bars = getPrintBars();
+      // Creador: 3 o 4 compases van en una hoja si se leen bien. Si los dibujos quedan muy chicos, de a dos por hoja
+      if (state.stage === 'crear' && bars.length > 2 && getSheetLayout(bars, 1).widths[1] < CREATOR_SHEET_MIN) return buildSheet(getCreatorPrintBars(0, 2, '1 de 2')) + buildSheet(getCreatorPrintBars(2, 4, '2 de 2'));
+      return buildSheet(bars);
+    }
+
+    const CREATOR_SHEET_MIN = 10;   // milímetros que mide el tambor
+    function buildSheet(bars) {
       if (bars[0].isTech) return buildTechSheet(bars);
       // Dos compases: uno debajo del otro. Con 3 o 4, de a dos por renglón si no pierden tamaño
       const gain = bars.length > 2 ? 0.95 : 1.3;
       const options = [1, 2]
-        .filter(n => (bars[0].isPara ? n === 1 : n <= bars.length && n * bars[0].steps.length <= 16))
+        .filter(n => (bars[0].isPara || bars[0].isCreator && (bars[0].perBeat > 2 || bars[0].hasToms) ? n === 1 : n <= bars.length && n * bars[0].steps.length <= 16))
         .filter(n => n === 2 || !(bars[0].isLatin && !bars[0].isFlamenco || bars[0].isFolk || bars[0].isFill) || bars.length !== 2 || bars[0].isPara)   // latinos y folklore de 2 compases: enteros, en un renglón
         .map(n => getSheetLayout(bars, n));
-      const { rows, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest, nameRow } = options
+      const { rows, lanes, hasPulse, edge, cw, rowH, head, headH, widths, spread, rest, nameRow, titleH } = options
         .reduce((best, o) => (o.widths[1] > best.widths[1] * gain ? o : best));
       const ink = Math.max(0.5, Math.min(1, cw * 0.035));
       const line = (x1, y1, x2, y2, w = ink) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
       const text = (x, y, size, weight, fill, t) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="middle">${t}</text>`;
-      let sheet = '';
+      let sheet = titleH ? text(SHEET_W / 2, 5.6, 6, 800, '#000', escapeHTML(bars[0].sheetTitle)) : '';
 
       rows.forEach(({ cols, edges, span }, r) => {
         const heights = lanes.map((lane, i) => widths[i] * lane.tall * spread);
         const nameAt = head.name && !(nameRow && r) ? lanes.findIndex(lane => lane.hit === 'snare') : -1;   // los nombres van debajo de los tambores
         const nameH = nameAt < 0 ? 0 : nameRow || head.name * 2.6;
         const total = headH + heights.reduce((a, b) => a + b, 0) + head.word * 1.5 + nameH;
-        const top = r * rowH + (r ? nameRow : 0) + Math.max((rowH + (r ? 0 : nameRow) - total) / 2, bars[0].isFolk ? head.pulse * 0.25 : 0);   // folklore: el número del pulso, muy grande, sobresale un poco hacia arriba
+        const top = titleH + r * rowH + (r ? nameRow : 0) + Math.max((rowH + (r ? 0 : nameRow) - total) / 2, bars[0].isFolk ? head.pulse * 0.25 : 0);   // folklore: el número del pulso, muy grande, sobresale un poco hacia arriba
         const beamY = top + head.pulse;
         const countY = beamY + head.beam + head.count * 0.92;
         const laneY = heights.map((h, i) => top + headH + heights.slice(0, i).reduce((a, b) => a + b, 0) + h / 2 + (nameAt >= 0 && i > nameAt ? nameH : 0));
@@ -8935,7 +9824,9 @@
       const hasSheet = state.stage !== 'etapa1';
       document.body.classList.toggle('has-print-sheet', hasSheet);
       document.getElementById('print-sheet').innerHTML = hasSheet ? buildPrintSheet() : '';
+      if (state.stage === 'crear' && state.creator.name) document.title = state.creator.name;   // así se llama el PDF
     }
+    window.addEventListener('afterprint', () => { document.title = APP_TITLE; });
     window.addEventListener('beforeprint', preparePrintSheet);
 
     function printSheet() {
@@ -9013,11 +9904,27 @@
     elBtnStages.addEventListener('click', openStagesModal);
     elBtnCreate.addEventListener('click', openCreator);
     elBtnPrint.addEventListener('click', printSheet);
-    elBtnCreatorLast.addEventListener('click', () => {
-      stopPlayback();
-      const last = loadLastCreation();
-      loadCreatorCode(last.code, last.from);
-      renderApp();
+    elBtnCreations.addEventListener('click', openCreationsModal);
+    elCreatorName.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-save-creation')) saveNamedCreation();
+      else if (e.target.closest('#btn-name')) openNameModal();
+    });
+    document.getElementById('name-input').addEventListener('input', checkName);
+    document.getElementById('name-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = checkName();
+      if (!name) return;
+      closeModal('modal-name');
+      nameCreation(name);
+    });
+    document.getElementById('name-other').addEventListener('click', () => {
+      const name = checkName();
+      closeModal('modal-name');
+      if (name) nameCreation(name, true);
+    });
+    document.getElementById('btn-menu-create').addEventListener('click', () => {
+      closeModal('modal-stages');
+      openCreator();
     });
 
     elBtnSelector.addEventListener('click', () => getStageSelector().open());
@@ -9058,7 +9965,7 @@
     });
 
     // Modals (safely guarded)
-    const MODAL_IDS = ['modal-stages', 'modal-tips', 'modal-palo', 'modal-classes', 'modal-rhythms', 'modal-ostinatos', 'modal-phrases'];
+    const MODAL_IDS = ['modal-stages', 'modal-name', 'modal-creator', 'modal-creations', 'modal-tips', 'modal-palo', 'modal-classes', 'modal-rhythms', 'modal-ostinatos', 'modal-phrases'];
     [elRhythmNote, elFsNote].forEach(el => el.addEventListener('click', e => { if (e.target.closest('.palo-note')) openPalo(); }));
     document.getElementById('btn-tips').addEventListener('click', () => {
       openModal('modal-tips');
@@ -9087,6 +9994,16 @@
     // El platillo se cambia desde la leyenda: «Hi-Hat ⇄»
     elColorLegend.addEventListener('click', (e) => {
       if (e.target.closest('.cym-chip')) setCymbal(state.cymbalType === 'hihat' ? 'ride' : 'hihat');
+    });
+    [elColorLegend, elFsCreator].forEach(box => box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tool], [data-hit]');
+      if (!btn) return;
+      if (btn.dataset.hit) chooseCreatorHit(btn.dataset.lane, btn.dataset.hit);
+      else openCreatorMenu(btn.dataset.tool);
+    }));
+    elCreatorFigs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-n]');
+      if (btn) setCreatorFigure(Number(btn.dataset.n));
     });
     elBtnRide.addEventListener('click', () => setCymbal('ride'));
 
