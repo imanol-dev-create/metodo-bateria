@@ -444,6 +444,11 @@
       .tap-cell:hover .tap-dot { opacity: 1; transform: scale(1.25); }
     }
     .tap-cell:active .tap-dot { opacity: 1; transform: scale(1.4); }
+    @media (min-width: 1024px) {   /* el botón de las etapas, siempre en el medio, sin importar cuánto miden los costados */
+      header.grid { grid-template-columns: 1fr auto 1fr; }
+      header.grid > #logo-home { justify-self: start; }
+      header.grid > div { justify-self: end; }
+    }
     .create-btn { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.7); color: #fde047; white-space: nowrap; }
     .create-btn:hover { background: rgba(250, 204, 21, 0.2); }
     .create-btn.is-on { background: #fff; border-color: #fff; color: #0b0e14; }
