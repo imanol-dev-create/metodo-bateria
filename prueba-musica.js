@@ -1,7 +1,7 @@
 /**
- * MUSICALIZAR: bajo, acordes, sinte y percusión sobre el ritmo del creador.
+ * MUSICALIZAR: bajo, órgano, sinte y percusión sobre el ritmo del creador.
  *
- * Va aparte a propósito: no cambia nada de la app. Se engancha en cuatro de sus funciones (las llama igual que siempre
+ * Va aparte a propósito: no cambia nada de la app. Se engancha en unas pocas de sus funciones (las llama igual que siempre
  * y suma lo suyo), pone un botón al lado del nombre del ritmo y, al tocarlo, despliega su pantallita. Si este archivo
  * no carga, la app anda como si no existiera. Los sonidos se bajan recién al tocar el botón.
  */
@@ -9,20 +9,33 @@
   'use strict';
   if (typeof state === 'undefined' || typeof triggerStepSound !== 'function') return;
 
-  const SOUNDS_FILE = 'prueba-sonidos.js?2';
+  const VERSION = 'b1';
 
   /* ---------- 1. LO QUE SUENA ---------- */
 
   // Un acorde es [semitonos desde la tónica, tipo, grado de la escala]. El grado sirve para escribir bien su nombre
-  const TYPES = { M: [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11] };
-  const TYPE_NAMES = { M: '', m: ' m', 7: '7', m7: ' m7', maj7: ' maj7' };
+  const TYPES = { M: [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10] };
+  const TYPE_NAMES = { M: '', m: ' m', 7: '7', m7: ' m7' };
+  /**
+   * Cada idea es una banda distinta:
+   *   bass   la forma del bajo. Siempre va golpe por golpe con el bombo: lo que cambia son las notas, y si son largas o cortas
+   *   organ  cómo toca el órgano; bars, los registros del Hammond; drive, cuánto satura; leslie, el parlante que gira: lento, rápido o que acelera
+   *   synth  el sinte
+   *   trim   el volumen del órgano y del sinte, medidos: así, al cambiar de idea, ninguno salta
+   */
   const IDEAS = [
-    { minor: [[0, 'm', 1], [8, 'M', 6], [3, 'M', 3], [10, 'M', 7]], major: [[0, 'M', 1], [7, 'M', 5], [9, 'm', 6], [5, 'M', 4]], bass: 'raiz', keys: 'largo', synth: 'arpegio', perc: 'shaker', pad: 1 },
-    { minor: [[0, 'm', 1], [10, 'M', 7], [8, 'M', 6], [10, 'M', 7]], major: [[0, 'M', 1], [10, 'M', 7], [5, 'M', 4], [0, 'M', 1]], bass: 'octavas', keys: 'contra', synth: 'riff', perc: 'palmas', pad: .5 },
-    { minor: [[0, 'm7', 1], [5, '7', 4], [0, 'm7', 1], [5, '7', 4]], major: [[0, '7', 1], [5, '7', 4], [0, '7', 1], [5, '7', 4]], bass: 'melodia', keys: 'corte', synth: 'riff', perc: 'palmas', pad: 0 },
-    { minor: [[0, 'm', 1], [5, 'm', 4], [10, 'M', 7], [3, 'M', 3]], major: [[0, 'M', 1], [9, 'm', 6], [5, 'M', 4], [7, 'M', 5]], bass: 'quintas', keys: 'largo', synth: 'campanas', perc: 'pandereta', pad: 1 },
-    { minor: [[0, 'm7', 1], [5, 'm7', 4], [0, 'm7', 1], [7, '7', 5]], major: [[0, '7', 1], [5, '7', 4], [0, '7', 1], [7, '7', 5]], bass: 'negras', keys: 'charleston', synth: 'campanas', perc: 'shaker', pad: 0 },
-    { minor: [[0, 'm', 1], [0, 'm', 1], [8, 'M', 6], [10, 'M', 7]], major: [[0, 'M', 1], [0, 'M', 1], [5, 'M', 4], [7, 'M', 5]], bass: 'raiz', keys: 'tambor', synth: 'arpegio', perc: 'pandereta', pad: .6 }
+    { minor: [[0, 'm', 1], [10, 'M', 7], [8, 'M', 6], [10, 'M', 7]], major: [[0, 'M', 1], [10, 'M', 7], [5, 'M', 4], [0, 'M', 1]],
+      bass: 'raiz', short: 0, organ: 'largo', bars: '888600000', drive: 2.6, leslie: 'acelera', synth: 'solo', perc: 'pandereta', trim: [0.34, 0.5] },
+    { minor: [[0, 'm7', 1], [5, '7', 4], [0, 'm7', 1], [5, '7', 4]], major: [[0, '7', 1], [5, '7', 4], [0, '7', 1], [5, '7', 4]],
+      bass: 'frase', short: 1, organ: 'golpes', bars: '888000000', click: 1, drive: 1.5, leslie: 'lento', synth: 'burbujas', perc: 'palmas', trim: [0.72, 0.62] },
+    { minor: [[0, 'm', 1], [5, 'm', 4], [0, 'm', 1], [7, 'm', 5]], major: [[0, 'M', 1], [5, 'M', 4], [0, 'M', 1], [7, 'M', 5]],
+      bass: 'quintas', short: 0, organ: 'burbuja', bars: '808000000', click: 1, drive: 1.2, leslie: 'lento', synth: 'eco', perc: 'shaker', trim: [0.85, 1.5] },
+    { minor: [[0, 'm7', 1], [5, 'm7', 4], [0, 'm7', 1], [7, '7', 5]], major: [[0, '7', 1], [5, '7', 4], [0, '7', 1], [7, '7', 5]],
+      bass: 'boogie', short: 0, organ: 'llamada', bars: '888400004', click: 1, drive: 2, leslie: 'rapido', synth: 'solo', perc: 'shaker', trim: [0.46, 0.5] },
+    { minor: [[0, 'm', 1], [0, 'm', 1], [3, 'M', 3], [5, 'M', 4]], major: [[0, 'M', 1], [0, 'M', 1], [10, 'M', 7], [5, 'M', 4]],
+      bass: 'octavas', short: 1, organ: 'oleada', bars: '880000008', drive: 1.8, leslie: 'rapido', synth: 'barrido', perc: 'pandereta', trim: [0.42, 1.1] },
+    { minor: [[0, 'm', 1], [8, 'M', 6], [3, 'M', 3], [10, 'M', 7]], major: [[0, 'M', 1], [7, 'M', 5], [9, 'm', 6], [5, 'M', 4]],
+      bass: 'raiz', short: 0, organ: 'empuje', bars: '888888888', drive: 1.6, leslie: 'acelera', synth: 'arpegio', perc: 'palmas', trim: [0.43, 1.2] }
   ];
   const SCALES = { minor: [0, 2, 3, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11] };
   const PENTA = { minor: [0, 3, 5, 7, 10], major: [0, 2, 4, 7, 9] };
@@ -33,22 +46,22 @@
     minor: [[0, 0], [0, 1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [4, 1], [5, 0], [6, -1], [6, 0]],
     major: [[0, 0], [1, -1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]]
   };
-  const LAYERS = [['bajo', 'Bajo'], ['acordes', 'Acordes'], ['sinte', 'Sinte'], ['perc', 'Percusión']];
+  const LAYERS = [['bajo', 'Bajo'], ['acordes', 'Hammond'], ['sinte', 'Sinte'], ['perc', 'Percusión']];
+  const BASSES = [['dedos', 'Dedos', 'f'], ['vintage', 'Vintage', 'v'], ['pua', 'Púa', 'p']];   // para elegir en la prueba
 
   const music = {
     open: false, ready: false, loading: null,
     on: { bajo: true, acordes: true, sinte: false, perc: false },   // lo elegido
     live: {},                                                        // lo que ya entró: cada uno entra en el 1
-    idea: 0, nextIdea: null, pc: 9, mode: 'minor', mute: false,
-    bar: 0, fresh: true, shown: [], view: 0, edits: {}, picking: null, panel: ''
+    idea: 0, nextIdea: null, pc: 9, mode: 'minor', mute: false, bass: 'dedos',
+    bar: 0, fresh: true, shown: [], view: 0, edits: {}, picking: null, panel: '', takes: 0
   };
 
   const mod = (n, m) => ((n % m) + m) % m;
-  const near = (a, b) => Math.abs(a - b) < 1e-4;
   const getBars = () => state.creator.bars;
   const getIdea = () => IDEAS[music.idea];
   // Una vuelta son cuatro acordes; con un ritmo de 3 compases, tres, para que terminen juntos
-  const getTurn = () => { const turn = getIdea()[music.mode]; return getBars().length === 3 ? [turn[0], turn[2], turn[3]] : turn; };
+  const getTurn = () => { const turn = getIdea()[music.mode]; return getBars().length === 3 ? [turn[0], turn[2] === turn[0] ? turn[1] : turn[2], turn[3]] : turn; };
   const getTurnLength = () => getTurn().length;
 
   function spell(letter, pc) {
@@ -77,22 +90,21 @@
   function readPlaces(barIdx) {
     let at = 0;
     return getCreatorPattern(barIdx).steps.map((s, i) => {
-      const place = { i, at, len: s.dur / 4, n: s.slots, slot: s.place, beat: s.beat, kick: !!s.kick, snare: !!s.snare && !s.drum && !s.ghost, cymbal: !!(s.cymbal || s.crash), hit: !!(s.snare || s.kick || s.cymbal || s.crash) };
+      const place = { i, at, len: s.dur / 4, n: s.slots, slot: s.place, beat: s.beat, kick: !!s.kick, snare: !!s.snare && !s.drum && !s.ghost, hit: !!(s.snare || s.kick || s.cymbal || s.crash) };
       at += s.dur / 4;
       return place;
     });
   }
 
   const bassRoot = semis => 28 + mod(music.pc + semis - 28, 12);          // del Mi grave al Mi bemol de arriba
-  const inBassRange = midi => { while (midi < 28) midi += 12; while (midi > 48) midi -= 12; return midi; };
+  const inBassRange = midi => { while (midi < 28) midi += 12; while (midi > 50) midi -= 12; return midi; };
   const inScale = midi => SCALES[music.mode].includes(mod(midi - music.pc, 12));
   const getEditKey = turnBar => `${music.idea}|${music.mode}|${turnBar}`;
 
   /**
-   * El bajo de un compás: [{ i, at, midi }]. Va pegado al bombo.
-   *   - en el 1, la nota del acorde; en los otros bombos, según la idea: la misma, la quinta, la octava o una frase corta
-   *   - dos bombos en semicorcheas seguidas llevan la misma nota, para que no quede enredado
-   *   - el último bombo, si cae en el pulso 4, va una nota al lado del acorde que viene
+   * El bajo de un compás: [{ i, at, midi }]. Va pegado al bombo: una nota en cada bombo, ni una más ni una menos,
+   * sea en corcheas, en semicorcheas o en tresillos. Las notas cambian de un pulso a otro, y adentro del pulso se repiten:
+   * así, con el bombo lleno, se escucha una línea de bajo y no un enredo.
    */
   function getBass(turnBar) {
     const turn = getTurn();
@@ -104,38 +116,26 @@
     const tones = TYPES[chord[1]];
     const fifth = root + 7 > 43 ? root - 5 : root + 7;
     const nextRoot = bassRoot(next[0]);
+    // La nota de paso, del último pulso al acorde que viene: del acorde o de la escala, pero nunca pegada a la tercera del acorde
     const isOfChord = m => tones.includes(mod(m - root, 12));
     const clashes = m => [1, 11].includes(mod(m - root - tones[1], 12));
     const step = nextRoot === root ? null : [-1, -2, 1, 2].map(d => nextRoot + (nextRoot > root ? d : -d)).find(m => m >= 28 && m !== root && (isOfChord(m) || (inScale(m) && !clashes(m))));
-    let notes = [];
-    if (style === 'negras') {   // el bajo que camina: una nota por pulso
-      const walk = [root, root + tones[1], fifth, step ?? root + 12 - (root > 36 ? 12 : 0)];
-      notes = places.filter(p => p.slot === 0).map(p => ({ i: p.i, at: p.at, midi: walk[p.beat] }));
-    } else {
-      let hits = places.filter(p => p.kick);
-      if (hits.length < 2) {    // con muy pocos bombos, además, el 1 y el final
-        const last = places[places.length - 1];
-        hits = places.filter(p => p.kick || p.at === 0 || (hits.length && p === last));
-      }
-      let before = null, order = 0;
-      hits.forEach((p, k) => {
-        const isGlued = before && p.at - before.at < 0.3;
-        const isLast = k === hits.length - 1;
-        let midi = root;
-        if (p.at === 0) midi = root;
-        else if (isGlued) midi = before.midi;
-        else if (isLast && p.at >= 3 && step) midi = step;
-        else {
-          order += 1;
-          if (style === 'octavas') midi = p.slot ? root + 12 : root;
-          else if (style === 'quintas') midi = order % 2 ? fifth : root;
-          else if (style === 'melodia') midi = [root, inBassRange(root + 10), root + 12, fifth][order % 4];
-          else midi = isLast && k > 1 && turnBar % 2 ? fifth : root;
-        }
-        before = { i: p.i, at: p.at, midi };
-        notes.push(before);
-      });
-    }
+    const seventh = inBassRange(root + (tones[3] || 10));
+    const sixth = inBassRange(root + 9);
+    const kicks = places.filter(p => p.kick);
+    const byBeat = {
+      raiz: [root, root, root, step ?? root],
+      quintas: [root, root, fifth, fifth],
+      boogie: [root, inBassRange(root + tones[1]), root + 7, isOfChord(sixth) || inScale(sixth) ? sixth : seventh],   // la línea de siempre del rock and roll
+      frase: [root, seventh, root, fifth],
+      octavas: [root, root, root, root]
+    }[style];
+    let notes = kicks.map(p => {
+      let midi = byBeat[p.beat];
+      if (style === 'octavas' && p.slot && (p.n < 4 || p.slot > 1)) midi = root + 12;
+      if (style === 'frase' && p.slot && p.beat === 1) midi = root + 12;
+      return { i: p.i, at: p.at, midi };
+    });
     // Lo que cambió cada uno a mano va guardado desde la tónica: si se cambia el tono, se mueve con todo lo demás
     const edits = music.edits[getEditKey(turnBar)] || {};
     places.forEach(p => {
@@ -148,18 +148,16 @@
   }
 
   function getBassLength(notes, k, places) {
-    const style = getIdea().bass;
     const gap = (notes[k + 1]?.at ?? 4) - notes[k].at;
-    if (gap < 0.6) return gap * 0.9;
-    if (style === 'octavas') return Math.min(gap * 0.8, 0.45);
-    if (style === 'negras') return gap * 0.88;
+    if (gap < 0.6) return gap * 0.92;                         // con el bombo seguido, una nota pegada a la otra
+    if (getIdea().short) return Math.min(gap * 0.7, 0.42);
     const snare = places.find(p => p.snare && p.at > notes[k].at + 0.4);
-    const upTo = snare ? snare.at - notes[k].at : gap;      // deja aire para que se escuche el tambor
-    return style === 'quintas' ? Math.min(gap * 0.95, 2) : Math.min(gap * 0.92, Math.max(0.5, upTo * 0.95));
+    const upTo = snare ? snare.at - notes[k].at : gap;        // deja aire para que se escuche el tambor
+    return Math.min(gap * 0.95, Math.max(0.5, upTo * 0.97), 2);
   }
 
   // Las notas de un acorde, siempre en el mismo registro: así, de uno a otro casi no se mueven
-  const getVoicing = chord => TYPES[chord[1]].map(t => 55 + mod(music.pc + chord[0] + t - 55, 12)).sort((a, b) => a - b);
+  const getVoicing = chord => TYPES[chord[1]].map(t => 57 + mod(music.pc + chord[0] + t - 57, 12)).sort((a, b) => a - b);
 
   // Todo lo de un compás de la vuelta, menos el bajo: [{ layer, at, … }]
   function getParts(turnBar) {
@@ -167,64 +165,72 @@
     const chord = getTurn()[turnBar];
     const voicing = getVoicing(chord);
     const places = readPlaces(turnBar % getBars().length);
+    const isLastBar = turnBar === getTurnLength() - 1;
     const out = [];
     const add = (layer, at, more) => out.push({ layer, at, ...more });
     const offbeat = beat => { const { n } = places.find(p => p.beat === beat); return n === 3 ? 2 / 3 : 0.5; };
     // Un shuffle no toca el golpe del medio de cada tresillo: lo demás tampoco
     const isShuffle = places.some(p => p.n === 3) && !places.some(p => p.n === 3 && p.slot === 1 && p.hit);
     const grid = places.filter(p => !(isShuffle && p.n === 3 && p.slot === 1));
+    const snares = places.filter(p => p.snare && p.slot === 0).map(p => p.at);
+    const back = snares.length ? snares : [1, 3];
 
-    // Acordes: el teclado, y abajo un colchón
-    const chordAt = (at, len, gain = 1) => add('acordes', at, { type: 'keys', midis: voicing, len, gain });
-    if (idea.keys === 'largo') { chordAt(0, 2.4); chordAt(2 + offbeat(2), 1.4, 0.72); }
-    if (idea.keys === 'contra') for (let b = 0; b < 4; b++) chordAt(b + offbeat(b), 0.28, 0.85);
-    if (idea.keys === 'corte') { chordAt(0, 0.3); chordAt(1 + offbeat(1), 0.22, 0.8); chordAt(3 + offbeat(3), 0.22, 0.75); }
-    if (idea.keys === 'charleston') { chordAt(0, 0.9); chordAt(1 + offbeat(1), 0.5, 0.8); }
-    if (idea.keys === 'tambor') { chordAt(0, 0.9, 0.9); places.filter(p => p.snare && p.at > 0).slice(0, 4).forEach(p => chordAt(p.at, 0.4, 0.75)); }
-    if (idea.pad) add('acordes', 0, { type: 'pad', midis: voicing, len: 4, gain: idea.pad });
+    // HAMMOND
+    const organ = (at, len, gain = 1, more = {}) => add('acordes', at, { type: 'organ', midis: voicing, len, gain, ...more });
+    if (idea.organ === 'largo') organ(0, 3.96);
+    if (idea.organ === 'empuje') { organ(0, 2.4 + offbeat(2) - 0.5); organ(2 + offbeat(2), 1.94 - offbeat(2), 0.92); }
+    if (idea.organ === 'golpes') { organ(0, 0.3); organ(1 + offbeat(1), 0.24, 0.9); organ(2 + offbeat(2), 0.24, 0.85); if (turnBar % 2) organ(3 + offbeat(3), 0.24, 0.95); }
+    if (idea.organ === 'burbuja') for (let b = 0; b < 4; b++) organ(b + offbeat(b), 0.2, b % 2 ? 1 : 0.9);
+    if (idea.organ === 'llamada') { organ(0, 0.9); organ(1 + offbeat(1), 0.35, 0.9); organ(2 + offbeat(2), 1.4 - offbeat(2) + 0.5, 0.95, { midis: [...voicing.slice(1), voicing[0] + 12] }); }
+    if (idea.organ === 'oleada') organ(0, 3.98, 1, { swell: true, midis: [voicing[0], ...voicing.slice(1), voicing[0] + 12] });
+    add('acordes', 0, { type: 'leslie', speed: idea.leslie === 'acelera' ? (isLastBar ? 'rapido' : 'lento') : idea.leslie });
 
-    // Sinte: en la misma figura que el ritmo
+    // SINTE: lejos del órgano, bien arriba, con eco de un lado al otro
     const high = [...voicing.slice(0, 3), voicing[0] + 12, voicing[1] + 12].map(m => m + 12);
+    const top = 69 + mod(music.pc - 69, 12) - (mod(music.pc - 69, 12) > 6 ? 12 : 0);
+    const penta = k => top + PENTA[music.mode][mod(k, 5)] + 12 * Math.floor(k / 5);
+    if (idea.synth === 'solo') {   // una voz que se desliza de nota en nota: dos compases habla, uno contesta y uno descansa
+      const line = [[[0.5, 2], [1.5, 4], [2, 3], [3, 2]], [[0, 0], [2.5, -1], [3, 0]], [[0.5, 4], [1.5, 5], [2, 7], [3, 5]], [[0, 4]]][turnBar % 4];
+      add('sinte', 0, { type: 'solo', line: line.map(([at, k]) => [at % 1 === 0.5 ? Math.floor(at) + offbeat(Math.floor(at)) : at, penta(k)]), len: turnBar % 4 === 3 ? 2.5 : 3.9, gain: 1 });
+    }
+    if (idea.synth === 'burbujas') {   // resuena distinto en cada nota, y salta de un parlante al otro
+      const path = [0, 5, 2, 7, 3, 6, 1, 8, 4, 5, 2, 9, 0, 7, 3, 6];
+      grid.forEach((p, k) => add('sinte', p.at, { type: 'bubble', midi: penta(path[(k + turnBar * 3) % 16]), len: p.len * 0.8, gain: p.slot ? 0.75 : 1, color: path[(k * 5 + turnBar) % 16] / 9, side: k % 2 ? 0.75 : -0.75 }));
+    }
+    if (idea.synth === 'eco') {   // un golpe solo, y el eco hace el resto
+      add('sinte', turnBar % 2 ? 1 + offbeat(1) : offbeat(0), { type: 'stab', midis: high.slice(0, 3), len: 0.18, gain: 1 });
+      if (isLastBar) add('sinte', 2, { type: 'fall', midi: top + 24, len: 1.9, gain: 0.8 });
+    }
+    if (idea.synth === 'barrido') add('sinte', 0, { type: 'sweep', midis: [high[0] - 12, high[2] - 12, high[0], high[1]], len: 4, gain: 1, isUp: turnBar % 2 === 0, wobble: places.some(p => p.n === 3) ? 3 : 2 });
     if (idea.synth === 'arpegio') {
-      const path = music.idea ? [4, 3, 2, 1, 2, 3] : [0, 1, 2, 3, 4, 3, 2, 1];
-      grid.forEach((p, k) => add('sinte', p.at, { type: 'pluck', midi: high[path[k % path.length]], len: p.len * 0.9, gain: p.slot ? 0.62 : 0.9 }));
+      const path = [0, 2, 4, 3, 1, 2, 4, 2];
+      grid.forEach((p, k) => add('sinte', p.at, { type: 'space', midi: high[path[k % 8]] + (k % 8 === 2 && high[4] < 86 ? 12 : 0), len: p.len * 1.4, gain: p.slot ? 0.7 : 1, side: Math.sin(k * 1.9) * 0.8 }));
     }
-    if (idea.synth === 'riff') {   // pregunta y respuesta, en los lugares que deja libres el bombo
-      const penta = [0, 1, 2, 3, 4, 5, 6, 7].map(k => 69 + mod(music.pc - 69, 12) + PENTA[music.mode][k % 5] + 12 * Math.floor(k / 5) - (mod(music.pc - 69, 12) > 6 ? 12 : 0));
-      const free = grid.filter(p => !p.kick && p.at > (turnBar % 2 ? 0.9 : 1.9));
-      const shape = turnBar % 2 ? [5, 4, 3, 2, 3, 0] : [2, 3, 4];
-      const every = Math.max(1, Math.floor(free.length / shape.length));
-      shape.forEach((note, k) => { const p = free[k * every]; if (p) add('sinte', p.at, { type: 'pluck', midi: penta[note], len: 0.45, gain: 0.95 }); });
-    }
-    if (idea.synth === 'campanas') [[0, 3], [1 + offbeat(1), 2], [3, 4]].forEach(([at, k]) => add('sinte', at, { type: 'bell', midi: high[k], len: 1.6, gain: 0.8 }));
 
-    // Percusión
+    // PERCUSIÓN
     grid.forEach((p, k) => add('perc', p.at, { type: k % 2 ? 'sh2' : 'sh1', gain: p.slot === 0 ? 0.8 : p.slot * 2 === p.n ? 0.6 : 0.38, early: 0.034 }));
-    const back = places.filter(p => p.snare && p.slot === 0).map(p => p.at);
-    if (idea.perc !== 'shaker') (back.length ? back : [1, 3]).forEach(at => add('perc', at, { type: idea.perc === 'palmas' ? 'clap' : 'tamb', gain: idea.perc === 'palmas' ? 0.75 : 0.7 }));
+    if (idea.perc !== 'shaker') back.forEach(at => add('perc', at, { type: idea.perc === 'palmas' ? 'clap' : 'tamb', gain: idea.perc === 'palmas' ? 0.75 : 0.7 }));
     return out;
   }
 
   /* ---------- 2. EL SONIDO ---------- */
 
-  // A qué altura está grabada cada nota, medida. El bajo, un pelo corrida en algunas: se corrige al tocarla
-  const BASS = [[28, 28.20], [30, 30.0], [33, 32.97], [36, 35.96], [39, 39.0], [42, 41.95], [45, 44.96], [48, 48.07]];
-  const KEYBOARD = [48, 52, 56, 60, 64, 68, 72].map(m => [m, m + 0.01]);
-  const LEVELS = { bajo: 0.62, acordes: 0.38, sinte: 0.62, perc: 0.85, bateria: 0.6 };
+  const LEVELS = { bajo: 1.0, acordes: 0.43, sinte: 0.42, perc: 0.85, bateria: 0.72 };
   const buffers = {};
+  const files = {};
   const voices = new Set();
   let rack = null;
 
-  function loadSounds() {
-    if (music.loading) return music.loading;
-    music.loading = new Promise((resolve, reject) => {
-      if (window.MUSICA_SONIDOS) return resolve();
+  // Los sonidos van en archivos aparte: la percusión en uno y cada bajo en el suyo
+  function loadFile(file, key) {
+    return files[file] ||= new Promise((resolve, reject) => {
+      if (window.MUSICA_SONIDOS?.[key]) return resolve();
       const tag = document.createElement('script');
-      tag.src = SOUNDS_FILE;
+      tag.src = `${file}?${VERSION}`;
       tag.onload = resolve;
       tag.onerror = () => { tag.remove(); reject(new Error('sin sonidos')); };
       document.head.appendChild(tag);
-    }).then(() => initAudio()).then(() => Promise.all(Object.entries(window.MUSICA_SONIDOS).map(async ([name, mp3]) => {
+    }).then(() => initAudio()).then(() => Promise.all(Object.entries(window.MUSICA_SONIDOS[key]).map(async ([name, mp3]) => {
       const bytes = Uint8Array.from(atob(mp3), c => c.charCodeAt(0));
       const decoded = await new Promise((ok, bad) => audioCtx.decodeAudioData(bytes.buffer, ok, bad));
       const data = decoded.getChannelData(0);
@@ -233,39 +239,129 @@
       const buf = audioCtx.createBuffer(1, data.length - start, decoded.sampleRate);
       buf.getChannelData(0).set(data.subarray(start));
       buffers[name] = buf;
-    }))).then(() => { music.ready = true; render(); }).catch(e => { music.loading = null; throw e; });
-    return music.loading;
+    }))).then(() => { window.MUSICA_SONIDOS[key] = {}; }).catch(e => { delete files[file]; throw e; });
+  }
+  const loadBass = id => loadFile(`prueba-bajo-${id}.js`, id);
+  function loadSounds() {
+    return music.loading ||= Promise.all([loadFile('prueba-sonidos.js', 'perc'), loadBass(music.bass)])
+      .then(() => { music.ready = true; render(); }).catch(e => { music.loading = null; throw e; });
   }
 
-  // La mesa: un volumen por parte, un poco de sala, y un limitador para que nunca sature
+  const makeGain = v => { const g = audioCtx.createGain(); g.gain.value = v; return g; };
+  function makeFilter(type, freq, q = 0.7, gain = 0) {
+    const f = audioCtx.createBiquadFilter();
+    f.type = type; f.frequency.value = freq; f.Q.value = q; f.gain.value = gain;
+    return f;
+  }
+  const chain = (...nodes) => { nodes.reduce((a, b) => { a.connect(b); return b; }); return nodes[nodes.length - 1]; };
+  // Un vaivén: `phase` es dónde arranca, en vueltas. Así, el parlante izquierdo y el derecho van corridos
+  function makeSwing(freq, phase = 0) {
+    const osc = audioCtx.createOscillator();
+    osc.setPeriodicWave(audioCtx.createPeriodicWave(new Float32Array([0, Math.sin(phase * 2 * Math.PI)]), new Float32Array([0, Math.cos(phase * 2 * Math.PI)]), { disableNormalization: true }));
+    osc.frequency.value = freq;
+    osc.start();
+    return osc;
+  }
+  const swing = (osc, amount, param) => { const g = makeGain(amount); osc.connect(g); g.connect(param); };
+  // Lo mismo para los filtros, calculado de a tramos: suena igual y no carga la máquina
+  const swingFilter = (osc, amount, param) => { try { param.automationRate = 'k-rate'; } catch (_) {} swing(osc, amount, param); };
+  // Saturación de válvulas: redondea, y un lado un poco más que el otro
+  function makeDrive(amount) {
+    const shaper = audioCtx.createWaveShaper();
+    const bias = 0.12, zero = Math.tanh(bias * amount), norm = Math.tanh((1 + bias) * amount) - zero;
+    shaper.curve = Float32Array.from({ length: 2049 }, (_, i) => (Math.tanh((i / 1024 - 1 + bias) * amount) - zero) / norm);
+    shaper.oversample = '2x';
+    return shaper;
+  }
+
+  /**
+   * El gabinete Leslie: el sonido se parte en agudos (una corneta que gira) y graves (un tambor que gira). Al girar,
+   * se acerca y se aleja: sube y baja de volumen, de brillo y apenas de afinación, distinto a cada lado.
+   */
+  const SPEEDS = { lento: [0.8, 0.68], rapido: [6.6, 5.7] };
+  function makeLeslie(out) {
+    const input = makeGain(1);
+    const merge = audioCtx.createChannelMerger(2);
+    const rotors = [[1, 'highpass', 0.00042, 0.34, 1], [0, 'lowpass', 0.0002, 0.2, 0.9]].map(([isHorn, type, drift, beat, level], r) => {
+      const half = chain(input, makeFilter(type, 800, 0.71), makeFilter(type, 800, 0.71));
+      const tone = isHorn ? chain(half, makeFilter('peaking', 2200, 1.1, 5), makeFilter('lowpass', 6200, 0.6)) : half;
+      return [0, 1].map(side => {
+        const osc = makeSwing(SPEEDS.lento[r], side * 0.36 + r * 0.2);
+        const delay = audioCtx.createDelay(0.02), near = makeGain(level * (1 - beat / 2)), shine = makeFilter('highshelf', 1800, 0.7, -2);
+        delay.delayTime.value = 0.0022 + side * 0.0004;
+        swing(osc, drift, delay.delayTime);
+        swing(osc, -level * beat / 2, near.gain);
+        if (isHorn) swingFilter(osc, -3.5, shine.gain);
+        chain(tone, delay, shine, near).connect(merge, 0, side);
+        return osc;
+      });
+    });
+    merge.connect(out);
+    return { input, turn(speed, time) { rotors.forEach((pair, r) => pair.forEach(osc => { osc.frequency.cancelScheduledValues(time); osc.frequency.setTargetAtTime(SPEEDS[speed][r], time, r ? 1.1 : 0.45); })); } };
+  }
+
+  // La mesa: un volumen por parte, los efectos de cada una, un poco de sala y un tope para que nunca sature
   function getRack() {
     if (rack) return rack;
-    const gain = v => { const g = audioCtx.createGain(); g.gain.value = v; return g; };
-    const out = gain(1);
+    const out = makeGain(1);
     const glue = audioCtx.createDynamicsCompressor();
-    glue.threshold.value = -12; glue.knee.value = 8; glue.ratio.value = 3; glue.attack.value = 0.006; glue.release.value = 0.14;
-    const top = audioCtx.createWaveShaper();   // el tope: hasta 0,7 no toca nada, y de ahí en más redondea en vez de cortar
-    top.curve = Float32Array.from({ length: 4097 }, (_, i) => { const x = (i / 2048 - 1) * 3, a = Math.abs(x); return Math.sign(x) * (a < 0.7 ? a : 0.7 + 0.27 * Math.tanh((a - 0.7) / 0.27)); });
-    const toTop = gain(1.12 / 3);
-    out.connect(glue); glue.connect(toTop); toTop.connect(top); top.connect(audioCtx.destination);
-    const room = audioCtx.createConvolver();
-    const len = Math.floor(audioCtx.sampleRate * 1.3);
-    const wave = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = wave.getChannelData(c); let soft = 0; for (let i = 0; i < len; i++) { soft += ((Math.random() * 2 - 1) - soft) * 0.35; d[i] = soft * Math.pow(1 - i / len, 3.2); } }
-    room.buffer = wave;
-    const roomIn = gain(0.32); roomIn.connect(room); room.connect(out);
-    const echo = audioCtx.createDelay(2), again = gain(0.3), echoTone = audioCtx.createBiquadFilter(), echoIn = gain(0.34);
-    echoTone.type = 'lowpass'; echoTone.frequency.value = 2400;
-    echoIn.connect(echo); echo.connect(echoTone); echoTone.connect(again); again.connect(echo); echoTone.connect(out);
+    glue.threshold.value = -14; glue.knee.value = 12; glue.ratio.value = 2; glue.attack.value = 0.012; glue.release.value = 0.18;
+    const topper = audioCtx.createWaveShaper();   // hasta 0,8 no toca nada, y de ahí en más redondea en vez de cortar
+    topper.curve = Float32Array.from({ length: 8193 }, (_, i) => { const x = (i / 4096 - 1) * 3, a = Math.abs(x); return Math.sign(x) * (a < 0.8 ? a : 0.8 + 0.18 * Math.tanh((a - 0.8) / 0.18)); });
+    chain(out, glue, makeGain(0.7 / 3), topper).connect(audioCtx.destination);
+
     const buses = {};
-    Object.keys(LEVELS).forEach(id => { buses[id] = gain(LEVELS[id]); buses[id].connect(out); });
-    buses.acordes.connect(roomIn); buses.sinte.connect(roomIn); buses.sinte.connect(echoIn);
-    rack = { out, buses, echo };
+    Object.keys(LEVELS).forEach(id => { buses[id] = makeGain(LEVELS[id]); });
+    buses.bateria.connect(out); buses.perc.connect(out);
+    chain(buses.bajo, makeFilter('highpass', 30), out);
+
+    // Sala
+    const room = audioCtx.createConvolver();
+    const len = Math.floor(audioCtx.sampleRate * 1.7);
+    const wave = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = wave.getChannelData(c); let soft = 0; for (let i = 0; i < len; i++) { soft += ((Math.random() * 2 - 1) - soft) * (0.5 - 0.35 * i / len); d[i] = soft * Math.pow(1 - i / len, 3); } }
+    room.buffer = wave;
+    const roomIn = makeGain(0.2);
+    chain(roomIn, makeFilter('highpass', 250), room).connect(out);
+
+    // Hammond: previo con vibrato (el «coro» del órgano), válvulas y Leslie. Sin graves de más, para dejarle ese lugar al bajo
+    const organIn = makeGain(1), drives = {};
+    const wet = audioCtx.createDelay(0.02), organSum = makeGain(1);
+    wet.delayTime.value = 0.0011;
+    swing(makeSwing(6.9), 0.00032, wet.delayTime);
+    organIn.connect(organSum); chain(organIn, wet, makeGain(0.65), organSum);
+    const toLeslie = makeLeslie(buses.acordes);
+    const organPre = chain(organSum, makeFilter('highpass', 130, 0.6), makeGain(0.62));
+    IDEAS.forEach(({ drive, trim }) => {
+      if (drives[drive]) return;
+      const open = drives[drive] = makeGain(0);
+      chain(organPre, open, makeDrive(drive), makeFilter('lowpass', 5600, 0.5), makeGain(trim[0]), toLeslie.input);
+    });
+    buses.acordes.connect(out); buses.acordes.connect(roomIn);
+
+    // Sinte: un phaser a cada lado, girando al revés, y un eco que va y viene de un parlante al otro
+    const synthOut = makeGain(1), split = audioCtx.createChannelSplitter(2), merge = audioCtx.createChannelMerger(2);
+    buses.sinte.channelCount = 2; buses.sinte.channelCountMode = 'explicit';
+    buses.sinte.connect(synthOut); buses.sinte.connect(split);
+    [0, 1].forEach(side => {
+      const turn = makeSwing(0.19 + side * 0.05, side * 0.5);
+      const stages = [320, 520, 860, 1400, 2300, 3600].map(freq => { const f = makeFilter('allpass', freq, 0.6); swingFilter(turn, freq * 0.62, f.frequency); return f; });
+      const last = stages.reduce((a, b) => { a.connect(b); return b; });
+      split.connect(stages[0], side);
+      last.connect(merge, 0, side);
+    });
+    merge.connect(synthOut);
+    synthOut.connect(out);
+    const echoIn = makeGain(0.42), echoes = [0, 1].map(() => audioCtx.createDelay(2.5)), cross = [0, 1].map(() => makeGain(0.52)), pans = audioCtx.createChannelMerger(2);
+    chain(synthOut, echoIn, makeFilter('highpass', 350), echoes[0]);
+    echoes.forEach((d, side) => { chain(d, makeFilter('lowpass', 2900, 0.5), cross[side], echoes[1 - side]); d.connect(pans, 0, side); });
+    pans.connect(out); pans.connect(roomIn); synthOut.connect(roomIn);
+    rack = { out, buses, echoes, organIn, drives, turnLeslie: toLeslie.turn, drive: null, speed: '' };
     return rack;
   }
 
-  function keep(node, time, end, gain) {
-    const voice = { node, time, end, gain };
+  function keep(node, layer, end, gain) {
+    const voice = { node, layer, gain };
     voices.add(voice);
     node.onended = () => voices.delete(voice);
   }
@@ -284,40 +380,148 @@
     }
     src.connect(g); g.connect(getRack().buses[layer]);
     src.start(time); src.stop(end + 0.01);
-    keep(src, time, end, g);
+    keep(src, layer, end, g);
   }
 
-  function playPitched(table, prefix, layer, midi, time, gain, len, release) {
-    const [name, real] = table.reduce((best, t) => (Math.abs(t[1] - midi) < Math.abs(best[1] - midi) ? t : best));
-    playSample(prefix + name, layer, time, gain, Math.pow(2, (midi - real) / 12), len, release);
+  // Cada nota del bajo está grabada. Cuando se repite, se alterna con la de al lado, llevada a su altura:
+  // como un bajista, que no da dos veces el mismo golpe exacto
+  const NEARBY = [0, 1, 0, -1];
+  function playBass(midi, time, gain, len) {
+    const letter = BASSES.find(([id]) => id === music.bass)[2];
+    let from = midi + NEARBY[music.takes++ % 4];
+    if (!buffers[letter + from]) from = midi;
+    playSample(letter + from, 'bajo', time, gain, Math.pow(2, (midi - from) / 12 - (window.MUSICA_AFINACION[music.bass][letter + from] || 0) / 1200), len, 0.045);
   }
 
   const toHz = midi => 440 * Math.pow(2, (midi - 69) / 12);
 
-  // Los sonidos de sinte se fabrican: dos ondas apenas desafinadas por un filtro que se cierra
-  function playSynth(kind, layer, midi, time, gain, len) {
-    const SET = {
-      pluck: { wave: 'sawtooth', spread: 7, attack: 0.004, decay: 0.28, level: 0.17, top: 3600, low: 520, fall: 0.2, tail: 0.12 },
-      bell: { wave: 'triangle', spread: 4, attack: 0.004, decay: 0.9, level: 0.3, top: 4200, low: 1400, fall: 0.6, tail: 0.4 },
-      pad: { wave: 'sawtooth', spread: 9, attack: 0.25, decay: 0, level: 0.05, top: 1050, low: 800, fall: 1.5, tail: 0.45 }
-    }[kind];
-    const g = audioCtx.createGain(), tone = audioCtx.createBiquadFilter();
-    const peak = gain * SET.level, off = time + len, end = off + SET.tail;
-    tone.type = 'lowpass'; tone.Q.value = kind === 'pluck' ? 2.5 : 0.7;
-    tone.frequency.setValueAtTime(SET.top, time);
-    tone.frequency.exponentialRampToValueAtTime(SET.low, time + SET.fall);
-    g.gain.setValueAtTime(0, time);
-    g.gain.linearRampToValueAtTime(peak, time + SET.attack);
-    if (SET.decay) g.gain.setTargetAtTime(peak * 0.12, time + SET.attack, SET.decay / 3);
-    else g.gain.setValueAtTime(peak, Math.max(time + SET.attack, off));
-    if (SET.decay) g.gain.setTargetAtTime(0, off, SET.tail / 4); else g.gain.linearRampToValueAtTime(0, end);
-    tone.connect(g); g.connect(getRack().buses[layer]);
-    [-SET.spread, SET.spread].forEach(cents => {
-      const osc = audioCtx.createOscillator();
-      osc.type = SET.wave; osc.frequency.value = toHz(midi); osc.detune.value = cents;
-      osc.connect(tone); osc.start(time); osc.stop(end + 0.02);
-      keep(osc, time, end, g);
+  /**
+   * Un Hammond suma nueve sonidos puros por tecla, y cada registro dice cuánto entra de cada uno, de 0 a 8.
+   * Acá es igual: una onda por tecla, armada con esos nueve, más el «clic» del contacto y, si va, la percusión del ataque.
+   */
+  const DRAWBARS = [1, 3, 2, 4, 6, 8, 10, 12, 16];   // 16', 5⅓', 8', 4', 2⅔', 2', 1⅗', 1⅓', 1', contados desde una octava abajo
+  const organWaves = {};
+  function getOrganWave(bars) {
+    const saved = organWaves[bars];
+    if (saved && saved.ctx === audioCtx) return saved.wave;
+    const imag = new Float32Array(17);
+    [...bars].forEach((d, i) => { if (d !== '0') imag[DRAWBARS[i]] = Math.pow(10, (Number(d) - 8) * 3 / 20) * (i ? 1 : 0.6); });
+    const size = Math.sqrt(imag.reduce((sum, v) => sum + v * v, 0));
+    const wave = audioCtx.createPeriodicWave(new Float32Array(17), imag.map(v => v / size), { disableNormalization: true });
+    organWaves[bars] = { ctx: audioCtx, wave };
+    return wave;
+  }
+  let noise = null;
+  function getNoise() {
+    if (noise) return noise;
+    noise = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.5), audioCtx.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return noise;
+  }
+
+  function playOrgan({ midis, len, gain, swell }, time, beatSecs) {
+    const { organIn, drives } = getRack();
+    const idea = getIdea();
+    if (rack.drive !== idea.drive) { Object.entries(drives).forEach(([d, g]) => g.gain.setTargetAtTime(Number(d) === idea.drive ? 1 : 0, time, 0.01)); rack.drive = idea.drive; }
+    const end = time + len * beatSecs;
+    const pedal = makeGain(1);   // el pedal de expresión
+    if (swell) { pedal.gain.setValueAtTime(0.35, time); pedal.gain.linearRampToValueAtTime(1.15, time + (end - time) * 0.75); pedal.gain.linearRampToValueAtTime(0.7, end); }
+    pedal.connect(organIn);
+    midis.forEach((midi, i) => {
+      const t = time + i * 0.0025;   // los dedos no bajan todos juntos
+      const osc = audioCtx.createOscillator(), g = makeGain(0);
+      osc.setPeriodicWave(getOrganWave(idea.bars));
+      osc.frequency.value = toHz(midi) / 2;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(gain * 0.3, t + 0.004);
+      g.gain.setValueAtTime(gain * 0.3, Math.max(t + 0.005, end));
+      g.gain.linearRampToValueAtTime(0, Math.max(t + 0.005, end) + 0.018);
+      osc.connect(g); g.connect(pedal);
+      osc.start(t); osc.stop(end + 0.05);
+      keep(osc, 'acordes', end, g);
+      if (idea.click) {
+        const perc = audioCtx.createOscillator(), pg = makeGain(0);
+        perc.frequency.value = toHz(midi) * 3;
+        pg.gain.setValueAtTime(0, t); pg.gain.linearRampToValueAtTime(gain * 0.26, t + 0.002); pg.gain.setTargetAtTime(0, t + 0.004, 0.09);
+        perc.connect(pg); pg.connect(pedal); perc.start(t); perc.stop(t + 0.6);
+        keep(perc, 'acordes', t + 0.6, pg);
+      }
     });
+    const tick = audioCtx.createBufferSource(), tg = makeGain(0);
+    tick.buffer = getNoise();
+    tg.gain.setValueAtTime(gain * 0.11, time); tg.gain.setTargetAtTime(0, time + 0.002, 0.0035);
+    chain(tick, makeFilter('bandpass', 2600, 0.7), tg, pedal);
+    tick.start(time, 0.1); tick.stop(time + 0.04);
+    keep(tick, 'acordes', time + 0.04, tg);
+  }
+
+  // Los sonidos de sinte
+  function playSynth(part, time, beatSecs) {
+    const { sinte } = getRack().buses;
+    const len = part.len * beatSecs, end = time + len;
+    const at = makeGain(getIdea().trim[1]);
+    if (part.side && audioCtx.createStereoPanner) { const pan = audioCtx.createStereoPanner(); pan.pan.value = part.side; chain(at, pan, sinte); } else at.connect(sinte);
+    const osc = (type, freq, cents, to, until, g) => { const o = audioCtx.createOscillator(); o.type = type; o.frequency.value = freq; o.detune.value = cents; o.connect(to); o.start(time); o.stop(until); keep(o, 'sinte', until, g); return o; };
+
+    if (part.type === 'solo') {   // una sola voz, que se desliza entre las notas y vibra
+      const tone = makeFilter('lowpass', 900, 7), g = makeGain(0), stop = end + 0.6;
+      g.gain.setValueAtTime(0, time);
+      part.line.forEach(([beat, midi], i) => {
+        const t = time + beat * beatSecs, off = time + (part.line[i + 1]?.[0] ?? part.len) * beatSecs;
+        g.gain.setTargetAtTime(0.3 * part.gain, t, 0.02);
+        g.gain.setTargetAtTime(0.13 * part.gain, t + 0.12, 0.25);
+        tone.frequency.setTargetAtTime(3200, t, 0.03);
+        tone.frequency.setTargetAtTime(1100, t + 0.09, 0.22);
+        if (i === part.line.length - 1) g.gain.setTargetAtTime(0, off, 0.09);
+      });
+      chain(tone, g, at);
+      const shake = makeSwing(5.4), depth = makeGain(0);
+      depth.gain.setValueAtTime(0, time); depth.gain.linearRampToValueAtTime(16, time + 1.5 * beatSecs);
+      shake.connect(depth); shake.stop(stop);
+      [['sawtooth', -8, 1], ['square', 7, 1], ['sawtooth', 0, 0.5]].forEach(([type, cents, ratio]) => {
+        const o = osc(type, toHz(part.line[0][1]) * ratio, cents, tone, stop, g);
+        depth.connect(o.detune);
+        part.line.forEach(([beat, midi], i) => { if (i) o.frequency.setTargetAtTime(toHz(midi) * ratio, time + beat * beatSecs, 0.045); });
+      });
+    } else if (part.type === 'bubble') {
+      const tone = makeFilter('lowpass', 400, 17), g = makeGain(0), stop = end + 0.25, peak = 700 + 3600 * part.color;
+      tone.frequency.setValueAtTime(peak * 0.35, time); tone.frequency.exponentialRampToValueAtTime(peak, time + 0.025); tone.frequency.exponentialRampToValueAtTime(260, time + 0.24);
+      g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(0.2 * part.gain, time + 0.004); g.gain.setTargetAtTime(0, time + Math.min(len, 0.16), 0.045);
+      chain(tone, g, at);
+      osc('sawtooth', toHz(part.midi - 12), -5, tone, stop, g); osc('square', toHz(part.midi - 12), 6, tone, stop, g);
+    } else if (part.type === 'stab') {
+      const tone = makeFilter('bandpass', 1500, 1.4), g = makeGain(0), stop = end + 0.3;
+      tone.frequency.setValueAtTime(2600, time); tone.frequency.exponentialRampToValueAtTime(700, time + 0.25);
+      g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(0.34 * part.gain, time + 0.004); g.gain.setTargetAtTime(0, end, 0.04);
+      chain(tone, g, at);
+      part.midis.forEach(m => { osc('sawtooth', toHz(m), -9, tone, stop, g); osc('sawtooth', toHz(m), 9, tone, stop, g); });
+    } else if (part.type === 'fall') {   // una sirena que cae
+      const g = makeGain(0), stop = end + 0.2;
+      g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(0.13 * part.gain, time + 0.03); g.gain.setTargetAtTime(0, end - 0.25, 0.1);
+      g.connect(at);
+      const o = osc('triangle', toHz(part.midi), 0, g, stop, g);
+      o.frequency.setValueAtTime(toHz(part.midi), time); o.frequency.exponentialRampToValueAtTime(toHz(part.midi - 31), end);
+      const shake = makeSwing(9); swing(shake, 70, o.detune); shake.stop(stop);
+    } else if (part.type === 'sweep') {   // un acorde que se abre y se cierra, latiendo con el pulso
+      const tone = makeFilter('lowpass', 300, 9), g = makeGain(0), chop = makeGain(0.62), stop = end + 0.4;
+      const [from, to] = part.isUp ? [260, 3400] : [3400, 260];
+      tone.frequency.setValueAtTime(from, time); tone.frequency.exponentialRampToValueAtTime(to, end);
+      const beat = makeSwing(part.wobble / beatSecs, 0.25); swing(beat, 0.38, chop.gain); beat.stop(stop);
+      g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(0.075 * part.gain, time + 0.05); g.gain.setValueAtTime(0.075 * part.gain, end - 0.02); g.gain.linearRampToValueAtTime(0, end + 0.25);
+      chain(tone, chop, g, at);
+      part.midis.forEach(m => { osc('sawtooth', toHz(m), -11, tone, stop, g); osc('sawtooth', toHz(m), 11, tone, stop, g); });
+    } else {   // «space»: una campanita que se aleja
+      const g = makeGain(0), stop = end + 0.9;
+      g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(0.15 * part.gain, time + 0.006); g.gain.setTargetAtTime(0, time + 0.03, 0.2);
+      const tone = makeFilter('lowpass', 5200, 1);
+      chain(tone, g, at);
+      osc('triangle', toHz(part.midi), -6, tone, stop, g); osc('triangle', toHz(part.midi), 6, tone, stop, g);
+      const bend = audioCtx.createOscillator(), bg = makeGain(toHz(part.midi) * 1.6);
+      bend.frequency.value = toHz(part.midi) * 3.01; bg.gain.setTargetAtTime(0, time, 0.08);
+      const carrier = osc('sine', toHz(part.midi), 0, tone, stop, g);
+      bend.connect(bg); bg.connect(carrier.frequency); bend.start(time); bend.stop(stop);
+    }
   }
 
   function hush(layer) {   // saca una parte: baja en un instante, sin clic, y no queda nada programado
@@ -335,7 +539,6 @@
   // Lo que cae en este lugar del ritmo. `time` es el mismo que usa la batería: por eso van siempre juntos
   function playPlace(stepIdx, step, time) {
     const beatSecs = 60 / state.bpm;
-    const swing = p => time + (p - at) * beatSecs;
     const barIdx = state.seqActiveMeasure;
     if (stepIdx === 0) {
       music.bar = music.fresh ? 0 : (music.bar + 1) % getTurnLength();
@@ -343,29 +546,25 @@
       if (music.nextIdea !== null) { music.idea = music.nextIdea; music.nextIdea = null; }
       LAYERS.forEach(([id]) => { music.live[id] = music.on[id]; });
       if (music.bar % getBars().length !== barIdx) music.bar = barIdx;
-      music.shown.push({ bar: music.bar, idea: music.idea });
-      getRack().echo.delayTime.setValueAtTime(Math.min(1.9, beatSecs * (step.slots === 3 ? 2 / 3 : 0.75)), time);
+      music.shown.push({ bar: music.bar });
+      getRack().echoes.forEach(d => d.delayTime.setTargetAtTime(Math.min(2.4, beatSecs * (step.slots === 3 ? 2 / 3 : 0.75)), time, 0.01));
     }
     const places = readPlaces(barIdx);
     const place = places[stepIdx];
     if (!place) return;
     const { at, len } = place;
-    const before = new Set(voices);
-    const tag = layer => voices.forEach(v => { if (!before.has(v) && !v.layer) v.layer = layer; });
     if (music.live.bajo) {
       const notes = getBass(music.bar);
       const k = notes.findIndex(n => n.i === stepIdx);
-      if (k >= 0) playPitched(BASS, 'b_', 'bajo', notes[k].midi, time, at === 0 ? 1 : 0.88, getBassLength(notes, k, places) * beatSecs, 0.05);
-      tag('bajo');
+      if (k >= 0) playBass(notes[k].midi, time, place.slot === 0 ? 1 : 0.9, getBassLength(notes, k, places) * beatSecs);
     }
     getParts(music.bar).forEach(part => {
       if (!music.live[part.layer] || part.at < at - 1e-4 || part.at >= at + len - 1e-4) return;
-      const t = Math.max(audioCtx.currentTime + 0.002, swing(part.at) - (part.early || 0));
-      if (part.type === 'keys') part.midis.forEach((m, i) => playPitched(KEYBOARD, 'k_', 'acordes', m, t + i * 0.006, part.gain * 0.9, part.len * beatSecs, 0.16));
-      else if (part.type === 'pad') part.midis.forEach(m => playSynth('pad', 'acordes', m, t, part.gain, part.len * beatSecs - 0.1));
-      else if (part.layer === 'sinte') playSynth(part.type, 'sinte', part.midi, t, part.gain, part.len * beatSecs);
+      const t = Math.max(audioCtx.currentTime + 0.002, time + (part.at - at) * beatSecs - (part.early || 0));
+      if (part.type === 'organ') playOrgan(part, t, beatSecs);
+      else if (part.type === 'leslie') { getRack(); if (rack.speed !== part.speed) { rack.speed = part.speed; rack.turnLeslie(part.speed, t); } }
+      else if (part.layer === 'sinte') playSynth(part, t, beatSecs);
       else playSample(part.type, 'perc', t, part.gain);
-      tag(part.layer);
     });
   }
 
@@ -486,12 +685,12 @@
     #mz-chords { gap: 3px; padding: 0 3px; flex: 1 1 auto; justify-content: center; }
     #mz-chords button { padding: 0 7px; margin: 4px 0; border-radius: 10px; min-width: 44px; flex: 1 1 0; }
     #mz-chords button.is-sel { background: #ede9fe; color: #2e1065; }
-    #mz-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    #mz-more, #mz-bass { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     #mz-more:empty { display: none; }
-    #mz-more p { font-size: 12.5px; font-weight: 700; color: #c4b5fd; margin-right: 4px; }
-    #mz-more button { min-width: 44px; height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(167, 139, 250, .5); background: #241f47; font-size: 14px; font-weight: 800; color: #fff; }
-    #mz-more button:hover { background: #3b2f78; }
-    #mz-more button.is-sel { background: #ede9fe; color: #2e1065; }
+    #mz-bass p, #mz-more p { font-size: 12.5px; font-weight: 700; color: #c4b5fd; margin-right: 4px; }
+    #mz-bass button, #mz-more button { min-width: 44px; height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(167, 139, 250, .5); background: #241f47; font-size: 14px; font-weight: 800; color: #fff; }
+    #mz-bass button:hover, #mz-more button:hover { background: #3b2f78; }
+    #mz-bass button.is-sel, #mz-more button.is-sel { background: #ede9fe; color: #2e1065; }
     #mz-more button.is-plain { background: transparent; color: #c4b5fd; }
     @media (max-width: 999px) { #mz-chords { flex-basis: 100%; } }
     @media (max-width: 639px) {
@@ -575,6 +774,7 @@
       if (isLive()) music.nextIdea = next; else music.idea = next;   // sonando, entra en el próximo 1
       music.picking = null;
     } else if (act === 'drums') music.mute = val === 'yo';
+    else if (act === 'bass') loadBass(val).then(() => { music.bass = val; render(); preview(33); }).catch(() => showToast('No se pudo cargar ese bajo. Probá de nuevo'));
     else if (act === 'open-key') { music.panel = music.panel === 'key' ? '' : 'key'; music.picking = null; }
     else if (act === 'key') { music.pc = Number(val); }
     else if (act === 'mode') { music.mode = val; music.picking = null; }
@@ -610,7 +810,7 @@
   function preview(midi) {
     if (!midi || state.isPlaying || !music.ready) return;
     hush();
-    playPitched(BASS, 'b_', 'bajo', midi, audioCtx.currentTime + 0.01, 1, 0.7, 0.08);
+    playBass(midi, audioCtx.currentTime + 0.01, 1, 0.9);
   }
 
   const elStripCells = () => document.getElementById('mz-strip');
@@ -619,12 +819,13 @@
     elPanel.innerHTML = `
       <div id="mz-strip" role="group" aria-label="Notas del bajo"></div>
       <div id="mz-more"></div>
+      <div id="mz-bass" role="group" aria-label="Sonido del bajo"><p>Para elegir, el sonido del bajo:</p>${BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}</div>
       <div class="mz-row">
         ${LAYERS.map(([id, name]) => `<button type="button" class="mz-pad" data-act="pad" data-val="${id}"><i></i>${name}</button>`).join('')}
         <div class="mz-box" id="mz-chords" role="group" aria-label="Acordes"></div>
         <div class="mz-box" id="mz-idea"><button type="button" data-act="idea" data-val="-1" aria-label="Idea anterior">◀</button><span aria-live="polite"></span><button type="button" data-act="idea" data-val="1" aria-label="Otra idea">▶</button></div>
         <div class="mz-box" id="mz-key"><button type="button" data-act="open-key"></button></div>
-        <div class="mz-box" id="mz-drums" role="group" aria-label="Batería"><button type="button" data-act="drums" data-val="app">Con batería</button><button type="button" data-act="drums" data-val="yo">La toco yo</button></div>
+        <div class="mz-box" id="mz-drums" role="group" aria-label="Batería"><button type="button" data-act="drums" data-val="app">Con batería</button><button type="button" data-act="drums" data-val="yo">Sin batería</button></div>
       </div>`;
     render();
     fitScore();
@@ -644,6 +845,7 @@
     elPanel.querySelector('#mz-idea span').textContent = `Idea ${(music.nextIdea ?? music.idea) + 1} de ${IDEAS.length}`;
     elPanel.querySelector('#mz-key button').textContent = `Tono: ${getKeyName()} ▾`;
     elPanel.querySelectorAll('#mz-drums button').forEach(b => { const sel = (b.dataset.val === 'yo') === music.mute; b.classList.toggle('is-sel', sel); b.setAttribute('aria-pressed', String(sel)); });
+    elPanel.querySelectorAll('#mz-bass button').forEach(b => { b.classList.toggle('is-sel', b.dataset.val === music.bass); b.setAttribute('aria-pressed', String(b.dataset.val === music.bass)); });
     renderStrip(turn, view);
     renderMore(turn);
   }
@@ -699,5 +901,5 @@
     if (/M$/.test(wanted)) { music.mode = 'major'; music.pc = 0; }
     open(false);
   }
-  window.MUSICA = { music, getBass, getParts, getTurn, getChordName, getKeyName, getNoteName, getBassLength, readPlaces, IDEAS, LEVELS, newRack() { rack = null; } };   // para las pruebas
+  window.MUSICA = { music, getBass, getParts, getTurn, getChordName, getKeyName, getNoteName, getBassLength, readPlaces, IDEAS, LEVELS, loadBass, newRack() { rack = null; noise = null; voices.clear(); } };   // para las pruebas
 })();
