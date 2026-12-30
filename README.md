@@ -649,7 +649,7 @@ Botón violeta **«Musicalizar»**, en el creador, al lado del nombre del ritmo.
 - **Una vuelta son cuatro acordes,** uno por compás. Un ritmo de 1 compás se repite y los acordes cambian igual. Con 3 compases, la vuelta es de 3.
 - **El tono:** las 12 notas, mayor o menor. Se mueve todo junto. Los acordes quedan escritos, para sumarse con la guitarra.
 - **«Con batería» o «Sin batería»:** la segunda calla la batería y deja lo demás. El dibujo se sigue moviendo.
-- **El bajo es con púa.** Lo eligió Imanol. Si algún día hay otro, tiene que ser bien distinto: los tres primeros (dedos, vintage y púa, el mismo bajo) se parecían demasiado.
+- **El sonido del bajo:** «Con púa» (el que suena al abrir), «Contrabajo» o «De sintetizador». Se cambia mientras suena. Si algún día se suma otro, tiene que ser bien distinto.
 - **«Volumen de la música»:** uno solo para toda la música; la batería va aparte. En el lugar donde arranca está como se midió. Más arriba, la música sube un poco y la batería baja otro tanto, para que no sature.
 - **En pantalla completa** la música sigue, pero la pantallita no se ve.
 
@@ -811,7 +811,7 @@ No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, si
 |---|---|
 | `index.html` | Toda la app: HTML, estilos y código en un solo archivo |
 | `musica.js` | «Musicalizar»: su código, sus estilos y su pantallita. Se engancha en la app sin cambiarla |
-| `musica-bajo-pua.js` | Las grabaciones del bajo, en MP3 |
+| `musica-bajo-pua.js` y `musica-bajo-contrabajo.js` | Las grabaciones de cada bajo, en MP3. Se baja solo el que se usa. El de sintetizador lo fabrica la app |
 | `prueba.html` y `ensayo.html` | Fuera de una prueba, solo llevan a la app en el mismo ritmo, para los links de prueba que ya se mandaron (sección 2) |
 | `musica-percusion.js` | Shaker, pandereta y palmas, en MP3 |
 | `icono-192.png` e `icono-512.png` | Ícono de la pestaña y del acceso directo en la computadora, con las puntas redondeadas |
@@ -1130,7 +1130,9 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - Los sonidos se fabrican por código al primer toque, con Web Audio. No hay archivos de audio aparte.
 - **«Musicalizar» va aparte** (`musica.js`). Reemplaza seis funciones de la app (`triggerStepSound`, `stopPlayback`, `flashColumn`, `renderApp`, `renderSingleLineScore` y `fitLanes`) por otras que primero llaman a la original y después suman lo suyo. **Si se les cambia el nombre en `index.html`, hay que cambiarlo ahí.** Si `musica.js` no carga, la app anda igual y el botón no aparece.
 - **Mientras hay música, la batería pasa por la misma mesa** (`throughRack()`), para que todo junto no sature y quede en el mismo instante. Sin música, sale como siempre.
-- **El bajo** es un Fender Jazz Bass con un preamplificador REDDI y un Ampeg V4, grabado nota por nota: «Meta Electric Bass», de [Meta Open Sound](https://github.com/facebookincubator/Meta-open-sound), de uso libre (CC0). Solo se recortó y se emparejó el volumen; la afinación de cada nota se corrige al tocarla (`MUSICA_AFINACION`). Cuando una nota se repite, se alterna con la de al lado llevada a su altura: así no suena a máquina. El shaker, la pandereta y las palmas son de [Versilian Community Sample Library](https://github.com/sgossner/VCSL), también CC0.
+- **El bajo con púa** es un Fender Jazz Bass con un preamplificador REDDI y un Ampeg V4, grabado nota por nota: «Meta Electric Bass», de [Meta Open Sound](https://github.com/facebookincubator/Meta-open-sound), de uso libre (CC0). Solo se recortó y se emparejó el volumen; la afinación de cada nota se corrige al tocarla (`MUSICA_AFINACION`). Cuando una nota se repite, se alterna con la de al lado llevada a su altura: así no suena a máquina. El shaker, la pandereta y las palmas son de [Versilian Community Sample Library](https://github.com/sgossner/VCSL), también CC0.
+- **El contrabajo** es un Otto Rubner de 1958, tocado y grabado por D. Smolken ([dsmolken.double-bass](https://github.com/sfzinstruments/dsmolken.double-bass), CC0). Está grabado cada tres semitonos: las notas del medio salen de la más cercana. Como en uno de verdad, cada nota arranca apenas alta y baja: se afinó por el cuerpo de la nota, no por el ataque.
+- **El bajo de sintetizador** (`playSynthBass()`) son tres osciladores con un filtro que se abre en cada golpe. Arranca un instante antes, para que el golpe de la onda caiga con el bombo.
 - **El Hammond y el sinte los fabrica la app.** El órgano suma nueve sonidos por tecla, como los registros de verdad, y pasa por un parlante Leslie que gira lento, rápido o acelerando.
 - **Hay pocas grabaciones en la app:** el hi-hat abierto, el golpe de aro y, en el jazz, dos golpes de ride y el hi-hat pisado. Son MP3 de menos de un segundo, adentro de `index.html`. Son de [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), de uso libre (CC0). El hi-hat fabricado por código sonaba a campana. Los eligió Imanol: el hi-hat entre cuatro, el aro entre tres y el ride entre tres. El hi-hat abierto se corta justo donde cierra, a cualquier velocidad.
 - **La mano izquierda de las etapas 15 y 16** es el mismo hi-hat y el mismo tambor, pasados por `makeLeftHand()`: un poco más graves, con menos brillo y unos 3 o 4 dB más suaves. La derecha es el sonido de siempre. Imanol eligió esta versión entre dos.
@@ -1213,7 +1215,7 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 
 **Cambiar la imagen de WhatsApp.** Tiene que ser cuadrada, porque las apaisadas se ven pixeladas. Conviene subirla con un nombre nuevo y actualizar `og:image`, porque WhatsApp guarda la vieja un buen tiempo.
 
-**Cambiar algo de «Musicalizar».** Para probar sin que lo vean los alumnos: copiar `musica.js` como `ensayo-musica.js`, cambiar ahí, y en `ensayo.html` llamar a ese archivo. Al pasarlo a la app, subirle el número a `musica.js?2` en `index.html`, y a `VERSION` si cambió algún sonido: si no, el navegador puede seguir usando el de antes. Una idea nueva es una línea más en `IDEAS`; `trim` es el volumen de su órgano y de su sinte, y hay que medirlo para que no salte al cambiar de idea.
+**Cambiar algo de «Musicalizar».** Para probar sin que lo vean los alumnos: copiar `musica.js` como `ensayo-musica.js`, cambiar ahí, y en `ensayo.html` llamar a ese archivo. Al pasarlo a la app, subirle el número a `musica.js?3` en `index.html`, y a `VERSION` si cambió algún sonido: si no, el navegador puede seguir usando el de antes. Una idea nueva es una línea más en `IDEAS`; `trim` es el volumen de su órgano y de su sinte, y hay que medirlo para que no salte al cambiar de idea.
 
 ## 12. Qué revisar antes de publicar
 
@@ -1828,6 +1830,17 @@ const junto = await p.evaluate(() => {
   return { bombos: bombos.length, bajos: bajos.length, lejos: bombos.filter(t => !bajos.some(b => Math.abs(b - t) < 0.001)).length };
 });
 revisar('musicalizar: el bajo con el bombo', junto.bombos > 7 && Math.abs(junto.bombos - junto.bajos) < 2 && junto.lejos === 0, JSON.stringify(junto));
+const bajos = [];
+for (const [id, grabado] of [['contrabajo', true], ['sintetizador', false], ['pua', true]]) {
+  await p.click('#mz-bass [data-val="' + id + '"]');
+  await p.waitForFunction(cual => MUSICA.music.bass === cual, id, { timeout: 20000 });
+  await p.waitForTimeout(300);
+  await p.evaluate(() => { window.golpes.length = 0; });
+  await p.waitForTimeout(1700);
+  const [bombos, notas] = await p.evaluate(() => [window.golpes.filter(g => g.dura === 0.36).length, window.golpes.filter(g => g.dura > 2).length]);
+  if (bombos < 3 || (grabado ? Math.abs(notas - bombos) > 1 : notas > 0)) bajos.push(id + ' ' + bombos + '/' + notas);
+}
+revisar('musicalizar: los tres bajos', !bajos.length, bajos.join());
 await p.click('#mz-drums [data-val="yo"]');
 await p.waitForTimeout(300);
 await p.evaluate(() => { window.golpes.length = 0; });
@@ -1921,7 +1934,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | «Musicalizar» en archivos aparte, con una sola línea en `index.html` | Condición de Imanol: lo que ya está no se toca. Y el que no la usa no baja nada de más |
 | El bajo, pegado al bombo golpe por golpe | Lo pidió Imanol, aunque a veces quede raro: el alumno practica el bombo con una línea de bajo |
 | El bajo, lo de mejor calidad | Lo pidió Imanol: se usa sobre todo en la sala, con parlantes grandes. El primero, un bajo económico grabado directo, sonaba «latoso» |
-| El bajo, con púa y sin las otras dos formas | Lo eligió Imanol: entre dedos, vintage y púa casi no había diferencia |
+| Tres bajos bien distintos: con púa, contrabajo y de sintetizador | Los eligió Imanol. Antes eran tres formas de tocar el mismo bajo (dedos, vintage y púa) y casi no se notaba la diferencia |
 | Un Hammond para los acordes y un sinte que se despegue | Lo pidió Imanol. Eran un piano eléctrico y un sinte muy parecidos entre sí |
 | «Con batería» y «Sin batería» | Lo pidió Imanol: «La toco yo» no era claro |
 | Un solo volumen para toda la música | Idea de Imanol. El balance entre las partes ya viene medido |

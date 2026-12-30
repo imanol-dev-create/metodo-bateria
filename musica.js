@@ -47,7 +47,7 @@
     major: [[0, 0], [1, -1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]]
   };
   const LAYERS = [['bajo', 'Bajo'], ['acordes', 'Hammond'], ['sinte', 'Sinte'], ['perc', 'Percusión']];
-  const BASSES = [['pua', 'Con púa', 'p']];   // [archivo, nombre, letra de sus grabaciones]. Con más de uno, aparecen los botones para elegir
+  const BASSES = [['pua', 'Con púa', 'p'], ['contrabajo', 'Contrabajo', 'c'], ['sintetizador', 'De sintetizador', '']];   // [archivo, nombre, letra de sus grabaciones]
 
   const music = {
     open: false, ready: false, loading: null,
@@ -256,7 +256,7 @@
       buffers[name] = buf;
     }))).then(() => { window.MUSICA_SONIDOS[key] = {}; }).catch(e => { delete files[file]; throw e; });
   }
-  const loadBass = id => loadFile(`musica-bajo-${id}.js`, id);
+  const loadBass = id => id === 'sintetizador' ? Promise.resolve() : loadFile(`musica-bajo-${id}.js`, id);
   function loadSounds() {
     return music.loading ||= Promise.all([loadFile('musica-percusion.js', 'perc'), loadBass(music.bass)])
       .then(() => { music.ready = true; render(); }).catch(e => { music.loading = null; throw e; });
@@ -404,6 +404,7 @@
   // como un bajista, que no da dos veces el mismo golpe exacto
   const NEARBY = [0, 1, 0, -1];
   function playBass(midi, time, gain, len) {
+    if (music.bass === 'sintetizador') { playSynthBass(midi, time, gain, len); return; }
     const letter = BASSES.find(([id]) => id === music.bass)[2];
     let from = midi + NEARBY[music.takes++ % 4];
     if (!buffers[letter + from]) from = midi;
@@ -411,6 +412,35 @@
   }
 
   const toHz = midi => 440 * Math.pow(2, (midi - 69) / 12);
+
+  /**
+   * Bajo de sintetizador, como los de los setenta: tres osciladores apenas desafinados, un filtro que se abre con cada golpe
+   * y se cierra enseguida, y un poco de saturación. La nota se sostiene pareja hasta que termina.
+   */
+  let synthDrive = null;
+  function playSynthBass(midi, time, gain, len) {
+    const bus = getRack().buses.bajo;
+    if (!synthDrive || synthDrive.context !== audioCtx) { synthDrive = makeDrive(1.6); chain(synthDrive, makeGain(0.4), bus); }
+    const hz = toHz(midi), off = time + len, stop = off + 0.2;
+    const g = makeGain(0), one = makeFilter('lowpass', 200, 0.9), two = makeFilter('lowpass', 200, 2.6);
+    [one, two].forEach(f => {
+      f.frequency.setValueAtTime(Math.min(2400, 700 + hz * 14), time - 0.002);
+      f.frequency.setTargetAtTime(hz * 4.2, time + 0.01, 0.11);
+      f.frequency.setTargetAtTime(hz * 2, off, 0.04);
+    });
+    g.gain.setValueAtTime(0, time - 0.001);
+    g.gain.linearRampToValueAtTime(0.5 * gain, time + 0.001);
+    g.gain.setTargetAtTime(0.36 * gain, time + 0.02, 0.12);
+    g.gain.setTargetAtTime(0, off, 0.018);
+    chain(one, two, g, synthDrive);
+    [['sawtooth', 1, -5, 0.5], ['sawtooth', 1, 6, 0.5], ['square', 1, 0, 0.32]].forEach(([type, ratio, cents, level]) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = type; osc.frequency.value = hz * ratio; osc.detune.value = cents;
+      chain(osc, makeGain(level), one);
+      osc.start(Math.max(audioCtx.currentTime, time - 0.5 / hz)); osc.stop(stop);   // un poco antes, para que el golpe de la onda caiga justo
+      keep(osc, 'bajo', stop, g);
+    });
+  }
 
   /**
    * Un Hammond suma nueve sonidos puros por tecla, y cada registro dice cuánto entra de cada uno, de 0 a 8.
@@ -840,7 +870,7 @@
     elPanel.innerHTML = `
       <div id="mz-strip" role="group" aria-label="Notas del bajo"></div>
       <div id="mz-more"></div>
-      <div id="mz-bass" role="group" aria-label="Sonido">${BASSES.length < 2 ? '' : '<p>Sonido del bajo</p>' + BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}
+      <div id="mz-bass" role="group" aria-label="Sonido del bajo"><p>Sonido del bajo</p>${BASSES.map(([id, name]) => `<button type="button" data-act="bass" data-val="${id}">${name}</button>`).join('')}
         <label id="mz-volume"><span>Volumen de la música</span><input type="range" min="0" max="100" step="1" value="${music.volume}"></label></div>
       <div class="mz-row">
         ${LAYERS.map(([id, name]) => `<button type="button" class="mz-pad" data-act="pad" data-val="${id}"><i></i>${name}</button>`).join('')}
@@ -928,5 +958,5 @@
     if (/M$/.test(wanted)) { music.mode = 'major'; music.pc = 0; }
     open(false);
   }
-  window.MUSICA = { music, getBass, getParts, getTurn, getChordName, getKeyName, getNoteName, getBassLength, readPlaces, IDEAS, LEVELS, loadBass, setVolume, newRack() { rack = null; noise = null; voices.clear(); } };   // para las pruebas
+  window.MUSICA = { music, getBass, getParts, getTurn, getChordName, getKeyName, getNoteName, getBassLength, readPlaces, IDEAS, LEVELS, loadBass, setVolume, newRack() { rack = null; synthDrive = null; noise = null; voices.clear(); } };   // para las pruebas
 })();
