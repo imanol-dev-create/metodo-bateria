@@ -9,7 +9,7 @@
   'use strict';
   if (typeof state === 'undefined' || typeof triggerStepSound !== 'function') return;
 
-  const VERSION = 'b1';
+  const VERSION = 'b2';
 
   /* ---------- 1. LO QUE SUENA ---------- */
 
@@ -669,7 +669,7 @@
     #mz-strip .mz-cell.is-picking b, #mz-strip .mz-cell.is-picking i { outline: 2px solid #fff; outline-offset: 2px; }
     #mz-strip.is-off b { background: transparent; color: #a5a0c8; border-color: rgba(167, 139, 250, .35); }
     .mz-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
-    .mz-pad { flex: 1 1 0; min-width: 104px; min-height: 52px; border-radius: 14px; border: 1px solid rgba(167, 139, 250, .4); background: #1f1b3d; color: #b8b2dc; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .mz-pad { flex: 1 1 0; min-width: 112px; min-height: 52px; border-radius: 14px; border: 1px solid rgba(167, 139, 250, .4); background: #1f1b3d; color: #b8b2dc; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .mz-pad:hover { border-color: #c4b5fd; color: #fff; }
     .mz-pad i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; flex-shrink: 0; }
     .mz-pad.is-on { background: #7c3aed; border-color: #c4b5fd; color: #fff; }
@@ -677,13 +677,13 @@
     .mz-pad.is-waiting { animation: mz-wait .5s steps(2, jump-none) infinite alternate; }
     @keyframes mz-wait { from { opacity: 1; } to { opacity: .45; } }
     @media (prefers-reduced-motion: reduce) { .mz-pad.is-waiting { animation: none; opacity: .6; } }
-    .mz-box { display: flex; align-items: center; border-radius: 14px; border: 1px solid rgba(167, 139, 250, .4); background: #1f1b3d; min-height: 44px; overflow: hidden; font-size: 13.5px; font-weight: 800; color: #ede9fe; }
+    .mz-box { flex-shrink: 0; display: flex; align-items: center; border-radius: 14px; border: 1px solid rgba(167, 139, 250, .4); background: #1f1b3d; min-height: 44px; overflow: hidden; font-size: 13.5px; font-weight: 800; color: #ede9fe; }
     .mz-box button { align-self: stretch; padding: 0 12px; font-weight: 800; color: inherit; min-width: 40px; white-space: nowrap; }
     .mz-box button:hover { background: rgba(255, 255, 255, .09); }
     .mz-box button.is-sel { background: #ede9fe; color: #2e1065; }
     #mz-idea span { min-width: 56px; text-align: center; white-space: nowrap; }
     #mz-chords { gap: 3px; padding: 0 3px; flex: 1 1 auto; justify-content: center; }
-    #mz-chords button { padding: 0 7px; margin: 4px 0; border-radius: 10px; min-width: 44px; flex: 1 1 0; }
+    #mz-chords button { padding: 0 7px; margin: 4px 0; border-radius: 10px; min-width: 44px; flex: 1 0 auto; }
     #mz-chords button.is-sel { background: #ede9fe; color: #2e1065; }
     #mz-more, #mz-bass { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     #mz-more:empty { display: none; }
@@ -703,7 +703,8 @@
       #mz-key button { flex: 1; }
       #mz-strip .mz-cell b { font-size: 11px; border-radius: 6px; letter-spacing: -.5px; overflow: visible; }
     }
-    @media (min-width: 1000px) { .mz-row { flex-wrap: nowrap; } #mz-chords { flex: 0 1 auto; } }
+    @media (max-width: 359px) { .mz-box button { padding: 0 6px; min-width: 32px; } .mz-box { font-size: 12.5px; } }
+    @media (min-width: 1000px) { #mz-chords { flex: 0 0 auto; } }
     @media (min-width: 1000px) and (max-height: 800px) { #mz { padding: 6px 12px 8px; gap: 6px; } .mz-pad { min-height: 46px; } }
   `;
   document.head.appendChild(style);
