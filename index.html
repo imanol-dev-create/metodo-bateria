@@ -8,6 +8,107 @@
   <meta name="theme-color" content="#0b0e14" />
   <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png" />
   <link rel="apple-touch-icon" href="icono-iphone.png" />
+  <!-- LA PUERTA: la app se abre con un código de 3 números, igual para todos. Se pone una vez y queda guardado en el dispositivo.
+       Es una cortina, no una caja fuerte. El número no va escrito en ningún lado: acá solo está su sello. Para cambiarlo, ver el README. -->
+  <script>
+    const PUERTA = {
+      codigo: '85xitx9cxi3u',
+      guardado: 'imanol_garcia_acceso_v1',
+      sello(numero) {
+        let a = 0x811c9dc5, b = 0x1b873593;
+        for (let vuelta = 0; vuelta < 3000; vuelta++) for (const c of 'metodo-' + numero) {
+          a = Math.imul(a ^ c.charCodeAt(0), 0x01000193);
+          b = Math.imul(b ^ (a >>> 13), 0x5bd1e995) + vuelta | 0;
+        }
+        return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+      },
+      leer() { try { return localStorage.getItem(this.guardado); } catch (_) { return null; } }
+    };
+    if (PUERTA.leer() !== PUERTA.codigo) document.documentElement.classList.add('is-locked');
+  </script>
+  <style id="puerta-estilos">
+    #puerta { display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; color: #f1f5f9; -webkit-user-select: none; user-select: none;
+      padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      background: radial-gradient(circle at 50% -10%, rgba(251,191,36,.09) 0%, transparent 45%), radial-gradient(circle at 12% 88%, rgba(244,63,94,.07) 0%, transparent 42%), radial-gradient(circle at 88% 60%, rgba(56,189,248,.07) 0%, transparent 42%), #0b0e14; }
+    .is-locked #puerta { display: flex; }
+    .is-locked #app-shell, .is-locked #toast { visibility: hidden; }
+    #puerta { --tecla: 52px; --golpe: 106px; --aire: 18px; --titulo: 27px; --logo: 46px; --boton: 56px; }
+    @media (min-height: 780px) { #puerta { --tecla: 60px; --golpe: 122px; --aire: 24px; --titulo: 30px; --logo: 52px; } }
+    @media (max-height: 690px) { #puerta { --tecla: 48px; --golpe: 98px; --aire: 14px; } }
+    @media (max-height: 640px) { #puerta { --tecla: 44px; --golpe: 84px; --aire: 9px; --titulo: 23px; --logo: 36px; --boton: 48px; } }
+    #puerta .p-caja { margin: auto; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: var(--aire); }
+    #puerta .p-marca { align-self: center; height: var(--logo); width: auto; display: block; }
+    #puerta .p-texto { text-align: center; }
+    #puerta h2 { margin: 0; font-size: var(--titulo); line-height: 1.14; font-weight: 900; color: #fff; text-wrap: balance; }
+    #puerta .p-aviso { margin: 5px 0 0; min-height: 21px; font-size: 15px; line-height: 21px; font-weight: 600; color: #cbd5e1; }
+    #puerta .p-aviso.is-nuevo { color: #fde047; }
+    #puerta .is-mal .p-aviso { color: #fda4af; }
+    #puerta .p-golpes { display: flex; gap: 10px; }
+    #puerta .p-golpe { flex: 1; min-width: 0; height: var(--golpe); box-sizing: border-box; padding: 7px 0 5px; border-radius: 20px; border: 2px solid rgba(255,255,255,.22); background: #131924; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    #puerta .p-golpe:nth-child(1) { --c: #fbbf24; } #puerta .p-golpe:nth-child(2) { --c: #38bdf8; } #puerta .p-golpe:nth-child(3) { --c: #fb7185; }
+    #puerta .p-golpe svg { flex: 1; min-height: 0; max-width: 90%; color: var(--c); opacity: .42; }
+    #puerta .p-golpe b { height: 40%; display: flex; align-items: center; font-size: calc(var(--golpe) * .35); line-height: 1; font-weight: 900; color: #64748b; }
+    #puerta .p-golpe.is-sigue { border-color: #e2e8f0; }
+    #puerta .p-golpe.is-puesto { border-color: var(--c); }
+    #puerta .p-golpe.is-puesto svg { opacity: 1; animation: p-golpe .24s cubic-bezier(.22, 1, .36, 1); }
+    #puerta .p-golpe.is-puesto b { color: #fff; }
+    #puerta .is-mal .p-golpe { border-color: #fb7185; }
+    #puerta .is-mal .p-golpes { animation: p-no .42s ease; }
+    #puerta .p-teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    #puerta .p-teclas button { height: var(--tecla); padding: 0; border-radius: 15px; border: 1.5px solid rgba(255,255,255,.14); background: #1a2231; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; transition: background-color .12s, transform .12s; }
+    #puerta .p-teclas button:active, #puerta .p-teclas button.is-tocada { background: #facc15; color: #0b0e14; transform: scale(.95); }
+    #puerta .p-teclas .p-borrar { background: transparent; border-color: transparent; color: #cbd5e1; grid-column: 3; }
+    #puerta .p-teclas [data-k="0"] { grid-column: 2; }
+    #puerta .p-pide { display: flex; flex-direction: column; gap: 8px; }
+    #puerta .p-pide p { margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; line-height: 26px; font-weight: 800; color: #fff; }
+    #puerta .p-pide a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--boton); border-radius: 18px; background: #fff; color: #0b0e14; font-size: 17px; font-weight: 800; text-decoration: none; }
+    #puerta .p-pide a:active { transform: scale(.98); }
+    #puerta button:focus-visible, #puerta a:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) { #puerta .p-teclas button:hover { border-color: rgba(255,255,255,.4); } #puerta .p-pide a:hover { background: #e2e8f0; } }
+    /* Acostado y en la computadora: el teclado al costado */
+    @media (min-width: 640px) and (orientation: landscape) {
+      #puerta .p-caja { max-width: 840px; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(28px, 6vw, 72px); grid-template-rows: repeat(4, auto); align-items: center; }
+      #puerta .p-teclas { grid-column: 2; grid-row: 1 / 5; }
+      #puerta .p-marca, #puerta .p-texto, #puerta .p-golpes, #puerta .p-pide { grid-column: 1; }
+      #puerta .p-marca { justify-self: center; }
+    }
+    @media (min-width: 640px) and (orientation: landscape) and (max-height: 480px) {
+      #puerta { --tecla: clamp(46px, 17vh, 62px); --golpe: 78px; --aire: 7px; --titulo: 21px; --logo: 32px; --boton: 44px; }
+      #puerta .p-aviso { margin-top: 1px; }
+      #puerta .p-pide { gap: 2px; }
+      #puerta .p-pide p { font-size: 15px; }
+    }
+    @media (min-width: 1000px) and (min-height: 600px) and (orientation: landscape) {
+      #puerta { --tecla: clamp(70px, 12.5vh, 96px); --golpe: clamp(118px, 20vh, 168px); --aire: clamp(18px, 3.4vh, 34px); --titulo: clamp(32px, 5vh, 44px); --logo: clamp(56px, 8vh, 76px); --boton: 60px; }
+      #puerta .p-caja { max-width: 1000px; }
+      #puerta .p-aviso { font-size: 18px; line-height: 26px; min-height: 26px; }
+      #puerta .p-teclas { gap: 12px; } #puerta .p-teclas button { font-size: 32px; border-radius: 20px; }
+      #puerta .p-pide p, #puerta .p-pide a { font-size: 19px; }
+    }
+    @media (min-width: 640px) and (min-height: 800px) and (orientation: portrait) {
+      #puerta { --tecla: 74px; --golpe: 146px; --titulo: 38px; --logo: 66px; --boton: 62px; }
+      #puerta .p-caja { max-width: 500px; }
+      #puerta .p-aviso, #puerta .p-pide p, #puerta .p-pide a { font-size: 19px; line-height: 27px; }
+      #puerta .p-teclas button { font-size: 29px; }
+    }
+    @media (min-width: 1500px) and (min-height: 800px) {
+      #puerta { --tecla: clamp(96px, 13vh, 136px); --golpe: clamp(170px, 22vh, 230px); --titulo: 58px; --logo: 96px; --boton: 74px; }
+      #puerta .p-caja { max-width: 1320px; }
+      #puerta .p-aviso { font-size: 23px; line-height: 32px; }
+      #puerta .p-teclas { gap: 16px; } #puerta .p-teclas button { font-size: 42px; border-radius: 26px; }
+      #puerta .p-pide p, #puerta .p-pide a { font-size: 24px; line-height: 34px; }
+    }
+    #puerta .p-listo { margin: auto; display: none; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    #puerta.is-adentro .p-caja { display: none; }
+    #puerta.is-adentro .p-listo { display: flex; }
+    #puerta .p-listo svg { width: min(210px, 40vh); height: auto; color: #fde047; animation: p-golpe .3s cubic-bezier(.22, 1, .36, 1); }
+    #puerta .p-listo b { font-size: 42px; line-height: 1.05; font-weight: 900; color: #fff; }
+    #puerta .p-listo span { max-width: 290px; font-size: 17px; line-height: 1.45; color: #cbd5e1; text-wrap: balance; }
+    #puerta.is-yendo { opacity: 0; transition: opacity .28s ease; }
+    @keyframes p-golpe { from { transform: scale(1.28); } }
+    @keyframes p-no { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+    @media (prefers-reduced-motion: reduce) { #puerta * { animation: none !important; } }
+  </style>
   <!-- Nombre e ícono del acceso directo. Sin esto, el navegador puede inventar uno con una letra. -->
   <link rel="manifest" href="app.webmanifest" />
 
@@ -1576,6 +1677,103 @@
   </style>
 </head>
 <body class="studio-bg flex flex-col items-center px-2 py-2 sm:px-5 sm:py-4 lg:px-8">
+
+  <!-- LA PUERTA (estilos y sello, arriba, en el head) -->
+  <div id="puerta" role="dialog" aria-modal="true" aria-labelledby="p-titulo">
+    <div class="p-caja">
+      <svg class="p-marca" role="img" aria-label="Imanol García, profesor de batería" viewBox="0 0 360 112" fill="none"> <path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" d=" M0 4 H82 V24 H0 V4 Z M12 10.5 C8.8 10.5 6.5 12 6.5 14 C6.5 16 8.8 17.5 12 17.5 C13.8 17.5 15 16.6 16.2 15.8 L62 16.8 V11.2 L16.2 12.2 C15 11.4 13.8 10.5 12 10.5 Z M66 11.2 H71 V16.8 H66 V11.2 Z M74.5 11.2 H82 V16.8 H74.5 V11.2 Z "/> <path fill="#FFFFFF" d=" M0 32 H16 V37.5 C20.5 33 26 31.2 32.2 31.2 C38.5 31.2 43.2 33.8 46.5 38.2 C50.5 33.5 56 31.2 62.5 31.2 C74 31.2 82 39.2 82 51.5 V67 H65.5 V53 C65.5 47.5 62.2 44.5 57.5 44.5 C52.8 44.5 49.2 47.8 49.2 53.2 V67 H32.8 V53 C32.8 47.5 29.5 44.5 24.8 44.5 C20.1 44.5 16.5 47.8 16.5 53.2 V67 H0 V32 Z "/> <path fill="#FFFFFF" d=" M0 73 H17.2 C17.8 87.5 27.5 96.2 41.2 96.2 C53.8 96.2 62.5 89.2 64.5 79.5 H41 V73 H82 V77.5 C82 97.8 65.8 110 41.2 110 C17.5 110 0 95.5 0 73 Z "/> <text x="98" y="64" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="31" letter-spacing="0.4"> <tspan font-weight="400">IMANOL </tspan><tspan font-weight="800">GARCÍA</tspan> </text> <text x="99" y="90" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="18.2" font-weight="800" letter-spacing="1.4" opacity="0.95"> PROFESOR DE BATERÍA </text> </svg>
+      <div class="p-texto"><h2 id="p-titulo">Acceso exclusivo para mis alumnos</h2><p class="p-aviso" aria-live="polite"></p></div>
+      <div class="p-golpes" aria-hidden="true"><div class="p-golpe"><svg aria-hidden="true" viewBox="0 0 80 56" fill="none"><line x1="40" y1="6" x2="40" y2="51" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/><rect x="36" y="10" width="8" height="5" rx="1.2" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.8"/><ellipse cx="40" cy="29" rx="28" ry="6.8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/><ellipse cx="40" cy="24.5" rx="28" ry="6.8" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.2"/><path d="M32 23.5 C34 19, 46 19, 48 23.5" fill="currentColor" fill-opacity="0.4" stroke="currentColor" stroke-width="2"/><path d="M21 24.5 Q30 27.5 38 27" stroke="#FEF9C3" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/><line x1="34" y1="51" x2="46" y2="51" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/></svg><b>–</b></div><div class="p-golpe"><svg aria-hidden="true" viewBox="0 0 80 56" fill="none"><path d="M14 21 V37 C14 43.5 25.6 47.5 40 47.5 C54.4 47.5 66 43.5 66 37 V21" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.3"/><path d="M14 34 C14 40 25.6 44 40 44 C54.4 44 66 40 66 34" stroke="currentColor" stroke-width="1.4" opacity="0.55"/><line x1="22" y1="26" x2="22" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="34" y1="29" x2="34" y2="42.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="46" y1="29" x2="46" y2="42.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="58" y1="26" x2="58" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/><ellipse cx="40" cy="21" rx="26" ry="8.5" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.4"/><g><line x1="70" y1="7" x2="41" y2="20.5" stroke="#E0F2FE" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/><circle cx="40" cy="21" r="2.5" fill="#E0F2FE"/></g></svg><b>–</b></div><div class="p-golpe"><svg aria-hidden="true" viewBox="0 0 88 68" fill="none"><path d="M23 13 L50 10 A23 23 0 0 1 50 56 L23 53 C13 51.5 9 43 9 33 C9 23 13 14.5 23 13 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.3"/><line x1="16" y1="22" x2="25" y2="21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/><line x1="13" y1="33" x2="23" y2="33" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/><line x1="16" y1="44" x2="25" y2="44.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/><line x1="24" y1="53" x2="17" y2="63" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.82"/><line x1="56" y1="54" x2="62" y2="63" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.82"/><circle cx="50" cy="33" r="22" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="33" r="17" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><path d="M64 61 L80 61 L76 55.5 L66 55.5 Z" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><g><line x1="70" y1="56" x2="63" y2="36" stroke="#FFE4E6" stroke-width="2.5" stroke-linecap="round"/><rect x="59" y="31" width="7" height="7" rx="2" transform="rotate(-18 62 34)" fill="#FFE4E6" stroke="currentColor" stroke-width="1.2"/></g></svg><b>–</b></div></div>
+      <div class="p-teclas"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="0">0</button><button type="button" class="p-borrar" data-k="borrar" aria-label="Borrar"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-7 7 7 7h12z"></path><path d="M17 9.5l-5 5M12 9.5l5 5"></path></svg></button></div>
+      <div class="p-pide">
+        <p><span class="p-pregunta">¿No tenés el código?</span><svg aria-hidden="true" width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3v19M4 15l7 7 7-7"></path></svg></p>
+        <a href="https://ig.me/m/imanolgarciamusica" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"></path></svg><span>Pedímelo y te lo paso</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+    </div>
+    <div class="p-listo" aria-live="assertive"><svg aria-hidden="true" viewBox="0 0 84 58" fill="none"><g stroke="#FEF08A" stroke-width="2.4" stroke-linecap="round"><line x1="42" y1="2" x2="42" y2="9"/><line x1="14" y1="7" x2="20" y2="13"/><line x1="70" y1="7" x2="64" y2="13"/><line x1="5" y1="24" x2="12" y2="24"/><line x1="79" y1="24" x2="72" y2="24"/></g><line x1="42" y1="30" x2="42" y2="54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.72"/><line x1="35" y1="54" x2="49" y2="54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.58"/><g transform="rotate(-12 42 26)"><ellipse cx="42" cy="26" rx="34" ry="8.8" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.4"/><path d="M33 25 C35 17, 49 17, 51 25 Z" fill="currentColor" fill-opacity="0.48" stroke="currentColor" stroke-width="2"/><path d="M19 26.5 Q30 30.5 42 29.5" stroke="#FEF9C3" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/></g></svg><b>¡Adentro!</b><span></span></div>
+  </div>
+  <script>
+    // Va antes que la app y no depende de ella: si algo fallara más abajo, la puerta abre igual
+    (() => {
+      const root = document.documentElement, puerta = document.getElementById('puerta');
+      if (!root.classList.contains('is-locked')) { puerta.remove(); return; }
+      const caja = puerta.querySelector('.p-caja'), aviso = puerta.querySelector('.p-aviso'), golpes = [...puerta.querySelectorAll('.p-golpe')];
+      const cambio = !!PUERTA.leer();   // ya había entrado con otro código
+      let numero = '', isMal = false, isAdentro = false, reloj = 0;
+      if (cambio) puerta.querySelector('.p-pregunta').textContent = '¿No tenés el nuevo?';
+      // El link que abre el mensaje directo anda en el celular. En la computadora, Instagram no lo acepta: ahí va al perfil, que tiene el botón para escribir
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) puerta.querySelector('.p-pide a').href = 'https://www.instagram.com/imanolgarciamusica/';
+
+      function dibujar() {
+        golpes.forEach((g, i) => {
+          g.classList.toggle('is-puesto', i < numero.length);
+          g.classList.toggle('is-sigue', i === numero.length);
+          g.lastElementChild.textContent = numero[i] || '–';
+        });
+        caja.classList.toggle('is-mal', isMal);
+        aviso.classList.toggle('is-nuevo', cambio && !isMal);
+        aviso.textContent = isMal ? 'Ese código no es. Probá de nuevo.' : cambio ? 'Cambió el código: poné el nuevo' : 'Poné tus 3 números y entrás';
+      }
+      // Cada número suena con lo que prende: hi-hat, tambor y bombo. Si el sonido falla, la puerta sigue igual
+      async function sonar(...golpes) {
+        try {
+          if (!(await initAudio())) return;
+          golpes.forEach(([sonido, volumen, espera = 0]) => { if (drumBuffers[sonido]) playBuffer(sonido, audioCtx.currentTime + espera, volumen); });
+        } catch (_) {}
+      }
+      function poner(k) {
+        if (isAdentro) return;
+        if (isMal || numero.length === 3) {
+          if (!isMal) return;   // se está fijando
+          clearTimeout(reloj);
+          isMal = false;
+          numero = '';
+        }
+        if (k === 'borrar') { numero = numero.slice(0, -1); dibujar(); return; }
+        numero += k;
+        dibujar();
+        sonar([['hihat', 0.82], ['snare', 0.96], ['kick', 1]][numero.length - 1]);
+        if (numero.length === 3) reloj = setTimeout(fijarse, 380);
+      }
+      function fijarse() {
+        if (PUERTA.sello(numero) === PUERTA.codigo) { entrar(); return; }
+        isMal = true;
+        dibujar();
+        sonar(['rim', 0.8], ['rim', 0.8, 0.13]);
+        reloj = setTimeout(() => { isMal = false; numero = ''; dibujar(); }, 1700);
+      }
+      function entrar() {
+        isAdentro = true;
+        try { localStorage.setItem(PUERTA.guardado, PUERTA.codigo); } catch (_) {}
+        puerta.querySelector('.p-listo span').textContent = PUERTA.leer() === PUERTA.codigo ? 'En este dispositivo no te lo pido más.' : '';
+        puerta.classList.add('is-adentro');
+        sonar(['crash', 0.9], ['kick', 1]);
+        setTimeout(() => {
+          root.classList.remove('is-locked');
+          puerta.style.display = 'flex';
+          window.scrollTo(0, 0);
+          puerta.classList.add('is-yendo');
+          window.removeEventListener('keydown', teclado, true);
+          setTimeout(() => puerta.remove(), 300);
+        }, 1500);
+      }
+      // Con el teclado de la computadora. Mientras la puerta está cerrada, las teclas de la app no hacen nada
+      function teclado(e) {
+        e.stopImmediatePropagation();
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = /^[0-9]$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'borrar' : '';
+        if (!k || e.repeat) return;
+        e.preventDefault();
+        const tecla = puerta.querySelector(`[data-k="${k}"]`);
+        tecla.classList.add('is-tocada');
+        setTimeout(() => tecla.classList.remove('is-tocada'), 130);
+        poner(k);
+      }
+      window.addEventListener('keydown', teclado, true);
+      puerta.querySelector('.p-teclas').addEventListener('click', e => { const tecla = e.target.closest('button'); if (tecla) poner(tecla.dataset.k); });
+      dibujar();
+    })();
+  </script>
 
   <!-- RESPONSIVE CONTAINER: 100% on mobile, wide studio layout on notebook/desktop -->
   <div id="app-shell" class="w-full max-w-[1140px] mx-auto flex flex-col gap-2 sm:gap-3">

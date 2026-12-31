@@ -56,7 +56,7 @@ Además:
 - Los mensajes de los commits van en español y dicen qué cambió para el alumno.
 - Si una idea puede empeorar la app, decírselo con franqueza y proponer una alternativa.
 - Informar con honestidad: qué se probó, qué no se pudo probar y qué quedó pendiente.
-- **No hay avisos a los alumnos, cambie lo que cambie.** No se les escribe ni se les prepara ningún mensaje. Lo decidió Imanol.
+- **No hay avisos a los alumnos, cambie lo que cambie.** No se les escribe ni se les prepara ningún mensaje. Lo decidió Imanol. La única excepción es el código de la puerta: si cambia, tienen que saberlo antes, y el mensaje lo manda él.
 
 ## 3. Principios de la app
 
@@ -677,6 +677,7 @@ Botón violeta **«Musicalizar»**, en el creador, al lado del nombre del ritmo.
 
 ## 6. Qué hace la app
 
+- **La puerta:** la app se abre con un código de 3 números, igual para todos. Se explica en la sección «La puerta», más abajo.
 - **Menú de etapas:** el botón de arriba es el menú de todo el método. Dice dónde se está (arriba, chico, «ETAPA 2»; abajo, grande, «Bombo en 1 y 3») y tiene a la derecha un botón blanco que dice «Menú». Tocándolo en cualquier parte se abre la lista completa, agrupada por tema. Solo aparecen las etapas que existen.
 - **El nombre del ritmo, grande:** si el ritmo tiene nombre («Bossa nova · clave 2-3»), va como título justo arriba del dibujo; la segunda parte, después del «·», en un blanco más suave. Debajo, chica y gris, la referencia de dónde sale, si tiene. La barra de arriba queda solo con «Ritmo 4 de 14», para pasar de un ritmo a otro. En pantalla completa el nombre también va arriba, grande, y debajo, chico, «Ritmos latinos · Ritmo 4». Donde los ritmos no tienen nombre (etapas 1 a 4, 6 y 8 a 16), no hay título. En el creador va el que le puso quien lo armó. En Stickings y en los grupos lineales, al lado del nombre van los golpes («Grupo de 5 · D I D I I»), con los acentos más fuertes.
 - **Reproducir:** 4 golpes de palillos como cuenta de entrada (en el folklore dice 1 2 1 2) y después el ritmo en loop. El golpe que suena se ilumina.
@@ -702,6 +703,18 @@ Botón violeta **«Musicalizar»**, en el creador, al lado del nombre del ritmo.
 - **En iPhone suena aunque el teléfono esté en silencio.**
 - **Teclado:** barra espaciadora para reproducir o pausar el ritmo, M para el metrónomo, flechas para cambiar de ritmo y Esc para cerrar.
 - **No depende de ningún servicio externo:** ni tipografías, ni librerías, ni estadísticas.
+
+### La puerta
+
+La pidió Imanol el 31 de diciembre de 2026: quiere que sus alumnos sientan que la app es algo especial para ellos, y saber quién más la mira.
+
+- **Una pantalla antes que todo,** con el logo, «Acceso exclusivo para mis alumnos», tres casilleros y un teclado propio. En la computadora también se escribe con el teclado común.
+- **Cada número suena y prende una parte:** hi-hat, tambor y bombo. Si está bien, crash y «¡Adentro!». Si no, dos golpes de aro y vuelve a empezar. La eligió Imanol entre tres.
+- **Se pone una sola vez en cada dispositivo.** Si después cambia el código, lo vuelve a pedir y dice «Cambió el código: poné el nuevo».
+- **El link se respeta:** si era de un ejercicio, después del código cae justo ahí. Las marcas de aprendido y «Mis ritmos» no se tocan.
+- **«¿No tenés el código?»** lleva a escribirle a Imanol por Instagram: en el celular, derecho al chat; en la computadora, al perfil, porque ahí ese link no anda. Instagram no deja mandar el mensaje ya escrito. No va WhatsApp, para no dejar su número a la vista.
+- **Es una cortina, no una caja fuerte.** El que sabe de computación la puede saltear, y el material se puede ver en GitHub. Imanol lo sabe y no le preocupa: no complicarla con usuarios ni con servicios externos.
+- **El número no se escribe en ningún lado:** ni en el código, ni en esta nota, ni en los mensajes de los commits, porque el repositorio es público. En la app solo está su sello.
 
 ### El metrónomo
 
@@ -826,6 +839,8 @@ Se guardan en el navegador de cada alumno, en `localStorage`, con la clave `iman
 
 No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, sin importar el ostinato. En los grupos de Stickings y Fraseos lineales es una por grupo, sin importar la figura ni la mano, y en Paradiddle y en Acentos, una por ejercicio, sin importar las perillas. El creador guarda aparte el último ritmo armado, con la clave `imanol_garcia_creador_v1`, y la lista de «Mis ritmos», con `imanol_garcia_mis_ritmos_v1`: cada uno con su `id`, su `code` (lo mismo que va en el link), su `name` y, si salió de otro que tiene nombre, `of`. Tampoco se cambian: son los ritmos de cada uno. No hay usuarios ni servidor: las marcas viven en ese aparato y en ese navegador, y se pierden si el alumno borra los datos.
 
+El código de la puerta va aparte, con la clave `imanol_garcia_acceso_v1`: guarda el sello, no el número. Cambiarlo no borra nada de lo demás.
+
 ## 9. Cómo está hecho el código
 
 ### Archivos
@@ -835,7 +850,7 @@ No cambiar la clave ni los formatos. En la Etapa 9 la marca es una por ritmo, si
 | `index.html` | Toda la app: HTML, estilos y código en un solo archivo |
 | `musica.js` | «Musicalizar»: su código, sus estilos y su pantallita. Se engancha en la app sin cambiarla |
 | `musica-bajo-pua.js` y `musica-bajo-contrabajo.js` | Las grabaciones de cada bajo, en MP3. Se baja solo el que se usa. El de sintetizador lo fabrica la app |
-| `prueba.html` y `ensayo.html` | Fuera de una prueba, solo llevan a la app en el mismo ritmo, para los links de prueba que ya se mandaron (sección 2) |
+| `prueba.html` y `ensayo.html` | Fuera de una prueba, solo llevan a la app en el mismo ritmo, para los links de prueba que ya se mandaron (sección 2). Ahí también pide el código |
 | `musica-percusion.js` | Shaker, pandereta y palmas, en MP3 |
 | `icono-192.png` e `icono-512.png` | Ícono de la pestaña y del acceso directo en la computadora, con las puntas redondeadas |
 | `icono-celular-192.png` e `icono-celular-512.png` | Ícono para Android, que recorta la forma: el logo va un poco más chico para que no se corte |
@@ -848,9 +863,9 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 
 ### Orden de `index.html`
 
-1. Encabezado: título, vista previa de WhatsApp y el bloque `<style id="tailwind">`, que es generado y **no se edita a mano**.
+1. Encabezado: título, vista previa de WhatsApp, el sello y los estilos de la puerta, y el bloque `<style id="tailwind">`, que es generado y **no se edita a mano**.
 2. Un segundo `<style>` con los estilos propios.
-3. El HTML: encabezado con las etapas, navegación, partitura, controles y ventanas.
+3. El HTML: la puerta, con su propio `<script>`; el encabezado con las etapas, navegación, partitura, controles y ventanas.
 4. El `<script>`, numerado por secciones: 1 dibujos, 2 Etapa 1, 3 catálogo y etapas, 4 estado, 5 sonido, 6 secuenciador, 7 pantalla, 8 secuencias, 9 ventanas y controles, 10 pantalla completa y links, la hoja para imprimir (sin número) y 11 eventos.
 
 ### Dónde está cada cosa
@@ -953,6 +968,7 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Hoja impresa: dibujo | `buildPrintSheet()` y `buildSheet()`, que arma cada hoja |
 | Hoja impresa de Técnica | `buildTechSheet()` y, para los grupos de más de un compás, `buildGroupSheet()`. El logo lo ponen las dos con `wrapSheet()` |
 | Armar y leer links | `currentLinkHash()` y `parseHashRoute()` |
+| La puerta | `PUERTA` y `#puerta-estilos`, en el encabezado, y `#puerta` con su `<script>`, al principio del `<body>`. Va antes que la app y no depende de ella: si algo fallara más abajo, abre igual. Mientras está cerrada, `<html>` tiene la clase `is-locked` |
 | Clave de cada marca | `learnedKey()` |
 | Flechas de anterior y siguiente | `.step-btn`, con `.step-word` para la palabra; qué ritmo sigue lo dice `getMove()`. En la computadora, `.nav-steps` centra el número con las flechas y `.nav-extras` deja ✓ y Compartir a la derecha. Qué lleva palabra depende del ancho que queda en la barra, no de la pantalla (`@container`): al lado puede haber uno o dos selectores |
 | Botón de aprendido y recuadro verde | `updateLearnedButtonUI()`, y en los estilos `#btn-toggle-learned` y `#score-card.is-learned` |
@@ -1261,7 +1277,9 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 
 **Cambiar la imagen de WhatsApp.** Tiene que ser cuadrada, porque las apaisadas se ven pixeladas. Conviene subirla con un nombre nuevo y actualizar `og:image`, porque WhatsApp guarda la vieja un buen tiempo.
 
-**Cambiar algo de «Musicalizar».** Para probar sin que lo vean los alumnos: copiar `musica.js` como `ensayo-musica.js`, cambiar ahí, y en `ensayo.html` llamar a ese archivo. Al pasarlo a la app, subirle el número a `musica.js?3` en `index.html`, y a `VERSION` si cambió algún sonido: si no, el navegador puede seguir usando el de antes. Una idea nueva es una línea más en `IDEAS`; `trim` es el volumen de su órgano y de su sinte, y hay que medirlo para que no salte al cambiar de idea.
+**Cambiar el código de la puerta.** Imanol dice el número nuevo. Abrir la app, escribir `PUERTA.sello('NNN')` en la consola del navegador, con el número en lugar de NNN, y poner lo que devuelve en `PUERTA.codigo`, en `index.html`. Nada más: a todos se lo vuelve a pedir la próxima vez que entran. **El número no va en el commit ni acá.** Subirlo recién cuando Imanol tenga el mensaje listo para mandar, así nadie queda afuera sin saberlo.
+
+**Cambiar algo de «Musicalizar».** Para probar sin que lo vean los alumnos: copiar `musica.js` como `ensayo-musica.js`, cambiar ahí, y en `ensayo.html` llamar a ese archivo. Al pasarlo a la app, subirle el número a `musica.js?4` en `index.html`, y a `VERSION` si cambió algún sonido: si no, el navegador puede seguir usando el de antes. Una idea nueva es una línea más en `IDEAS`; `trim` es el volumen de su órgano y de su sinte, y hay que medirlo para que no salte al cambiar de idea.
 
 ## 12. Qué revisar antes de publicar
 
@@ -1291,10 +1309,11 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - En «Musicalizar», con un ritmo en corcheas, uno en semicorcheas y uno en tresillos: que el bajo caiga con cada bombo, que cada parte entre en el 1, que «Sin batería» calle solo la batería, que nada sature con el volumen arriba de todo y que al cerrarla quede todo como estaba.
 - En el celular (390 × 664 y 360 × 640), que Reproducir no tape el bombo en ninguna etapa.
 - Con el ritmo y el metrónomo sonando, tocar otro compás de una secuencia: el clic tiene que seguir en el pulso.
+- La puerta, en un navegador privado: un código equivocado, el bueno, cerrar y volver a abrir, y entrar con el link de un ejercicio.
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 2.200 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera que cada nombre del menú sea el de su ritmo y que el creador traiga los ritmos, suene en su lugar, guarde y salga en una o dos hojas, que «Musicalizar» lleve el bajo con cada bombo y no deje rastros al cerrarla, que el metrónomo siga en su lugar al saltar de compás, que un link cierre el menú que estaba abierto y que Reproducir no tape el bombo en el celular. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 2.200 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera que cada nombre del menú sea el de su ritmo y que el creador traiga los ritmos, suene en su lugar, guarde y salga en una o dos hojas, que «Musicalizar» lleve el bajo con cada bombo y no deje rastros al cerrarla, que el metrónomo siga en su lugar al saltar de compás, que un link cierre el menú que estaba abierto que Reproducir no tape el bombo en el celular y que la puerta cierre, se acuerde del dispositivo y respete el link. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1303,13 +1322,17 @@ El control automático de abajo cubre los datos, los 2.200 links, los tiempos, e
 // Uso:  npm i playwright && npx playwright install chromium && node revisar.mjs ensayo.html
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'url';
+import { readFileSync } from 'fs';
 const URL_APP = pathToFileURL(process.argv[2] || 'index.html').href;
 const navegador = await chromium.launch();
 const fallas = [];
+const [, SELLO] = readFileSync(process.argv[2] || 'index.html', 'utf8').match(/codigo: '(\w+)'/), [, GUARDADO] = readFileSync(process.argv[2] || 'index.html', 'utf8').match(/guardado: '(\w+)'/);
+const entrar = contexto => contexto.addInitScript(([clave, sello]) => { try { localStorage.setItem(clave, sello); } catch (_) {} }, [GUARDADO, SELLO]);   // con la puerta ya abierta
 const revisar = (nombre, ok, detalle = '') => { if (!ok) fallas.push(nombre + ' ' + detalle); };
 
 async function abrir(ancho, alto, link) {
   const contexto = await navegador.newContext({ viewport: { width: ancho, height: alto } });
+  await entrar(contexto);
   await contexto.addInitScript(() => {          // anota cada golpe que se programa
     window.golpes = [];
     const original = AudioBufferSourceNode.prototype.start;
@@ -1925,6 +1948,7 @@ revisar('musicalizar: una nota por bombo', !reglas.mal.length && reglas.ritmos >
 await p.context().close();
 
 const sinMusica = await navegador.newContext({ viewport: { width: 1366, height: 768 } });
+await entrar(sinMusica);
 await sinMusica.route('**/*musica.js*', pedido => pedido.abort());
 p = await sinMusica.newPage();
 p.on('pageerror', e => fallas.push('error de JS sin musica.js: ' + e.message));
@@ -2031,6 +2055,42 @@ for (const [ancho, alto] of [[390, 664], [360, 640]]) {
   });
   revisar('Reproducir tapa el bombo a ' + ancho + ' x ' + alto, !tapados.length, tapados.length + ': ' + tapados.slice(0, 6).join());
   await p.context().close();
+}
+
+// 24. La puerta: cierra, no deja tocar la app, avisa si el código no es o si cambió, se acuerda del dispositivo y respeta el link
+const conPuerta = await navegador.newContext({ viewport: { width: 390, height: 664 } });
+p = await conPuerta.newPage();
+p.on('pageerror', e => fallas.push('error de JS en la puerta: ' + e.message));
+await p.goto(URL_APP + '#r44-ride-92bpm');
+await p.waitForTimeout(300);
+const bueno = await p.evaluate(() => Array.from({ length: 1000 }, (_, i) => String(i).padStart(3, '0')).filter(n => PUERTA.sello(n) === PUERTA.codigo));
+revisar('puerta: un solo código', bueno.length === 1, bueno.length);
+const marcarCodigo = async numero => { for (const n of numero) await p.click('#puerta [data-k="' + n + '"]'); };
+const cerrada24 = () => p.evaluate(() => document.documentElement.classList.contains('is-locked') && !!document.getElementById('puerta') && getComputedStyle(document.getElementById('btn-play')).visibility === 'hidden');
+revisar('puerta: arranca cerrada', await cerrada24());
+await p.keyboard.press('Space');
+await marcarCodigo(bueno[0] === '000' ? '111' : '000');
+await p.waitForTimeout(700);
+revisar('puerta: código equivocado', await cerrada24() && /no es/.test(await p.textContent('#puerta .p-aviso')) && await p.evaluate(() => !state.isPlaying));
+await marcarCodigo(bueno[0] || '000');
+await p.waitForTimeout(2600);
+revisar('puerta: entra, y al ejercicio del link', await p.evaluate(() => !document.getElementById('puerta') && !document.documentElement.classList.contains('is-locked') && getCurrentStageRhythmId() === 44 && state.bpm === 92));
+await p.reload();
+await p.waitForTimeout(300);
+revisar('puerta: no lo pide dos veces', await p.evaluate(() => !document.getElementById('puerta')));
+await p.evaluate(() => localStorage.setItem(PUERTA.guardado, 'otro'));
+await p.reload();
+await p.waitForTimeout(300);
+revisar('puerta: si cambia, lo pide', await cerrada24() && /Cambió/.test(await p.textContent('#puerta .p-aviso')));
+await conPuerta.close();
+
+for (const [ancho, alto] of [[360, 560], [390, 664], [844, 330], [768, 954], [1366, 633], [1920, 945]]) {
+  const contexto = await navegador.newContext({ viewport: { width: ancho, height: alto } });
+  p = await contexto.newPage();
+  await p.goto(URL_APP);
+  await p.waitForTimeout(200);
+  revisar('puerta: entra entera a ' + ancho + ' x ' + alto, await p.evaluate(() => { const c = document.getElementById('puerta'); return c.scrollHeight <= c.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1; }));
+  await contexto.close();
 }
 
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
@@ -2201,6 +2261,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | La fuente, solo si se puede comprobar | Imanol no quiere leyendas sin fundamento. Si no hay libro o profesor donde verlo, va solo el nombre del ejercicio |
 | El ícono con el logo en colores | Lo eligió Imanol entre cinco. El acceso directo que tenía era un cuadrado gris con una «I», inventado por el navegador |
 | `"display": "browser"` en `app.webmanifest` | Para que la app se abra igual que siempre y no le aparezca a nadie un cartel para instalarla. En iPhone, además, una app instalada aparte puede no compartir las marcas de aprendido con Safari |
+| Una puerta con código, y el mismo para todos | La pidió Imanol, para que sus alumnos lo sientan como algo de ellos. Un usuario para cada uno sería otra app, con un servicio atrás. Al que no lo tiene, no le muestra nada: que se lo pida a él |
 | Copia de prueba antes de publicar | Los alumnos nunca ven algo a medio hacer |
 
 ## 15. Límites conocidos
@@ -2234,6 +2295,7 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - No se encontró ninguna zamba escrita para batería: las 4 son el bombo legüero de Mola pasado a la batería, con el criterio que se usa para la chacarera.
 - El ícono se revisó instalando la app en Chrome de computadora: queda bien en todos los tamaños, y sacarla y volver a ponerla no borra las marcas de aprendido, salvo que se elija borrar también los datos. Falta verlo en un iPhone y en un Android de verdad.
 - Si la app está instalada en la computadora, los links (también el de la copia de prueba) se pueden abrir adentro de esa ventana, sin pestaña.
+- La puerta se puede volver a cerrar sola: en otro navegador, en una ventana privada, si se borran los datos o si Safari los borra después de una semana sin entrar. Con poner el código de nuevo alcanza.
 - Hace falta internet para abrir la app.
 
 ## 16. Lo que sigue
@@ -2257,3 +2319,5 @@ El creador de ritmos está completo (30 de diciembre de 2026): Imanol dijo que l
 El flam se publicó el 31 de diciembre de 2026: en el creador, en Más fills y en Técnica.
 
 Ese mismo día se hizo una auditoría de toda la app, que pidió Imanol: 50.000 toques al azar, 9.000 links rotos, datos guardados dañados, el sonido contra el dibujo y las hojas. De ahí salieron cuatro arreglos: el clic al saltar de compás, el bombo tapado en el celular, los menús que se cierran si cambia el link y la nota del bajo en «Musicalizar».
+
+La puerta con código también es de ese día. Desde ahí, la app ya no es de libre acceso.
