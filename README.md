@@ -1142,14 +1142,16 @@ En los fills, cada columna del fill lleva `is-fill` (el fondo más claro), y la 
 
 El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en alguna pantalla, se ajusta ahí y no en cada ritmo.
 
-**El alto justo de las filas.** `fitScore()` corre al final de `renderSingleLineScore()`, al cambiar el ancho de la ventana y al salir de la pantalla completa. Lee el `--lane` de hoy en píxeles, prueba otro alto para ver cuánto baja la página por cada píxel de fila y le pone a `#score-line` el `--lane` justo. Hace dos cosas, nada más:
+**El alto justo de las filas.** `fitScore()` corre al final de `renderSingleLineScore()`, al cambiar el ancho de la ventana y al salir de la pantalla completa. Lee el `--lane` de hoy en píxeles, prueba otro alto para ver cuánto baja la página por cada píxel de fila y le pone a `#score-line` el `--lane` justo. Hace esto, nada más:
 
 - **En la computadora con pantalla grande** (`(min-width: 1280px) and (hover: hover) and (pointer: fine)`), las filas crecen hasta que el pie de la página llega justo abajo. Tres topes: nunca más chico que hoy, nunca más de 170 px y nunca más de 1,2 veces el ancho de una columna (más alto el dibujo ya no crece: solo deja aire). Si las columnas son muy anchas (las primeras clases, con 2 columnas), el aire a los costados de cada dibujo se limita a 48 px para que no se salga de la pantalla.
 - **Con el nombre del ritmo arriba del dibujo**, si la página no entra, las filas se achican lo justo para devolver el lugar que ocupa el nombre: el dibujo no queda más tapado por Reproducir que sin él. Nunca se achican más que eso, ni a menos de 24 px.
 - **En Acentos, en Paradiddle y en los grupos de Stickings y Fraseos lineales** (`body.has-group`), que llevan además las perillas y los compases, las filas se achican hasta que el dibujo entra arriba de Reproducir, sin bajar de 19 px. En los celulares de 600 px de alto o menos, el compás se lee arriba, en lugar de los botones.
 - **En el flamenco, cuando va en dos renglones** (`isTwoRows()`), lo mismo: las filas se achican hasta que el dibujo entra arriba de Reproducir, sin bajar de 21 px (17 en los celulares de menos de 600 px de alto).
 
-Sin nombre y fuera de la pantalla grande, no hace nada: el dibujo queda como lo dicen las reglas de `--lane`. En el celular solo vuelve a medir si cambia el ancho, porque la barra del navegador cambia el alto al deslizar.
+- **En el celular, si Reproducir tapa el bombo** (`uncoverKick()`, después de lo anterior), las filas se achican lo justo para que se vea entero, sin bajar de 22 px. Si el bombo ya se ve, no toca nada. Sonando, al cambiar de compás usa lo que ya midió: medir de nuevo carga un celular lento y puede atrasar el sonido.
+
+En lo demás no hace nada: el dibujo queda como lo dicen las reglas de `--lane`. En el celular solo vuelve a medir si cambia el ancho, porque la barra del navegador cambia el alto al deslizar.
 
 En el creador, cada lugar de las tres filas es un botón (`tap-cell`) y los vacíos muestran un punto (`tap-dot`). Un compás puede mezclar figuras: cada columna lleva su duración (`dur`) y todos los compases se dibujan con el tamaño del pulso más lleno (`getCreatorSize()`), para que el dibujo no salte al pasar de uno a otro.
 
@@ -1192,6 +1194,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - **Cada golpe arranca justo en una muestra de audio** (`playBuffer()` redondea el tiempo). Si cae entre dos, Chrome lo suaviza y algunos golpes de hi-hat y de ride salen apagados.
 - El tempo lo marca el reloj del audio, no el de la pantalla: cada 25 ms se programan los golpes de los próximos 160 ms (con menos, un celular lento atrasa los ritmos más cargados). Por eso es exacto aunque el celular esté lento. **No reemplazarlo por `setTimeout` por golpe.**
 - La pantalla sigue al audio con una cola (`visualQueue`) y `requestAnimationFrame`.
+- **Para volver al principio del compás sin parar, usar `restartBar()`** y no `state.stepPointer = 0` solo: el pulso tiene que arrancar de nuevo con el compás. Si no, al tocar otro compás de una secuencia, el clic del metrónomo queda a contratiempo.
 - **El metrónomo usa el mismo reloj que el ritmo.** Mientras suena el ritmo, el clic sale de las columnas donde empieza un pulso (`markBeat()`), así nunca se separan, ni con fills, seisillos, tresillos o 6/8. Cada pulso deja anotado cuándo cae el siguiente (`metroNextBeat`): si se pausa el ritmo, el metrónomo sigue desde ahí sin cortes. Si el ritmo arranca con el metrónomo andando, queda esperando (`rhythmWaiting`) hasta el próximo 1. Los clics van en su propia lista (`scheduledClicks`): al pausar el ritmo se cancelan sus golpes, no los clics.
 - El audio se activa dentro de un toque del usuario, porque iPhone lo exige. Si el sistema lo corta (una llamada, el bloqueo), el botón vuelve a «Reproducir».
 
@@ -1286,10 +1289,12 @@ Reemplazar todo el contenido de `<style id="tailwind">` por lo que devuelve. Si 
 - La hoja impresa, si cambió algo del dibujo: un ritmo, secuencias de 2, 3 y 4 compases y el creador, guardadas como PDF. Siempre una sola página (el creador, hasta dos) y nada encimado.
 - En el creador, armar un ritmo de 4 compases tocando, en el celular y en la computadora: poner, sacar, cambiar de ostinato, ponerle nombre, abrirlo de nuevo, cambiarlo y borrarlo.
 - En «Musicalizar», con un ritmo en corcheas, uno en semicorcheas y uno en tresillos: que el bajo caiga con cada bombo, que cada parte entre en el 1, que «Sin batería» calle solo la batería, que nada sature con el volumen arriba de todo y que al cerrarla quede todo como estaba.
+- En el celular (390 × 664 y 360 × 640), que Reproducir no tape el bombo en ninguna etapa.
+- Con el ritmo y el metrónomo sonando, tocar otro compás de una secuencia: el clic tiene que seguir en el pulso.
 - Que las etapas que no se tocaron se vean igual que antes.
 - Si se puede, un iPhone de verdad: es donde más cambian el sonido y la pantalla completa.
 
-El control automático de abajo cubre los datos, los 2.200 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera que cada nombre del menú sea el de su ritmo y que el creador traiga los ritmos, suene en su lugar, guarde y salga en una o dos hojas, y que «Musicalizar» lleve el bajo con cada bombo y no deje rastros al cerrarla. Si se agregan ritmos, actualizar las cantidades que revisa.
+El control automático de abajo cubre los datos, los 2.200 links, los tiempos, el metrónomo, el botón de las etapas, la pantalla grande de computadora, el nombre del ritmo, la técnica con su cronómetro, los grupos con sus acentos y su metrónomo, la aclaración «Fraseo lineal», los acentos y las explicaciones del flamenco, las pantallas principales, que cada hoja impresa salga en una sola página, que ninguna etapa del menú abra vacía, que el botón de aprendido marque y guarde, que la barra de los ritmos entre entera que cada nombre del menú sea el de su ritmo y que el creador traiga los ritmos, suene en su lugar, guarde y salga en una o dos hojas, que «Musicalizar» lleve el bajo con cada bombo y no deje rastros al cerrarla, que el metrónomo siga en su lugar al saltar de compás, que un link cierre el menú que estaba abierto y que Reproducir no tape el bombo en el celular. Si se agregan ritmos, actualizar las cantidades que revisa.
 
 <details>
 <summary><b>Control automático</b> (guardarlo como <code>revisar.mjs</code> fuera del repositorio)</summary>
@@ -1964,6 +1969,70 @@ const pegado = await p.evaluate(() => {
 revisar('flam: la notita, 30 milésimas antes', pegado.every(x => x === '-30,0,0'), pegado.join(' | '));
 await p.context().close();
 
+// 23. Saltar de compás sonando deja el clic en su lugar; un link que llega con un menú abierto lo cierra; Musicalizar no se traba si cambia la figura; y Reproducir no tapa el bombo
+for (const [link, boton] of [['#seq=1-44-7', '#seq-slots-row button:nth-child(2)'], ['#crear-v2-2hkh02hsh02hkh02hsh0-2hkhk2hsh02hkh02hsh0', '#seq-slots-row .bar-tile:nth-child(2) .bar-tile-name'], ['#r709', '#pair-row button:nth-of-type(2)'], ['#c4', '#e1-mode-controls button:nth-child(2)']]) {
+  p = await abrir(1366, 768, link);
+  await p.evaluate(() => {
+    window.toques = [];
+    window.clics = [];
+    const toque = triggerStepSound, clic = playClick;
+    triggerStepSound = (paso, t) => { if (state.stepPointer === 0) toques.push(t); return toque(paso, t); };
+    playClick = (agudo, t) => { clics.push(t); return clic(agudo, t); };
+  });
+  await p.click('#btn-metro');
+  await p.click('#btn-play');
+  await p.waitForTimeout(5000);
+  await p.waitForFunction(() => state.rhythmBeatPos % 1 > 0.2);   // en el medio de un pulso
+  const antes = await p.evaluate(() => audioCtx.currentTime);
+  await p.click(boton);
+  await p.waitForTimeout(3000);
+  const lejos = await p.evaluate(antes => toques.filter(t => t > antes).map(t => Math.round(1000 * Math.min(...clics.map(c => Math.abs(c - t))))), antes);
+  revisar('saltar de compás ' + link, lejos.length > 0 && lejos.every(ms => ms < 4), 'el clic queda a ' + lejos.join() + ' milésimas');
+  await p.context().close();
+}
+
+p = await abrir(844, 390, '#r5');
+const cerrados = await p.evaluate(async () => {
+  document.getElementById('btn-open-rhythm-menu').click();
+  const abierto = MODAL_IDS.some(id => !document.getElementById(id).classList.contains('hidden'));
+  location.hash = '#crear-v2-2hkh02hsh02hkh02hsh0';
+  await new Promise(ok => setTimeout(ok, 200));
+  return abierto && state.stage === 'crear' && MODAL_IDS.every(id => document.getElementById(id).classList.contains('hidden'));
+});
+revisar('un link cierra el menú abierto', cerrados);
+await p.context().close();
+
+p = await abrir(1366, 768, '#crear-v2-4hkh0h0h04hsh0h0h04hkh0h0h04hsh0h0h0');
+await p.click('#btn-musica');
+await p.waitForFunction(() => document.querySelectorAll('#mz-strip .mz-cell').length === 16, null, { timeout: 20000 });
+await p.click('#mz-strip .mz-cell:nth-child(15)');
+const nota = await p.evaluate(() => {
+  const eligiendo = !!MUSICA.music.picking;
+  state.creator.bars = parseCreatorCode('v2-2hkh02hsh02hkh02hsh0').bars;
+  renderApp();
+  return eligiendo && !MUSICA.music.picking && document.querySelectorAll('#mz-strip .mz-cell').length === 8;
+});
+revisar('musicalizar: cambia la figura mientras se elige una nota', nota);
+await p.context().close();
+
+for (const [ancho, alto] of [[390, 664], [360, 640]]) {
+  p = await abrir(ancho, alto, '#c4');
+  const tapados = await p.evaluate(() => {
+    const mal = [];
+    const mirar = link => {
+      history.replaceState(null, '', '#' + link);
+      parseHashRoute();
+      const abajo = Math.max(...[...document.querySelectorAll('#score-line .step-col:first-child .lane-row')].map(f => f.getBoundingClientRect().bottom));
+      if (abajo > document.getElementById('controls-card').getBoundingClientRect().top + 1) mal.push(link);
+    };
+    ['c1', 'c2', 'c3', 'c4', 'c4-kick2-4t', 'c5', 'sil4-r1', 'bombo-seq=f1r1-f1r2-f1r3'].forEach(mirar);
+    STAGES.filter(s => s.rhythms && !s.group && s.id !== 'etapa7').forEach(s => s.rhythms.forEach(id => mirar((id[0] === 'f' ? 'bombo-' : id[0] === 'b' ? 'tambor-' : 'r') + id)));
+    return mal;
+  });
+  revisar('Reproducir tapa el bombo a ' + ancho + ' x ' + alto, !tapados.length, tapados.length + ': ' + tapados.slice(0, 6).join());
+  await p.context().close();
+}
+
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
 ```
@@ -2136,7 +2205,11 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 
 ## 15. Límites conocidos
 
-- En iPhone muy chicos (375 × 553 útiles), algunos ritmos cargados quedan unos píxeles cortos y hay que deslizar apenas. En pantalla completa entran enteros.
+- En los celulares de unos 560 px útiles de alto o menos (375 × 553, 360 × 560), en algunos ritmos de reggae, jazz y cumbia, y apenas en otros, Reproducir todavía tapa parte del bombo: las filas ya no se pueden achicar más. Hay que deslizar, o usar la pantalla completa, donde entran enteros.
+- El botón «atrás» del celular, con un menú abierto, sale de la app en lugar de cerrar el menú.
+- Safari puede borrar lo guardado (las marcas y «Mis ritmos») de quien pasa una semana sin entrar.
+- Hace falta un navegador de 2022 en adelante (Safari 15.4). En uno más viejo, algo puede verse mal.
+- Safari no deja actualizar el link más de 100 veces cada 10 segundos. La app lo contempla en `updateHashSilently()`; en una prueba que recorra todos los ritmos, ir más despacio.
 - El metrónomo lo probó Imanol en un Android. En iPhone se revisó con el motor de Safari, pero no en un iPhone de verdad.
 - Si se cambia la velocidad en el medio de un pulso con el ritmo sonando, el clic siguiente cae en el medio de las dos velocidades: el ritmo termina ese pulso a la velocidad nueva. Desde ahí sigue parejo.
 - El sonido con el iPhone en silencio se comprobó en un iPhone real antes de la Etapa 7. Lo posterior se revisó con el motor de Safari, pero sin un iPhone en la mano.
@@ -2182,3 +2255,5 @@ Con cada estilo, el mismo camino que con los que ya están: las hojas de Imanol,
 El creador de ritmos está completo (30 de diciembre de 2026): Imanol dijo que le permite crear todo lo que necesita. «Musicalizar» se publicó ese mismo día.
 
 El flam se publicó el 31 de diciembre de 2026: en el creador, en Más fills y en Técnica.
+
+Ese mismo día se hizo una auditoría de toda la app, que pidió Imanol: 50.000 toques al azar, 9.000 links rotos, datos guardados dañados, el sonido contra el dibujo y las hojas. De ahí salieron cuatro arreglos: el clic al saltar de compás, el bombo tapado en el celular, los menús que se cierran si cambia el link y la nota del bajo en «Musicalizar».

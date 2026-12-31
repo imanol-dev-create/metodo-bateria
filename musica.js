@@ -891,6 +891,7 @@
   function render() {
     if (!elPanel || !elPanel.firstElementChild) return;
     const turn = getTurn();
+    if (music.picking && (!turn[music.picking.bar] || !readPlaces(music.picking.bar % getBars().length)[music.picking.i])) music.picking = null;   // cambió la figura o se sacó el compás
     const view = Math.min(music.view, turn.length - 1);
     elPanel.querySelectorAll('.mz-pad').forEach(b => {
       const id = b.dataset.val, on = music.on[id];

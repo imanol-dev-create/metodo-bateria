@@ -6591,6 +6591,12 @@
       return state.isPlaying && !state.rhythmWaiting && !state.rhythmDone;
     }
 
+    // Vuelve al principio del compás sin parar. El pulso arranca de nuevo con él: si no, el clic del metrónomo queda a contratiempo
+    function restartBar() {
+      state.stepPointer = 0;
+      state.rhythmBeatPos = 0;
+    }
+
     function scheduler() {
       if (!audioCtx || (!state.isPlaying && !state.metroOn)) return;
       const now = audioCtx.currentTime;
@@ -7234,7 +7240,7 @@
         btn.addEventListener('click', () => {
           if (state.modeId === m.id) return;
           state.modeId = m.id;
-          state.stepPointer = 0;
+          restartBar();
           renderApp();
         });
         row.appendChild(btn);
@@ -7258,7 +7264,7 @@
           b.addEventListener('click', () => {
             if (state.class4Count === opt.val) return;
             state.class4Count = opt.val;
-            state.stepPointer = 0;
+            restartBar();
             renderApp();
           });
           sw.appendChild(b);
@@ -7366,9 +7372,36 @@
       elMeasureFrame.style.minHeight = ladderHeights[key] + 'px';
     }
 
+    // En el celular, Reproducir queda fijo abajo: si tapa el bombo, las filas se achican lo justo para que se vea entero
+    let uncoveredLanes = {};
+    function uncoverKick() {
+      if (state.isFullscreen || wideScreen.matches || state.stage === 'crear') return;
+      const rows = elScoreLine.querySelectorAll('.step-col:first-child .lane-row');
+      if (!rows.length) return;
+      const lane = elScoreLine.style.getPropertyValue('--lane');
+      const key = [state.stage, state.classIndex, state.rhythmMode, rows.length, elScoreLine.childElementCount, elScoreLine.className, lane].join('|');
+      const saved = uncoveredLanes[key];
+      if (state.isPlaying && saved !== undefined) {   // sonando, al cambiar de compás: lo ya medido, para no cargar un celular lento
+        if (saved) elScoreLine.style.setProperty('--lane', saved);
+        return;
+      }
+      uncoveredLanes[key] = '';
+      const top = window.innerHeight - 8 - document.getElementById('controls-card').offsetHeight;
+      const getSpare = () => top - (rows[rows.length - 1].getBoundingClientRect().bottom + window.scrollY);
+      const today = rows[0].offsetHeight;
+      if (getSpare() >= 0 || today <= 22) return;
+      const factor = getLaneFactor(today);
+      let rowH = today;
+      for (let pass = 0; pass < 3; pass++) {   // cada vuelta corrige lo que faltó o sobró en la anterior
+        rowH = Math.max(22, Math.min(today, rowH + (getSpare() - 6) / rows.length));
+        elScoreLine.style.setProperty('--lane', uncoveredLanes[key] = Math.floor(rowH * factor) + 'px');
+      }
+    }
+
     function fitScore() {
       elMeasureFrame.style.minHeight = '';
       fitLanes();
+      uncoverKick();
       holdLadderHeight();
     }
 
@@ -7444,6 +7477,7 @@
     function refitScore() {
       if (!wideScreen.matches && window.innerWidth === lastFitWidth) return;
       lastFitWidth = window.innerWidth;
+      uncoveredLanes = {};
       if (fitPending) return;
       fitPending = true;
       requestAnimationFrame(() => { fitPending = false; fitScore(); });
@@ -7783,7 +7817,7 @@
           <span class="block text-xs sm:text-sm font-black leading-tight mt-0.5 truncate">${label}</span>
         `;
         btn.addEventListener('click', () => {
-          state.stepPointer = 0;
+          restartBar();
           visualQueue.length = 0;
           renderSequenceMeasureUI(idx);
           // Sonando: salta a ese compás. En pausa: lo muestra y permite cambiarlo.
@@ -7880,7 +7914,7 @@
       if (isStairs) {
         elPairRow.innerHTML = getStairsHTML('button');
         elPairRow.querySelectorAll('button').forEach((btn, idx) => btn.addEventListener('click', () => {
-          state.stepPointer = 0;
+          restartBar();
           visualQueue.length = 0;
           renderSequenceMeasureUI(idx);
         }));
@@ -7899,7 +7933,7 @@
         btn.textContent = ladder ? TECH_FIGURES[ladder[idx] - 1] : nombres ? nombres[idx] : getCurrentGroup() ? String(idx + 1) : `Compás ${idx + 1}`;   // escaleras: el nombre de la figura
         btn.setAttribute('aria-label', ladder || nombres ? btn.textContent : `Compás ${idx + 1}`);
         btn.addEventListener('click', () => {
-          state.stepPointer = 0;
+          restartBar();
           visualQueue.length = 0;
           renderSequenceMeasureUI(idx);
         });
@@ -8411,7 +8445,7 @@
         const tile = document.createElement('div');
         tile.className = `bar-tile ${i === current ? 'is-on' : ''}`;
         add(tile, 'bar-tile-name', `${bars.length < 3 ? '<span class="bar-word">Compás </span>' : ''}${i + 1}`, () => {
-          state.stepPointer = 0;
+          restartBar();
           visualQueue.length = 0;
           renderSequenceMeasureUI(i);
           renderCreatorFigs();
@@ -9043,7 +9077,7 @@
           return () => {
             state.modeId = step.modeId;
             state.class4Count = step.count;
-            state.stepPointer = 0;
+            restartBar();
             renderApp();
           };
         }
@@ -9322,6 +9356,7 @@
     }
 
     function parseHashRoute() {
+      MODAL_IDS.forEach(closeModal);   // si había un menú abierto, era de la pantalla anterior
       let [hash, linkName = ''] = window.location.hash.slice(1).split(/~|%7E/i);
       try { hash = decodeURIComponent(hash); } catch (_) {}
       hash = hash.trim().toLowerCase().replace(/[^a-z0-9]+$/, '');
@@ -10209,6 +10244,6 @@
     parseHashRoute();
     followRotation();
   </script>
-<script src="musica.js?3" defer></script>
+<script src="musica.js?4" defer></script>
 </body>
 </html>
