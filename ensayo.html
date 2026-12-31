@@ -25,6 +25,7 @@
       },
       leer() { try { return localStorage.getItem(this.guardado); } catch (_) { return null; } }
     };
+    if (/[?&]cerrar/.test(location.search)) try { localStorage.removeItem(PUERTA.guardado); } catch (_) {}   // solo en la prueba
     if (PUERTA.leer() !== PUERTA.codigo) document.documentElement.classList.add('is-locked');
   </script>
   <style id="puerta-estilos">
@@ -1702,6 +1703,8 @@
       const cambio = !!PUERTA.leer();   // ya había entrado con otro código
       let numero = '', isMal = false, isAdentro = false, reloj = 0;
       if (cambio) puerta.querySelector('.p-pregunta').textContent = '¿No tenés el nuevo?';
+      // El link que abre el mensaje directo anda en el celular. En la computadora, Instagram no lo acepta: ahí va al perfil, que tiene el botón para escribir
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) puerta.querySelector('.p-pide a').href = 'https://www.instagram.com/imanolgarciamusica/';
 
       function dibujar() {
         golpes.forEach((g, i) => {
@@ -10456,12 +10459,12 @@
     const box = document.createElement('div');
     box.id = 'de-prueba';
     box.innerHTML = '<span>Solo para la prueba</span><button type="button" data-v="">Volver a cerrar la puerta</button><button type="button" data-v="otro">Como si cambiaras el código</button>';
-    document.getElementById('stage-workspace').appendChild(box);
+    document.getElementById('app-shell').prepend(box);
     box.addEventListener('click', e => {
       const btn = e.target.closest('button');
       if (!btn) return;
       if (btn.dataset.v) localStorage.setItem(PUERTA.guardado, btn.dataset.v); else localStorage.removeItem(PUERTA.guardado);
-      location.reload();
+      if (/cerrar/.test(location.search)) location.replace(location.pathname + location.hash); else location.reload();
     });
   })();
 </script>
