@@ -4,7 +4,7 @@ App web para aprender a tocar la batería paso a paso: el alumno mira el dibujo,
 
 - **App de los alumnos:** https://imanol-dev-create.github.io/metodo-bateria/
 - **Repositorio:** https://github.com/imanol-dev-create/metodo-bateria
-- **Estado:** completa y en uso, con 16 etapas, 104 fills (83 ordenados por figura y 21 más) y 16 en seisillos, siete estilos (reggae, jazz, cumbia, ritmos latinos, folklore, candombe y flamenco), técnica (palillos, acentos, bombo, bombo y tambor, stickings, paradiddle y fraseos lineales) con cronómetro, un metrónomo, un creador de ritmos que se puede musicalizar y hojas para imprimir (diciembre de 2026).
+- **Estado:** completa y en uso, con 16 etapas, 110 fills (83 ordenados por figura y 27 más) y 16 en seisillos, siete estilos (reggae, jazz, cumbia, ritmos latinos, folklore, candombe y flamenco), técnica (palillos, acentos, bombo, bombo y tambor, stickings, paradiddle, flam y fraseos lineales) con cronómetro, un metrónomo, un creador de ritmos que se puede musicalizar y hojas para imprimir (diciembre de 2026).
 
 Esta nota explica qué es la app, cómo está hecha y cómo se trabaja en ella. Está escrita para que cualquiera que llegue de cero, persona o asistente de IA, pueda seguir sin romper nada.
 
@@ -71,6 +71,7 @@ Además:
 - **Palabras:** tambor (no «redoblante» ni «caja»), bombo, hi-hat, ride, crash, chancha (tom de piso), tom, hi-hat pisado, palillo, aro (no «cross stick» ni «rim»), pulso, ritmo, compás, ostinato.
 - **Sin golpes fantasma ni acentos.** Todos los tambores suenan igual de fuerte. Las únicas diferencias son la de las dos manos, en las etapas 15 y 16, los tambores suaves de la 14 (ritmos 21 a 24) y la «y» del hi-hat, que en el reggae va apenas más fuerte. El jazz, la cumbia, los ritmos latinos, el folklore, el flamenco y los fills son la excepción: ahí los volúmenes son parte del estilo (sección 5). **Los acentos con «>» son seis:** el del bombo de la zamba, con el signo abajo; los de «Fuerte y suave», en Bombo; los de Acentos, los de Stickings y los de «En el tambor», en Paradiddle, con el signo arriba, y los del hi-hat en el flamenco, arriba a la derecha.
 - **El tambor suave (golpe fantasma) existe solo en la Etapa 14, en los ritmos latinos, en el folklore, en el flamenco, en un fill, en un ejercicio de Paradiddle y en Acentos:** en los ritmos 21 a 24 de la 14, en la samba, en el songo, en la base del estribillo de la chacarera en el fill «Paradiddle a los toms» (en Más fills), en «Acentos a los toms» de Paradiddle y en los golpes sin acento de Acentos, cuando van a los toms o a los platos. Se dibuja más chico y entre paréntesis.
+- **El flam existe solo en el creador, en seis de Más fills y en Técnica · Flam.** Se dibuja con la notita tachada de la partitura, a la izquierda del tambor: la eligió Imanol. En el creador y en los fills no se escribe qué mano la toca; en Técnica sí, porque ahí la mano es el ejercicio.
 - **«Fraseo lineal» va escrito siempre,** en todo el método, donde las manos y el bombo suenan de a uno y nunca juntos: en Técnica y también en los fills. Lo pidió Imanol, con ese nombre: «Fraseo lineal», no «frase lineal». La app lo calcula sola (sección 9).
 - **Sin puntillos.** Cuando un pulso está en semicorcheas, lo que no suena se escribe con silencios de semicorchea.
 - **Los pulsos en corcheas o negras quedan limpios.** El único silencio que llevan es el de corchea, cuando el pulso arranca vacío.
@@ -119,7 +120,7 @@ Además:
 | 15 | Ostinato a dos manos | 31 | Semicorcheas alternadas, derecha e izquierda. Termina en el tumbado y las claves |
 | 16 | Tresillos a dos manos | 16 | Tresillos alternados: la mano que baja al tambor deja el hi-hat |
 
-En el menú están agrupadas por tema: Base (1 a 6), Ostinatos y semicorcheas (7 a 10), Hi-hat abierto (11), Ritmos ternarios (12 a 14) y Derecha e izquierda (15 y 16). Después va el grupo **Fills**, con tres entradas sin número: Fills, que va por figura, Más fills y Seisillos. Después, el grupo **Estilos**, con cada estilo por su nombre y sin número: por ahora, Reggae, Jazz, Cumbia, Ritmos latinos, Folklore, Candombe y Flamenco. Al final, el grupo **Técnica**, con siete entradas: Palillos, Acentos, Bombo, Bombo y tambor, Stickings, Paradiddle y Fraseos lineales. Aparte de las etapas está el **creador de ritmos**, que se explica al final de esta sección.
+En el menú están agrupadas por tema: Base (1 a 6), Ostinatos y semicorcheas (7 a 10), Hi-hat abierto (11), Ritmos ternarios (12 a 14) y Derecha e izquierda (15 y 16). Después va el grupo **Fills**, con tres entradas sin número: Fills, que va por figura, Más fills y Seisillos. Después, el grupo **Estilos**, con cada estilo por su nombre y sin número: por ahora, Reggae, Jazz, Cumbia, Ritmos latinos, Folklore, Candombe y Flamenco. Al final, el grupo **Técnica**, con ocho entradas: Palillos, Acentos, Bombo, Bombo y tambor, Stickings, Paradiddle, Flam y Fraseos lineales. Aparte de las etapas está el **creador de ritmos**, que se explica al final de esta sección.
 
 > **Los números se corrieron en diciembre de 2026.** Entraron la Etapa 8 y la 14, y las que seguían se corrieron: «Bombo en semis» era la 8 y ahora es la 9; «Ostinato a dos manos» era la 13 y ahora es la 15. Los links y las marcas de aprendido no cambiaron, porque no llevan el número de la etapa. En el código, los `id` quedaron como estaban: la Etapa 9 es `etapa8`, la 10 es `etapa9`, y así hasta la 13, que es `etapa12`; la 15 es `etapa13`. Las nuevas son `hihat-semis` (8), `negras-tresillos` (14) y `tresillos-manos` (16).
 
@@ -298,7 +299,7 @@ Los rellenos (o breaks) que piden los alumnos, en binario, sobre la base de rock
 - **De dónde salen.** 37 ya estaban o se aprobaron antes: las de la investigación, las frases de Imanol y el bloque D I D y silencio. En ese bloque, siete vienen de Pete Sweeney (*Drummer's Guide to Fills*, pág. 35), DrumsTheWord y Drum Helper, y cinco se armaron combinando. Los otros 46 (1511 a 1556) se armaron para completar el desarrollo, con las figuras de la hoja: DrumsTheWord enseña cuatro de ellas (4, 6, 7 y 9) con estas mismas manos, primero solas y después mezcladas.
 - **La negra en 1 tiempo, en el tambor,** es casi la base, que ya tiene un tambor en el 4. Queda para que el desarrollo esté completo.
 
-**Más fills** (21) son los que no van por figura. Tienen su propio botón:
+**Más fills** (27) son los que no van por figura. Tienen su propio botón:
 
 | Ritmos | Bloque | Qué son |
 |---|---|---|
@@ -306,9 +307,11 @@ Los rellenos (o breaks) que piden los alumnos, en binario, sobre la base de rock
 | 6 a 8 | **Dobles y paradiddle** | Dobles en el tambor y por los toms, y el paradiddle con los acentos a los toms |
 | 9 a 11 | **Grupos de 3, 5 y 7** | Figuras que cruzan los pulsos |
 | 12 a 21 | **Fraseos lineales** | El bombo entre las manos: primero en medio compás, después en el compás entero. Los tres últimos juntan grupos distintos: 3 5 3 5, Semis cortadas y 4 6 6 |
+| 22 a 27 | **Con flam** | La frase de Imanol (flam · D I) en el tambor, con tom 1 y chancha, y dos veces seguidas; semis con flam en el 4, y dos de compás entero |
 
 - **Ninguno está repetido en Fills,** e Imanol decidió dejarlos todos. Si algún día se saca uno, el link que ya se mandó tiene que seguir abriendo.
 - Los dos de dobles (6 y 7) tienen los mismos golpes que dos de Cuatro semis, con otras manos. Cinco (1, 12, 14, 15 y 16) son una figura con el bombo en el lugar del silencio.
+- **De dónde salen los de flam** (1577 a 1582): los dos primeros son la frase de la apoyatura de Imanol, y el tercero, la misma dos veces. El flam va en el primer golpe: lo confirmó él. El cuarto se armó para la app, como paso previo a los dos últimos, que son de DrumLessons (Lionel Duperron): semis por los toms con flam en el 4, y con flam en el 2 y en el 4.
 - **Los 14 lineales dicen «Fraseo lineal»** al lado del nombre, y también 7 de los seisillos.
 
 En los dos:
@@ -318,7 +321,7 @@ En los dos:
 - **Cada fill lleva solo su nombre,** sin referencia. Imanol lo prefiere así: el de corcheas y D I D no dice «Pat Boone, Debby Boone».
 - **Las fuentes de la primera investigación:** Drumeo (Dave Atkinson, Brandon Toews, Jared Falk, Alex Rudinger), freedrumlessons.com, drumlessons.com, Drum Channel (Colin Bailey), MasterClass, Mixdown, MusicRadar, MusicGurus (Harry Pope), deviantnoise.net, icanplaydrums.com y Udemy (Ultimate Drumming). Los tres últimos de Más fills: el 3 5 3 5, de Todd Bishop, sobre los grupos de Gary Chaffee; Semis cortadas, de Jared Falk (DrumLessons), y el 4 6 6, de DD Drums. El recorrido por los toms y las manos de Semis cortadas, que la hoja original no marca, son una propuesta que Imanol aprobó.
 - **Cada fill trae su platillo y no hay secuencias,** como en los ritmos latinos. Las velocidades son las de siempre.
-- **Quedó afuera a propósito:** los fills en tresillos, los que tocan dos tambores juntos y los que llevan flam, que la app no tiene. Los seisillos van aparte, con su propio botón.
+- **Quedó afuera a propósito:** los fills en tresillos y los que tocan dos tambores juntos. Los seisillos van aparte, con su propio botón.
 
 > **Los números de pantalla cambiaron en diciembre de 2026,** cuando los fills pasaron a ir por figura. Los links y las marcas no: van por el número interno.
 
@@ -601,6 +604,24 @@ Tres ejercicios (1391 a 1393) con una sola digitación, D I D D I D I I, y el ac
 - **Lo que se toca parecido en otro lado:** en semis y en tresillos, el 1 tiene las mismas manos que el Grupo de 4 alternado de Stickings, y el 2 en semis, las del fill «Paradiddle a los toms». Quedan igual, porque acá son un paso de la escalera.
 - **No lleva fuente:** ningún libro tiene los tres ejercicios así. Lo que sí se encontró es la misma digitación pasando por las figuras (Stephen Taylor, «Paradiddle Mastery») y los acentos repartidos entre chancha, tom, ride y crash (revista Mixdown).
 
+### Técnica · Flam
+
+Seis ejercicios (1571 a 1576). Imanol usa el flam y nunca lo había estudiado como ejercicio: pidió algo muy simple, con un par de combinaciones y sin cosas raras. Los aprobó el 31 de diciembre de 2026.
+
+| Ejercicio | Manos | Figura | Fuente |
+|---|---|---|---|
+| 1. Con la derecha | D, con flam | Negras | Vic Firth, «Flam Primer» |
+| 2. Con la izquierda | I, con flam | Negras | Vic Firth, «Flam Primer» |
+| 3. Una y una | D I, los dos con flam | Negras | Rudimento 20 |
+| 4. Flam y golpe (flam tap) | D D I I, flam en el 1º y el 3º | Corcheas | Rudimento 22 |
+| 5. Paradiddle con flam | D I D D I D I I, flam en el 1º y el 5º | Corcheas | Rudimento 24 |
+| 6. Flam en tresillos (flam accent) | D I D I D I, flam en el 1º y el 4º | Tresillos | Rudimento 21 |
+
+- **Los rudimentos son los de la hoja oficial de la [Percussive Arts Society](https://pas.org/wp-content/uploads/2024/04/pas-rudiments.pdf).** La fuente sale debajo del nombre.
+- **La notita lleva abajo la letra de la mano que la toca,** chiquita y con su color, como en esa hoja. Es siempre la contraria a la del golpe.
+- **El 4 y el 5 van en corcheas** y no en semicorcheas, como en la hoja: así la notita se lee en un celular. La velocidad se elige con las BPM.
+- **Quedaron afuera a propósito** los otros siete rudimentos con flam (flamacue, pataflafla y demás).
+
 ### Técnica · Fraseos lineales
 
 Doce ejercicios: ocho grupos y frases largas del material que trajo Imanol (1371 a 1378) y cuatro frases para fills (1379 a 1382), que salen de la investigación.
@@ -624,10 +645,11 @@ Botón **«Creá tu ritmo»**, al lado de Tips, y también primero en el Menú. 
 - **De 1 a 4 compases de 4 tiempos.** Se ven de a uno; al sonar, pasan solos. El «+» agrega un compás igual al último, para hacerle una variación. La ✕ del que está a la vista lo saca.
 - **Cada compás en corcheas, semicorcheas o tresillos.** Al cambiar la figura se conserva todo lo que entra; si algo no entra, avisa cuántos golpes se sacaron.
 - **Un ostinato distinto en cada pulso.** Tocando el 1, el 2, el 3 o el 4 se elige: están los ostinatos de la Etapa 7, más corcheas, negras, tresillos, shuffle y sin platillo, para ese pulso o para todo el compás. También se puede armar a mano, tocando los puntos. Así un compás puede mezclar figuras: tres pulsos en corcheas y el último en semicorcheas o tresillos.
-- **Tres filas para tocar.** En la del platillo van hi-hat, hi-hat abierto, ride, campana o crash; en la del medio, tambor, tambor suave, aro, tom 1, tom 2 o chancha; en la de abajo, el bombo. Tocar un punto pone lo elegido; tocarlo de nuevo lo saca. En pausa, cada golpe suena al ponerlo.
-- **Qué se pone al tocar** se elige arriba del dibujo. En la computadora y en la tablet están las 11 opciones a la vista, con su dibujo; en el celular son dos botones grandes, «Platillo» y «Tambores», que abren las opciones, porque las 11 juntas no entran sin achicar los puntos. «Todo el compás» pasa el compás entero a hi-hat, ride o campana.
+- **Tres filas para tocar.** En la del platillo van hi-hat, hi-hat abierto, ride, campana o crash; en la del medio, tambor, flam, tambor suave, aro, tom 1, tom 2 o chancha; en la de abajo, el bombo. Tocar un punto pone lo elegido; tocarlo de nuevo lo saca. En pausa, cada golpe suena al ponerlo.
+- **Qué se pone al tocar** se elige arriba del dibujo. En la computadora y en la tablet están las 12 opciones a la vista, con su dibujo; en el celular son dos botones grandes, «Platillo» y «Tambores», que abren las opciones, porque las 12 juntas no entran sin achicar los puntos. «Todo el compás» pasa el compás entero a hi-hat, ride o campana.
+- **Flam:** en un punto vacío pone un tambor con flam. En un tom o en la chancha que ya estén, el flam va ahí. Tocarlo de nuevo saca el golpe, como con todo; para dejarlo sin flam se elige el tambor o el tom y se toca.
 - **El hi-hat abierto cierra solo** en el golpe de hi-hat que sigue, también de un compás al otro. Si el que sigue está a más de un pulso, cierra donde empieza el pulso que viene.
-- **Arranca con el ritmo que estaba en pantalla.** Pasan 700 de los 725 ritmos de la app (todos menos los de Técnica). No entran 25: 16 seisillos, las 4 zambas y 5 ritmos de 12 tiempos del flamenco. Desde esos, desde la Etapa 1 y desde Técnica arranca con un ritmo básico. El hi-hat pisado, los acentos y la D y la I no pasan. Los compases de 2 tiempos de las etapas 9 y 10 se juntan de a dos; uno solo se repite. Las secuencias pasan enteras.
+- **Arranca con el ritmo que estaba en pantalla.** Pasan 706 de los 731 ritmos de la app (todos menos los de Técnica). No entran 25: 16 seisillos, las 4 zambas y 5 ritmos de 12 tiempos del flamenco. Desde esos, desde la Etapa 1 y desde Técnica arranca con un ritmo básico. El hi-hat pisado, los acentos y la D y la I no pasan. Los compases de 2 tiempos de las etapas 9 y 10 se juntan de a dos; uno solo se repite. Las secuencias pasan enteras.
 - **Se edita en pausa o sonando.** Solo para si cambia la figura o la cantidad de compases.
 - **La flecha deshace** hasta 60 pasos, también después de «Vaciar».
 - **El nombre.** «Ponerle nombre», arriba del dibujo: hasta 40 letras. Sale también arriba de la hoja impresa, en el nombre del PDF y en el link.
@@ -766,12 +788,13 @@ Los alumnos tienen links guardados en WhatsApp. **Todo link que funcionó una ve
 | Técnica · Bombo y tambor | `#r1355-60bpm` (ejercicio 5) · sin secuencias |
 | Técnica · Stickings | `#r1365` (ejercicio 5) · `#r1365-tresillos-izquierda-60bpm` · sin secuencias |
 | Técnica · Paradiddle | `#r1391` (ejercicio 1, en corcheas) · `#r1393-tresillos` · `#r1392-escalera-75bpm` · sin secuencias |
+| Técnica · Flam | `#r1574-60bpm` (ejercicio 4) · sin secuencias |
 | Técnica · Fraseos lineales | `#r1374` (ejercicio 4) · `#r1378-alternado-60bpm` · `#r1380` (frase para fills) · sin secuencias |
 | Creador | `#crear-v2-2hkh02hsh02hkh02hsh0` · con nombre, `…~Mi_ritmo` · los de antes, `#crear-corcheas-1000200010002000` |
 
 **Los links del creador** se leen así, y tampoco pueden cambiar:
 
-- **`crear-v2-` y un texto por compás,** separados por un guion. Cada compás son 4 pulsos. Cada pulso empieza con cuántos lugares tiene (`2` corcheas, `3` tresillos, `4` semicorcheas) y sigue con dos letras por lugar. La primera es el platillo: `h` hi-hat, `o` abierto, `r` ride, `b` campana, `c` crash. La segunda, lo demás: `k` bombo, `s` tambor, `g` suave, `r` aro, `t` tom 1, `m` tom 2, `f` chancha; con el bombo junto son `x`, `y`, `z`, `u`, `v` y `w`, en ese orden. `0` es nada. Un compás igual a otro va solo con el número de aquel.
+- **`crear-v2-` y un texto por compás,** separados por un guion. Cada compás son 4 pulsos. Cada pulso empieza con cuántos lugares tiene (`2` corcheas, `3` tresillos, `4` semicorcheas) y sigue con dos letras por lugar. La primera es el platillo: `h` hi-hat, `o` abierto, `r` ride, `b` campana, `c` crash. La segunda, lo demás: `k` bombo, `s` tambor, `g` suave, `r` aro, `t` tom 1, `m` tom 2, `f` chancha; con el bombo junto son `x`, `y`, `z`, `u`, `v` y `w`, en ese orden. Con flam: `a` tambor, `e` tom 1, `i` tom 2, `o` chancha; con el bombo junto, `l`, `n`, `p` y `q`. `0` es nada. Son todas minúsculas porque el link se lee en minúsculas. Un compás igual a otro va solo con el número de aquel.
 - **El formato de antes** (`crear-corcheas-…`) sigue abriendo, y se sigue escribiendo cuando el ritmo entra en él: hasta 2 compases, un solo ostinato y nada más que tambor y bombo. Adelante va el id del ostinato; después, cada número es un lugar del compás: `0` nada, `1` bombo, `2` tambor, `3` los dos.
 - **El nombre va al final,** después de `~`, con guiones bajos en lugar de espacios. Va después del platillo y la velocidad. Lo escribe cualquiera, así que siempre se limpia y se muestra como texto (`cleanName()` y `escapeHTML()`).
 
@@ -787,7 +810,7 @@ De ahí salen estas reglas:
 
 - **No cambiar ni reutilizar ids:** ni el número de un ritmo del catálogo, ni el id de un ostinato, ni los `id` de los pasos de la Etapa 1, ni el orden de las frases, finales, bloques o ritmos de las etapas 9 y 10.
 - **Se puede reordenar cómo se muestran** los ritmos de las etapas 2 a 6, porque el número del catálogo es distinto del «Ritmo 3 de 18» que ve el alumno.
-- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 al 200 para las etapas 2 a 6, del 225 al 300 para la 11, del 325 al 400 para la 12, del 425 al 500 para la 13, del 532 al 600 para la 15, del 629 al 700 para el reggae, del 721 al 800 para el jazz, del 814 al 900 para la cumbia, del 915 al 950 para los ritmos latinos, del 1018 al 1100 para el folklore, del 1175 al 1200 para más fills o seisillos, del 1210 al 1300 para más candombe, del 1313 al 1320 para más palillos, el 1359 y el 1360 para más bombo y tambor, el 1369 y el 1370 para más stickings, del 1383 al 1390 para más frases, el 1399 y el 1400 para lo que siga de técnica, del 1410 al 1420 para más flamenco, del 1433 al 1440 para más de la Etapa 8, del 1457 al 1470 para más de la 16, del 1495 al 1510 para más de la 14, y desde el 1571 para lo que se sume, también más bombo (del 951 al 999 quedaron sin usar). El link acepta hasta 4 cifras.
+- **Para agregar, sumar al final** o usar números nuevos: en el catálogo, del 112 al 200 para las etapas 2 a 6, del 225 al 300 para la 11, del 325 al 400 para la 12, del 425 al 500 para la 13, del 532 al 600 para la 15, del 629 al 700 para el reggae, del 721 al 800 para el jazz, del 814 al 900 para la cumbia, del 915 al 950 para los ritmos latinos, del 1018 al 1100 para el folklore, del 1175 al 1200 para más fills o seisillos, del 1210 al 1300 para más candombe, del 1313 al 1320 para más palillos, el 1359 y el 1360 para más bombo y tambor, el 1369 y el 1370 para más stickings, del 1383 al 1390 para más frases, el 1399 y el 1400 para lo que siga de técnica, del 1410 al 1420 para más flamenco, del 1433 al 1440 para más de la Etapa 8, del 1457 al 1470 para más de la 16, del 1495 al 1510 para más de la 14, y desde el 1583 para lo que se sume, también más bombo (del 951 al 999 quedaron sin usar). El link acepta hasta 4 cifras.
 - **La dirección de la app tampoco cambia:** no renombrar el repositorio ni `index.html`.
 
 ## 8. Marcas de aprendido: no se pueden perder
@@ -852,6 +875,10 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
 | Los fills y la base de rock | `FILL_BARS` (los 35 de la investigación), `FILL_IMANOL` (las 8 frases de Imanol), `FILL_LINEAR` (los 3 fraseos lineales del final), `FILL_FIGURE_BARS` (los 58 que se sumaron por figura, con su número adelante) y `FILL_BASE`, que también se suman a `RHYTHM_CATALOG` |
 | Las 10 figuras y su orden | `FILL_FIGURES`: nombre, dibujo (`shape`: `T` golpe, `-` silencio) y los números internos de cada parte (`tambor`, `bateria` y `juntas`) |
 | El orden de Más fills | `FILL_MORE`: bloque por bloque |
+| Los 6 fills con flam y los 6 ejercicios de Técnica · Flam | `FILL_FLAM` (1577 a 1582) y `TECH_FLAMS` (1571 a 1576) |
+| La notita del flam | `FLAM_NOTE` y `addFlam()`, que se la suma a cualquier tambor; `getDrumSVG()` elige el dibujo de la fila del tambor. Dónde va, `FLAM_PLACES`: en la pantalla lo elige `fitFlams()`, y en la hoja, `getSheetFlamPlace()`. En Técnica, `getTechFlamHTML()` |
+| Las letras del flam en el creador | `WITH_FLAM` y `NO_FLAM` |
+| El sonido del flam | `playFlamNote()`, `FLAM_GAP` y `FLAM_SOFT` |
 | Los módulos de Bombo | El mismo botón y la misma ventana de los fills: `figures` con `isModules`, que hace contar desde el 1 en cada módulo y pone los nombres en el menú |
 | La figura en pantalla y su desarrollo en el menú | `figures` en su entrada de `STAGES`, `getFigure()`, `getRhythmPlace()` y `renderFigureCards()` (`.figure-card`). El botón y la ventana para elegir son los de la Etapa 9: `getStageSelector()` y `openGroupModal()` |
 | Columnas, compases, manos y duración de cada golpe de los fills | `getFillBar()`, `getFillPattern()` y `getFillSteps()` |
@@ -1013,6 +1040,12 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
   { desde: 8, s: [8, 9, 10, 11], t: [12, 13], c: [14, 15], manos: '........DIDIDIDI', tag: 'Semis por los toms' }
   ```
 
+  Con flam se suma `fl`: qué lugares lo llevan. El golpe se escribe igual en su tambor.
+
+  ```js
+  { desde: 12, s: [12, 14, 15], fl: [12], manos: '............D.DI', tag: '1 tiempo · flam y D I' }
+  ```
+
 - **Seisillos:** como los fills, con `seis: true` y 24 lugares del 0 al 23: 6 por pulso. `desde` es 18 en el 4, 12 en el 3 y 0 en el compás entero, y `manos` tiene 24 letras. La base es `FILL_BASE_SEIS` (hi-hat en 0, 3, 6…; tambor en 6 y 18; bombo en 0 y 12). Los pulsos de la base se dibujan en corcheas, en 2 columnas, y los del fill en 6.
 
   ```js
@@ -1033,6 +1066,12 @@ JavaScript simple, sin framework, sin instalación y sin paso de compilación. L
   [1557, { tag: 'Tresillo en el 4', kicks: ['x  ', 'x  ', 'x  ', 'xxx'] }]
   [1565, { tag: 'Corcheas · fuerte en el número', kicks: ['Fs', 'Fs', 'Fs', 'Fs'] }]
   [1563, { tag: 'Negras · un compás suave y uno fuerte', compases: [['s', 's', 's', 's'], ['F', 'F', 'F', 'F']], nombres: ['Suave', 'Fuerte'] }]
+  ```
+
+- **Técnica · Flam:** `stick` son las manos, `perBeat`, los golpes por pulso, y `flams`, cuáles llevan flam, contando desde 0. Se repite hasta llenar el compás.
+
+  ```js
+  { tag: 'Flam y golpe · flam tap', perBeat: 2, stick: 'DDII', flams: [0, 2], note: '…' }
   ```
 
 - **Técnica · Bombo y tambor, y las frases para fills:** `perBeat` son los golpes por pulso y `golpes`, qué toca cada uno: `D`, `I`, `B`, `d` (derecha con bombo) o `i` (izquierda con bombo). Se repiten hasta llenar el compás. Las frases llevan `grupos`: cuántos golpes tiene cada recuadro.
@@ -1096,6 +1135,7 @@ Según el ritmo, `renderSingleLineScore()` le pone estas clases a `#score-line`:
 | `is-para` | Paradiddle 2 y 3: la mano va más grande, arriba de cada golpe y con su color |
 | `is-para-toms` | Paradiddle 2: un solo renglón, más alto |
 | `is-para-six` | Paradiddle en seisillos: 24 columnas, con los círculos y los pulsos más juntos |
+| `has-flams` | Técnica · Flam: deja lugar entre las dos filas para la letra de la notita |
 | `has-wide-cymbal` | Ritmos latinos con el platillo en negras (el songo): la campana se dibuja más grande |
 
 En los fills, cada columna del fill lleva `is-fill` (el fondo más claro), y la leyenda lleva `is-fill`: en celulares de menos de 360 px aprieta un poco los nombres para que entren cinco entre los dos botones. Si la leyenda de un fill tiene más de 5 nombres, primero se saca Hi-Hat y después Crash. El 6 del seisillo es un `<b class="is-six">` en la barra de la 3ª columna, corrido al borde derecho y arriba de la barra.
@@ -1112,6 +1152,8 @@ El alto de cada fila sale de la variable `--lane`. Si un dibujo no entra en algu
 Sin nombre y fuera de la pantalla grande, no hace nada: el dibujo queda como lo dicen las reglas de `--lane`. En el celular solo vuelve a medir si cambia el ancho, porque la barra del navegador cambia el alto al deslizar.
 
 En el creador, cada lugar de las tres filas es un botón (`tap-cell`) y los vacíos muestran un punto (`tap-dot`). Un compás puede mezclar figuras: cada columna lleva su duración (`dur`) y todos los compases se dibujan con el tamaño del pulso más lleno (`getCreatorSize()`), para que el dibujo no salte al pasar de uno a otro.
+
+**La notita del flam se acomoda midiendo.** `fitFlams()` corre después de dibujar y cada vez que cambia el tamaño de la partitura. Mira cuánto lugar quedó hasta el tambor de antes: si hay, va a la izquierda con su ligadura; si es justo, va más chica; si no hay, va arriba de su tambor. Si el flam cae en el 1, le da aire a la izquierda para que no toque la raya. Si no hay flams no hace nada. **Cuando mueve una notita, vuelve a poner el dibujo entero:** si no, Safari la muestra cortada.
 
 ### Cómo se arma la hoja impresa
 
@@ -1143,6 +1185,7 @@ Cada fila tiene su proporción (`ratio`) y cuánto puede acercarse al vecino (`c
 - **La campana del ride de los ritmos latinos** es otra grabación de Virtuosity Drums (CC0), recortada a 0,7 s y con 6 dB menos de agudos, para que no aturda. Suena al volumen del ride del jazz. Los volúmenes de los ritmos latinos son los del audio que aprobó Imanol, con el bombo de siempre, sin el golpe de medios.
 - **El tom 2 de los fills** se fabrica por código, como los otros toms: un poco más grave que el tom 1 y con el golpe de medios de `addKnock()`. Suena al volumen de los toms de los estilos.
 - **En los fills cada columna dice cuánto dura** (`dur`): así el secuenciador mezcla un compás de base en corcheas con uno de fill en semicorcheas sin correrse. En los seisillos, una columna del fill dura 2/3 de semicorchea. En lo demás `dur` no está y todas las columnas duran lo mismo, como siempre.
+- **El flam** son dos golpes: la otra mano toca más suave 30 milésimas antes, y el golpe queda en su lugar. La distancia la eligió Imanol de oído, entre tres (18, 30 y 46): ni más junto ni más abierto. El primero se apaga cuando cae el segundo, para que no se sumen. **No cambiarla.**
 - **En el módulo «Fuerte y suave» de Bombo,** el suave suena a un tercio del fuerte (`KICK_SOFT`, unos 10 dB menos). El fuerte es el volumen de siempre.
 - **En Stickings y en Acentos, el golpe suave suena a un 27 % del acentuado** (unos 11 dB menos): la diferencia se tiene que escuchar en un celular. En Paradiddle los volúmenes están en `getParaPattern()`: en el 3, el ride y el crash van más fuertes que los toms, porque un celular casi no da el bombo que los acompaña.
 - **En el flamenco, cada acento suena más que cualquier golpe de afuera del acento.** Antes el hi-hat solo sonaba unos 8 dB más bajo que el tambor, y el ritmo no se entendía. Los volúmenes están al final de `getFlamencoPattern()`. En la bulería rock, el 3 y el 7 los marca el bombo solo: en el parlante de un celular se escuchan poco.
@@ -1282,9 +1325,9 @@ let p = await abrir(390, 664, '#c1');
 const datos = await p.evaluate(() => {
   const mal = [];
   const cantidad = STAGES.map(s => (s.rhythms || []).length).join();
-  if (cantidad !== '0,18,8,8,14,30,78,12,120,64,24,24,24,24,31,16,83,21,16,28,20,13,14,17,9,9,12,15,34,8,8,3,12') mal.push('cantidades ' + cantidad);
-  const catalogo = Object.values(RHYTHM_CATALOG).map(r => JSON.stringify([r.isShuffle, r.isTwoHands, r.isSemiHat, r.isQuarterHat, r.perBeat, r.o, r.k, r.s, r.h, r.r, r.x, r.t, r.two, r.rd, r.bl, r.g, r.c, r.f, r.stick, r.ladder, r.kicks, r.isFoot, r.golpes, r.acentos, r.partes, r.nivel, r.lugares, r.compases, r.doce]));
-  if (new Set(catalogo).size !== 553) mal.push('repetidos en el catálogo');   // dos pares de fills cambian solo la mano
+  if (cantidad !== '0,18,8,8,14,30,78,12,120,64,24,24,24,24,31,16,83,27,16,28,20,13,14,17,9,9,12,15,34,8,8,3,6,12') mal.push('cantidades ' + cantidad);
+  const catalogo = Object.values(RHYTHM_CATALOG).map(r => JSON.stringify([r.isShuffle, r.isTwoHands, r.isSemiHat, r.isQuarterHat, r.perBeat, r.o, r.k, r.s, r.h, r.r, r.x, r.t, r.two, r.rd, r.bl, r.g, r.c, r.f, r.stick, r.ladder, r.kicks, r.isFoot, r.golpes, r.acentos, r.partes, r.nivel, r.lugares, r.compases, r.doce, r.fl, r.flams]));
+  if (new Set(catalogo).size !== 565) mal.push('repetidos en el catálogo');   // dos pares de fills cambian solo la mano
   const cortos = ['etapa8', 'etapa9'].flatMap(id => getStageConfig(id).rhythms);
   if (new Set(cortos.map(getShortBar)).size !== 184) mal.push('repetidos en las etapas 9 y 10');
   cortos.forEach(id => {
@@ -1305,7 +1348,7 @@ const datos = await p.evaluate(() => {
     parseHashRoute();
     if (currentLinkHash() !== link) mal.push('link ' + link + ' abre ' + currentLinkHash());
   });
-  ['seq=301-44', 'seq=44-301', 'seq=1421-1441', 'seq=1421-501', 'seq=1441-301', 'seq=1421-44', 'seq=1471-301', 'seq=1471-1441', 'semis-r1421', 'r1433', 'r1457', 'r1495', 'r1510', 'r1175', 'r1571', 'semis-r301', 'seq=301-401', 'seq=501-44', 'seq=401-501',
+  ['seq=301-44', 'seq=44-301', 'seq=1421-1441', 'seq=1421-501', 'seq=1441-301', 'seq=1421-44', 'seq=1471-301', 'seq=1471-1441', 'semis-r1421', 'r1433', 'r1457', 'r1495', 'r1510', 'r1175', 'r1583', 'semis-r301', 'seq=301-401', 'seq=501-44', 'seq=401-501',
     'seq=601-1', 'seq=601-625', 'seq=601-621', 'seq=702-718', 'seq=702-625', 'seq=803-813', 'seq=803-601', 'seq=901-905', 'seq=910-911', 'seq=1001-1002', 'seq=1014-1015', 'seq=1101-1102', 'seq=1117-1101', 'seq=1511-1512', 'seq=1136-1137', 'seq=1201-1202', 'seq=1014-1201', 'seq=1401-1402', 'seq=1405-1406', 'seq=1301-1302', 'seq=1321-1322', 'seq=1341-1342', 'seq=1349-1350', 'seq=1397-1398', 'seq=1351-1352', 'seq=1361-1362', 'seq=1371-1372', 'seq=1379-1380', 'seq=1391-1392'].forEach(link => {   // lo que no se mezcla no abre, y los fills, los latinos, el folklore, el candombe, el flamenco y la técnica no tienen secuencias
     history.replaceState(null, '', '#' + link);
     parseHashRoute();
@@ -1403,7 +1446,7 @@ const etapas = await p.evaluate(() => STAGES.map(st => {
   closeModal('modal-ostinatos');
   return !!boton && state.stage === st.id && document.querySelectorAll('#score-line .step-col').length > 0;
 }));
-revisar('menú de etapas', etapas.length === 33 && etapas.every(Boolean), etapas.join());
+revisar('menú de etapas', etapas.length === 34 && etapas.every(Boolean), etapas.join());
 await p.context().close();
 
 // 6. Aprendido: al apretarlo se pintan el botón y el recuadro, y la marca queda guardada
@@ -1713,7 +1756,7 @@ const enMenu = await p.evaluate(() => {
   });
   return { mal, cuantas, folklore: getStageConfig('folklore').blocks.map(b => b.label).join() };
 });
-revisar('nombres en el menú', !enMenu.mal.length && enMenu.cuantas === 267 && enMenu.folklore === 'Chacarera,Zamba', JSON.stringify(enMenu));
+revisar('nombres en el menú', !enMenu.mal.length && enMenu.cuantas === 279 && enMenu.folklore === 'Chacarera,Zamba', JSON.stringify(enMenu));
 
 // 19. Bombo: seis módulos, sin tresillos hasta después de las semicorcheas, y el suave bien más bajo que el fuerte
 const modulos = await p.evaluate(() => {
@@ -1768,7 +1811,7 @@ const creador = await p.evaluate(() => {
   });
   return { mal, pasan, no };
 });
-revisar('creador: datos', !creador.mal.length && creador.pasan === 700 && creador.no === 25, JSON.stringify(creador));
+revisar('creador: datos', !creador.mal.length && creador.pasan === 706 && creador.no === 25, JSON.stringify(creador));
 await p.context().close();
 
 p = await abrir(1366, 768, '#crear-v2-2hkh02hsh02hkh04hs0s0k0s-3hkh0hk2hsh02hkh02hsh0-150bpm');   // corcheas, semicorcheas en el 4 y tresillos en el 1
@@ -1786,7 +1829,7 @@ const pasos = await p.evaluate(() => {
   const lista = () => loadCreations().map(e => e.name + '=' + e.code);
   const tocar = (fila, n) => document.querySelectorAll('.tap-cell[data-voice="' + fila + '"]')[n].click();
   const mal = [];
-  if (document.querySelectorAll('#color-legend .tool-btn').length !== 11) mal.push('faltan opciones a la vista');
+  if (document.querySelectorAll('#color-legend .tool-btn').length !== 12) mal.push('faltan opciones a la vista');
   tocar('kick', 1);
   nameCreation('Uno');
   const antes = getCreatorCode();
@@ -1884,6 +1927,42 @@ await p.goto(URL_APP + '#crear-v2-2hkh02hsh02hkh02hsh0');
 await p.waitForTimeout(200);
 revisar('musicalizar: sin su archivo', await p.evaluate(() => { renderApp(); return !document.getElementById('btn-musica') && document.querySelectorAll('.tap-cell').length === 24; }));
 await sinMusica.close();
+
+// 22. El flam: la notita, su mano y su sonido, solo donde va; en el creador se pone, se cambia y se saca, y el link lo lleva
+p = await abrir(390, 844, '#r1577');
+const flam = await p.evaluate(async () => {
+  const mal = [];
+  STAGES.filter(s => s.rhythms && !s.group && s.id !== 'etapa7').forEach(s => s.rhythms.forEach(id => {
+    history.replaceState(null, '', '#r' + id);
+    parseHashRoute();
+    const hay = document.querySelectorAll('#score-line .flam-note, #score-line .tech-flam').length;
+    const va = getActivePattern().steps.filter(x => x.flam).length;
+    if (hay !== va || (va > 0) !== (id >= 1571 && id <= 1582)) mal.push('r' + id + ' ' + hay + '/' + va);
+    if (va && !/M19 45V6/.test(buildPrintSheet())) mal.push('hoja r' + id);
+  }));
+  TECH_FLAMS.forEach((ex, i) => getTechPattern(1571 + i).steps.forEach((x, j) => {
+    if (x.hand !== ex.stick[j % ex.stick.length] || x.flam !== ex.flams.includes(j % ex.stick.length)) mal.push('mano ' + (1571 + i));
+  }));
+  history.replaceState(null, '', '#crear-v2-2hkh02hsh02hkh02h0h0');
+  parseHashRoute();
+  const tocar = n => document.querySelectorAll('.tap-cell[data-voice="snare"]')[n].click();
+  const poner = (letra, n) => { chooseCreatorHit('drum', letra); tocar(n); return getCreatorCode(); };
+  const pasos = [poner('a', 0), poner('t', 6), poner('a', 6), poner('a', 6), poner('s', 0)].join(' ');
+  if (pasos !== 'v2-2hlh02hsh02hkh02h0h0 v2-2hlh02hsh02hkh02hth0 v2-2hlh02hsh02hkh02heh0 v2-2hlh02hsh02hkh02h0h0 v2-2hxh02hsh02hkh02h0h0') mal.push('creador ' + pasos);
+  return mal;
+});
+revisar('flam', !flam.length, flam.slice(0, 5).join(' / '));
+await p.context().close();
+
+p = await abrir(1366, 768, '#crear-v2-2hkh02hah02hkh02hoh0-150bpm');
+await p.click('#btn-play');
+await p.waitForTimeout(3600);
+const pegado = await p.evaluate(() => {
+  const g = window.golpes, bombo = g.find(x => x.dura === 0.36).t;
+  return [0.4, 1.2].map(t => g.filter(x => x.t > bombo + t - 0.06 && x.t < bombo + t + 0.06).map(x => Math.round((x.t - bombo - t) * 1000)).sort((a, b) => a - b).join());
+});
+revisar('flam: la notita, 30 milésimas antes', pegado.every(x => x === '-30,0,0'), pegado.join(' | '));
+await p.context().close();
 
 console.log(fallas.length ? 'FALLAS:\n' + fallas.join('\n') : 'TODO BIEN (' + datos.links + ' links revisados)');
 await navegador.close();
@@ -1989,7 +2068,10 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 | Más fills aparte | Con bombo, dobles, grupos y lineales no son una figura de un pulso. Todo junto eran 104 |
 | El de corcheas y D I D, sin «Pat Boone, Debby Boone» | Imanol prefiere el nombre del ritmo solo |
 | Las frases de Imanol, con las parecidas y no al final | Son de las que más usa y son simples |
-| La frase de la apoyatura, sin apoyatura | La app no tiene flam. Sin ella, Imanol la digita D · D I |
+| La frase de la apoyatura está dos veces: con flam en Más fills y sin flam en Fills | Se hizo antes de que la app tuviera flam. Sin él, Imanol la digita D · D I. La de antes no se tocó |
+| El flam con la notita tachada, y no con un tamborcito | Lo eligió Imanol viendo las dos: el tamborcito parecía un golpe más |
+| El flam, sin letras de mano en el creador y en los fills | Lo pidió Imanol: ahí es pesado y no hace falta. En Técnica sí |
+| Pocos ejercicios de flam, y simples | Lo pidió Imanol: nada muy complejo ni raro |
 | En el fill de corcheas y «y» (figura 10, ritmo 6) las corcheas se enciman un poco | Imanol lo miró: se entiende igual y no quiere achicar el dibujo |
 | El nombre de cada tambor en la hoja impresa de los fills | Lo pidió Imanol: en blanco y negro no se sabe qué tambor es cada uno |
 | Los seisillos con su propio botón, al lado de Fills | Lo pidió Imanol: en clase quiere decir «ahora seisillos» e ir directo, sin buscarlos entre los fills |
@@ -2070,7 +2152,8 @@ Ya se conversaron. No volver atrás sin hablarlo con Imanol.
 - En la Etapa 9, que tiene dos selectores, en notebooks chicas (menos de unos 1366 px) las flechas van sin la palabra, y en ventanas de menos de unos 1090 px queda el ✓ solo.
 - En Técnica, para los lectores de pantalla las flechas siguen diciendo «Ritmo anterior» y «Ritmo siguiente».
 - En celulares angostos, los ritmos latinos de 2 compases, las zambas y los fills de compás entero se ven chicos. En la computadora y en pantalla completa se ven bien.
-- En los fills no pueden sonar dos tambores juntos, ni hay flam.
+- En los fills no pueden sonar dos tambores juntos.
+- El flam se revisó con el motor de Safari y en PDF, pero no en un iPhone de verdad ni en una impresora. En los fills de compás entero, en un celular parado, la notita queda chica: acostado o en pantalla completa se lee bien.
 - Los seisillos de compás entero tienen 32 columnas: en celulares parados de 320 o 360 px los dibujos quedan de unos 12 a 14 px. Imanol los vio y se entienden; acostado o en pantalla completa se leen bien.
 - En el candombe faltan los acentos del hi-hat y el hi-hat abierto del libro (versión simple). Donde tocan las dos manos juntas, la mano de cada una va en la fuente y no arriba del golpe.
 - El flamenco se revisó con el motor de Safari y en PDF, pero no en un iPhone de verdad ni en una impresora. En celulares de 4 pulgadas (320 × 568) los dibujos quedan chicos: acostado o en pantalla completa se ven bien.
@@ -2098,4 +2181,4 @@ Con cada estilo, el mismo camino que con los que ya están: las hojas de Imanol,
 
 El creador de ritmos está completo (30 de diciembre de 2026): Imanol dijo que le permite crear todo lo que necesita. «Musicalizar» se publicó ese mismo día.
 
-**En prueba, en `ensayo.html`, desde el 30 de diciembre de 2026:** el flam, dibujado con la notita tachada (la eligió Imanol). Está en el creador, en Más fills (1577 a 1582) y en Técnica (1571 a 1576). Falta que Imanol lo pruebe y elija de oído cuánto se separa la notita del golpe. La app no cambió.
+El flam se publicó el 31 de diciembre de 2026: en el creador, en Más fills y en Técnica.

@@ -594,7 +594,8 @@
     .tool-card.is-on { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
     .tool-card span { height: 38px; display: flex; align-items: center; justify-content: center; }
     .tool-card svg { width: 56px; height: 38px; overflow: visible; }
-    @media (min-width: 640px) { .tool-grid { grid-template-columns: repeat(6, 1fr); } .tool-grid.is-five { grid-template-columns: repeat(5, 1fr); } }
+    .tool-grid.is-seven { grid-template-columns: repeat(4, 1fr); }
+    @media (min-width: 640px) { .tool-grid { grid-template-columns: repeat(6, 1fr); } .tool-grid.is-five { grid-template-columns: repeat(5, 1fr); } .tool-grid.is-seven { grid-template-columns: repeat(7, 1fr); } }
     .ostinato-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     @media (min-width: 640px) { .ostinato-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-height: 480px) and (min-width: 560px) {   /* celular girado: que entren casi todos sin deslizar */
@@ -1201,6 +1202,14 @@
     .fullscreen-mode .is-tech.is-foot .lane-row { height: 100%; }
     .fullscreen-mode .is-foot .rest-wrap svg { height: min(62%, 17dvh); }
     .fullscreen-mode .tech-dot { position: relative; inset: auto; width: min(84%, 13dvh); }   /* en pantalla completa, sin el lugar de la hoja */
+    .tech-dot.has-flam { overflow: visible; }
+    .tech-flam { position: absolute; right: 104%; bottom: 0; width: 50%; font-style: normal; text-align: center; }
+    .tech-flam svg { display: block; width: 100%; height: auto; }
+    .tech-flam b { position: absolute; top: 103%; left: -20%; width: 100%; font-weight: 900; font-size: .9em; line-height: 1; }
+    .tech-flam .is-d { color: var(--hand-d); }
+    .tech-flam .is-i { color: var(--hand-i); }
+    .is-tech.has-flams .lanes { padding-bottom: 6px; }
+    @media (max-width: 1023px) { #stage-workspace:not(.fullscreen-mode) .is-tech.has-flams.is-dense .lane-row { height: calc(var(--lane) * .94); } }   /* que entre la letra entre las dos filas */
     .tech-dot.is-lit { transform: scale(1.2); box-shadow: 0 0 0 4px rgba(255, 255, 255, .55), 0 0 22px rgba(255, 255, 255, .55); }
 
     /* Bombo y tambor: cada grupo de la frase en su recuadro, de corrido aunque pase de un pulso a otro */
@@ -2347,12 +2356,25 @@
 
     // Lo que puede ir en el renglón de los tambores, además del tambor y el aro
     const JAZZ_DRUMS = { tom: SVG_HIGH_TOM, mid: SVG_MID_TOM, floor: SVG_TOM, kick: SVG_KICK };
+    // El dibujo de la fila del tambor: tambor, suave, aro o tom, con su flam si lo lleva
+    const getDrumSVG = step => {
+      const svg = JAZZ_DRUMS[step.drum] || (step.rim ? SVG_RIM : step.ghost ? SVG_GHOST : SVG_SNARE);
+      return step.flam ? addFlam(svg, step.flamPlace) : svg;
+    };
 
     // Ritmos latinos. La campana del ride: el ride con la campana pintada entera
     const SVG_RIDE_BELL = SVG_RIDE
       .replace('aria-label="Ride"', 'aria-label="Campana del ride"')
       .replace('<path d="M32 24 C34 15, 50 15, 52 24 Z" fill="currentColor" fill-opacity="0.4" stroke="currentColor" stroke-width="2"/>',
         '<path d="M29.5 24.5 C31 12, 53 12, 54.5 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>');
+    // Flam: el tambor con la notita tachada de la partitura, a la izquierda. Si el tambor de al lado no le deja lugar,
+    // va más chica (`snug`) o arriba del suyo (`above`, o `low` si el platillo está cerca): lo eligen fitFlams() en la pantalla y buildSheet() en la hoja
+    const FLAM_NOTE = '<g stroke="#E0F2FE" stroke-linecap="round"><path d="M19 45V6" stroke-width="3.6"/><path d="M19 6c1.5 9 13 10 11 24" stroke-width="4.2"/><path d="M6 31L34 13" stroke-width="3.6"/></g><ellipse cx="11" cy="47" rx="10" ry="7.4" transform="rotate(-22 11 47)" fill="#E0F2FE"/>';
+    const FLAM_SLUR = '<path d="M12 60c10 9 30 10 44 2" stroke="#E0F2FE" stroke-width="2.8" stroke-linecap="round"/>';
+    const FLAM_PLACES = { wide: 'translate(-17 4) scale(0.76)', snug: 'translate(-12 10) scale(0.65)', above: 'translate(1 -39) scale(0.72)', low: 'translate(9 -25) scale(0.55)' };
+    const addFlam = (svg, place = 'wide') => svg
+      .replace(/aria-label="([^"]+)"/, 'aria-label="$1 con flam"')
+      .replace(/<\/svg>\s*$/, `<g class="flam-note" transform="${FLAM_PLACES[place]}">${FLAM_NOTE}${/above|low/.test(place) ? '' : FLAM_SLUR}</g></svg>`);
     // El tambor suave (fantasma): más chico y entre paréntesis, en el mismo lugar que un tambor
     const SVG_GHOST = SVG_SNARE
       .replace('aria-label="Tambor">', 'aria-label="Tambor suave"><g transform="translate(40 30) scale(0.58) translate(-40 -27)">')
@@ -3959,6 +3981,22 @@
       return state.paraFig === 'E' ? PARA_LADDER : state.paraFig === 3 ? [3, 3] : [state.paraFig];
     }
 
+    /**
+     * Flam (1571 a 1576): la otra mano toca más suave y apenas antes. `stick` es la mano de cada golpe y `flams`, cuáles llevan flam, contando
+     * desde 0. Pocos y simples, como los pidió Imanol: cada mano sola, una y una, y los tres rudimentos más usados. En corcheas, para que se lean;
+     * el de tresillos, al final. Las manos son las de la hoja oficial de la Percussive Arts Society, que escribe la notita con su mano al lado
+     */
+    const PAS_NOTE = num => `Rudimento ${num} de la Percussive Arts Society`;
+    const TECH_FLAMS = [
+      { tag: 'Con la derecha', perBeat: 1, stick: 'D', flams: [0], note: 'Vic Firth, «Flam Primer»: primero, cada mano sola' },
+      { tag: 'Con la izquierda', perBeat: 1, stick: 'I', flams: [0], note: 'Vic Firth, «Flam Primer»: primero, cada mano sola' },
+      { tag: 'Una y una', perBeat: 1, stick: 'DI', flams: [0, 1], note: PAS_NOTE(20) },
+      { tag: 'Flam y golpe · flam tap', perBeat: 2, stick: 'DDII', flams: [0, 2], note: PAS_NOTE(22) },
+      { tag: 'Paradiddle con flam', perBeat: 2, stick: 'DIDDIDII', flams: [0, 4], note: PAS_NOTE(24) },
+      { tag: 'Flam en tresillos · flam accent', perBeat: 3, stick: 'DIDIDI', flams: [0, 3], note: PAS_NOTE(21) }
+    ];
+    TECH_FLAMS.forEach((ex, i) => { RHYTHM_CATALOG[1571 + i] = { ...ex, isTech: true }; });
+
     const TECH_STAGE = { chip: 'Técnica', isStyle: true, isTech: true, bpm: 60, ownCymbal: true, noSequence: true };
     STAGES.push({
       ...TECH_STAGE,
@@ -3988,6 +4026,15 @@
       label: 'Paradiddle',
       withClick: true,
       rhythms: TECH_PARADIDDLES.map((_, i) => 1391 + i)
+    }, {
+      ...TECH_STAGE,
+      id: 'tecnica-flam',
+      label: 'Flam',
+      rhythms: TECH_FLAMS.map((_, i) => 1571 + i),
+      blocks: [
+        { id: 'fl-1', label: 'El flam', startIdx: 0, endIdx: 2 },
+        { id: 'fl-2', label: 'Combinado', startIdx: 3, endIdx: 5 }
+      ]
     }, {
       ...TECH_STAGE,
       id: 'tecnica-lineales',
@@ -4214,11 +4261,24 @@
       { label: 'Todo en la «y»', shape: '--T-', tambor: [1553, 1554, 1122], bateria: [1555], juntas: [1556, 1123] }
     ];
     // Los que no van por figura: su propio botón, en orden de dificultad dentro de cada bloque
+    // Con flam (1577 a 1582). `fl`: los lugares que llevan flam. Los dos primeros son la frase de Imanol, y el tercero, la misma dos veces
+    const FILL_FLAM = [
+      { desde: 12, s: [12, 14, 15], fl: [12], manos: '............D.DI', tag: '1 tiempo · flam y D I' },
+      { desde: 12, s: [12], t: [14], c: [15], fl: [12], manos: '............D.DI', tag: '1 tiempo · flam, tom 1 y chancha' },
+      { desde: 8, s: [8, 10, 11, 12, 14, 15], fl: [8, 12], manos: '........D.DID.DI', tag: '2 tiempos · flam y D I, dos veces' },
+      { desde: 8, s: [8, 9, 10, 11, 12], fl: [12], manos: '........DIDID...', tag: '2 tiempos · semis y flam en el 4' },
+      { desde: 0, t: [0, 1, 2, 3], m: [4, 5, 6, 7], c: [8, 9, 10, 11], s: [12], fl: [12], manos: 'DIDIDIDIDIDID...', tag: '4 tiempos · semis por los toms y flam en el 4' },
+      { desde: 0, t: [0, 1, 2, 3], s: [4, 12], c: [8, 9, 10, 11], fl: [4, 12], manos: 'DIDID...DIDID...', tag: '4 tiempos · flam en el 2 y en el 4' }
+    ];
+    FILL_FLAM.forEach((bar, i) => {
+      RHYTHM_CATALOG[1577 + i] = { perBeat: 4, ...bar, isFill: true };
+    });
     const FILL_MORE = [
       ['Con bombo', [1104, 1110, 1115, 1116, 1117]],
       ['Dobles y paradiddle', [1124, 1125, 1126]],
       ['Grupos de 3, 5 y 7', [1118, 1127, 1128]],
-      ['Fraseos lineales', [1129, 1130, 1131, 1132, 1133, 1134, 1135, 1160, 1161, 1162]]
+      ['Fraseos lineales', [1129, 1130, 1131, 1132, 1133, 1134, 1135, 1160, 1161, 1162]],
+      ['Con flam', FILL_FLAM.map((_, i) => 1577 + i)]
     ];
 
     // Va en su propio grupo del menú, antes de los estilos
@@ -4242,7 +4302,7 @@
     }, {
       id: 'mas-fills',
       label: 'Más fills',
-      sub: 'Con bombo y grupos',
+      sub: 'Bombo, grupos y flam',
       chip: 'Más fills',
       isStyle: true,
       ownCymbal: true,
@@ -4351,7 +4411,7 @@
      * Cada pulso tiene sus propios lugares (2 corcheas, 3 tresillos o 4 semicorcheas), así que un compás puede mezclarlos.
      * Un pulso es { n, cym, drum, kick }: una letra por lugar en cada fila. El 0 es nada.
      *   cym:  h hi-hat · o abierto · r ride · b campana · c crash
-     *   drum: s tambor · g tambor suave · r aro · t tom 1 · m tom 2 · f chancha
+     *   drum: s tambor · g tambor suave · r aro · t tom 1 · m tom 2 · f chancha · con flam: a tambor · e tom 1 · i tom 2 · o chancha
      *   kick: k bombo
      */
     const CREATOR = { id: 'crear', label: 'Tu ritmo', ownCymbal: true };
@@ -4360,9 +4420,11 @@
     const PLAIN_CYMBALS = 'hrb';   // los que hacen el ostinato: hi-hat, ride y campana
     const FIGURE_NAMES = { 2: 'Corcheas', 3: 'Tresillos', 4: 'Semicorcheas' };
     // El tambor y el bombo de un lugar van en una sola letra del link: k es bombo solo, y x y z u v w, cada tambor con bombo
-    const WITH_KICK = { 0: 'k', s: 'x', g: 'y', r: 'z', t: 'u', m: 'v', f: 'w' };
+    const WITH_KICK = { 0: 'k', s: 'x', g: 'y', r: 'z', t: 'u', m: 'v', f: 'w', a: 'l', e: 'n', i: 'p', o: 'q' };
+    const WITH_FLAM = { s: 'a', t: 'e', m: 'i', f: 'o' };
+    const NO_FLAM = Object.fromEntries(Object.entries(WITH_FLAM).map(([plain, flam]) => [flam, plain]));
     const PLACE_LETTERS = Object.fromEntries(Object.entries(WITH_KICK).flatMap(([drum, both]) => [[drum, [drum, '0']], [both, [drum, 'k']]]));
-    const PULSE_CODE = '(?:2(?:[0horcb][0ksgrtmfxyzuvw]){2}|3(?:[0horcb][0ksgrtmfxyzuvw]){3}|4(?:[0horcb][0ksgrtmfxyzuvw]){4})';
+    const PULSE_CODE = '(?:2(?:[0horcb][0ksgrtmfxyzuvwaeiolnpq]){2}|3(?:[0horcb][0ksgrtmfxyzuvwaeiolnpq]){3}|4(?:[0horcb][0ksgrtmfxyzuvwaeiolnpq]){4})';
     const BAR_CODE = new RegExp(`^${PULSE_CODE}{4}$`);
 
     const emptyPulse = n => ({ n, cym: '0'.repeat(n), drum: '0'.repeat(n), kick: '0'.repeat(n) });
@@ -4457,8 +4519,10 @@
     // Los volúmenes: los de las etapas, y el crash y los toms, en la proporción de los fills
     const CREATOR_LEVELS = { h: 0.63, o: 0.72, r: 0.86, b: 0.45, c: 0.49, s: 0.74, g: 0.215, rim: 0.69, tom: 0.82, kick: 0.77 };
 
-    function getPlaceSound(cym, drum, kick) {
+    function getPlaceSound(cym, place, kick) {
+      const drum = NO_FLAM[place] || place;
       return {
+        flam: place !== drum,
         cymbal: cym !== '0' && cym !== 'c',
         cymbalKind: CREATOR_KINDS[cym] || 'hihat',
         crash: cym === 'c',
@@ -4502,7 +4566,7 @@
         hasSnareRuns: true,
         hasKickRuns: true,
         hasOpen: opens.size > 0,
-        hasToms: /[tmf]/.test(bars.flat().map(p => p.drum).join('')),
+        hasToms: /[tmfeio]/.test(bars.flat().map(p => p.drum).join('')),
         voices: { cymbal: true, kick: true },
         lanes: ['cymbal', 'snare', 'kick'],
         steps: bars[at].flatMap((pulse, beat) => {
@@ -4585,9 +4649,10 @@
         pos += getStepBeats(pattern, step);
       });
       const plain = getCymbalType() === 'ride' ? 'r' : 'h';
+      const addFlamTo = (step, drum) => step.flam ? WITH_FLAM[drum] : drum;
       const read = step => ({
         cym: step.crash ? 'c' : !step.cymbal ? '0' : step.open ? 'o' : { ride: 'r', bell: 'b', hihat: 'h' }[step.cymbalKind] || plain,
-        drum: { tom: 't', mid: 'm', floor: 'f', kick: '0' }[step.drum] || (!step.snare && !step.rim ? '0' : step.rim ? 'r' : step.ghost ? 'g' : 's'),
+        drum: addFlamTo(step, { tom: 't', mid: 'm', floor: 'f', kick: '0' }[step.drum] || (!step.snare && !step.rim ? '0' : step.rim ? 'r' : step.ghost ? 'g' : 's')),
         kick: step.kick || step.drum === 'kick' ? 'k' : '0'
       });
       return pulses.map(list => {
@@ -5392,9 +5457,10 @@
       if (r.isGroup) return getTechGroupPattern(rId, barIdx);
       if (r.isMix) return getTechMixPattern(rId);
       if (r.isFoot) return getTechKickPattern(rId, barIdx);
-      const perBeat = r.ladder ? r.ladder[barIdx] || r.ladder[0] : 4;
+      const perBeat = r.ladder ? r.ladder[barIdx] || r.ladder[0] : r.perBeat;
       const beams = getBeamParts('x'.repeat(perBeat));
       const steps = Array.from({ length: 4 * perBeat }, (_, j) => {
+        const flam = !!r.flams && r.flams.includes(j % r.stick.length);
         const place = j % perBeat;
         const beat = Math.floor(j / perBeat) + 1;
         const hand = r.stick ? r.stick[j % r.stick.length] : (j % 2 ? 'I' : 'D');   // escaleras: un golpe por mano
@@ -5407,12 +5473,13 @@
           right: hand === 'D',
           left: hand === 'I',
           snare: true,
+          flam,
           hand,
           isStrong: true,
           beams: beams[place],
           isTripletMid: perBeat === 3 && place === 1,
           cymbal: false, kick: false, foot: false, rest: '',
-          volume: { hat: 0, ride: 0, bell: 0, left: 0.63, kick: 0 }
+          volume: { hat: 0, ride: 0, bell: 0, left: r.flams && !flam ? 0.45 : 0.63, kick: 0 }
         };
       });
       return {
@@ -5514,7 +5581,7 @@
       const before = list => list.filter(i => i < r.desde);
       return {
         h: before(base.h), s: [...before(base.s), ...(r.s || [])], k: [...before(base.k), ...(r.k || [])],
-        g: r.g || [], t: r.t || [], m: r.m || [], c: r.c || [], desde: r.desde, manos: r.manos, seis: !!r.seis
+        g: r.g || [], t: r.t || [], m: r.m || [], c: r.c || [], fl: r.fl || [], desde: r.desde, manos: r.manos, seis: !!r.seis
       };
     }
 
@@ -5606,7 +5673,7 @@
     }
 
     function getFillSteps(bar, size) {
-      const { h = [], x = [], s = [], g = [], t = [], m = [], c = [], k = [], desde = 16, manos = '' } = bar;
+      const { h = [], x = [], s = [], g = [], t = [], m = [], c = [], k = [], fl = [], desde = 16, manos = '' } = bar;
       const perBeat = 4 / size;
       const isLeft = i => [s, g, t, m, c].some(v => v.includes(i));
       const isFill = i => i >= desde;
@@ -5628,6 +5695,7 @@
           pulseMark: size === 2 ? '' : place === 0 ? String(beat / 4 + 1) : place === 2 ? 'y' : '',   // arriba: el pulso y la «y»
           dur: size,
           fill: isFill(i),
+          flam: fl.includes(i),
           cymbal: h.includes(i) && !x.includes(i),
           cymbalKind: 'hihat',
           crash: x.includes(i),
@@ -6406,10 +6474,23 @@
       if (cutTime) src.stop(cutTime + 0.03);
     }
 
+    // Flam: la otra mano toca más suave y apenas antes, y el golpe queda en su lugar. En un toque suelto no hay «antes»: se corre el golpe.
+    // Devuelve cuándo cae el golpe
+    const FLAM_GAP = 0.03;    // segundos entre la notita y el golpe
+    const FLAM_SOFT = { left: 0.4, right: 0.28, tom: 0.34 };   // cuánto suena la notita al lado del golpe, según la mano que la toca
+    function playFlamNote(step, time, gain) {
+      const name = { tom: 'highTom', mid: 'midTom', floor: 'jazzFloor' }[step.drum] || 'snare';
+      const isLeft = name !== 'snare' || step.hand !== 'I';
+      if (isLeft && !drumBuffers[`${name}Left`]) drumBuffers[`${name}Left`] = makeLeftHand(drumBuffers[name], 0.96, 0.6, 1.1);
+      const at = Math.max(time - FLAM_GAP, audioCtx.currentTime);
+      playBuffer(isLeft ? `${name}Left` : name, at, gain * FLAM_SOFT[name === 'snare' ? (isLeft ? 'left' : 'right') : 'tom'], at + FLAM_GAP);   // se apaga con el golpe, para que no se sumen
+      return Math.max(time, at + FLAM_GAP);
+    }
+
     // Estilos con sus propios volúmenes: jazz, cumbia y ritmos latinos
     function triggerStyleSound(step, time) {
       const { ride, hat, bell, crash = 0.42, left, kick } = step.volume;
-      const play = (name, gain, until) => playBuffer(name, time, gain * 1.3, until);   // para que suene tan fuerte como las etapas
+      const play = (name, gain, until, at = time) => playBuffer(name, at, gain * 1.3, until);   // para que suene tan fuerte como las etapas
       const crashName = step.crashSound || (crash > 0.42 ? 'shortCrash' : 'crash');
       if (step.crash) play(drumBuffers[crashName] ? crashName : 'crash', crash);
       if (step.cymbal && step.open && drumBuffers.openhat) play('openhat', step.volume.open || 0.33, time + 60 / state.bpm * step.openBeats);   // hasta donde cierra
@@ -6419,11 +6500,12 @@
       if (step.cymbal && ride) play(drumBuffers[rideName] ? rideName : 'ride', ride * (drumBuffers[rideName] ? JAZZ_RIDE_LEVEL : 0.45));
       if (step.cymbal && bell) play(drumBuffers.bell ? 'bell' : 'ride', drumBuffers.bell ? bell : bell * 0.8);
       if (step.foot) play(drumBuffers.hihatFoot ? 'hihatFoot' : 'hihat', HIHAT_FOOT_LEVEL);
-      if (step.drum === 'tom') play('highTom', left);
-      else if (step.drum === 'mid') play('midTom', left);
-      else if (step.drum === 'floor') play('jazzFloor', left);
+      const hitAt = step.flam ? playFlamNote(step, time, left * 1.3) : time;
+      if (step.drum === 'tom') play('highTom', left, 0, hitAt);
+      else if (step.drum === 'mid') play('midTom', left, 0, hitAt);
+      else if (step.drum === 'floor') play('jazzFloor', left, 0, hitAt);
       else if (step.rim && drumBuffers.rim) play('rim', left);
-      else if (step.snare && !step.drum) play(step.hand === 'I' ? 'snareLeft' : 'snare', left);
+      else if (step.snare && !step.drum) play(step.hand === 'I' ? 'snareLeft' : 'snare', left, 0, hitAt);
       if (step.kick) play(step.kickSound || (ride ? 'jazzKick' : 'kick'), kick);   // el golpe de madera es solo para el jazz: en cumbia parecía un tom
     }
 
@@ -7368,6 +7450,47 @@
     window.addEventListener('resize', refitScore);
     wideScreen.addEventListener?.('change', () => { lastFitWidth = -1; refitScore(); });
 
+    // Dónde va la notita de cada flam, según el lugar que quedó, medido en unidades del dibujo del tambor
+    function fitFlams() {
+      elScoreLine.style.paddingLeft = '';
+      placeFlamNotes();
+      // Un flam en el 1: aire a la izquierda, para que la notita no toque la raya
+      const first = elScoreLine.querySelector('.step-col:first-child :is(.flam-note, .tech-flam svg)');
+      if (!first) return;
+      const over = elScoreLine.parentElement.getBoundingClientRect().left + 7 - first.getBoundingClientRect().left;
+      if (over <= 0) return;
+      elScoreLine.style.paddingLeft = `${parseFloat(getComputedStyle(elScoreLine).paddingLeft) + over}px`;
+      placeFlamNotes();
+    }
+    function placeFlamNotes() {
+      elScoreLine.querySelectorAll('.flam-note').forEach(note => {
+        const col = note.closest('.step-col');
+        const row = [...col.querySelectorAll('.lane-row')].indexOf(note.closest('.lane-row'));
+        const headOf = (from, at) => from.querySelectorAll('.lane-row')[at]?.querySelector('ellipse');   // el parche
+        const drumOf = (from, at) => headOf(from, at)?.getBoundingClientRect();
+        const own = drumOf(col, row);
+        if (!own.width) return;
+        const { rx, cx } = headOf(col, row);
+        const unit = own.width / rx.baseVal.value / 2;
+        const edge = cx.baseVal.value - rx.baseVal.value;   // el borde izquierdo del tambor
+        let prev = null;
+        for (let c = col.previousElementSibling, n = 0; c && n < 3 && !prev; c = c.previousElementSibling, n++) prev = drumOf(c, row);
+        const free = prev ? (own.left - prev.right) / unit : 99;
+        const cymbal = row && [...col.querySelectorAll('.lane-row')[row - 1].querySelectorAll('ellipse')].map(e => e.getBoundingClientRect().bottom);
+        const air = cymbal && cymbal.length ? (own.top - Math.max(...cymbal)) / unit : 99;
+        const place = free > edge + 14 ? 'wide' : free > edge + 8 ? 'snug' : air > 46 ? 'above' : 'low';
+        if (note.getAttribute('transform') === FLAM_PLACES[place]) return;
+        note.setAttribute('transform', FLAM_PLACES[place]);
+        note.lastElementChild.style.display = free > edge + 8 ? '' : 'none';   // la ligadura
+        const svg = note.closest('svg');
+        svg.replaceWith(svg.cloneNode(true));   // Safari recorta lo que se mueve fuera de un dibujo ya hecho: se pone de nuevo
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(fitFlams).observe(elScoreLine);
+
+    // En Técnica importa la mano: la notita lleva abajo la letra de la otra, chiquita, como en la hoja de rudimentos
+    const getTechFlamHTML = hand => `<i class="tech-flam" aria-hidden="true"><svg viewBox="0 0 37 58" fill="none">${FLAM_NOTE}</svg><b class="is-${hand === 'D' ? 'i' : 'd'}">${hand === 'D' ? 'I' : 'D'}</b></i>`;
+
     function renderSingleLineScore(pattern) {
       const steps = pattern.steps;
       const isEight = steps.length === 8;
@@ -7405,6 +7528,7 @@
       elScoreLine.classList.toggle('is-para-toms', pattern.paraLevel === 2);
       elScoreLine.classList.toggle('is-acento', !!pattern.isAccent);
       elScoreLine.classList.toggle('is-para-six', !!pattern.isPara && pattern.perBeat === 6);
+      elScoreLine.classList.toggle('has-flams', !!pattern.isTech && steps.some(s => s.flam));
       elScoreLine.classList.toggle('has-accents', !!(pattern.isGroup || pattern.isFoot) && steps.some(s => s.soft || s.accent));
 
       if (pattern.beamed) {
@@ -7431,7 +7555,7 @@
         col.dataset.idx = idx;
         if (!isEditable) {
           col.type = 'button';
-          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}${step.compas ? ', acento del compás' : ''}${pattern.isMix && step.kick ? (step.hand ? ' y bombo' : ', bombo') : ''}${(pattern.isGroup || pattern.isPara) && step.accent ? ', acento' : ''}`);
+          col.setAttribute('aria-label', `Golpe ${step.label || step.pulseMark}${step.hand ? `, mano ${step.hand === 'D' ? 'derecha' : 'izquierda'}` : ''}${step.compas ? ', acento del compás' : ''}${pattern.isMix && step.kick ? (step.hand ? ' y bombo' : ', bombo') : ''}${step.flam ? ', flam' : ''}${(pattern.isGroup || pattern.isPara) && step.accent ? ', acento' : ''}`);
         }
 
         const centerSpacer = hasPulse
@@ -7471,7 +7595,7 @@
           if (isEditable) {
             const [name, hit] = { cymbal: ['Platillo', step.cymbal || step.crash], snare: ['Tambor', step.snare], kick: ['Bombo', step.kick] }[lane];
             const inst = lane === 'cymbal' ? (step.crash ? 'crash' : 'cymbal') : { tom: 'high-tom', mid: 'mid-tom', floor: 'tom' }[lane === 'snare' && step.drum] || lane;
-            const svg = lane === 'kick' ? SVG_KICK : lane === 'snare' ? JAZZ_DRUMS[step.drum] || (step.rim ? SVG_RIM : step.ghost ? SVG_GHOST : SVG_SNARE)
+            const svg = lane === 'kick' ? SVG_KICK : lane === 'snare' ? getDrumSVG(step)
               : step.crash ? SVG_CRASH : step.open ? SVG_HIHAT_OPEN : LATIN_CYMBALS[step.cymbalKind];
             return `<button type="button" class="lane-row tap-cell w-full flex items-center justify-center relative z-10" data-voice="${lane}"
               aria-pressed="${!!hit}" aria-label="${name}, pulso ${step.beat + 1}, lugar ${step.place + 1}">
@@ -7491,7 +7615,7 @@
           }
           if (lane === 'right' || lane === 'left') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
-              ${step[lane] ? `<div class="inst-wrap tech-dot tech-dot-${lane}${step.accent ? ' is-accent' : step.soft ? ' is-soft' : ''}" data-inst="${idx}"><span>${step.hand}</span>${step.accent ? '<b aria-hidden="true">&gt;</b>' : ''}</div>`
+              ${step[lane] ? `<div class="inst-wrap tech-dot tech-dot-${lane}${step.flam ? ' has-flam' : ''}${step.accent ? ' is-accent' : step.soft ? ' is-soft' : ''}" data-inst="${idx}"><span>${step.hand}</span>${step.flam ? getTechFlamHTML(step.hand) : ''}${step.accent ? '<b aria-hidden="true">&gt;</b>' : ''}</div>`
                 : step.techRest ? (lane === 'left' ? `<div class="rest-wrap">${step.techRest === 's' ? SVG_REST_SIXTEENTH : SVG_REST_EIGHTH}</div>` : '')
                 : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
             </div>`;
@@ -7504,9 +7628,9 @@
           if (lane === 'snare') {
             return `<div class="lane-row w-full flex items-center justify-center relative z-10">
               ${step.drum
-                ? `<div class="inst-wrap ${{ tom: 'inst-high-tom', mid: 'inst-mid-tom', floor: 'inst-tom', kick: 'inst-kick' }[step.drum]} w-full" data-inst="${idx}">${JAZZ_DRUMS[step.drum]}</div>`
+                ? `<div class="inst-wrap ${{ tom: 'inst-high-tom', mid: 'inst-mid-tom', floor: 'inst-tom', kick: 'inst-kick' }[step.drum]} w-full" data-inst="${idx}">${getDrumSVG(step)}</div>`
                 : step.snare
-                ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${step.rim ? SVG_RIM : step.ghost ? SVG_GHOST : SVG_SNARE}</div>`
+                ? `<div class="inst-wrap inst-snare w-full" data-inst="${idx}">${getDrumSVG(step)}</div>`
                 : step.snareRest
                   ? `<div class="rest-wrap">${SVG_REST_EIGHTH}</div>`
                   : '<span class="w-1.5 h-1.5 rounded-full bg-white/10"></span>'}
@@ -7597,6 +7721,7 @@
         elScoreLine.appendChild(col);
       });
       fitScore();
+      fitFlams();
     }
 
     function flashColumn(idx, isFinal = false) {
@@ -7985,7 +8110,7 @@
     }
 
     // Un ritmo en chico: un punto por lugar, con el platillo, los tambores y el bombo; un renglón por compás
-    const MINI_COLORS = { t: 'high-tom', m: 'mid-tom', f: 'tom' };
+    const MINI_COLORS = { t: 'high-tom', m: 'mid-tom', f: 'tom', e: 'high-tom', i: 'mid-tom', o: 'tom' };
     function getCreationMiniHTML(bars) {
       const dot = (x, y, color, size = 4.4) => `<circle cx="${x}" cy="${y}" r="${size}" fill="${color}"/>`;
       return bars.map(bar => `<svg viewBox="0 0 190 34" aria-hidden="true">${bar.map((p, beat) => [...p.cym].map((c, i) => {
@@ -8096,10 +8221,11 @@
     async function toggleCreatorHit(idx, voice, isKeyboard) {
       const { beat, place } = getCreatorPattern(getVisibleCreatorBar()).steps[idx];
       const lane = { cymbal: 'cym', snare: 'drum', kick: 'kick' }[voice];
-      const hit = { cym: state.creator.cym, drum: state.creator.drum, kick: 'k' }[lane];
+      let hit = { cym: state.creator.cym, drum: state.creator.drum, kick: 'k' }[lane];
       let isOn = false;
       editCreation((bars, b) => {
         const pulse = bars[b][beat];
+        if (hit === 'a') hit = WITH_FLAM[pulse.drum[place]] || (NO_FLAM[pulse.drum[place]] ? pulse.drum[place] : 'a');   // en un tom o en la chancha, el flam va ahí
         isOn = pulse[lane][place] !== hit;   // si ya había otra cosa en esa fila, la cambia; si era lo mismo, la saca
         pulse[lane] = setPlace(pulse[lane], place, isOn ? hit : '0');
       });
@@ -8172,7 +8298,7 @@
      * Las ventanitas del creador: qué se pone en la fila del platillo, qué en la del tambor, el ostinato de un pulso y la figura
      */
     const CYMBAL_TOOLS = [['h', 'Hi-hat', SVG_HIHAT], ['o', 'Abierto', SVG_HIHAT_OPEN], ['r', 'Ride', SVG_RIDE], ['b', 'Campana', SVG_RIDE_BELL], ['c', 'Crash', SVG_CRASH]];
-    const DRUM_TOOLS = [['s', 'Tambor', SVG_SNARE, 'snare'], ['g', 'Suave', SVG_GHOST, 'snare'], ['r', 'Aro', SVG_RIM, 'snare'], ['t', 'Tom 1', SVG_HIGH_TOM, 'high-tom'], ['m', 'Tom 2', SVG_MID_TOM, 'mid-tom'], ['f', 'Chancha', SVG_TOM, 'tom']];
+    const DRUM_TOOLS = [['s', 'Tambor', SVG_SNARE, 'snare'], ['a', 'Flam', addFlam(SVG_SNARE).replace('viewBox="0 0 80 56"', 'viewBox="-13 0 86 56"'), 'snare'], ['g', 'Suave', SVG_GHOST, 'snare'], ['r', 'Aro', SVG_RIM, 'snare'], ['t', 'Tom 1', SVG_HIGH_TOM, 'high-tom'], ['m', 'Tom 2', SVG_MID_TOM, 'mid-tom'], ['f', 'Chancha', SVG_TOM, 'tom']];
 
     function getBarFigure() {
       const sizes = new Set(state.creator.bars[Math.min(state.seqActiveMeasure, state.creator.bars.length - 1)].map(p => p.n));
@@ -8195,6 +8321,7 @@
     function chooseCreatorHit(lane, hit) {
       state.creator[lane] = hit;
       renderApp();
+      if (hit === 'a') showToast('Tocá un punto, un tom o la chancha: ahí va el flam');
       if (!state.isPlaying) playCreatorSound(lane, hit);
     }
 
@@ -8237,7 +8364,7 @@
         option(section('', 'menu-row'), 'menu-btn', 'Elegir un ostinato para el compás', () => openCreatorMenu('pulse', 0, true));
       } else if (kind === 'drum') {
         setTitle('Tambores', 'Elegí uno y tocá los puntos de la fila del medio');
-        const each = section('', 'tool-grid');
+        const each = section('', 'tool-grid is-seven');
         DRUM_TOOLS.forEach(t => tool(each, 'drum', t));
       } else if (kind === 'figure') {
         setTitle('Figura', 'De este compás. Para mezclar, tocá el número de un pulso');
@@ -9358,7 +9485,7 @@
     function getCreatorPrintBars(from, to, page = '') {
       const { bars, name } = state.creator;
       const shown = bars.slice(from, to);
-      const hasToms = /[tmf]/.test(shown.flat().map(p => p.drum).join(''));
+      const hasToms = /[tmfeio]/.test(shown.flat().map(p => p.drum).join(''));
       return shown.map((_, i) => addPrintRests({ ...getCreatorPattern(from + i, bars, getCreatorSize(shown)), hasToms, sheetTitle: name && [name, page].filter(Boolean).join(' · ') }));
     }
 
@@ -9465,6 +9592,10 @@
         });
       }
       if (bars[0].isCreator && perBeat > 2) laid.forEach(row => { row.span = 4 * (perBeat + pulseGap) - pulseGap - 1; });   // las barras de los costados, alineadas
+      if (laid.some(row => row.cols[0].flam)) {   // un flam en el 1: aire a la izquierda para la notita
+        const lead = 0.55 * limits[lanes.findIndex(lane => lane.hit === 'snare')];
+        laid.forEach(row => { row.cols.forEach(c => { c.at += lead; }); row.edges = row.edges.map(at => at + lead); row.span += lead; });
+      }
       const span = Math.max(...laid.map(r => r.span));
       const titleH = bars[0].sheetTitle ? 9 : 0;   // creador: el nombre del ritmo, arriba de todo
       const rowH = (SHEET_H - SHEET_FOOTER - nameRow - titleH) / rows.length;
@@ -9563,9 +9694,11 @@
       const rowH = areaH / bars.length;
       const most = Math.max(...bars.map(bar => bar.perBeat));
       const airy = most > 2 ? 0.3 : 0.12;                      // aire entre pulsos, en columnas
-      const cw = (SHEET_W - 2) / (4 * (most + airy) + 0.1);    // la columna de la figura más rápida
+      const hasFlams = bars.some(bar => bar.steps.some(s => s.flam));
+      const lead = !hasFlams || most < 2 ? 0 : most > 2 ? 0.6 : 0.42;            // un flam en el 1: aire a la izquierda para la notita
+      const cw = (SHEET_W - 2) / (4 * (most + airy) + 0.1 + lead);    // la columna de la figura más rápida
       const beatW = cw * (most + airy);
-      const xOf = (beat, place, perBeat) => 1 + cw * (0.55 + airy / 2) + beat * beatW + place * cw * most / perBeat;
+      const xOf = (beat, place, perBeat) => 1 + cw * (0.55 + airy / 2 + lead) + beat * beatW + place * cw * most / perBeat;
       // El círculo crece hasta el vecino de su fila, sin pisar las líneas de la otra mano
       const gap = Math.min(...bars.flatMap(bar => {
         const lines = bar.steps.map((s, i) => ({ hand: bar.isMix ? s.hand || 'B' : s.hand, isHold: s.isHold || s.techRest, x: xOf(Math.floor(i / bar.perBeat), i % bar.perBeat, bar.perBeat) })).filter(s => !s.isHold);
@@ -9578,9 +9711,9 @@
       const headH = pulse + beam + count * 1.3;
       const free = rowH * (bars.length > 1 ? 0.9 : 0.96) - headH;
       const rows = bars[0].lanes.length;
-      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), free / (rows * (bars[0].isPara && bars.length > 1 ? 1.5 : 1.1)), bars[0].steps[0].group === undefined ? 34 : cw * 0.95);   // con recuadros, que entre en el suyo; tampoco toca la raya del costado
+      const size = Math.min(gap, 1.7 * (xOf(0, 0, most) - 1), hasFlams && most > 1 ? cw * 0.95 : 99, free / (rows * (bars[0].isPara && bars.length > 1 ? 1.5 : 1.1)), bars[0].steps[0].group === undefined ? 34 : cw * 0.95);   // con recuadros, que entre en el suyo; tampoco toca la raya del costado
       const hasAccents = bars.some(bar => bar.steps.some(s => s.soft));   // el acento necesita lugar arriba del círculo
-      const laneH = Math.min(free / rows, size * (hasAccents ? 1.65 : 1.35));
+      const laneH = Math.min(free / rows, size * (hasAccents ? 1.65 : hasFlams ? 1.6 : 1.35));
       const total = headH + laneH * rows;
       const ink = Math.max(0.5, Math.min(1, size * 0.035));
       const line = (x1, y1, x2, y2, w = ink) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`;
@@ -9663,6 +9796,10 @@
             sheet += `<rect x="${x - three * 0.5}" y="${beamY - three * 0.45}" width="${three}" height="${three * 0.9}" fill="#fff"/>` + text(x, beamY + three * 0.4, three, '#000', '3');
           }
           sheet += `<circle cx="${x}" cy="${y}" r="${(size - ink * 1.6) / 2}" fill="${s.right ? '#000' : '#fff'}" stroke="#000" stroke-width="${ink * 1.6}"/>` + text(x, y + size * 0.235, size * 0.66, s.right ? '#fff' : '#000', s.hand);
+          if (s.flam) {   // la notita, y abajo la mano que la toca
+            const w = size * 0.5, at = x - size * 0.54 - w;
+            sheet += `<svg x="${at}" y="${y + size / 2 - w * 58 / 37}" width="${w}" height="${w * 58 / 37}" viewBox="0 0 37 58" fill="none">${FLAM_NOTE.replace(/#E0F2FE/g, '#000')}</svg>` + text(at + w * 0.3, y + size * 0.86, size * 0.36, '#000', s.right ? 'I' : 'D');
+          }
         });
       });
       return wrapSheet(sheet);
@@ -9727,6 +9864,11 @@
             sheet += `<rect x="${left}" y="${y}" width="${right - left}" height="${top + total - y}" rx="3" fill="${c.group % 2 ? '#fff' : '#ececec'}" stroke="#777" stroke-width="0.35"/>`;
           });
         }
+        const getSheetFlamPlace = c => {   // el mismo criterio que fitFlams(), con las medidas de la hoja
+          const prev = cols.slice(0, cols.indexOf(c)).reverse().find(p => p.snare);
+          const free = prev ? (c.at - prev.at) * cw / (widths[lanes.findIndex(lane => lane.hit === 'snare')] / 56) - 52 : 99;
+          return free > 28 ? 'wide' : free > 22 ? 'snug' : c.cymbal || c.crash ? 'low' : 'above';
+        };
         let over = '';   // lo que va encima de las barras
         const beamLines = [];
         // De derecha a izquierda, para que en dos bombos seguidos quede adelante el primero
@@ -9781,7 +9923,7 @@
             if (c.accent && lane.hit === 'kick' && !bars[0].isPara) marks += text(cx, laneY[i] + heights[i] * 0.5 + head.count * 0.75, head.count, 900, '#000', '&gt;');   // el acento de la zamba
             if (c.crash && lane.hit === 'cymbal') marks += getPrintIcon(SVG_CRASH, [8, 76], cx, laneY[i], widths[i] * 1.08);
             else if (c[lane.hit] && lane.hit === 'cymbal' && c.cymbalKind && !c.open) marks += getPrintIcon(c.hatAccent ? SVG_HIHAT_ACCENT_PRINT : LATIN_CYMBALS[c.cymbalKind], c.cymbalKind === 'hihat' ? [12, 68] : [6, 78], cx, laneY[i], widths[i] * (bars[0].isFlamenco && !c.hatAccent ? 0.78 : 1));
-            else if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? (c.hatAccent ? SVG_HIHAT_OPEN_ACCENT : SVG_HIHAT_OPEN) : lane.hit !== 'snare' ? lane.svg : JAZZ_DRUMS[c.drum] || (c.rim ? SVG_RIM : c.ghost ? SVG_GHOST : lane.svg), c.drum === 'kick' && lane.hit === 'snare' ? [9, 80] : lane.visible, cx, laneY[i], widths[i] * (bars[0].isFlamenco && lane.hit === 'cymbal' && !c.hatAccent ? 0.78 : 1));
+            else if (c[lane.hit]) marks += getPrintIcon(c.open && lane.hit === 'cymbal' ? (c.hatAccent ? SVG_HIHAT_OPEN_ACCENT : SVG_HIHAT_OPEN) : lane.hit !== 'snare' ? lane.svg : getDrumSVG(c.flam ? { ...c, flamPlace: getSheetFlamPlace(c) } : c), c.drum === 'kick' && lane.hit === 'snare' ? [9, 80] : lane.visible, cx, laneY[i], widths[i] * (bars[0].isFlamenco && lane.hit === 'cymbal' && !c.hatAccent ? 0.78 : 1));
             else if (lane.rest && c[lane.rest]) {
               lines += `<circle cx="${cx}" cy="${laneY[i]}" r="${rest * 0.8}" fill="#fff"/>`;   // corta la línea sin tapar dibujos
               marks += getPrintIcon(getRestSVG(c[lane.rest], hasPulse), [0, 27], cx, laneY[i], rest * 1.15);
